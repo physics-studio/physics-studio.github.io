@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="google-adsense-account" content="ca-pub-2658909447443319">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var k=null,a=0,r=0;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5){a=o.a?1:0;r=o.r?1:0}}catch(e){}}var A=a?'granted':'denied',R=r?'granted':'denied';gtag('consent','default',{analytics_storage:A,ad_storage:R,ad_user_data:R,ad_personalization:R,wait_for_update:500});if(!r){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;}})();</script>
+<script>(function(){var k=null,a=0,r=0;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5){a=o.a?1:0;r=o.r?1:0}}catch(e){}}var d={};function ekle(u,c){var s=document.createElement('script');s.async=true;s.src=u;if(c)s.crossOrigin='anonymous';document.head.appendChild(s)}window.psYukle=function(a,r){if(a&&!d.a){d.a=1;ekle('https://www.googletagmanager.com/gtag/js?id=G-LNEPEXPTLP');window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});ekle('https://www.googletagmanager.com/gtm.js?id=GTM-W6GRZFKJ')}if(r&&!d.r){d.r=1;ekle('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2658909447443319',1)}};window.psYukle(a,r)})();</script>
+<!-- Google tag (gtag.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LNEPEXPTLP');</script>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics.Studio · Lise Fizik Simülasyonları, Konu Özetleri ve Soru Çözümleri</title>
+<meta name="description" content="Lise fizik için ücretsiz, Türkçe etkileşimli simülasyonlar: eğik atış, çukur ayna, RLC devresi, Kepler yasaları ve daha fazlası. 141 konu, konu özetleri ve 1384 çözümlü soru.">
+<link rel="canonical" href="https://physicsstudio.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Physics.Studio · Etkileşimli Fizik Simülasyonları">
+<meta property="og:description" content="Fizik ezberlenmez, denenir: etkileşimli fizik simülasyonları.">
+<meta property="og:url" content="https://physicsstudio.com.tr/">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>document.documentElement.className='wait';setTimeout(function(){document.documentElement.className='';},2500);</script>
+<style>
+  html.wait body { visibility:hidden; }
+  :root { --bg:#faf7ef; --ink:#14171c; --mute:#5b6270; --card:#fff; --line:#e4dfd0; --accent:#1f3a68; --onaccent:#fff; --wall:url(img/duvar-acik.svg); }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171c; --ink:#f1eee4; --mute:#a3a9b5; --card:#1c2027; --line:#2b303a; --accent:#8fb2f0; --onaccent:#101318; --wall:url(img/duvar-koyu.svg);}}
+:root[data-theme="dark"]{--bg:#14171c; --ink:#f1eee4; --mute:#a3a9b5; --card:#1c2027; --line:#2b303a; --accent:#8fb2f0; --onaccent:#101318; --wall:url(img/duvar-koyu.svg);}
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg) var(--wall) center top / 900px 900px repeat; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header.hero { padding:48px 0 22px; text-align:center; }
+  header.hero img.logo { width:min(300px,70vw); height:auto; display:block; margin:0 auto; }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero img.logo{background:#faf7ef; border-radius:22px; padding:14px 18px;}}
+:root[data-theme="dark"] header.hero img.logo{background:#faf7ef; border-radius:22px; padding:14px 18px;}
+  h1 { margin:0; }
+  .kicker { margin-top:16px !important; font-family:Georgia,serif; font-style:italic; font-size:clamp(18px,3vw,23px); margin:0 0 10px; color:var(--accent); }
+  .lead { max-width:520px; margin:0 auto 24px; color:var(--mute); font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:clamp(17px,2.6vw,20px); line-height:1.45; }
+  .social { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:0 0 22px; }
+  .social a { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; font-size:14.5px; }
+  .social a:hover { border-color:var(--accent); color:var(--accent); }
+  .social svg { width:18px; height:18px; fill:currentColor; }
+  /* ünite sekmeleri: PC/tablet = hesap linklerinin altında yatay hap sırası; telefon = kaydırılabilir sekme çubuğu */
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 auto 26px; }
+  .tab { font:inherit; font-size:14px; font-weight:600; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  .tab:hover { border-color:var(--accent); }
+  .tab.on { background:var(--accent); border-color:var(--accent); color:var(--onaccent); }
+  .feat { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:0 0 34px; }
+  .feat div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .feat b { display:block; margin-bottom:4px; }
+  .feat span { color:var(--mute); font-size:14.5px; }
+  .unit { margin-bottom:34px; }
+  .unit[hidden] { display:none; }
+  h2 { font-family:Georgia,serif; font-size:24px; margin:0 0 14px; }
+  h2 span { font-family:system-ui,sans-serif; font-size:13px; color:var(--mute); font-weight:500; margin-left:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb { display:block; aspect-ratio:3/4; overflow:hidden; background:#fff; }
+  .thumb img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .25s; }
+  .thumb:hover img { transform:scale(1.03); }
+  .cbody { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .cbody h3 { font-size:15px; margin:0; line-height:1.3; }
+  .cbody p { margin:0; color:var(--mute); font-size:13.5px; flex:1; }
+  .btns { display:flex; gap:8px; margin-top:6px; }
+  .btn { flex:1; text-align:center; padding:8px 10px; border-radius:6px; background:var(--accent); color:var(--onaccent); text-decoration:none; font-size:13.5px; font-weight:600; border:1px solid var(--accent); }
+  .btn.alt { background:transparent; color:var(--accent); }
+  .btn:hover { opacity:.85; }
+  .thumb.nocover { display:flex; align-items:center; justify-content:center; padding:14px; text-align:center; background:linear-gradient(135deg,var(--accent),#5b6270); color:#fff; font-family:Georgia,serif; font-weight:700; }
+  .admin-fab { position:fixed; right:14px; bottom:14px; z-index:30; padding:10px 16px; border-radius:999px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:600; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .finder { max-width:640px; margin:0 auto 20px; }
+  .finder[hidden] { display:none; }
+  .searchbar { position:relative; }
+  .searchbar svg { position:absolute; left:16px; top:50%; transform:translateY(-50%); width:20px; height:20px; fill:var(--mute); pointer-events:none; }
+  .searchbar input { width:100%; font:inherit; font-size:16px; padding:13px 46px 13px 46px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); outline:none; -webkit-appearance:none; appearance:none; }
+  .searchbar input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,58,104,0.15); }
+  .searchbar input::-webkit-search-cancel-button { display:none; }
+  .searchbar button { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:34px; height:34px; border:0; border-radius:50%; background:var(--line); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+  .searchbar button[hidden] { display:none; }
+  .kinds { display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  .kinds[hidden] { display:none; }
+  .kind { font:inherit; font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--mute); cursor:pointer; }
+  .kind.on { color:var(--ink); border-color:var(--accent); background:rgba(31,58,104,0.1); }
+  .result { text-align:center; color:var(--accent); font-weight:600; font-size:15px; margin:10px 0 6px; }
+  .empty { text-align:center; color:var(--mute); padding:30px 10px 50px; font-size:16px; }
+  .result[hidden], .empty[hidden] { display:none; }
+  .card[hidden] { display:none; }
+  body.filtering .feat { display:none; }
+  .topnav { display:flex; flex-wrap:wrap; gap:4px 6px; justify-content:center; }
+  .topnav a { color:var(--mute); text-decoration:none; font-size:14.5px; font-weight:600; padding:6px 12px; border-radius:999px; }
+  .topnav a:hover { color:var(--accent); background:rgba(31,58,104,0.08); }
+  .topnav.home { max-width:1080px; margin:0 auto; padding:12px 20px 0; }
+  .flinks { display:flex; flex-wrap:wrap; gap:4px 18px; justify-content:center; margin:0 0 10px; }
+  .flinks a { color:var(--mute); text-decoration:none; font-weight:600; }
+  .flinks a:hover { color:var(--accent); text-decoration:underline; }
+  .fline { margin:0; }
+  .stats { margin:-6px auto 20px; color:var(--accent); font-weight:700; font-size:15px; letter-spacing:.2px; }
+  .news { margin:30px 0; }
+  .news[hidden] { display:none; }
+  .news-box { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px; text-align:center; }
+  .news-box h2 { font-family:Georgia,serif; margin:0 0 6px; font-size:24px; }
+  .news-box p { margin:0 0 14px; color:var(--mute); }
+  .news-form { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .news-form input { flex:1 1 240px; max-width:340px; font:inherit; padding:12px 16px; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--ink); }
+  .news-btn { display:inline-block; font:inherit; font-weight:700; padding:12px 22px; border-radius:999px; background:var(--accent); color:var(--onaccent) !important; text-decoration:none; border:0; cursor:pointer; }
+  .news-box .news-note { font-size:13px; margin:12px 0 0; }
+  .soon { margin:10px 0 50px; }
+  .soon[hidden] { display:none; }
+  .soon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .soon-item { border:2px dashed var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:4px; background:rgba(255,255,255,0.35); }
+  .soon-item[hidden] { display:none; }
+  .soon-item .badge { align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:1px; padding:3px 9px; border-radius:999px; background:var(--accent); color:var(--onaccent); }
+  .soon-item b { font-size:17px; margin-top:4px; }
+  .soon-item span:last-child { color:var(--mute); font-size:14.5px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; text-align:center; color:var(--mute); font-size:14px; background:var(--bg); }
+  @media (max-width:700px) {
+    .tabs { position:sticky; top:0; z-index:20; flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:0; margin:0 -20px 22px; padding:0 20px; background:var(--bg); border-bottom:1px solid var(--line); scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab { flex:none; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; padding:13px 14px 10px; color:var(--mute); }
+    .tab.on { background:transparent; color:var(--ink); border-bottom-color:var(--accent); }
+    .social { gap:6px; }
+    .social a { padding:8px 11px; font-size:13.5px; gap:6px; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+    .cbody { padding:10px 10px 12px; }
+    .btns { flex-direction:column; }
+  }
+  
+  .hd{margin:10px 0 50px}
+  .hd-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+  .hd-head h2{margin:0}
+  .hd-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .hd-col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 12px;box-shadow:0 2px 10px rgba(20,23,28,.05)}
+  .hd-col h3{margin:0 0 4px;font-family:Georgia,"Liberation Serif",serif;font-size:21px;display:flex;align-items:center;gap:10px}
+  .hd-col h3::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,#ffd54f,#ffb300)}
+  .hd-sub{margin:0 0 8px;color:var(--mute);font-size:13.5px}
+  .hd-item{display:block;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+  [data-hd] > .hd-item:first-child{border-top:0}
+  .hd-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:var(--mute)}
+  .hd-tag{font-size:10.5px;font-weight:800;letter-spacing:.7px;padding:3px 9px;border-radius:999px;color:#fff}
+  .t-site{background:#1f3a68}.t-yeni{background:#2e7d32}.t-sinav{background:#c2410c}.t-dunya{background:#7b1fa2}
+  .hd-item b{display:block;font-size:15.5px;line-height:1.3;margin-bottom:2px}
+  .hd-item span.d{font-size:13.5px;color:var(--mute);line-height:1.4}
+  a.hd-item:hover b{color:var(--accent);text-decoration:underline}
+  .hd-empty{margin:14px 0;color:var(--mute);font-size:14px}
+  .hd-more{display:inline-block;margin:6px 0 8px;font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}
+  .hd-more:hover{text-decoration:underline}
+  .hd-note{margin:6px 0 10px;font-size:12px;color:var(--mute);line-height:1.5}
+  .hd-full{max-width:760px;margin:0 auto 50px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 22px}
+  @media (max-width:820px){.hd-cols{grid-template-columns:1fr}}
+
+  /* ---- v3 ana sayfa düzeni ---- */
+  header.hero { padding:26px 0 8px; }
+  .hero-in { display:grid; grid-template-columns:auto 1fr; gap:10px 36px; align-items:center; max-width:860px; margin:0 auto; text-align:left; }
+  .hero-in h1 { grid-row:1 / span 4; }
+  header.hero img.logo { width:min(230px,38vw); margin:0; }
+  .hero-in .kicker { margin:0 !important; font-size:clamp(22px,3.4vw,30px); }
+  .hero-in .lead { margin:0; max-width:none; font-size:clamp(15px,2.2vw,18px); }
+  .hero-in .stats { margin:0; }
+  .hero-in .social { justify-content:flex-start; margin:4px 0 0; }
+  @media (max-width:640px) {
+    .hero-in { grid-template-columns:1fr; text-align:center; gap:8px; }
+    .hero-in h1 { grid-row:auto; }
+    header.hero img.logo { width:150px; margin:0 auto; }
+    .hero-in .social { justify-content:center; }
+    header.hero { padding-top:12px; }
+  }
+  .finder { margin-top:14px; max-width:720px; }
+  .tabs { position:sticky; top:0; z-index:20; padding:10px 0; margin:0 0 18px; background:color-mix(in srgb,var(--bg) 88%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  .tymmnote { max-width:760px; margin:0 auto 22px !important; text-align:center; font-size:13px !important; color:var(--mute); line-height:1.7; }
+  .feat { gap:10px; margin:0 0 26px; }
+  .feat div { padding:10px 14px; border-radius:12px; display:flex; flex-direction:column; gap:2px; }
+  .feat b { font-size:14.5px; margin:0; }
+  .feat span { font-size:13px; }
+  .unit h2 { display:flex; align-items:center; gap:10px; font-size:26px; margin:0 0 16px; }
+  .unit h2::before { content:""; width:6px; height:26px; border-radius:3px; background:linear-gradient(180deg,#ffd54f,#ffb300); }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+  .card { border-radius:16px; box-shadow:0 2px 10px rgba(20,23,28,.07); transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(20,23,28,.16); }
+  .thumb { aspect-ratio:720/868; }
+  .thumb img { object-position:center; }
+  .cbody { padding:10px 12px 12px; gap:0; }
+  .cbody h3, .cbody .rzs, .cbody p { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .btns { margin-top:0; }
+  .btn { padding:9px 10px; border-radius:10px; }
+  @media (max-width:700px) { .feat { grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:20px; } .feat div { padding:8px 6px; text-align:center; } .feat b { font-size:12.5px; } .feat span { display:none; } .tymmnote { font-size:12px !important; text-align:left; margin-bottom:14px !important; }  .grid { grid-template-columns:repeat(2,1fr); gap:12px; } .cbody { padding:8px; } .btn { font-size:13px; padding:8px 6px; } .btns { flex-direction:row; gap:6px; } .unit h2 { font-size:22px; } }
+
+  .ugrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(190px,1fr));gap:18px;margin:6px 0 40px}
+  .uc{position:relative;overflow:hidden;border-radius:22px;padding:20px 22px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 100% at 85% 0%,color-mix(in srgb,var(--a) 85%,#fff),var(--a) 40%,var(--b));box-shadow:0 6px 20px rgba(20,23,28,.18);transition:transform .2s,box-shadow .2s;min-width:0}
+  .uc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,23,28,.28)}
+  .uc.big{grid-column:1 / span 2;grid-row:1 / span 2;padding:30px 32px}
+  .mt{position:absolute;right:-60px;bottom:-60px;width:78%;height:auto;fill:none;stroke:rgba(255,255,255,.22);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-8deg);pointer-events:none;color:rgba(255,255,255,.22)}
+  .big .mt{width:70%;right:-40px;bottom:-30px}
+  .ut{position:relative;display:flex;align-items:baseline;gap:6px;align-self:flex-start;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 14px}
+  .ut i{width:1px;height:14px;background:rgba(255,255,255,.5);margin:0 6px;align-self:center}
+  .ut b{font-size:18px}.ut small{font-size:12px;letter-spacing:.8px;text-transform:uppercase;opacity:.9;font-weight:700}
+  .big .ut b{font-size:22px}
+  .uc:not(.big) .ut{padding:5px 10px;gap:4px;max-width:100%;white-space:nowrap} .uc:not(.big) .ut b{font-size:15px} .uc:not(.big) .ut small{font-size:10px;letter-spacing:.3px} .uc:not(.big) .ut i{margin:0 3px}
+  @media (max-width:520px){.uc:not(.big) .ut{display:inline-grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;border-radius:14px;padding:6px 12px;column-gap:5px;row-gap:0} .uc:not(.big) .ut i{display:none}}
+  .ub{position:relative}
+  .ub h3{font-family:Georgia,"Liberation Serif",serif;font-size:24px;line-height:1.1;margin:0 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .big .ub h3{font-size:clamp(34px,4.4vw,52px);margin-bottom:10px}
+  .ub p{margin:0 0 12px;font-size:14px;opacity:.92;max-width:34ch;line-height:1.35}
+  .big .ub p{font-size:17px;max-width:44ch}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px;max-width:520px}
+  .chips span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+  .chips .more{background:#fff;color:var(--b);border-color:#fff}
+  .go{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#fff;color:var(--b);padding:8px 16px;border-radius:999px}
+  .go i{font-style:normal;transition:transform .2s}.uc:hover .go i{transform:translateX(4px)}
+  a.soon-item{color:var(--ink);text-decoration:none}a.soon-item span:last-child{color:var(--mute)}
+  @media (max-width:900px){.ugrid{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:minmax(200px,auto)}.uc.big{grid-column:1 / -1;grid-row:auto;min-height:340px}}
+  @media (max-width:520px){.ugrid{gap:12px}.uc{padding:16px}.ub h3{font-size:19px}.ub p{display:none}.uc.big .ub p{display:block;font-size:14px}.uc.big{padding:22px}.go{font-size:12.5px;padding:6px 12px}}
+
+  .tabs{display:none !important} .feat{display:none}
+  .unit{display:none} body.filtering .unit,body.unitview .unit{display:block} .unit[hidden]{display:none !important}
+  body.filtering #uniteler,body.unitview #uniteler,body.unitview .tymmnote,body.filtering .tymmnote,body.filtering .tabs{display:none} body.filtering .gun,body.filtering .hd{display:none !important}
+  .uback{display:none;margin:0 0 18px;font-weight:700;text-decoration:none;color:var(--accent);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  body.unitview .uback{display:inline-block}
+</style>
+<style id="rzcss">/* sınav ve müfredat rozetleri */
+.rzs{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle;margin-left:4px}
+.rz{display:inline-block;font:800 11px/1 system-ui,sans-serif;letter-spacing:.04em;border-radius:6px;padding:4px 7px;border:1.5px solid;white-space:nowrap}
+h1 .rzs{font-size:1em;margin-left:10px}h1 .rz{font-size:13px;padding:5px 9px}
+.rz-tymm{color:var(--accent,#1f3a68);border-color:var(--accent,#1f3a68);background:transparent}
+.rz-tyt{color:#fff;background:#2e7d32;border-color:#2e7d32}
+.rz-ayt{color:#fff;background:#7b1fa2;border-color:#7b1fa2}
+.card .cbody .rzs{margin:0 0 6px}.qlink .rzs{margin:4px 0 2px}
+.soonlist .rz{font-size:10px;padding:3px 6px}
+
+/* ps-dark-fix */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .callout{background:rgba(143,178,240,.10);border-color:rgba(143,178,240,.3);color:var(--ink)}:root:not([data-theme="light"]) .ornek .soru{background:rgba(242,169,0,.12);color:var(--ink)}:root:not([data-theme="light"]) .yanilgi .yy{background:rgba(255,120,120,.10)}:root:not([data-theme="light"]) .yanilgi .yd{background:rgba(80,200,120,.10)}}
+:root[data-theme="dark"] .callout{background:rgba(143,178,240,.10);border-color:rgba(143,178,240,.3);color:var(--ink)}:root[data-theme="dark"] .ornek .soru{background:rgba(242,169,0,.12);color:var(--ink)}:root[data-theme="dark"] .yanilgi .yy{background:rgba(255,120,120,.10)}:root[data-theme="dark"] .yanilgi .yd{background:rgba(80,200,120,.10)}
+
+/* soru şekilleri */
+.qfig{margin:4px 0 14px;text-align:center}.qfig svg{max-width:100%;height:auto;color:var(--ink,#1a1d23)}
+/* ek-stiller:bas */
+.byline { font-size:14px; color:var(--mute); margin:-4px 0 14px; }
+.qlink .rzs .rz-tymm { color:var(--accent,#1f3a68); }
+.qlink .rzs .rz-tyt, .qlink .rzs .rz-ayt { color:#fff; }
+.byline a { color:var(--mute); font-weight:600; } .byline a:hover { color:var(--accent); }
+.yazar { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1.5px solid var(--line); border-radius:16px; background:var(--card); margin:6px 0 14px; max-width:460px; }
+.yz-av { flex:0 0 52px; width:52px; height:52px; border-radius:50%; background:var(--accent); color:var(--onaccent); display:flex; align-items:center; justify-content:center; font:700 19px Georgia,serif; letter-spacing:.02em; }
+.yazar b { display:block; font-size:17px; color:var(--ink); } .yazar span { font-size:14.5px; color:var(--mute); }
+.qhead-r { display:flex; align-items:center; gap:10px; }
+.qrep { font-size:13px; font-weight:600; color:var(--mute) !important; text-decoration:none !important; padding:4px 8px; border-radius:8px; }
+.qrep::before { content:"⚑ "; } .qrep:hover { color:var(--bad, #c0392b) !important; background:var(--bad-bg, rgba(192,57,43,.08)); }
+.hata-not { background:var(--card); border:1.5px dashed var(--accent); border-radius:12px; padding:10px 14px; font-size:14.5px; margin:0 0 12px; }
+.kv { display:flex; gap:22px; align-items:center; margin:18px 0 8px; padding:16px; border:1.5px solid var(--line); border-radius:20px; background:var(--card); }
+.kv-play, .kv-frame { position:relative; flex:0 0 200px; width:200px; aspect-ratio:9/16; border-radius:16px; overflow:hidden; border:0; padding:0; background:#000; cursor:pointer; }
+.kv-play img { width:100%; height:100%; object-fit:cover; display:block; }
+.kv-btn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:68px; height:68px; border-radius:50%; background:rgba(255,255,255,.92); color:#c0392b; font-size:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,.35); padding-left:5px; }
+.kv-play:hover .kv-btn { transform:translate(-50%,-50%) scale(1.06); }
+.kv-tag { position:absolute; left:10px; top:10px; background:rgba(0,0,0,.65); color:#fff; font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; }
+.kv-txt h2 { margin:0 0 6px; font-size:22px; } .kv-txt p { margin:0 0 12px; color:var(--mute); }
+@media (max-width:620px){ .kv { flex-direction:column; text-align:center; } .kv-play, .kv-frame { flex-basis:auto; width:min(220px,60vw); } }
+.ekt { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:15px; } .ekt th, .ekt td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; } .ekt th { background:var(--card); }
+.prose ol.adim { padding-left:24px; } .prose ol.adim li { margin:8px 0; line-height:1.7; }
+@media (max-width:560px) { .ekt { font-size:13.5px; } .ekt th, .ekt td { padding:6px 7px; } }
+/* ek-stiller:son */
+
+.tymmnote{max-width:880px;margin:12px auto 0;padding:0 14px;text-align:center;font-size:14px;line-height:1.55}
+.tymmnote .rzs{margin:0 2px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Physics.Studio", "url": "https://physicsstudio.com.tr/", "inLanguage": "tr", "description": "Lise fizik için Türkçe etkileşimli simülasyonlar, konu özetleri ve çözümlü sorular."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Physics.Studio", "url": "https://physicsstudio.com.tr/", "logo": "https://physicsstudio.com.tr/img/logo.png", "sameAs": ["https://www.tiktok.com/@physics.studio0", "https://www.instagram.com/physics.studio0/", "https://www.youtube.com/@physics.studio0"]}</script>
+</head>
+<body>
+<nav class="topnav home" aria-label="Ana gezinme"><a href="#konular">Konular</a><a href="sorular.html">Sorular</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav>
+<header class="hero"><div class="wrap"><div class="hero-in">
+  <h1><img class="logo" fetchpriority="high" width="420" height="386" src="img/logo.png" alt="Physics.Studio – physics for life"></h1>
+  <p class="kicker">Fizik ezberlenmez, denenir.</p>
+  <p class="lead">“Her hareketin bir denklemi, her denklemin bir hikâyesi vardır.”</p>
+  <p class="stats" id="stats" data-soru="1384">141 konu · 141 simülasyon · 1384 soru</p>
+  <div class="social"><a data-p="tiktok" href="https://www.tiktok.com/@physics.studio0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.2a7.4 7.4 0 0 0 4.3 1.4V7.5a4.3 4.3 0 0 1-3.2-1.7z"/></svg>TikTok</a><a data-p="instagram" href="https://www.instagram.com/physics.studio0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.2 5.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2.5c-2.6 0-2.9 0-3.9.1-1 0-1.7.2-2.3.4-.6.2-1.2.6-1.7 1.1-.5.5-.9 1-1.1 1.7-.2.6-.4 1.3-.4 2.3-.1 1-.1 1.3-.1 3.9s0 2.9.1 3.9c0 1 .2 1.7.4 2.3.2.7.6 1.2 1.1 1.7.5.5 1.1.9 1.7 1.1.6.2 1.3.4 2.3.4 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c1 0 1.7-.2 2.3-.4.7-.2 1.2-.6 1.7-1.1.5-.5.9-1.1 1.1-1.7.2-.6.4-1.3.4-2.3.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c0-1-.2-1.7-.4-2.3a4.6 4.6 0 0 0-1.1-1.7 4.6 4.6 0 0 0-1.7-1.1c-.6-.2-1.3-.4-2.3-.4-1-.1-1.3-.1-3.9-.1zm0 1.7c2.5 0 2.8 0 3.8.1.9 0 1.4.2 1.8.3.4.2.7.4 1 .7.3.3.5.6.7 1 .1.4.3.9.3 1.8.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c0 .9-.2 1.4-.3 1.8-.2.4-.4.7-.7 1-.3.3-.6.5-1 .7-.4.1-.9.3-1.8.3-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-.9 0-1.4-.2-1.8-.3-.4-.2-.7-.4-1-.7-.3-.3-.5-.6-.7-1-.1-.4-.3-.9-.3-1.8-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c0-.9.2-1.4.3-1.8.2-.4.4-.7.7-1 .3-.3.6-.5 1-.7.4-.1.9-.3 1.8-.3 1-.1 1.3-.1 3.8-.1z"/></svg>Instagram</a><a data-p="youtube" href="https://www.youtube.com/@physics.studio0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a></div>
+</div></div></header>
+<main class="wrap" id="konular">
+  <div class="finder">
+    <div class="searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><input id="q" type="search" placeholder="Konu ara…  (ör. ayna, kepler, TYT, AYT)" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"><button id="qclear" type="button" aria-label="Aramayı temizle" hidden>×</button></div>
+    <div class="kinds" role="group" aria-label="Tür filtresi"><button class="kind on" data-k="all" aria-pressed="true" type="button">Hepsi</button><button class="kind" data-k="sim" aria-pressed="false" type="button">Simülasyon</button><button class="kind" data-k="vid" aria-pressed="false" type="button">Video</button></div>
+    <p class="result" id="result" hidden></p>
+    <p class="empty" id="empty" hidden>Sonuç bulunamadı. Başka bir kelime dene ya da filtreyi “Hepsi” yap.</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Üniteler"><button class="tab on" data-u="all" role="tab" aria-selected="true">Tümü</button><button class="tab" data-u="kuvvet" role="tab" aria-selected="false">Kuvvet ve Hareket</button><button class="tab" data-u="enerji" role="tab" aria-selected="false">Enerji, İş ve Momentum</button><button class="tab" data-u="donme" role="tab" aria-selected="false">Dönme ve Kütle Çekim</button><button class="tab" data-u="isi" role="tab" aria-selected="false">Isı ve Hal Değişimi</button><button class="tab" data-u="dalga" role="tab" aria-selected="false">Titreşim ve Dalgalar</button><button class="tab" data-u="optik" role="tab" aria-selected="false">Optik</button><button class="tab" data-u="elektrik" role="tab" aria-selected="false">Elektrik ve Manyetizma</button><button class="tab" data-u="modern" role="tab" aria-selected="false">Modern Fizik</button><button class="tab" data-u="merak" role="tab" aria-selected="false">Meraklısına</button></nav>
+  <p class="tymmnote"><span class="rzs"><span class="rz rz-tymm">TYMM</span></span> Türkiye Yüzyılı Maarif Modeli: MEB TYMM 2026 Fizik programındaki bir kazanımla eşleşmesi doğrulanan konular (doğrulama ünite ünite sürüyor; rozetsiz konular henüz eşleştirilmedi). <span class="rzs"><span class="rz rz-tyt">TYT</span><span class="rz rz-ayt">AYT</span></span> ilgili sınavın fizik konu listesinde geçen konular; bir konuda ikisi de olabilir. <b>Meraklısına</b> bölümünde güncel programda ayrı başlık olmayan ek konular yer alır (bazıları eski programda ya da sınav konu listesinde geçer ve rozet taşır). Rozetler rehber niteliğindedir; kesin kapsam için resmî kılavuza bakın.</p>
+  <div class="ugrid" id="uniteler"><a class="uc big" href="unite/kuvvet.html" style="--a:#3a6fe8;--b:#12275c"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M30 330 Q200 -40 370 330" /><circle cx="200" cy="108" r="16" fill="currentColor"/><path d="M30 350 H380"/><path d="M70 350 L110 290 M110 350 L150 290 M150 350 L190 290 M190 350 L230 290" /><path d="M300 100 l50 0 m-14 -14 l14 14 l-14 14"/></svg><div class="ut"><b>26</b><small>konu</small><i></i><b>26</b><small>simülasyon</small></div><div class="ub"><h3>Kuvvet ve Hareket</h3><p>Hareketten Newton yasalarına, akışkanlardan kaldırma kuvvetine</p><div class="chips"><span>Fizik Bilimi ve Alt Dalları</span><span>Bilim İnsanları ve Fizik Tarihi</span><span>Madde ve Özkütle</span><span>Yapışma, Birbirini Tutma ve Kılcallık</span><span>Temel ve Türetilmiş Nicelikler</span><span>Basınç</span><span class="more">+20</span></div><span class="go">Tüm konuları gör <i>→</i></span></div></a><a class="uc" href="unite/enerji.html" style="--a:#f08a24;--b:#8a3604"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M230 30 L110 220 H200 L160 370 L300 160 H210 Z"/><circle cx="200" cy="200" r="170" stroke-dasharray="6 10"/></svg><div class="ut"><b>11</b><small>konu</small><i></i><b>11</b><small>simülasyon</small></div><div class="ub"><h3>Enerji, İş ve Momentum</h3><p>İş, güç, enerji ve çarpışmalar</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/donme.html" style="--a:#7a5ce0;--b:#2a1b74"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="180" ry="95" transform="rotate(-25 200 200)"/><ellipse cx="200" cy="200" rx="120" ry="58" transform="rotate(-25 200 200)" stroke-dasharray="4 8"/><circle cx="200" cy="200" r="28" fill="currentColor"/><circle cx="340" cy="118" r="12" fill="currentColor"/></svg><div class="ut"><b>9</b><small>konu</small><i></i><b>9</b><small>simülasyon</small></div><div class="ub"><h3>Dönme ve Kütle Çekim</h3><p>Dönme, tork ve evrensel çekim</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/isi.html" style="--a:#e24a4a;--b:#721212"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M200 30 C260 120 330 160 300 270 C285 330 240 370 200 370 C150 370 105 330 100 270 C95 200 150 180 160 120 C170 150 190 150 200 30 Z"/><path d="M200 200 C230 250 250 270 230 310 C220 335 180 335 170 310 C160 280 190 260 200 200Z"/></svg><div class="ut"><b>9</b><small>konu</small><i></i><b>9</b><small>simülasyon</small></div><div class="ub"><h3>Isı ve Hal Değişimi</h3><p>Sıcaklık, ısı ve hal değişimleri</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/dalga.html" style="--a:#14b3b3;--b:#0a4358"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M10 200 Q55 60 100 200 T190 200 T280 200 T370 200"/><path d="M10 260 Q55 140 100 260 T190 260 T280 260 T370 260" stroke-dasharray="5 9"/><path d="M10 140 Q55 20 100 140 T190 140 T280 140 T370 140" stroke-dasharray="5 9"/></svg><div class="ut"><b>14</b><small>konu</small><i></i><b>14</b><small>simülasyon</small></div><div class="ub"><h3>Titreşim ve Dalgalar</h3><p>Dalga, ses ve yay hareketi</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/optik.html" style="--a:#35b36a;--b:#0e4a2b"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M200 40 Q250 200 200 360 Q150 200 200 40 Z"/><path d="M10 120 L170 120 L330 200 M10 200 L370 200 M10 280 L170 280 L330 200"/><circle cx="330" cy="200" r="7" fill="currentColor"/></svg><div class="ut"><b>11</b><small>konu</small><i></i><b>11</b><small>simülasyon</small></div><div class="ub"><h3>Optik</h3><p>Işık, ayna, mercek ve girişim</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/elektrik.html" style="--a:#e0ae1c;--b:#654806"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><path d="M110 60 V220 A90 90 0 0 0 290 220 V60"/><path d="M110 60 H160 V160 M240 160 V60 H290"/><path d="M70 250 q130 150 260 0 M30 270 q170 190 340 0" stroke-dasharray="5 9"/></svg><div class="ut"><b>20</b><small>konu</small><i></i><b>20</b><small>simülasyon</small></div><div class="ub"><h3>Elektrik ve Manyetizma</h3><p>Yük, devre, alan ve indüksiyon</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/modern.html" style="--a:#6a4be0;--b:#170f4a"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="175" ry="62"/><ellipse cx="200" cy="200" rx="175" ry="62" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="175" ry="62" transform="rotate(120 200 200)"/><circle cx="200" cy="200" r="18" fill="currentColor"/></svg><div class="ut"><b>21</b><small>konu</small><i></i><b>21</b><small>simülasyon</small></div><div class="ub"><h3>Modern Fizik</h3><p>Atom, görelilik ve kuantum</p><span class="go">Konulara git <i>→</i></span></div></a><a class="uc" href="unite/merak.html" style="--a:#7b8494;--b:#262b36"><svg class="mt" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="170"/><path d="M130 150 a70 70 0 1 1 90 66 q-20 8 -20 34 v14"/><circle cx="200" cy="300" r="8" fill="currentColor"/></svg><div class="ut"><b>20</b><small>konu</small><i></i><b>20</b><small>simülasyon</small></div><div class="ub"><h3>Meraklısına</h3><p>Müfredat dışı, merak uyandıran konular</p><span class="go">Konulara git <i>→</i></span></div></a></div>
+  <a class="uback" href="#" id="uback">← Tüm üniteler</a>
+
+    <section class="unit" data-u="kuvvet" data-name="Kuvvet ve Hareket">
+      <h2>Kuvvet ve Hareket <span>26 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="fizikbilimi">
+          <a class="thumb" href="izle.html?konu=fizikbilimi" aria-label="Fizik Bilimi ve Alt Dalları simülasyonunu aç"><img src="kapak/k/fizikbilimi.jpg" alt="Fizik Bilimi ve Alt Dalları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Fizik Bilimi ve Alt Dalları</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.1.1 Fizik biliminin tanımına yönelik tümevarımsal akıl yürütebilme; FİZ.9.1.2 Fizik biliminin alt dallarını sınıflandırabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Alt dallar, bilimsel yöntem ve SI</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=fizikbilimi">Simülasyon</a><a class="btn alt" href="konu/fizikbilimi.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="bilimadamlari">
+          <a class="thumb" href="izle.html?konu=bilimadamlari" aria-label="Bilim İnsanları ve Fizik Tarihi simülasyonunu aç"><img src="kapak/k/bilimadamlari.jpg" alt="Bilim İnsanları ve Fizik Tarihi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bilim İnsanları ve Fizik Tarihi</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.1.3 Fizik bilimine katkıda bulunmuş bilim insanlarının deneyimlerini yansıtabilme; FİZ.9.1.4 Bilim ve teknoloji alanında faaliyet gösteren kurum veya kuruluşlarda fizik bilimi ile ilişkili kariyer olanaklarını sorgulayabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Önemli bilim insanları ve zaman çizelgesi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=bilimadamlari">Simülasyon</a><a class="btn alt" href="konu/bilimadamlari.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ozkutle">
+          <a class="thumb" href="izle.html?konu=ozkutle" aria-label="Madde ve Özkütle simülasyonunu aç"><img src="kapak/k/ozkutle.jpg" alt="Madde ve Özkütle simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Madde ve Özkütle</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>m/V, m–V grafiği ve yüzme</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ozkutle">Simülasyon</a><a class="btn alt" href="konu/ozkutle.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kilcallik">
+          <a class="thumb" href="izle.html?konu=kilcallik" aria-label="Yapışma, Birbirini Tutma ve Kılcallık simülasyonunu aç"><img src="kapak/k/kilcallik.jpg" alt="Yapışma, Birbirini Tutma ve Kılcallık simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yapışma, Birbirini Tutma ve Kılcallık</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Adezyon, kohezyon ve kılcal yükselme</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kilcallik">Simülasyon</a><a class="btn alt" href="konu/kilcallik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="si">
+          <a class="thumb" href="izle.html?konu=si" aria-label="Temel ve Türetilmiş Nicelikler simülasyonunu aç"><img src="kapak/k/si.jpg" alt="Temel ve Türetilmiş Nicelikler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Temel ve Türetilmiş Nicelikler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.2.1 Birimleri SI birim sisteminde verilen temel ve türetilmiş nicelikleri sınıflandırabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>SI birimleri, temel ve türetilmiş nicelikler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=si">Simülasyon</a><a class="btn alt" href="konu/si.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="basinc">
+          <a class="thumb" href="izle.html?konu=basinc" aria-label="Basınç simülasyonunu aç"><img src="kapak/k/basinc.jpg" alt="Basınç simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Basınç</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.1 Basınca yönelik bilimsel çıkarımlarda bulunabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>P = F/A, katılarda basınç</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=basinc">Simülasyon</a><a class="btn alt" href="konu/basinc.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hareket">
+          <a class="thumb" href="izle.html?konu=hareket" aria-label="Hareket Kavramları simülasyonunu aç"><img src="kapak/k/hareket.jpg" alt="Hareket Kavramları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Hareket Kavramları</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.2.6 Hareketin temel kavramlarının tanımlarına yönelik tümevarımsal akıl yürütebilme; FİZ.9.2.7 Hareket türlerini sınıflandırabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Yol, yer değiştirme, hız ve sürat</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hareket">Simülasyon</a><a class="btn alt" href="konu/hareket.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="duzgun">
+          <a class="thumb" href="izle.html?konu=duzgun" aria-label="Düzgün Doğrusal Hareket simülasyonunu aç"><img src="kapak/k/duzgun.jpg" alt="Düzgün Doğrusal Hareket simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Düzgün Doğrusal Hareket</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.1.1 Yatay doğrultuda sabit hızlı hareket ile ilgili tümevarımsal akıl yürütebilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Sabit hız, x–t ve v–t grafiği, karşılaşma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=duzgun">Simülasyon</a><a class="btn alt" href="konu/duzgun.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ivmeli">
+          <a class="thumb" href="izle.html?konu=ivmeli" aria-label="Sabit İvmeli Hareket simülasyonunu aç"><img src="kapak/k/ivmeli.jpg" alt="Sabit İvmeli Hareket simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Sabit İvmeli Hareket</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.1.2 İvme ve hız değişimi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme; FİZ.10.1.3 Yatay doğrultuda sabit ivmeyle hareket eden cisimlerin hareket grafiklerinden elde edilen matematiksel modelleri yorumlayabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>v = v₀ + at, konum, v–t ve x–t grafiği</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ivmeli">Simülasyon</a><a class="btn alt" href="konu/ivmeli.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="grafik">
+          <a class="thumb" href="izle.html?konu=grafik" aria-label="Hareket Grafikleri (x–t, v–t, a–t) simülasyonunu aç"><img src="kapak/k/grafik.jpg" alt="Hareket Grafikleri (x–t, v–t, a–t) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Hareket Grafikleri (x–t, v–t, a–t)</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.1.3 Yatay doğrultuda sabit ivmeyle hareket eden cisimlerin hareket grafiklerinden elde edilen matematiksel modelleri yorumlayabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Konum, hız, ivme grafikleri</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=grafik">Simülasyon</a><a class="btn alt" href="konu/grafik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="serbest">
+          <a class="thumb" href="izle.html?konu=serbest" aria-label="Serbest Düşme ve Düşey Atış simülasyonunu aç"><img src="kapak/k/serbest.jpg" alt="Serbest Düşme ve Düşey Atış simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Serbest Düşme ve Düşey Atış</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.1 Serbest düşme hareketi yapan cisimlerin ivmesine yönelik tümevarımsal akıl yürütebilme; FİZ.11.1.2 Serbest düşme hareketi ile ilgili kanıt kullanabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Düşey atış, zirve ve çarpma hızı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=serbest">Simülasyon</a><a class="btn alt" href="konu/serbest.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="limithiz">
+          <a class="thumb" href="izle.html?konu=limithiz" aria-label="Limit Hız simülasyonunu aç"><img src="kapak/k/limithiz.jpg" alt="Limit Hız simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Limit Hız</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.8 Limit hızı etkileyen değişkenler ile ilgili bilimsel çıkarım yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Hava direnci ve paraşüt</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=limithiz">Simülasyon</a><a class="btn alt" href="konu/limithiz.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="atis">
+          <a class="thumb" href="izle.html?konu=atis" aria-label="Eğik Atış simülasyonunu aç"><img src="kapak/k/atis.jpg" alt="Eğik Atış simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Eğik Atış</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.3 İki boyutta sabit ivmeli hareket ile ilgili tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Menzil, yükseklik ve uçuş süresi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=atis">Simülasyon</a><a class="btn alt" href="konu/atis.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="nehir">
+          <a class="thumb" href="izle.html?konu=nehir" aria-label="Bağıl Hareket ve Nehir Problemleri simülasyonunu aç"><img src="kapak/k/nehir.jpg" alt="Bağıl Hareket ve Nehir Problemleri simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bağıl Hareket ve Nehir Problemleri</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Bileşke hız ve karşıya geçiş</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=nehir">Simülasyon</a><a class="btn alt" href="konu/nehir.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="duzlem">
+          <a class="thumb" href="izle.html?konu=duzlem" aria-label="Eğik Düzlem ve Newton Yasaları simülasyonunu aç"><img src="kapak/k/duzlem.jpg" alt="Eğik Düzlem ve Newton Yasaları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Eğik Düzlem ve Newton Yasaları</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.4 Newton&#x27;ın Hareket Yasaları ile ilgili tümevarımsal akıl yürütebilme; FİZ.11.1.5 Newton&#x27;ın Hareket Yasalarını serbest cisim diyagramını kullanarak yorumlayabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Sürtünmeli eğik düzlemde hareket</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=duzlem">Simülasyon</a><a class="btn alt" href="konu/duzlem.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="temelkuvvet">
+          <a class="thumb" href="izle.html?konu=temelkuvvet" aria-label="Doğadaki Temel Kuvvetler simülasyonunu aç"><img src="kapak/k/temelkuvvet.jpg" alt="Doğadaki Temel Kuvvetler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Doğadaki Temel Kuvvetler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.2.5 Doğadaki temel kuvvetleri karşılaştırabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Dört temel kuvvet ve menzilleri</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=temelkuvvet">Simülasyon</a><a class="btn alt" href="konu/temelkuvvet.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="newton">
+          <a class="thumb" href="izle.html?konu=newton" aria-label="Newton'un İkinci Yasası simülasyonunu aç"><img src="kapak/k/newton.jpg" alt="Newton'un İkinci Yasası simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Newton'un İkinci Yasası</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.4 Newton&#x27;ın Hareket Yasaları ile ilgili tümevarımsal akıl yürütebilme; FİZ.11.1.5 Newton&#x27;ın Hareket Yasalarını serbest cisim diyagramını kullanarak yorumlayabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Net kuvvet, kütle, ivme ve sürtünme</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=newton">Simülasyon</a><a class="btn alt" href="konu/newton.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="scd">
+          <a class="thumb" href="izle.html?konu=scd" aria-label="Serbest Cisim Diyagramı simülasyonunu aç"><img src="kapak/k/scd.jpg" alt="Serbest Cisim Diyagramı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Serbest Cisim Diyagramı</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.5 Newton&#x27;ın Hareket Yasalarını serbest cisim diyagramını kullanarak yorumlayabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Ağırlık, normal, sürtünme ve net kuvvet</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=scd">Simülasyon</a><a class="btn alt" href="konu/scd.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="surtunme">
+          <a class="thumb" href="izle.html?konu=surtunme" aria-label="Sürtünme Kuvveti simülasyonunu aç"><img src="kapak/k/surtunme.jpg" alt="Sürtünme Kuvveti simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Sürtünme Kuvveti</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.6 Statik ve kinetik sürtünme kuvvetlerini karşılaştırabilme; FİZ.11.1.7 Sürtünme kuvvetinin matematiksel modeline ilişkin tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Statik ve kinetik sürtünme, μN</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=surtunme">Simülasyon</a><a class="btn alt" href="konu/surtunme.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kaldirma">
+          <a class="thumb" href="izle.html?konu=kaldirma" aria-label="Kaldırma Kuvveti simülasyonunu aç"><img src="kapak/k/kaldirma.jpg" alt="Kaldırma Kuvveti simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kaldırma Kuvveti</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.5 Kaldırma kuvvetini etkileyen değişkenleri belirlemeye yönelik deney yapabilme; FİZ.9.3.6 Kaldırma kuvveti ile sıvılardaki basınca neden olan kuvvet arasındaki ilişkiye yönelik çıkarım yapabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Yüzme, batma ve batan hacim oranı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kaldirma">Simülasyon</a><a class="btn alt" href="konu/kaldirma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="yatay">
+          <a class="thumb" href="izle.html?konu=yatay" aria-label="Yatay Atış simülasyonunu aç"><img src="kapak/k/yatay.jpg" alt="Yatay Atış simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yatay Atış</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.1.3 İki boyutta sabit ivmeli hareket ile ilgili tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Uçuş süresi, menzil ve bağımsız hareketler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=yatay">Simülasyon</a><a class="btn alt" href="konu/yatay.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="vektor">
+          <a class="thumb" href="izle.html?konu=vektor" aria-label="Vektörler ve Bileşke Kuvvet simülasyonunu aç"><img src="kapak/k/vektor.jpg" alt="Vektörler ve Bileşke Kuvvet simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Vektörler ve Bileşke Kuvvet</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.2.2 Skaler ve vektörel nicelikleri karşılaştırabilme; FİZ.9.2.3 Aynı doğrultu üzerinde yer alan farklı vektörlerin yön ve büyüklüklerine yönelik bilimsel çıkarım yapabilme; FİZ.9.2.4 Vektörlerin toplanmasında kullanılan uç uca ekleme ve paralelkenar yöntemi ile bileşenlerine ayırma işlemine ilişkin tümevarımsal akıl yürütebilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Bileşke, uç uca ve paralelkenar yöntemi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=vektor">Simülasyon</a><a class="btn alt" href="konu/vektor.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hidrostatik">
+          <a class="thumb" href="izle.html?konu=hidrostatik" aria-label="Sıvı Basıncı (Hidrostatik) simülasyonunu aç"><img src="kapak/k/hidrostatik.jpg" alt="Sıvı Basıncı (Hidrostatik) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Sıvı Basıncı (Hidrostatik)</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.2 Durgun sıvılarda basınca yönelik bilimsel çıkarımlarda bulunabilme; FİZ.9.3.3 Sıvılarda basıncın kullanıldığı günlük hayat örneklerine ilişkin sorgulama yapabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>P = ρgh ve birleşik kaplar</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hidrostatik">Simülasyon</a><a class="btn alt" href="konu/hidrostatik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="birlesik">
+          <a class="thumb" href="izle.html?konu=birlesik" aria-label="Birleşik Kaplar ve Pascal İlkesi simülasyonunu aç"><img src="kapak/k/birlesik.jpg" alt="Birleşik Kaplar ve Pascal İlkesi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Birleşik Kaplar ve Pascal İlkesi</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.2 Durgun sıvılarda basınca yönelik bilimsel çıkarımlarda bulunabilme; FİZ.9.3.3 Sıvılarda basıncın kullanıldığı günlük hayat örneklerine ilişkin sorgulama yapabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Birleşik kaplar, U borusu ve su cenderesi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=birlesik">Simülasyon</a><a class="btn alt" href="konu/birlesik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="acikhava">
+          <a class="thumb" href="izle.html?konu=acikhava" aria-label="Açık Hava Basıncı simülasyonunu aç"><img src="kapak/k/acikhava.jpg" alt="Açık Hava Basıncı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Açık Hava Basıncı</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.4 Açık hava basıncına ilişkin çıkarım yapabilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Torricelli, barometre ve rüzgâr</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=acikhava">Simülasyon</a><a class="btn alt" href="konu/acikhava.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="bernoulli">
+          <a class="thumb" href="izle.html?konu=bernoulli" aria-label="Bernoulli İlkesi simülasyonunu aç"><img src="kapak/k/bernoulli.jpg" alt="Bernoulli İlkesi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bernoulli İlkesi</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 9. sınıf. Kazanım: FİZ.9.3.7 Akışkanın geçtiği borunun kesit alanı ile akışkanın sürati ve boru çeperlerine yaptığı basınç arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme">9. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Sürat–basınç ilişkisi, Venturi tüpü</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=bernoulli">Simülasyon</a><a class="btn alt" href="konu/bernoulli.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="enerji" data-name="Enerji, İş ve Momentum">
+      <h2>Enerji, İş ve Momentum <span>11 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="isenerji">
+          <a class="thumb" href="izle.html?konu=isenerji" aria-label="İş, Enerji ve Güç simülasyonunu aç"><img src="kapak/k/isenerji.jpg" alt="İş, Enerji ve Güç simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>İş, Enerji ve Güç</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>İş, kinetik enerji ve güç</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=isenerji">Simülasyon</a><a class="btn alt" href="konu/isenerji.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="enerjibic">
+          <a class="thumb" href="izle.html?konu=enerjibic" aria-label="Enerji Biçimleri ve Dönüşümleri simülasyonunu aç"><img src="kapak/k/enerjibic.jpg" alt="Enerji Biçimleri ve Dönüşümleri simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Enerji Biçimleri ve Dönüşümleri</h3>
+            <p>Enerji biçimleri ve dönüşümler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=enerjibic">Simülasyon</a><a class="btn alt" href="konu/enerjibic.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hooke">
+          <a class="thumb" href="izle.html?konu=hooke" aria-label="Yay Sabiti ve Hooke Yasası simülasyonunu aç"><img src="kapak/k/hooke.jpg" alt="Yay Sabiti ve Hooke Yasası simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yay Sabiti ve Hooke Yasası</h3>
+            <p>F = k·x ve yay sabiti</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hooke">Simülasyon</a><a class="btn alt" href="konu/hooke.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="esneklik">
+          <a class="thumb" href="izle.html?konu=esneklik" aria-label="Yayın Esneklik Potansiyel Enerjisi simülasyonunu aç"><img src="kapak/k/esneklik.jpg" alt="Yayın Esneklik Potansiyel Enerjisi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yayın Esneklik Potansiyel Enerjisi</h3>
+            <p>E = ½kx² ve enerji dönüşümü</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=esneklik">Simülasyon</a><a class="btn alt" href="konu/esneklik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="surtunmeis">
+          <a class="thumb" href="izle.html?konu=surtunmeis" aria-label="Sürtünme Kuvvetinin Yaptığı İş simülasyonunu aç"><img src="kapak/k/surtunmeis.jpg" alt="Sürtünme Kuvvetinin Yaptığı İş simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Sürtünme Kuvvetinin Yaptığı İş</h3>
+            <p>W = −f·d ve ısıya dönüşüm</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=surtunmeis">Simülasyon</a><a class="btn alt" href="konu/surtunmeis.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="verim">
+          <a class="thumb" href="izle.html?konu=verim" aria-label="Verim simülasyonunu aç"><img src="kapak/k/verim.jpg" alt="Verim simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Verim</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Enerji kaybı ve seri makineler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=verim">Simülasyon</a><a class="btn alt" href="konu/verim.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="enerjikaynak">
+          <a class="thumb" href="izle.html?konu=enerjikaynak" aria-label="Enerji Kaynakları simülasyonunu aç"><img src="kapak/k/enerjikaynak.jpg" alt="Enerji Kaynakları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Enerji Kaynakları</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Yenilenebilir kaynaklar ve CO₂</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=enerjikaynak">Simülasyon</a><a class="btn alt" href="konu/enerjikaynak.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="momentum">
+          <a class="thumb" href="izle.html?konu=momentum" aria-label="İtme ve Momentum (Çarpışma) simülasyonunu aç"><img src="kapak/k/momentum.jpg" alt="İtme ve Momentum (Çarpışma) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>İtme ve Momentum (Çarpışma)</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Esnek / esnek olmayan çarpışmalar</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=momentum">Simülasyon</a><a class="btn alt" href="konu/momentum.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="makara">
+          <a class="thumb" href="izle.html?konu=makara" aria-label="Basit Makineler (Makaralar) simülasyonunu aç"><img src="kapak/k/makara.jpg" alt="Basit Makineler (Makaralar) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Basit Makineler (Makaralar)</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Sabit ve hareketli makaralar</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=makara">Simülasyon</a><a class="btn alt" href="konu/makara.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="basitmakine">
+          <a class="thumb" href="izle.html?konu=basitmakine" aria-label="Basit Makineler: Kaldıraç, Çıkrık ve Palanga simülasyonunu aç"><img src="kapak/k/basitmakine.jpg" alt="Basit Makineler: Kaldıraç, Çıkrık ve Palanga simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Basit Makineler: Kaldıraç, Çıkrık ve Palanga</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Kaldıraç, çıkrık ve palanga</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=basitmakine">Simülasyon</a><a class="btn alt" href="konu/basitmakine.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="mek">
+          <a class="thumb" href="izle.html?konu=mek" aria-label="Mekanik Enerjinin Korunumu simülasyonunu aç"><img src="kapak/k/mek.jpg" alt="Mekanik Enerjinin Korunumu simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Mekanik Enerjinin Korunumu</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Potansiyel–kinetik enerji dönüşümü</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=mek">Simülasyon</a><a class="btn alt" href="konu/mek.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="donme" data-name="Dönme ve Kütle Çekim">
+      <h2>Dönme ve Kütle Çekim <span>9 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="cembersel">
+          <a class="thumb" href="izle.html?konu=cembersel" aria-label="Düzgün Çembersel Hareket simülasyonunu aç"><img src="kapak/k/cembersel.jpg" alt="Düzgün Çembersel Hareket simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Düzgün Çembersel Hareket</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Çemberin üst ve alt noktalarında kuvvetler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=cembersel">Simülasyon</a><a class="btn alt" href="konu/cembersel.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="acisal">
+          <a class="thumb" href="izle.html?konu=acisal" aria-label="Açısal Momentum simülasyonunu aç"><img src="kapak/k/acisal.jpg" alt="Açısal Momentum simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Açısal Momentum</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Açısal momentumun korunumu</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=acisal">Simülasyon</a><a class="btn alt" href="konu/acisal.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="eylemsizlik">
+          <a class="thumb" href="izle.html?konu=eylemsizlik" aria-label="Eylemsizlik Momenti simülasyonunu aç"><img src="kapak/k/eylemsizlik.jpg" alt="Eylemsizlik Momenti simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Eylemsizlik Momenti</h3>
+            <p>I = Σ m·r² ve τ = Iα</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=eylemsizlik">Simülasyon</a><a class="btn alt" href="konu/eylemsizlik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kutlemerkezi">
+          <a class="thumb" href="izle.html?konu=kutlemerkezi" aria-label="Kütle Merkezi ve Ağırlık Merkezi simülasyonunu aç"><img src="kapak/k/kutlemerkezi.jpg" alt="Kütle Merkezi ve Ağırlık Merkezi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kütle Merkezi ve Ağırlık Merkezi</h3>
+            <p>Kütle merkezi, ağırlık merkezi ve denge</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kutlemerkezi">Simülasyon</a><a class="btn alt" href="konu/kutlemerkezi.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kutlecekim">
+          <a class="thumb" href="izle.html?konu=kutlecekim" aria-label="Kütle Çekim Kuvveti simülasyonunu aç"><img src="kapak/k/kutlecekim.jpg" alt="Kütle Çekim Kuvveti simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kütle Çekim Kuvveti</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Çekim kuvveti, g ve uzaklık</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kutlecekim">Simülasyon</a><a class="btn alt" href="konu/kutlecekim.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kutlepotansiyel">
+          <a class="thumb" href="izle.html?konu=kutlepotansiyel" aria-label="Kütle Çekim Potansiyel Enerjisi simülasyonunu aç"><img src="kapak/k/kutlepotansiyel.jpg" alt="Kütle Çekim Potansiyel Enerjisi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kütle Çekim Potansiyel Enerjisi</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Eₚ = −GMm/r</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kutlepotansiyel">Simülasyon</a><a class="btn alt" href="konu/kutlepotansiyel.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kepler">
+          <a class="thumb" href="izle.html?konu=kepler" aria-label="Kepler Yasaları ve Kütle Çekim simülasyonunu aç"><img src="kapak/k/kepler.jpg" alt="Kepler Yasaları ve Kütle Çekim simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kepler Yasaları ve Kütle Çekim</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yörünge, vis-viva ve enerji</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kepler">Simülasyon</a><a class="btn alt" href="konu/kepler.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="tork">
+          <a class="thumb" href="izle.html?konu=tork" aria-label="Tork ve Denge simülasyonunu aç"><img src="kapak/k/tork.jpg" alt="Tork ve Denge simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Tork ve Denge</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Kuvvet kolu ve dönme dengesi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=tork">Simülasyon</a><a class="btn alt" href="konu/tork.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kepler3d">
+          <a class="thumb" href="izle.html?konu=kepler3d" aria-label="Gezegen Yörüngesi (3B Kepler) simülasyonunu aç"><img src="kapak/k/kepler3d.jpg" alt="Gezegen Yörüngesi (3B Kepler) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Gezegen Yörüngesi (3B Kepler)</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Elips yörünge ve eşit alanlar (3B)</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kepler3d">Simülasyon</a><a class="btn alt" href="konu/kepler3d.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="isi" data-name="Isı ve Hal Değişimi">
+      <h2>Isı ve Hal Değişimi <span>9 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="icenerji">
+          <a class="thumb" href="izle.html?konu=icenerji" aria-label="İç Enerji, Isı ve Sıcaklık simülasyonunu aç"><img src="kapak/k/icenerji.jpg" alt="İç Enerji, Isı ve Sıcaklık simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>İç Enerji, Isı ve Sıcaklık</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>İç enerji, ısı, sıcaklık ve ısı akışı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=icenerji">Simülasyon</a><a class="btn alt" href="konu/icenerji.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ozisi">
+          <a class="thumb" href="izle.html?konu=ozisi" aria-label="Öz Isı ve Isı Sığası simülasyonunu aç"><img src="kapak/k/ozisi.jpg" alt="Öz Isı ve Isı Sığası simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Öz Isı ve Isı Sığası</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Q = mcΔT ve ısı sığası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ozisi">Simülasyon</a><a class="btn alt" href="konu/ozisi.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="iletimhizi">
+          <a class="thumb" href="izle.html?konu=iletimhizi" aria-label="Isı İletim Hızı simülasyonunu aç"><img src="kapak/k/iletimhizi.jpg" alt="Isı İletim Hızı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isı İletim Hızı</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>H = kAΔT/L ve yalıtım</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=iletimhizi">Simülasyon</a><a class="btn alt" href="konu/iletimhizi.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="iletim">
+          <a class="thumb" href="izle.html?konu=iletim" aria-label="Isı İletim Yolları simülasyonunu aç"><img src="kapak/k/iletim.jpg" alt="Isı İletim Yolları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isı İletim Yolları</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>İletim, konveksiyon, ışıma ve yalıtım</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=iletim">Simülasyon</a><a class="btn alt" href="konu/iletim.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="genlesme">
+          <a class="thumb" href="izle.html?konu=genlesme" aria-label="Isıl Genleşme simülasyonunu aç"><img src="kapak/k/genlesme.jpg" alt="Isıl Genleşme simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isıl Genleşme</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Boyca genleşme ve çift metal</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=genlesme">Simülasyon</a><a class="btn alt" href="konu/genlesme.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hal">
+          <a class="thumb" href="izle.html?konu=hal" aria-label="Isı ve Hal Değişimi simülasyonunu aç"><img src="kapak/k/hal.jpg" alt="Isı ve Hal Değişimi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isı ve Hal Değişimi</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Isınma, erime, kaynama grafiği</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hal">Simülasyon</a><a class="btn alt" href="konu/hal.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="izdenge">
+          <a class="thumb" href="izle.html?konu=izdenge" aria-label="Isıl Denge simülasyonunu aç"><img src="kapak/k/izdenge.jpg" alt="Isıl Denge simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isıl Denge</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Denge sıcaklığı ve ısı alışverişi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=izdenge">Simülasyon</a><a class="btn alt" href="konu/izdenge.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hissedilen">
+          <a class="thumb" href="izle.html?konu=hissedilen" aria-label="Hissedilen ve Gerçek Sıcaklık simülasyonunu aç"><img src="kapak/k/hissedilen.jpg" alt="Hissedilen ve Gerçek Sıcaklık simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Hissedilen ve Gerçek Sıcaklık</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Rüzgâr, nem ve hissedilen sıcaklık</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hissedilen">Simülasyon</a><a class="btn alt" href="konu/hissedilen.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kureselisinma">
+          <a class="thumb" href="izle.html?konu=kureselisinma" aria-label="Küresel Isınma ve Sera Etkisi simülasyonunu aç"><img src="kapak/k/kureselisinma.jpg" alt="Küresel Isınma ve Sera Etkisi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Küresel Isınma ve Sera Etkisi</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Sera etkisi ve küresel ısınma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kureselisinma">Simülasyon</a><a class="btn alt" href="konu/kureselisinma.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="dalga" data-name="Titreşim ve Dalgalar">
+      <h2>Titreşim ve Dalgalar <span>14 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="bhh">
+          <a class="thumb" href="izle.html?konu=bhh" aria-label="Basit Harmonik Hareket (BHH) simülasyonunu aç"><img src="kapak/k/bhh.jpg" alt="Basit Harmonik Hareket (BHH) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Basit Harmonik Hareket (BHH)</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yay–kütle sistemi, x–t, v–t, a–t</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=bhh">Simülasyon</a><a class="btn alt" href="konu/bhh.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="dalga">
+          <a class="thumb" href="izle.html?konu=dalga" aria-label="Yay Dalgaları ve Girişim simülasyonunu aç"><img src="kapak/k/dalga.jpg" alt="Yay Dalgaları ve Girişim simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yay Dalgaları ve Girişim</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.2 Dalgaların temel kavramlarına ilişkin operasyonel tanımlama yapabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>İki kaynaklı girişim deseni</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=dalga">Simülasyon</a><a class="btn alt" href="konu/dalga.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="dalgasinif">
+          <a class="thumb" href="izle.html?konu=dalgasinif" aria-label="Dalgaların Sınıflandırılması simülasyonunu aç"><img src="kapak/k/dalgasinif.jpg" alt="Dalgaların Sınıflandırılması simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Dalgaların Sınıflandırılması</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.3 Dalgaları özelliklerine göre sınıflandırabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Enine/boyuna, mekanik/EM</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=dalgasinif">Simülasyon</a><a class="btn alt" href="konu/dalgasinif.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="yayilma">
+          <a class="thumb" href="izle.html?konu=yayilma" aria-label="Yayılma Süratini Etkileyen Etmenler simülasyonunu aç"><img src="kapak/k/yayilma.jpg" alt="Yayılma Süratini Etkileyen Etmenler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yayılma Süratini Etkileyen Etmenler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.4 Dalgaların yayılma süratini etkileyen etmenlere ilişkin bilimsel gözleme dayalı tahmin yapabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Ortam, sıcaklık ve derinliğin etkisi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=yayilma">Simülasyon</a><a class="btn alt" href="konu/yayilma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="rezonans">
+          <a class="thumb" href="izle.html?konu=rezonans" aria-label="Rezonans ve Deprem simülasyonunu aç"><img src="kapak/k/rezonans.jpg" alt="Rezonans ve Deprem simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Rezonans ve Deprem</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.6 Rezonans ve depreme ilişkin kavramlar üzerinden depremi sorgulayabilme; FİZ.10.4.7 Depremle ilgili bilimsel model oluşturabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Doğal frekans, rezonans ve deprem</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=rezonans">Simülasyon</a><a class="btn alt" href="konu/rezonans.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kirinim">
+          <a class="thumb" href="izle.html?konu=kirinim" aria-label="Dalgalarda Kırınım simülasyonunu aç"><img src="kapak/k/kirinim.jpg" alt="Dalgalarda Kırınım simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Dalgalarda Kırınım</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.1 Doğrusal su dalgalarında kırınım olayına ilişkin tümevarımsal akıl yürütebilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yarık genişliği, dalga boyu ve yayılma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kirinim">Simülasyon</a><a class="btn alt" href="konu/kirinim.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="emdalga">
+          <a class="thumb" href="izle.html?konu=emdalga" aria-label="Elektromanyetik Dalgalar ve Spektrum simülasyonunu aç"><img src="kapak/k/emdalga.jpg" alt="Elektromanyetik Dalgalar ve Spektrum simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektromanyetik Dalgalar ve Spektrum</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.5 Elektromanyetik dalgaları sınıflandırabilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Spektrum, frekans ve foton enerjisi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=emdalga">Simülasyon</a><a class="btn alt" href="konu/emdalga.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="doppler">
+          <a class="thumb" href="izle.html?konu=doppler" aria-label="Doppler Olayı simülasyonunu aç"><img src="kapak/k/doppler.jpg" alt="Doppler Olayı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Doppler Olayı</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Frekans kayması, Mach sayısı ve şok dalgası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=doppler">Simülasyon</a><a class="btn alt" href="konu/doppler.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="sarkac">
+          <a class="thumb" href="izle.html?konu=sarkac" aria-label="Basit Sarkaç simülasyonunu aç"><img src="kapak/k/sarkac.jpg" alt="Basit Sarkaç simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Basit Sarkaç</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.1 Periyodik hareketlere ilişkin deneyimlerini yansıtabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Periyot, uzunluk ve enerji dönüşümü</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=sarkac">Simülasyon</a><a class="btn alt" href="konu/sarkac.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="duran">
+          <a class="thumb" href="izle.html?konu=duran" aria-label="Duran Dalgalar simülasyonunu aç"><img src="kapak/k/duran.jpg" alt="Duran Dalgalar simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Duran Dalgalar</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Harmonikler, düğüm ve karın</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=duran">Simülasyon</a><a class="btn alt" href="konu/duran.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="desibel">
+          <a class="thumb" href="izle.html?konu=desibel" aria-label="Ses Şiddeti ve Desibel simülasyonunu aç"><img src="kapak/k/desibel.jpg" alt="Ses Şiddeti ve Desibel simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Ses Şiddeti ve Desibel</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Şiddet, uzaklık ve desibel</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=desibel">Simülasyon</a><a class="btn alt" href="konu/desibel.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="dalgakirilma">
+          <a class="thumb" href="izle.html?konu=dalgakirilma" aria-label="Su Dalgalarında Kırılma simülasyonunu aç"><img src="kapak/k/dalgakirilma.jpg" alt="Su Dalgalarında Kırılma simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Su Dalgalarında Kırılma</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.4.5 Su dalgalarında yansıma ve kırılma ile ilgili tümevarımsal akıl yürütebilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Derinlik, hız ve kırılma açısı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=dalgakirilma">Simülasyon</a><a class="btn alt" href="konu/dalgakirilma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="giris3d">
+          <a class="thumb" href="izle.html?konu=giris3d" aria-label="Su Yüzeyinde Girişim (3B) simülasyonunu aç"><img src="kapak/k/giris3d.jpg" alt="Su Yüzeyinde Girişim (3B) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Su Yüzeyinde Girişim (3B)</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.2 Dairesel su dalgalarında girişim olayına ilişkin tümevarımsal akıl yürütebilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yol farkı, katar ve düğüm (3B)</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=giris3d">Simülasyon</a><a class="btn alt" href="konu/giris3d.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="dalgacihaz">
+          <a class="thumb" href="izle.html?konu=dalgacihaz" aria-label="Dalgaların Kullanıldığı Cihazlar simülasyonunu aç"><img src="kapak/k/dalgacihaz.jpg" alt="Dalgaların Kullanıldığı Cihazlar simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Dalgaların Kullanıldığı Cihazlar</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.7 Mekanik veya elektromanyetik dalgaların kullanıldığı cihazlardaki dalga türlerini sorgulayabilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Sonar, ultrason, radar, X ışını</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=dalgacihaz">Simülasyon</a><a class="btn alt" href="konu/dalgacihaz.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="optik" data-name="Optik">
+      <h2>Optik <span>11 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="golge">
+          <a class="thumb" href="izle.html?konu=golge" aria-label="Gölge simülasyonunu aç"><img src="kapak/k/golge.jpg" alt="Gölge simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Gölge</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Tam gölge, yarı gölge ve tutulma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=golge">Simülasyon</a><a class="btn alt" href="konu/golge.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="aydinlanma">
+          <a class="thumb" href="izle.html?konu=aydinlanma" aria-label="Aydınlanma Şiddeti simülasyonunu aç"><img src="kapak/k/aydinlanma.jpg" alt="Aydınlanma Şiddeti simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Aydınlanma Şiddeti</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.1 Işık şiddeti, ışık akısı ve aydınlanma kavramlarına ilişkin bilimsel çıkarım yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Işık şiddeti ve ters kare yasası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=aydinlanma">Simülasyon</a><a class="btn alt" href="konu/aydinlanma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="yansima">
+          <a class="thumb" href="izle.html?konu=yansima" aria-label="Yansıma ve Düzlem Ayna simülasyonunu aç"><img src="kapak/k/yansima.jpg" alt="Yansıma ve Düzlem Ayna simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yansıma ve Düzlem Ayna</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.2 Düzlem aynaları kullanarak bilimsel model oluşturabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Yansıma yasası ve görüntü oluşumu</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=yansima">Simülasyon</a><a class="btn alt" href="konu/yansima.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="optik">
+          <a class="thumb" href="izle.html?konu=optik" aria-label="Kırılma ve Tam Yansıma simülasyonunu aç"><img src="kapak/k/optik.jpg" alt="Kırılma ve Tam Yansıma simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kırılma ve Tam Yansıma</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.5 Işığın saydam ortamlardaki davranışını kullanarak deney yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Snell yasası ve kritik açı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=optik">Simülasyon</a><a class="btn alt" href="konu/optik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kureselayna">
+          <a class="thumb" href="izle.html?konu=kureselayna" aria-label="Küresel Aynalar: Çukur ve Tümsek simülasyonunu aç"><img src="kapak/k/kureselayna.jpg" alt="Küresel Aynalar: Çukur ve Tümsek simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Küresel Aynalar: Çukur ve Tümsek</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.3 Küresel aynaların özelliklerine ilişkin karşılaştırma yapabilme; FİZ.11.3.4 Küresel aynalarda görüntü oluşumu ile ilgili deney yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Çukur ve tümsek ayna, ışın çizimi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kureselayna">Simülasyon</a><a class="btn alt" href="konu/kureselayna.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="gorunur">
+          <a class="thumb" href="izle.html?konu=gorunur" aria-label="Görünür Derinlik simülasyonunu aç"><img src="kapak/k/gorunur.jpg" alt="Görünür Derinlik simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Görünür Derinlik</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.6 Saydam ortamlarda görünür derinliğin, gerçek derinlik ve ortamların ışığı kırma indislerine bağlı olarak değiştiğine ilişkin bilimsel gözlem yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>h′ = h/n, suda cisim</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=gorunur">Simülasyon</a><a class="btn alt" href="konu/gorunur.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="fiber">
+          <a class="thumb" href="izle.html?konu=fiber" aria-label="Fiber Optik simülasyonunu aç"><img src="kapak/k/fiber.jpg" alt="Fiber Optik simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Fiber Optik</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.7 Fiber optik malzemelerin yapısı, çalışma prensibi ve kullanım alanlarına ilişkin bilgi toplayabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Çekirdek–kılıf, tam yansıma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=fiber">Simülasyon</a><a class="btn alt" href="konu/fiber.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="mercek">
+          <a class="thumb" href="izle.html?konu=mercek" aria-label="Mercekler simülasyonunu aç"><img src="kapak/k/mercek.jpg" alt="Mercekler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Mercekler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.9 Merceklerin özelliklerine ilişkin karşılaştırma yapabilme; FİZ.11.3.10 Merceklerde görüntü oluşumu ile ilgili deney yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Yakınsak/ıraksak mercek, ışın çizimi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=mercek">Simülasyon</a><a class="btn alt" href="konu/mercek.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="young">
+          <a class="thumb" href="izle.html?konu=young" aria-label="Young Çift Yarık Deneyi simülasyonunu aç"><img src="kapak/k/young.jpg" alt="Young Çift Yarık Deneyi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Young Çift Yarık Deneyi</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.3 Işıkta girişim ile ilgili deney yapabilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Girişim, yol farkı ve saçak aralığı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=young">Simülasyon</a><a class="btn alt" href="konu/young.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="prizma">
+          <a class="thumb" href="izle.html?konu=prizma" aria-label="Prizma ve Işığın Dağılması simülasyonunu aç"><img src="kapak/k/prizma.jpg" alt="Prizma ve Işığın Dağılması simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Prizma ve Işığın Dağılması</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.3.8 Prizmalar ve prizmalar ile kurulan birleşik sistemlerde ışığın izlediği yola ilişkin tümdengelimsel akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Sapma açısı ve ışığın dağılması</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=prizma">Simülasyon</a><a class="btn alt" href="konu/prizma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="isikrenk">
+          <a class="thumb" href="izle.html?konu=isikrenk" aria-label="Işık Renkleri ve Dalga Boyları simülasyonunu aç"><img src="kapak/k/isikrenk.jpg" alt="Işık Renkleri ve Dalga Boyları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Işık Renkleri ve Dalga Boyları</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 12. sınıf. Kazanım: FİZ.12.3.6 Işık renklerinin dalga boyları hakkında tümevarımsal akıl yürütebilme">12. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Ana ışık renkleri ve dalga boyu</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=isikrenk">Simülasyon</a><a class="btn alt" href="konu/isikrenk.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="elektrik" data-name="Elektrik ve Manyetizma">
+      <h2>Elektrik ve Manyetizma <span>20 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="yukler">
+          <a class="thumb" href="izle.html?konu=yukler" aria-label="Elektrik Yükleri ve Yükleme Çeşitleri simülasyonunu aç"><img src="kapak/k/yukler.jpg" alt="Elektrik Yükleri ve Yükleme Çeşitleri simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektrik Yükleri ve Yükleme Çeşitleri</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Sürtünme, dokunma, etki ve elektroskop</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=yukler">Simülasyon</a><a class="btn alt" href="konu/yukler.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="faraday">
+          <a class="thumb" href="izle.html?konu=faraday" aria-label="Faraday Kafesi simülasyonunu aç"><img src="kapak/k/faraday.jpg" alt="Faraday Kafesi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Faraday Kafesi</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.3 Faraday kafesi ve Faraday kafesinin kullanım alanları ile ilgili bilgi toplayabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>İletken kafes ve yıldırım güvenliği</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=faraday">Simülasyon</a><a class="btn alt" href="konu/faraday.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="levha">
+          <a class="thumb" href="izle.html?konu=levha" aria-label="Paralel Levhalar simülasyonunu aç"><img src="kapak/k/levha.jpg" alt="Paralel Levhalar simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Paralel Levhalar</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Düzgün elektrik alan ve yüklü parçacık</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=levha">Simülasyon</a><a class="btn alt" href="konu/levha.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="siga">
+          <a class="thumb" href="izle.html?konu=siga" aria-label="Sığaçlar ve Kondansatörler simülasyonunu aç"><img src="kapak/k/siga.jpg" alt="Sığaçlar ve Kondansatörler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Sığaçlar ve Kondansatörler</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Sığa, yük, enerji ve gerilim</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=siga">Simülasyon</a><a class="btn alt" href="konu/siga.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="miknatis">
+          <a class="thumb" href="izle.html?konu=miknatis" aria-label="Mıknatıs ve Manyetik Alan simülasyonunu aç"><img src="kapak/k/miknatis.jpg" alt="Mıknatıs ve Manyetik Alan simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Mıknatıs ve Manyetik Alan</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.4 Mıknatısların birbiriyle etkileşimine yönelik bilimsel gözlem yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Kutuplar, alan çizgileri ve pusula</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=miknatis">Simülasyon</a><a class="btn alt" href="konu/miknatis.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="telmakara">
+          <a class="thumb" href="izle.html?konu=telmakara" aria-label="Düz Tel ve Akım Makarasının Manyetik Alanı simülasyonunu aç"><img src="kapak/k/telmakara.jpg" alt="Düz Tel ve Akım Makarasının Manyetik Alanı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Düz Tel ve Akım Makarasının Manyetik Alanı</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.5 Üzerinden akım geçen düz bir iletken telin oluşturduğu manyetik alana ilişkin tümevarımsal akıl yürütebilme; FİZ.11.2.6 Akım makarasının merkez ekseninde oluşan manyetik alanın matematiksel modeline ilişkin tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Düz tel, akım makarası ve elektromıknatıs</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=telmakara">Simülasyon</a><a class="btn alt" href="konu/telmakara.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="telkuvvet">
+          <a class="thumb" href="izle.html?konu=telkuvvet" aria-label="Akım Taşıyan Tel ve Dönen Çerçeve simülasyonunu aç"><img src="kapak/k/telkuvvet.jpg" alt="Akım Taşıyan Tel ve Dönen Çerçeve simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Akım Taşıyan Tel ve Dönen Çerçeve</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.8 Manyetik alanda akım geçen düz bir tele etki eden kuvvete ilişkin matematiksel modele yönelik tümevarımsal akıl yürütebilme; FİZ.11.2.9 Manyetik alanda akım geçen düz bir tele etki eden kuvvet ile ilgili deneyimini elektrik motorlarının çalışma prensibine yansıtabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>F = B·i·ℓ·sinα ve dönen çerçeve</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=telkuvvet">Simülasyon</a><a class="btn alt" href="konu/telkuvvet.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="manyetikaki">
+          <a class="thumb" href="izle.html?konu=manyetikaki" aria-label="Manyetik Akı simülasyonunu aç"><img src="kapak/k/manyetikaki.jpg" alt="Manyetik Akı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Manyetik Akı</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.10 Manyetik akıya etki eden etmenleri çözümleyebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Φ = B·A·cosθ</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=manyetikaki">Simülasyon</a><a class="btn alt" href="konu/manyetikaki.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="induksiyon">
+          <a class="thumb" href="izle.html?konu=induksiyon" aria-label="İndüksiyon Akımı (Lenz) simülasyonunu aç"><img src="kapak/k/induksiyon.jpg" alt="İndüksiyon Akımı (Lenz) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>İndüksiyon Akımı (Lenz)</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.11 İndüksiyon geriliminin matematiksel modeline ilişkin tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Manyetik akı ve Lenz yasası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=induksiyon">Simülasyon</a><a class="btn alt" href="konu/induksiyon.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ozinduksiyon">
+          <a class="thumb" href="izle.html?konu=ozinduksiyon" aria-label="Öz-İndüksiyon Akımı simülasyonunu aç"><img src="kapak/k/ozinduksiyon.jpg" alt="Öz-İndüksiyon Akımı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Öz-İndüksiyon Akımı</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>ε = −L·ΔI/Δt ve Lenz</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ozinduksiyon">Simülasyon</a><a class="btn alt" href="konu/ozinduksiyon.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="direnc">
+          <a class="thumb" href="izle.html?konu=direnc" aria-label="Elektrik Akımı ve Direnç simülasyonunu aç"><img src="kapak/k/direnc.jpg" alt="Elektrik Akımı ve Direnç simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektrik Akımı ve Direnç</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.3.1 Basit elektrik devresinde potansiyel fark, elektrik akımı ve direnç kavramlarının tanımına ilişkin analojik akıl yürütebilme; FİZ.10.3.2 Elektrik yükünün hareketi üzerinden elektrik akımı kavramını çözümleyebilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>R = ρL/A, Ohm yasası ve V–I grafiği</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=direnc">Simülasyon</a><a class="btn alt" href="konu/direnc.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="direncbag">
+          <a class="thumb" href="izle.html?konu=direncbag" aria-label="Dirençlerin Bağlanması simülasyonunu aç"><img src="kapak/k/direncbag.jpg" alt="Dirençlerin Bağlanması simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Dirençlerin Bağlanması</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.3.4 Dirençlerin bağlanma türüne göre eşdeğer dirence ilişkin bilimsel çıkarım yapabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Seri, paralel ve birleşik bağlama</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=direncbag">Simülasyon</a><a class="btn alt" href="konu/direncbag.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="uretec">
+          <a class="thumb" href="izle.html?konu=uretec" aria-label="Üreteçlerin Bağlanması simülasyonunu aç"><img src="kapak/k/uretec.jpg" alt="Üreteçlerin Bağlanması simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Üreteçlerin Bağlanması</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.3.5 Üreteçlerin bağlanma türüne göre devreye sağladıkları potansiyel farka ilişkin bilimsel çıkarım yapabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Düz seri, ters seri ve paralel</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=uretec">Simülasyon</a><a class="btn alt" href="konu/uretec.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="tehlike">
+          <a class="thumb" href="izle.html?konu=tehlike" aria-label="Elektrik Güvenliği ve Topraklama simülasyonunu aç"><img src="kapak/k/tehlike.jpg" alt="Elektrik Güvenliği ve Topraklama simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektrik Güvenliği ve Topraklama</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.3.6 Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemlerle ilgili bilgi toplayabilme; FİZ.10.3.7 Topraklama olayının önemini sorgulayabilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span></span>
+            <p>Kısa devre, sigorta ve topraklama</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=tehlike">Simülasyon</a><a class="btn alt" href="konu/tehlike.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="devre">
+          <a class="thumb" href="izle.html?konu=devre" aria-label="Ohm Yasası ve Devreler simülasyonunu aç"><img src="kapak/k/devre.jpg" alt="Ohm Yasası ve Devreler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Ohm Yasası ve Devreler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 10. sınıf. Kazanım: FİZ.10.3.3 Ohm Yasası ile ilgili tümevarımsal akıl yürütebilme">10. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Seri–paralel dirençler, akım ve güç</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=devre">Simülasyon</a><a class="btn alt" href="konu/devre.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="coulomb">
+          <a class="thumb" href="izle.html?konu=coulomb" aria-label="Coulomb Yasası simülasyonunu aç"><img src="kapak/k/coulomb.jpg" alt="Coulomb Yasası simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Coulomb Yasası</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.1 Elektrik yükleri arasındaki elektriksel kuvvetin matematiksel modeline yönelik tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yükler arası kuvvet ve alan çizgileri</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=coulomb">Simülasyon</a><a class="btn alt" href="konu/coulomb.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="potansiyel">
+          <a class="thumb" href="izle.html?konu=potansiyel" aria-label="Elektriksel Potansiyel simülasyonunu aç"><img src="kapak/k/potansiyel.jpg" alt="Elektriksel Potansiyel simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektriksel Potansiyel</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>V = kQ/r, potansiyel enerji ve iş</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=potansiyel">Simülasyon</a><a class="btn alt" href="konu/potansiyel.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="trafo">
+          <a class="thumb" href="izle.html?konu=trafo" aria-label="Transformatör simülasyonunu aç"><img src="kapak/k/trafo.jpg" alt="Transformatör simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Transformatör</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.13 Transformatörün yapısı ve kullanım alanlarına yönelik bilimsel çıkarım yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Sarım sayısı, gerilim, akım ve güç</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=trafo">Simülasyon</a><a class="btn alt" href="konu/trafo.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ac">
+          <a class="thumb" href="izle.html?konu=ac" aria-label="Alternatif Akım ve Etkin Değerler simülasyonunu aç"><img src="kapak/k/ac.jpg" alt="Alternatif Akım ve Etkin Değerler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Alternatif Akım ve Etkin Değerler</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.12 İndüklenme sonucu oluşan alternatif (değişken) akım hakkında bilimsel çıkarım yapabilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Tepe değeri, etkin değer ve ortalama güç</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ac">Simülasyon</a><a class="btn alt" href="konu/ac.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="alan3d">
+          <a class="thumb" href="izle.html?konu=alan3d" aria-label="Elektrik Alan Çizgileri (3B) simülasyonunu aç"><img src="kapak/k/alan3d.jpg" alt="Elektrik Alan Çizgileri (3B) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Elektrik Alan Çizgileri (3B)</h3><span class="rzs"><span class="rz rz-sinif" title="TYMM 2026 programı, 11. sınıf. Kazanım: FİZ.11.2.2 Elektriksel alanın matematiksel modeline yönelik tümevarımsal akıl yürütebilme">11. sınıf</span><span class="rz rz-tymm" title="Türkiye Yüzyılı Maarif Modeli (güncel MEB programı)">TYMM</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Alan çizgileri ve potansiyel (3B)</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=alan3d">Simülasyon</a><a class="btn alt" href="konu/alan3d.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="modern" data-name="Modern Fizik">
+      <h2>Modern Fizik <span>21 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="buyukpatlama">
+          <a class="thumb" href="izle.html?konu=buyukpatlama" aria-label="Büyük Patlama ve Evrenin Oluşumu simülasyonunu aç"><img src="kapak/k/buyukpatlama.jpg" alt="Büyük Patlama ve Evrenin Oluşumu simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Büyük Patlama ve Evrenin Oluşumu</h3>
+            <p>Genişleyen evren ve kozmik fon ışıması</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=buyukpatlama">Simülasyon</a><a class="btn alt" href="konu/buyukpatlama.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="standartmodel">
+          <a class="thumb" href="izle.html?konu=standartmodel" aria-label="Standart Model ve Temel Parçacıklar simülasyonunu aç"><img src="kapak/k/standartmodel.jpg" alt="Standart Model ve Temel Parçacıklar simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Standart Model ve Temel Parçacıklar</h3>
+            <p>Kuarklar, leptonlar ve bozonlar</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=standartmodel">Simülasyon</a><a class="btn alt" href="konu/standartmodel.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="siyahcisim">
+          <a class="thumb" href="izle.html?konu=siyahcisim" aria-label="Siyah Cisim Işıması ve Kuantum simülasyonunu aç"><img src="kapak/k/siyahcisim.jpg" alt="Siyah Cisim Işıması ve Kuantum simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Siyah Cisim Işıması ve Kuantum</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Sıcaklık–renk ilişkisi ve Planck</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=siyahcisim">Simülasyon</a><a class="btn alt" href="konu/siyahcisim.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="foto">
+          <a class="thumb" href="izle.html?konu=foto" aria-label="Fotoelektrik Olay simülasyonunu aç"><img src="kapak/k/foto.jpg" alt="Fotoelektrik Olay simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Fotoelektrik Olay</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Foton, eşik frekansı ve şiddet</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=foto">Simülasyon</a><a class="btn alt" href="konu/foto.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="bohr">
+          <a class="thumb" href="izle.html?konu=bohr" aria-label="Bohr Atom Modeli simülasyonunu aç"><img src="kapak/k/bohr.jpg" alt="Bohr Atom Modeli simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bohr Atom Modeli</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Enerji seviyeleri, foton ve spektrum</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=bohr">Simülasyon</a><a class="btn alt" href="konu/bohr.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="radyoaktif">
+          <a class="thumb" href="izle.html?konu=radyoaktif" aria-label="Radyoaktif Bozunma simülasyonunu aç"><img src="kapak/k/radyoaktif.jpg" alt="Radyoaktif Bozunma simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Radyoaktif Bozunma</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yarı ömür ve kalan çekirdek sayısı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=radyoaktif">Simülasyon</a><a class="btn alt" href="konu/radyoaktif.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="gorelilik">
+          <a class="thumb" href="izle.html?konu=gorelilik" aria-label="Özel Görelilik: Zaman Genişlemesi simülasyonunu aç"><img src="kapak/k/gorelilik.jpg" alt="Özel Görelilik: Zaman Genişlemesi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Özel Görelilik: Zaman Genişlemesi</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Işık saati ve Lorentz çarpanı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=gorelilik">Simülasyon</a><a class="btn alt" href="konu/gorelilik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="debroglie">
+          <a class="thumb" href="izle.html?konu=debroglie" aria-label="Madde Dalgaları (de Broglie) simülasyonunu aç"><img src="kapak/k/debroglie.jpg" alt="Madde Dalgaları (de Broglie) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Madde Dalgaları (de Broglie)</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>λ = h/p ve elektron dalgası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=debroglie">Simülasyon</a><a class="btn alt" href="konu/debroglie.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="baglanma">
+          <a class="thumb" href="izle.html?konu=baglanma" aria-label="Nükleer Bağlanma Enerjisi simülasyonunu aç"><img src="kapak/k/baglanma.jpg" alt="Nükleer Bağlanma Enerjisi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Nükleer Bağlanma Enerjisi</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Kütle kusuru ve nükleon başına enerji</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=baglanma">Simülasyon</a><a class="btn alt" href="konu/baglanma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="yariiletken">
+          <a class="thumb" href="izle.html?konu=yariiletken" aria-label="Yarı İletkenler simülasyonunu aç"><img src="kapak/k/yariiletken.jpg" alt="Yarı İletkenler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Yarı İletkenler</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Bant, katkılama ve p–n eklemi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=yariiletken">Simülasyon</a><a class="btn alt" href="konu/yariiletken.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="superiletken">
+          <a class="thumb" href="izle.html?konu=superiletken" aria-label="Süper İletkenler simülasyonunu aç"><img src="kapak/k/superiletken.jpg" alt="Süper İletkenler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Süper İletkenler</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Kritik sıcaklık ve Meissner etkisi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=superiletken">Simülasyon</a><a class="btn alt" href="konu/superiletken.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="nano">
+          <a class="thumb" href="izle.html?konu=nano" aria-label="Nanoteknoloji simülasyonunu aç"><img src="kapak/k/nano.jpg" alt="Nanoteknoloji simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Nanoteknoloji</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Nanometre ölçeği ve yüzey atomları</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=nano">Simülasyon</a><a class="btn alt" href="konu/nano.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="lazer">
+          <a class="thumb" href="izle.html?konu=lazer" aria-label="Lazer Işınları simülasyonunu aç"><img src="kapak/k/lazer.jpg" alt="Lazer Işınları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Lazer Işınları</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Uyarılmış emisyon ve rezonatör</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=lazer">Simülasyon</a><a class="btn alt" href="konu/lazer.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="goruntuleme">
+          <a class="thumb" href="izle.html?konu=goruntuleme" aria-label="Görüntüleme Teknolojileri simülasyonunu aç"><img src="kapak/k/goruntuleme.jpg" alt="Görüntüleme Teknolojileri simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Görüntüleme Teknolojileri</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Röntgen, MR, ultrason ve PET</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=goruntuleme">Simülasyon</a><a class="btn alt" href="konu/goruntuleme.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="modernatom">
+          <a class="thumb" href="izle.html?konu=modernatom" aria-label="Atomun Yapısı ve Temel Parçacıklar simülasyonunu aç"><img src="kapak/k/modernatom.jpg" alt="Atomun Yapısı ve Temel Parçacıklar simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Atomun Yapısı ve Temel Parçacıklar</h3>
+            <p>Proton, nötron, elektron ve kuarklar</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=modernatom">Simülasyon</a><a class="btn alt" href="konu/modernatom.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="nukleer">
+          <a class="thumb" href="izle.html?konu=nukleer" aria-label="Nükleer Enerji: Fisyon ve Füzyon simülasyonunu aç"><img src="kapak/k/nukleer.jpg" alt="Nükleer Enerji: Fisyon ve Füzyon simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Nükleer Enerji: Fisyon ve Füzyon</h3>
+            <p>Fisyon, füzyon ve zincir tepkime</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=nukleer">Simülasyon</a><a class="btn alt" href="konu/nukleer.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="radyasyon">
+          <a class="thumb" href="izle.html?konu=radyasyon" aria-label="İyonize ve İyonize Olmayan Radyasyon simülasyonunu aç"><img src="kapak/k/radyasyon.jpg" alt="İyonize ve İyonize Olmayan Radyasyon simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>İyonize ve İyonize Olmayan Radyasyon</h3>
+            <p>İyonize ve iyonize olmayan radyasyon</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=radyasyon">Simülasyon</a><a class="btn alt" href="konu/radyasyon.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kutleenerji">
+          <a class="thumb" href="izle.html?konu=kutleenerji" aria-label="Kütle–Enerji Eşdeğerliği simülasyonunu aç"><img src="kapak/k/kutleenerji.jpg" alt="Kütle–Enerji Eşdeğerliği simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kütle–Enerji Eşdeğerliği</h3>
+            <p>E = mc² ve kütle kaybı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kutleenerji">Simülasyon</a><a class="btn alt" href="konu/kutleenerji.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="compton">
+          <a class="thumb" href="izle.html?konu=compton" aria-label="Compton Saçılması simülasyonunu aç"><img src="kapak/k/compton.jpg" alt="Compton Saçılması simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Compton Saçılması</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Foton–elektron çarpışması</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=compton">Simülasyon</a><a class="btn alt" href="konu/compton.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="michelson">
+          <a class="thumb" href="izle.html?konu=michelson" aria-label="Michelson–Morley Deneyi simülasyonunu aç"><img src="kapak/k/michelson.jpg" alt="Michelson–Morley Deneyi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Michelson–Morley Deneyi</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Eter aranışı ve c sabiti</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=michelson">Simülasyon</a><a class="btn alt" href="konu/michelson.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="antimadde">
+          <a class="thumb" href="izle.html?konu=antimadde" aria-label="Madde ve Antimadde simülasyonunu aç"><img src="kapak/k/antimadde.jpg" alt="Madde ve Antimadde simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Madde ve Antimadde</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Pozitron, çift oluşumu, yok olma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=antimadde">Simülasyon</a><a class="btn alt" href="konu/antimadde.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="unit" data-u="merak" data-name="Meraklısına">
+      <h2>Meraklısına <span>20 konu</span></h2>
+      <div class="grid">
+        <article class="card" data-key="jiroskop3d">
+          <a class="thumb" href="izle.html?konu=jiroskop3d" aria-label="Jiroskop ve Presesyon (3B) simülasyonunu aç"><img src="kapak/k/jiroskop3d.jpg" alt="Jiroskop ve Presesyon (3B) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Jiroskop ve Presesyon (3B)</h3>
+            <p>Açısal momentum ve presesyon (3B)</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=jiroskop3d">Simülasyon</a><a class="btn alt" href="konu/jiroskop3d.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="gaz">
+          <a class="thumb" href="izle.html?konu=gaz" aria-label="Gaz Yasaları simülasyonunu aç"><img src="kapak/k/gaz.jpg" alt="Gaz Yasaları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Gaz Yasaları</h3>
+            <p>PV = nRT, izoterm ve basınç–sıcaklık</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=gaz">Simülasyon</a><a class="btn alt" href="konu/gaz.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="carnot">
+          <a class="thumb" href="izle.html?konu=carnot" aria-label="Isı Makinesi ve Carnot Çevrimi simülasyonunu aç"><img src="kapak/k/carnot.jpg" alt="Isı Makinesi ve Carnot Çevrimi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isı Makinesi ve Carnot Çevrimi</h3>
+            <p>Verim ve Carnot çevrimi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=carnot">Simülasyon</a><a class="btn alt" href="konu/carnot.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="goz">
+          <a class="thumb" href="izle.html?konu=goz" aria-label="Göz ve Görme Kusurları simülasyonunu aç"><img src="kapak/k/goz.jpg" alt="Göz ve Görme Kusurları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Göz ve Görme Kusurları</h3>
+            <p>Miyop, hipermetrop ve gözlük camı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=goz">Simülasyon</a><a class="btn alt" href="konu/goz.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="rlc">
+          <a class="thumb" href="izle.html?konu=rlc" aria-label="Alternatif Akım ve RLC Rezonans simülasyonunu aç"><img src="kapak/k/rlc.jpg" alt="Alternatif Akım ve RLC Rezonans simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Alternatif Akım ve RLC Rezonans</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Empedans, rezonans, faz farkı</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=rlc">Simülasyon</a><a class="btn alt" href="konu/rlc.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="rc">
+          <a class="thumb" href="izle.html?konu=rc" aria-label="RC Devresi: Şarj ve Boşalma simülasyonunu aç"><img src="kapak/k/rc.jpg" alt="RC Devresi: Şarj ve Boşalma simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>RC Devresi: Şarj ve Boşalma</h3>
+            <p>Zaman sabiti, şarj ve boşalma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=rc">Simülasyon</a><a class="btn alt" href="konu/rc.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="manyetik3d">
+          <a class="thumb" href="izle.html?konu=manyetik3d" aria-label="Manyetik Alanda Helis Hareket (3B) simülasyonunu aç"><img src="kapak/k/manyetik3d.jpg" alt="Manyetik Alanda Helis Hareket (3B) simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Manyetik Alanda Helis Hareket (3B)</h3>
+            <p>Helis hareket, yarıçap ve hatve (3B)</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=manyetik3d">Simülasyon</a><a class="btn alt" href="konu/manyetik3d.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="ayna">
+          <a class="thumb" href="izle.html?konu=ayna" aria-label="Çukur Aynada Görüntü Oluşumu simülasyonunu aç"><img src="kapak/k/ayna.jpg" alt="Çukur Aynada Görüntü Oluşumu simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Çukur Aynada Görüntü Oluşumu</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span></span>
+            <p>Işın çizimi, ayna denklemi, büyütme</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=ayna">Simülasyon</a><a class="btn alt" href="konu/ayna.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="manyetizma">
+          <a class="thumb" href="izle.html?konu=manyetizma" aria-label="Manyetik Kuvvet simülasyonunu aç"><img src="kapak/k/manyetizma.jpg" alt="Manyetik Kuvvet simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Manyetik Kuvvet</h3><span class="rzs"><span class="rz rz-tyt" title="TYT fizik konusu">TYT</span><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Yüklü parçacık ve telde manyetik kuvvet</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=manyetizma">Simülasyon</a><a class="btn alt" href="konu/manyetizma.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="bernoulli2">
+          <a class="thumb" href="izle.html?konu=bernoulli2" aria-label="Bernoulli Denklemi ve Süreklilik simülasyonunu aç"><img src="kapak/k/bernoulli2.jpg" alt="Bernoulli Denklemi ve Süreklilik simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bernoulli Denklemi ve Süreklilik</h3>
+            <p>Süreklilik ve Bernoulli denklemi</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=bernoulli2">Simülasyon</a><a class="btn alt" href="konu/bernoulli2.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="manometre">
+          <a class="thumb" href="izle.html?konu=manometre" aria-label="Manometre: Gaz Basıncı Ölçümü simülasyonunu aç"><img src="kapak/k/manometre.jpg" alt="Manometre: Gaz Basıncı Ölçümü simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Manometre: Gaz Basıncı Ölçümü</h3>
+            <p>P_gaz = P₀ ± h, açık uçlu manometre</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=manometre">Simülasyon</a><a class="btn alt" href="konu/manometre.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="iletim2">
+          <a class="thumb" href="izle.html?konu=iletim2" aria-label="Isıl Direnç ve Seri Isı İletimi simülasyonunu aç"><img src="kapak/k/iletim2.jpg" alt="Isıl Direnç ve Seri Isı İletimi simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Isıl Direnç ve Seri Isı İletimi</h3>
+            <p>Isıl direnç ve seri iletim</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=iletim2">Simülasyon</a><a class="btn alt" href="konu/iletim2.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="vektor2">
+          <a class="thumb" href="izle.html?konu=vektor2" aria-label="Bileşke Vektör: Cosinüs Teoremi ve Bileşenler simülasyonunu aç"><img src="kapak/k/vektor2.jpg" alt="Bileşke Vektör: Cosinüs Teoremi ve Bileşenler simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Bileşke Vektör: Cosinüs Teoremi ve Bileşenler</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>Cosinüs teoremi, tan φ ve bileşenler</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=vektor2">Simülasyon</a><a class="btn alt" href="konu/vektor2.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="fotokinetik">
+          <a class="thumb" href="izle.html?konu=fotokinetik" aria-label="Fotoelektrik Olay: Kinetik Enerji simülasyonunu aç"><img src="kapak/k/fotokinetik.jpg" alt="Fotoelektrik Olay: Kinetik Enerji simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Fotoelektrik Olay: Kinetik Enerji</h3><span class="rzs"><span class="rz rz-ayt" title="AYT fizik konusu">AYT</span></span>
+            <p>E_k = hf − φ ve durdurma potansiyeli</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=fotokinetik">Simülasyon</a><a class="btn alt" href="konu/fotokinetik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="smspin">
+          <a class="thumb" href="izle.html?konu=smspin" aria-label="Spin, Fermiyon ve Bozon simülasyonunu aç"><img src="kapak/k/smspin.jpg" alt="Spin, Fermiyon ve Bozon simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Spin, Fermiyon ve Bozon</h3>
+            <p>Fermiyon, bozon ve spin</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=smspin">Simülasyon</a><a class="btn alt" href="konu/smspin.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="hubble">
+          <a class="thumb" href="izle.html?konu=hubble" aria-label="Hubble Yasası ve Kırmızıya Kayma simülasyonunu aç"><img src="kapak/k/hubble.jpg" alt="Hubble Yasası ve Kırmızıya Kayma simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Hubble Yasası ve Kırmızıya Kayma</h3>
+            <p>v = H₀·d ve kırmızıya kayma</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=hubble">Simülasyon</a><a class="btn alt" href="konu/hubble.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="tekyarik">
+          <a class="thumb" href="izle.html?konu=tekyarik" aria-label="Tek Yarıkta Kırınım simülasyonunu aç"><img src="kapak/k/tekyarik.jpg" alt="Tek Yarıkta Kırınım simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Tek Yarıkta Kırınım</h3>
+            <p>a·sinθ = λ ve desen</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=tekyarik">Simülasyon</a><a class="btn alt" href="konu/tekyarik.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="restitusyon">
+          <a class="thumb" href="izle.html?konu=restitusyon" aria-label="Çarpışmada Restitüsyon Katsayısı simülasyonunu aç"><img src="kapak/k/restitusyon.jpg" alt="Çarpışmada Restitüsyon Katsayısı simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Çarpışmada Restitüsyon Katsayısı</h3>
+            <p>e katsayısı ve çarpışma türleri</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=restitusyon">Simülasyon</a><a class="btn alt" href="konu/restitusyon.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="wienstefan">
+          <a class="thumb" href="izle.html?konu=wienstefan" aria-label="Wien ve Stefan–Boltzmann simülasyonunu aç"><img src="kapak/k/wienstefan.jpg" alt="Wien ve Stefan–Boltzmann simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Wien ve Stefan–Boltzmann</h3>
+            <p>λmax·T ve P = σAT⁴</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=wienstefan">Simülasyon</a><a class="btn alt" href="konu/wienstefan.html">Özet</a></div>
+          </div>
+        </article>
+        <article class="card" data-key="kirchhoff">
+          <a class="thumb" href="izle.html?konu=kirchhoff" aria-label="Kirchhoff Yasaları simülasyonunu aç"><img src="kapak/k/kirchhoff.jpg" alt="Kirchhoff Yasaları simülasyon kapağı" loading="lazy" decoding="async" width="360" height="434"></a>
+          <div class="cbody">
+            <h3>Kirchhoff Yasaları</h3>
+            <p>Düğüm ve çevre yasası</p>
+            <div class="btns"><a class="btn" href="izle.html?konu=kirchhoff">Simülasyon</a><a class="btn alt" href="konu/kirchhoff.html">Özet</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  <section class="news" id="bulten" hidden></section>
+  <style>.gun{max-width:820px;margin:26px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 2px 10px rgba(20,23,28,.05)}
+.gun-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}.gun-t{font-family:Georgia,serif;font-weight:700;font-size:20px}.gun-k{font-size:12.5px;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}.gun-s{margin-left:auto;font-size:13px;font-weight:700;color:#c2410c}
+.gun .qtext{font-size:16px;line-height:1.55;margin:6px 0 10px}.gun .qopts{display:grid;gap:8px}.gun-f{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.gun-l{font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}.gun-l:hover{text-decoration:underline}
+.gun .qopt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}.gun .qopt b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px}
+.gun .qopt.ok{border-color:#2e7d32;background:rgba(46,125,50,.14)}.gun .qopt.no{border-color:#c62828;background:rgba(198,40,40,.12)}.gun .qres{margin-top:10px;font-weight:700}.gun .qres.good{color:#2e7d32}.gun .qres.bad{color:#c62828}.gun .qfig svg{max-width:100%;height:auto}
+</style><section class="gun" id="gunun" aria-label="Günün sorusu"><div class="gun-h"><span class="gun-t">Günün sorusu</span></div><p class="gun-skel" style="color:var(--mute);font-size:14px">Bugünün sorusu yükleniyor…</p><div class="gun-f"><a class="gun-l" href="test.html">Karışık test çöz →</a></div></section><div class="adslot" data-ad="ana1" hidden></div><section class="hd" id="haberler">
+    <div class="hd-head"><h2>Duyurular</h2></div>
+    <div class="hd-col" style="max-width:820px;margin:0 auto"><p class="hd-sub">Sitedeki değişiklikler, yeni içerikler ve sınav duyuruları</p>
+      <div data-hd="duyurular" data-limit="4" data-empty="Henüz duyuru yok."><div class="hd-item"><div class="hd-meta"><span class="hd-tag t-yeni">YENİ</span>25 Kasım 2026</div><b>8 yeni konu: 2018 programındaki eksikler tamamlandı</b><span class="d">Öz-indüksiyon, Compton saçılması, Michelson–Morley deneyi, madde ve antimadde, kütle çekim potansiyel enerjisi, basit makineler, hissedilen sıcaklık ve küresel ısınma simülasyon, özet ve sorularıyla eklendi.</span></div><div class="hd-item"><div class="hd-meta"><span class="hd-tag t-site">SİTE</span>25 Kasım 2026</div><b>TYT ve AYT rozetleri güncellendi</b><span class="d">Eski programda yer alan konulara doğru rozetler verildi; Meraklısına&#x27;daki bazı konular da artık TYT/AYT rozeti taşıyor.</span></div><div class="hd-item"><div class="hd-meta"><span class="hd-tag t-yeni">YENİ</span>25 Kasım 2026</div><b>12. sınıf programı için 6 yeni konu</b><span class="d">Işık renkleri, dalgaların kullanıldığı cihazlar, atomun yapısı, nükleer enerji, radyasyon ve kütle–enerji eşdeğerliği simülasyon, özet ve sorularıyla eklendi.</span></div><div class="hd-item"><div class="hd-meta"><span class="hd-tag t-yeni">YENİ</span>25 Kasım 2026</div><b>Meraklısına bölümüne 7 konu</b><span class="d">Hubble yasası, Wien ve Stefan–Boltzmann, tek yarıkta kırınım, restitüsyon katsayısı, spin–fermiyon–bozon, fotoelektrikte kinetik enerji ve Kirchhoff yasaları artık Meraklısına&#x27;da.</span></div></div><a class="hd-more" href="duyurular.html">Tüm duyurular →</a></div>
+  </section>
+<div class="adslot" data-ad="ana2" hidden></div></main>
+<footer><div class="wrap"><nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav><p class="fline">© Physics.Studio · TikTok, Instagram ve YouTube: @physics.studio0</p></div></footer>
+<script src="app.js?v=202612041750"></script>
+<script src="ortak.js"></script>
+<script src="haber.js?v=202612041750"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script><script src="reklam.js" defer></script>
+<script>window.PS_V="202612041750"</script><script src="gunun.js?v=202612041750" defer></script>
+<style id="ps-cz-css">#ps-cz{position:fixed;left:12px;right:12px;bottom:12px;z-index:10001;max-width:640px;margin:0 auto;background:#fff;color:#1a1d23;border:1.5px solid #d8d2c0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:16px 18px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-height:calc(100vh - 24px);overflow:auto}
+#ps-cz[hidden],#ps-cz [hidden]{display:none!important}#ps-cz b.czt{display:block;font-size:17px;margin-bottom:4px}#ps-cz p{margin:0 0 12px}#ps-cz a{color:#1f3a68;text-decoration:underline}
+#ps-cz .czb{display:flex;gap:8px;flex-wrap:wrap}#ps-cz button{flex:1 1 150px;min-height:44px;border-radius:10px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;border:1.5px solid #1f3a68;background:transparent;color:#1f3a68;padding:8px 12px}
+#ps-cz button.cz-ok{background:#1f3a68;color:#fff}#ps-cz button.cz-link{flex:0 0 100%;min-height:36px;border:0;text-decoration:underline;font-weight:600}
+#ps-cz button:focus-visible,#ps-cz input:focus-visible+.czs{outline:3px solid #8fb2f0;outline-offset:2px}
+#ps-cz .czr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e6e1d3}#ps-cz .czr:first-of-type{border-top:0}#ps-cz .czr div{flex:1}#ps-cz .czr b{display:block;font-size:15px}#ps-cz .czr small{display:block;color:#5b6270;font-size:13.5px;line-height:1.45}
+#ps-cz label.czk{position:relative;flex:0 0 52px;height:30px;margin-top:2px;cursor:pointer}#ps-cz label.czk input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#ps-cz .czs{position:absolute;inset:0;border-radius:999px;background:#c9c4b6;transition:background .15s}#ps-cz .czs::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+#ps-cz input:checked+.czs{background:#2e7d32}#ps-cz input:checked+.czs::after{transform:translateX(22px)}#ps-cz input:disabled+.czs{opacity:.55;cursor:not-allowed}
+html[data-theme="dark"] #ps-cz{background:#1c2027;color:#f1eee4;border-color:#3a4150}html[data-theme="dark"] #ps-cz a,html[data-theme="dark"] #ps-cz button{color:#8fb2f0;border-color:#8fb2f0}html[data-theme="dark"] #ps-cz button.cz-ok{background:#8fb2f0;color:#101318}html[data-theme="dark"] #ps-cz .czr{border-color:#2b303a}html[data-theme="dark"] #ps-cz .czr small{color:#a3a9b5}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-cz{background:#1c2027;color:#f1eee4;border-color:#3a4150}html:not([data-theme="light"]) #ps-cz a,html:not([data-theme="light"]) #ps-cz button{color:#8fb2f0;border-color:#8fb2f0}html:not([data-theme="light"]) #ps-cz button.cz-ok{background:#8fb2f0;color:#101318}html:not([data-theme="light"]) #ps-cz .czr{border-color:#2b303a}html:not([data-theme="light"]) #ps-cz .czr small{color:#a3a9b5}}
+@media print{#ps-cz{display:none}}</style>
+<div id="ps-cz" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
+<div class="cz-1"><b class="czt">Çerez tercihin</b>
+<p>Siteyi geliştirmek için ölçüm çerezlerini (Google Analytics), reklamlar için reklam çerezlerini (Google) kullanmak istiyoruz. Zorunlu olanlar dışındakileri sen seçersin; hepsini reddetsen de site aynı şekilde çalışır. <a href="gizlilik.html#cerezler">Ayrıntılar</a></p>
+<div class="czb"><button type="button" class="cz-no">Sadece zorunlu</button><button type="button" class="cz-ok cz-all">Tümünü kabul et</button><button type="button" class="cz-link cz-pref">Tercihleri yönet</button></div></div>
+<div class="cz-2" hidden><b class="czt">Çerez tercihleri</b>
+<div class="czr"><div><b>Zorunlu</b><small>Tema seçimin, test ilerlemen ve bu çerez tercihin. Sadece senin tarayıcında tutulur, kapatılamaz.</small></div><label class="czk" aria-label="Zorunlu (her zaman açık)"><input type="checkbox" checked disabled><span class="czs"></span></label></div>
+<div class="czr"><div><b>Analitik</b><small>Google Analytics: hangi konuların ilgi gördüğünü ve sitenin nasıl kullanıldığını toplu olarak ölçer.</small></div><label class="czk" aria-label="Analitik çerezler"><input type="checkbox" class="cz-a"><span class="czs"></span></label></div>
+<div class="czr"><div><b>Reklam</b><small>Google AdSense: ilgi alanına göre reklam gösterir ve reklamları ölçer. Kapalıysa reklamlar kişiselleştirilmez.</small></div><label class="czk" aria-label="Reklam çerezleri"><input type="checkbox" class="cz-r"><span class="czs"></span></label></div>
+<div class="czb" style="margin-top:6px"><button type="button" class="cz-save">Seçimimi kaydet</button><button type="button" class="cz-ok cz-all">Tümünü kabul et</button></div></div>
+</div>
+<script>(function(){var el=document.getElementById('ps-cz');if(!el)return;var p1=el.querySelector('.cz-1'),p2=el.querySelector('.cz-2'),ia=el.querySelector('.cz-a'),ir=el.querySelector('.cz-r');
+function get(){var k=null;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5)return o}catch(e){}}return null}
+function sil(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga|^_gid|^_gcl/.test(n)){['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}})}
+function kaydet(a,r){try{localStorage.setItem('ps-cerez',JSON.stringify({a:a?1:0,r:r?1:0,t:Date.now()}))}catch(e){}el.hidden=true;var A=a?'granted':'denied',R=r?'granted':'denied';if(window.gtag)gtag('consent','update',{analytics_storage:A,ad_storage:R,ad_user_data:R,ad_personalization:R});if(a||r)window.psYukle&&psYukle(a,r);if(!a)sil()}
+function ac(pref){var s=get()||{a:0,r:0};ia.checked=!!s.a;ir.checked=!!s.r;p1.hidden=!!pref;p2.hidden=!pref;el.hidden=false;if(pref){var f=el.querySelector('.cz-a');if(f)f.focus()}}
+[].forEach.call(el.querySelectorAll('.cz-all'),function(b){b.onclick=function(){kaydet(1,1)}});
+el.querySelector('.cz-no').onclick=function(){kaydet(0,0)};el.querySelector('.cz-pref').onclick=function(){ac(true)};el.querySelector('.cz-save').onclick=function(){kaydet(ia.checked,ir.checked)};
+window.psCerezAc=function(){ac(true)};
+var fl=document.querySelector('.pfooter .flinks');if(fl&&!fl.querySelector('.cz-fl')){var a=document.createElement('a');a.href='#';a.className='cz-fl';a.textContent='Çerez ayarları';a.onclick=function(e){e.preventDefault();ac(true)};fl.appendChild(a)}
+if(!get())ac(false);})();</script>
+<script src="olcum.js?v=202612041750" defer></script>
+</body>
+</html>
