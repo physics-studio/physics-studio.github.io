@@ -1,6 +1,7 @@
 name: Siteyi yayinla
 on:
   push:
+    branches: [main]   # yalnızca main yayınlanır; diğer dallar main yayınını iptal edemez
   workflow_dispatch:
 permissions:
   contents: read
