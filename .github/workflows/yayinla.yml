@@ -28,6 +28,7 @@ jobs:
           if [ -d icerik ]; then cp -r icerik _site/; fi
           cp google*.html _site/ 2>/dev/null || true
           rm -f _site/reklam.js   # reklam kodu kaldırıldı
+          rm -f _site/ads.txt _site/icerik/reklam.json   # reklam dosyaları kaldırıldı
           test -f _site/index.html
       - name: Site haritasini guncelle
         run: |
