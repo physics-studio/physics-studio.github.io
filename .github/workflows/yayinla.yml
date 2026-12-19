@@ -21,7 +21,7 @@ jobs:
       - name: Siteyi hazirla
         run: |
           mkdir _site
-          for ZIP in $(ls *.zip | sort); do
+          for ZIP in $(ls *.zip | LC_ALL=C sort); do
             echo "Kullanilan ZIP: $ZIP"
             unzip -q -o "$ZIP" -d _site
           done
