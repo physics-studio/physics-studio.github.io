@@ -15,15 +15,13 @@
   },
   "unitNames": {},
   "unitOrder": [
-    "Kuvvet ve Hareket",
-    "Enerji, İş ve Momentum",
-    "Dönme ve Kütle Çekim",
-    "Isı ve Hal Değişimi",
-    "Titreşim ve Dalgalar",
-    "Optik",
+    "Mekanik",
     "Elektrik ve Manyetizma",
-    "Modern Fizik",
-    "Meraklısına"
+    "Dalgalar ve Optik",
+    "Isı ve Maddenin Halleri",
+    "Modern Fizik ve Kuantum",
+    "Astrofizik",
+    "Kaos, Olasılık ve Matematik"
   ],
   "hiddenUnits": [],
   "cards": {
