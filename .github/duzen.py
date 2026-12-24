@@ -49,6 +49,8 @@ CDN, YEREL = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js', '/ma
 
 def sayfa(yol, s):
     s = s.replace(CDN, YEREL)
+    s = s.replace('Tema seçimin, test ilerlemen ve bu çerez tercihin.',
+                  'Tema seçimin, test ilerlemen, favorilerin, son baktığın sayfalar ve bu çerez tercihin.')
     if yol == 'index.html':
         s = ana_sayfa(s)
     if yol.startswith('konu/'):
