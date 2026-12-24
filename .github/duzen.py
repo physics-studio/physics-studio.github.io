@@ -17,6 +17,35 @@ for kart in re.findall(r'<article class="card[^"]*" data-key=.*?</article>', oku
 assert dizin, 'arama dizini boş: ana sayfa kart yapısı değişmiş'
 json.dump(dizin, open(os.path.join(kok, 'arama.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
+# testteki gruplama: eski 9 ünite yerine ana sayfadaki 7 fizik dalı (kayıtlı ilerleme konu bazlıdır, etkilenmez)
+dallar = re.findall(r'<section class="unit" data-u="(\w+)" data-name="([^"]+)">(.*?)</section>', oku(os.path.join(kok, 'index.html')), re.S)
+dallar = [(k, html.unescape(ad), re.findall(r'data-key="(\w+)"', ic)) for k, ad, ic in dallar]
+banka = os.path.join(kok, 'sb', 'hepsi.json')
+veri = json.loads(oku(banka))
+sorulu = {q['k'] for q in veri['q']}
+gruplar = [{'k': k, 'n': ad, 't': [x for x in konular if x in sorulu]} for k, ad, konular in dallar]
+gruplar = [g for g in gruplar if g['t']]
+eksik = sorulu - {x for g in gruplar for x in g['t']}
+if eksik:  # ana sayfada kartı olmayan konu varsa eski gruplama korunur
+    print('::warning::duzen.py: dala eşlenemeyen soru konusu, test gruplaması değiştirilmedi: ' + ', '.join(sorted(eksik)))
+else:
+    veri['u'] = gruplar
+    json.dump(veri, open(banka, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+TEST_METIN = [('Ünitelere göre', 'Dallara göre'), ('En az bir ünite seç.', 'En az bir dal seç.'),
+              ('Ünite ya da soru türünü', 'Dal ya da soru türünü'), ('Üniteler', 'Fizik dalları'),
+              ('ünite seçerek', 'fizik dalı seçerek'), ('istediğin ünitelerle', 'istediğin fizik dallarıyla')]
+BULUNAMADI = '<h2>Fizik dalları</h2><div class="chips4">%s</div>' % ''.join(
+    '<a href="unite/%s.html">%s</a>' % (dosya, ad) for dosya, ad in [
+        ('mekanik', 'Mekanik'), ('elektrik-manyetizma', 'Elektrik ve Manyetizma'), ('dalga-optik', 'Dalgalar ve Optik'),
+        ('isi-madde', 'Isı ve Maddenin Halleri'), ('modern-kuantum', 'Modern Fizik ve Kuantum'),
+        ('astrofizik', 'Astrofizik'), ('kaos-matematik', 'Kaos, Olasılık ve Matematik')])
+
+def test_metni(s):
+    for eski, yeni in TEST_METIN:
+        s = s.replace(eski, yeni)
+    return s
+
 def menu(ana):
     ogeler = [('Simülasyonlar', '/izle.html', ''),
               ('Laboratuvarlar', '#laboratuvarlar' if ana else '/#laboratuvarlar', ''),
@@ -53,6 +82,10 @@ def sayfa(yol, s):
                   'Tema seçimin, test ilerlemen, favorilerin, son baktığın sayfalar ve bu çerez tercihin.')
     if yol == 'index.html':
         s = ana_sayfa(s)
+    if yol == 'test.html':
+        s = test_metni(s)
+    if yol == '404.html':
+        s = re.sub(r'<h2>Üniteler</h2><div class="chips4">.*?</div>', lambda m: BULUNAMADI, s, count=1, flags=re.S)
     if yol.startswith('konu/'):
         s = re.sub(r'<h1>([^<(]+?) \(([^<]+)\)(\s*)(?=<)', r'<h1>\1 <small class="alt-baslik">\2</small>\3', s, count=1)
     if yol.startswith('unite/'):
@@ -71,8 +104,11 @@ for klasor, _, dosyalar in os.walk(kok):
         if f.endswith('.js') and klasor == kok:
             p = os.path.join(klasor, f)
             s = oku(p)
-            if CDN in s:
-                open(p, 'w', encoding='utf-8').write(s.replace(CDN, YEREL))
+            d = s.replace(CDN, YEREL)
+            if f == 'test.js':
+                d = test_metni(d)
+            if d != s:
+                open(p, 'w', encoding='utf-8').write(d)
         if not f.endswith('.html'):
             continue
         p = os.path.join(klasor, f)
