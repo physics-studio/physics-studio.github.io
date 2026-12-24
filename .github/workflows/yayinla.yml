@@ -53,6 +53,8 @@ jobs:
                   open(sm, 'w', encoding='utf-8').write(xml)
                   print('Haritaya eklenen sayfa sayisi:', add.count('<url>'))
           PY
+      - name: Ortak duzeni uygula (menu, duzen.css/js, arama dizini)
+        run: python3 .github/duzen.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
