@@ -24,20 +24,66 @@ def menu(ana):
               ('Sorular', '/sorular.html', ''), ("PDF'ler", '/pdf.html', '')]
     return ''.join('<a href="%s"%s>%s</a>' % (u, ek, ad) for ad, u, ek in ogeler)
 
+def uyar(m):
+    print('::warning::duzen.py: ' + m)
+
+def ana_sayfa(s):
+    """Duyuru kaydırıcısı laboratuvarların altına iner, yerine hızlı başlangıç gelir; laboratuvar dal adları konularla eşitlenir."""
+    # kaydırıcı hemen ardındaki kurulum betiğiyle birlikte taşınır
+    m = re.search(r'<section class="hs" id="hs".*?</section>\s*<script>\(function\(\)\{var r=document\.getElementById\("hs"\).*?</script>', s, re.S)
+    son = re.search(r'(<section class="ed-labs" id="laboratuvarlar".*?</section>)', s, re.S)
+    if m and son:
+        populer = [('grafik', 'Hareket Grafikleri'), ('newton', "Newton'un İkinci Yasası"), ('serbest', 'Serbest Düşme'),
+                   ('devre', 'Elektrik Devreleri'), ('doppler', 'Doppler Olayı'), ('bhh', 'Basit Harmonik Hareket')]
+        hizli = ('<div class="hizli"><h2>Hemen dene</h2><a class="pbtn" href="izle.html">Simülasyona başla</a><div>'
+                 + ''.join('<a href="izle.html?konu=%s">%s</a>' % (k, html.escape(a, False)) for k, a in populer) + '</div></div>')
+        s = s.replace(m.group(0), hizli, 1).replace(son.group(1), son.group(1) + m.group(0), 1)
+    else:
+        uyar('ana sayfada kaydırıcı ya da laboratuvar bölümü bulunamadı')
+    for eski, yeni in [('Dalga ve Optik', 'Dalgalar ve Optik'), ('Isı ve Akışkanlar', 'Isı ve Maddenin Halleri'),
+                       ('Modern Fizik', 'Modern Fizik ve Kuantum'), ('Uzay ve Astronomi', 'Astrofizik')]:
+        s = s.replace('<h3 class="lab-dal">%s</h3>' % eski, '<h3 class="lab-dal">%s</h3>' % yeni)
+    return s
+
+CDN, YEREL = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js', '/mathjax/tex-chtml.js'
+
+def sayfa(yol, s):
+    s = s.replace(CDN, YEREL)
+    if yol == 'index.html':
+        s = ana_sayfa(s)
+    if yol.startswith('konu/'):
+        s = re.sub(r'<h1>([^<(]+?) \(([^<]+)\)(\s*)(?=<)', r'<h1>\1 <small class="alt-baslik">\2</small>\3', s, count=1)
+    if yol.startswith('unite/'):
+        # açıklama paragrafları kartların altına
+        m = re.search(r'(</style>)((?:<p>.*?</p>\s*)+)(<div class="ugrid2">.*</article>\s*</div>)', s, re.S)
+        if m:
+            s = s[:m.start()] + m.group(1) + m.group(3) + m.group(2) + s[m.end():]
+        elif 'class="ugrid2"' in s:
+            uyar(yol + ': açıklama taşınamadı')
+    return s
+
 EKLE = '<link rel="stylesheet" href="/duzen.css"><script src="/duzen.js" defer></script>'
 n = 0
 for klasor, _, dosyalar in os.walk(kok):
     for f in dosyalar:
+        if f.endswith('.js') and klasor == kok:
+            p = os.path.join(klasor, f)
+            s = oku(p)
+            if CDN in s:
+                open(p, 'w', encoding='utf-8').write(s.replace(CDN, YEREL))
         if not f.endswith('.html'):
             continue
         p = os.path.join(klasor, f)
         s = oku(p)
+        yol = os.path.relpath(p, kok).replace(os.sep, '/')
+        donusmus = sayfa(yol, s)
         yeni, k = re.subn(r'(<nav class="topnav(?: home)?"[^>]*>)(.*?)(</nav>)',
-                          lambda m: m.group(1) + menu('home' in m.group(1)) + m.group(3), s, flags=re.S)
-        if not k or '/duzen.js' in yeni:
+                          lambda m: m.group(1) + menu('home' in m.group(1)) + m.group(3), donusmus, flags=re.S)
+        if k and '/duzen.js' not in yeni:
+            yeni = yeni.replace('</head>', EKLE + '</head>', 1)
+            n += 1
+        if yeni == s:
             continue
-        yeni = yeni.replace('</head>', EKLE + '</head>', 1)
         open(p, 'w', encoding='utf-8').write(yeni)
-        n += 1
 assert n, 'menülü sayfa bulunamadı'
 print('düzenlenen sayfa:', n, '· arama kaydı:', len(dizin))
