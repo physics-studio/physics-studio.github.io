@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dönen Noktalar ve Euler Formülü · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label id="l_gR">Hız oranı:</label><div class="seg" id="gR" role="group" aria-labelledby="l_gR" style="grid-column:2 / 4"><button type="button" data-v="2" aria-pressed="true">1:2</button><button type="button" data-v="3" aria-pressed="false">1:3</button><button type="button" data-v="1.5" aria-pressed="false">2:3</button></div></div>
+  <div class="row"><label for="rW">ω (rad/s):</label><input id="rW" type="range" min="0.5" max="2" step="0.1" value="1"><output id="o_rW" for="rW"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>DÖNEN NOKTALAR VE EULER FORMÜLÜ</h1><p>e^(iωt) = cos ωt + i sin ωt · Sarmallar</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Üstte birim çemberde dönen iki nokta, altta bu noktaların zamanla çizdiği iki sarmal. Hız oranı 1:2 iken iki sarmal her turda bir kez kesişir."></canvas>
+  </div>
+  <p class="formula" aria-label="e üzeri i omega t eşittir kosinüs omega t artı i çarpı sinüs omega t. Büyüklüğü 1 dir.">e<sup>iωt</sup> = cos ωt + i·sin ωt &nbsp;&nbsp; |e<sup>iωt</sup>| = 1</p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>t = <b id="vT">0,0</b> s &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Başlamaya hazır</span></li>
+      <li>A noktası: cos ωt = <b id="vC">–</b>, sin ωt = <b id="vS">–</b></li>
+      <li>cos² + sin² = <b id="vN">–</b></li>
+      <li>Sarmallar kesişir: <b id="vX">–</b></li>
+    </ul>
+  </section>
+  <p class="note">A noktası e^(iωt) ile, B noktası seçilen oranda daha hızlı dönen e^(iqωt) ile ilerler (q = 2, 3 veya 1,5). Alttaki çizim, zaman ekseni boyunca ilerleyen bu iki noktanın izidir (eğik izdüşüm). İki sarmal, e^(iωt) = e^(iqωt) olduğu anlarda, yani (q − 1)ωt = 2πm iken kesişir; gerçek kesişim noktaları yalnızca turuncu halkayla işaretlenir; çizimde başka yerlerde görünen üst üste binmeler eğik izdüşümden gelir ve gerçek kesişim değildir. Çizim, üç turluk zaman aralığını gösterir. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Dönen Noktalar ve Euler Formülü. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var st, A = 70, OX = 40, OY = 470, T0 = 0;
+  function reset(p) { st = { t: 0 }; }
+  function tmax(p) { return 3 * 2 * Math.PI / p.rW; }
+  function step(dt, p) { st.t = Math.min(tmax(p), st.t + dt * 1.2); }
+  function kt(p) { return 540 / tmax(p); }
+  function pr(t, w, p) { var a = Math.cos(w * t), b = Math.sin(w * t); return [OX + kt(p) * t + 0.5 * A * b, OY - A * a - 0.32 * A * b]; }
+  function draw(p) {
+    var r = p.gR, w = p.rW, t, X, d = 0.05, first;
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css('--card-line'); ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
+    // üst panel: birim çember
+    var cx = 320, cy = 140, R = 100;
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - R - 20, cy); ctx.lineTo(cx + R + 20, cy); ctx.moveTo(cx, cy - R - 20); ctx.lineTo(cx, cy + R + 20); ctx.stroke();
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+    var pts = [[w * st.t, css('--blue'), 'A'], [r * w * st.t, css('--red'), 'B']];
+    pts.forEach(function (q) {
+      var x = cx + R * Math.cos(q[0]), y = cy - R * Math.sin(q[0]);
+      ctx.strokeStyle = q[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = q[1]; ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.2832); ctx.fill();
+      ctx.font = '14px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(q[2], x + 14 * Math.cos(q[0]), y - 14 * Math.sin(q[0]) + 5);
+    });
+    ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted');
+    ctx.fillText('Mavi A: e^(iωt) · Kırmızı B: e^(i·' + f(r, r % 1 ? 1 : 0) + 'ωt)', 14, 24);
+    ctx.fillText('gerçel eksen (cos)', cx + R - 40, cy - 8); ctx.fillText('sanal eksen (sin)', cx + 6, cy - R - 24);
+    // alt panel: sarmallar
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + 560, OY); ctx.stroke();
+    ctx.fillText('zaman t →', OX + 480, OY + 30);
+    ctx.fillText('Yalnızca turuncu halkalar gerçek kesişimdir;', 14, H - 40); ctx.fillText('diğer üst üste binmeler eğik izdüşümden gelir.', 14, H - 20);
+    [[1, css('--blue')], [r, css('--red')]].forEach(function (k) {
+      ctx.strokeStyle = k[1]; ctx.lineWidth = 2; ctx.beginPath(); first = true;
+      for (t = 0; t <= st.t; t += d) { var q = pr(t, k[0] * w, p); if (first) { ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]); }
+      ctx.stroke();
+    });
+    ctx.strokeStyle = css('--amber'); ctx.lineWidth = 2.5;
+    var m, tm;
+    for (m = 0; ; m++) { tm = 2 * Math.PI * m / ((r - 1) * w); if (tm > st.t + 1e-9 || tm > tmax(p) + 1e-9) break; var qq = pr(tm, w, p); ctx.beginPath(); ctx.arc(qq[0], qq[1], 8, 0, 6.2832); ctx.stroke(); }
+  }
+  function info(p) {
+    var a = Math.cos(p.rW * st.t), b = Math.sin(p.rW * st.t), k = 0, m, tm;
+    for (m = 0; ; m++) { tm = 2 * Math.PI * m / ((p.gR - 1) * p.rW); if (tm > st.t + 1e-9 || tm > tmax(p) + 1e-9) break; k++; }
+    return { vT: f(st.t, 1), vC: f(a, 3), vS: f(b, 3), vN: f(a * a + b * b, 3), vX: k + ' nokta (t = 2πm / ((q − 1)ω))',
+      vStatus: st.t === 0 ? 'Başlamaya hazır' : (st.t >= tmax(p) ? 'Üç tur tamamlandı' : 'Noktalar dönüyor') };
+  }
+  return { sliders: [{ id: 'rW', reset: true, fmt: function (v) { return f(v, 1) + ' rad/s'; } }], segs: [{ id: 'gR', value: 2 }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return st.t >= tmax(SIM.P); } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

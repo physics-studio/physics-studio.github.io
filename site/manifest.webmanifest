@@ -1,0 +1,51 @@
+{
+  "name": "Physics Studio Interactive",
+  "short_name": "Physics Studio",
+  "description": "Etkileşimli fizik simülasyonları, konu özetleri, sorular ve PDF'ler.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/?kaynak=uygulama",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf7ef",
+  "theme_color": "#faf7ef",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/img/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simülasyonlar",
+      "url": "/#konular"
+    },
+    {
+      "name": "Sorular",
+      "url": "/sorular.html"
+    },
+    {
+      "name": "PDF'ler",
+      "url": "/pdf.html"
+    }
+  ]
+}

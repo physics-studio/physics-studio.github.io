@@ -1,0 +1,34 @@
+/* izle.html: yeni stil (siyah düğmeler, krem zemin, Public Sans). Yalnız kabuk; simülasyon içeriği değişmez. */
+body.page.ed.izle{font-family:"Public Sans",system-ui,sans-serif;padding-top:0!important}
+body.ed.izle .phead{max-width:1180px;margin:0 auto}
+body.ed.izle .bar{top:58px;border-radius:0;border:1px solid var(--ink);background:var(--card);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ed.izle .bar a.home,body.ed.izle .bar #sumLink{color:var(--ink);border-radius:0;font-weight:600}
+body.ed.izle .bar #sumLink{border:1px solid var(--ink)}
+body.ed.izle .bar #startBtn{background:var(--ink);color:var(--bg);border-radius:0;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+body.ed.izle .bar #startBtn:hover{background:#3a362c}
+body.ed.izle .bar #resetBtn{background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+body.ed.izle .bar label{color:var(--ink)}
+body.ed.izle .bar input[type=range]{accent-color:var(--ink)}
+body.ed.izle .tbtn{border:1px solid var(--ink);border-radius:0;background:var(--bg)}
+body.ed.izle .oz-card{border-radius:0;border:1px solid var(--line);box-shadow:none;background:var(--card)}
+body.ed.izle .oz-card h2{color:var(--ink)}
+body.ed.izle .oz-btns a{background:var(--ink);color:var(--bg);border-radius:0;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:600}
+body.ed.izle .oz-btns a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+body.ed.izle .fsrow button{border-radius:0;color:var(--ink);border-color:var(--ink)}
+body.ed.izle #fsExit,body.ed.izle #fsPlay,body.ed.izle #barNotch{background:var(--ink);color:var(--bg)}
+body.ed.izle :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){body.ed.izle .bar{top:6px}}
+
+[hidden]{display:none!important}
+body.ed.izle .phead{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:8px 16px;position:sticky;top:0;z-index:40;background:var(--bg)}
+body.ed.izle .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px}
+body.ed.izle .brand img{width:28px;height:28px}
+body.ed.izle .topnav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:flex-end;flex:1}
+body.ed.izle .topnav a{color:var(--mute);text-decoration:none;padding:6px 10px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid transparent}
+body.ed.izle .topnav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:720px){body.ed.izle .phead{position:static;padding:8px 14px;justify-content:flex-start;max-width:none;width:100%;border-bottom:1px solid var(--ink)}body.ed.izle .topnav{display:none}body.ed.izle{padding-bottom:76px!important}}
+
+/* Tam ekran: site başlığı ve alt menü gizlenir, simülasyon ekranı kaplar */
+html.fs body.ed.izle .phead,html.fs body.ed.izle .ed-bn{display:none!important}
+html.fs #stage{max-width:none!important;width:100%!important;border-radius:0}
+html.fs .bar{max-width:none;margin-left:8px;margin-right:8px}

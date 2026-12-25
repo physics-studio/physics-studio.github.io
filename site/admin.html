@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetici Paneli · Physics.Studio</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root { --bg:#faf7ef; --ink:#14171c; --mute:#5b6270; --card:#fff; --line:#e4dfd0; --accent:#1f3a68; --onaccent:#fff; --ok:#1b7f3b; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171c; --ink:#f1eee4; --mute:#a3a9b5; --card:#1c2027; --line:#2b303a; --accent:#8fb2f0; --onaccent:#101318; --ok:#6fd48c; --err:#ff8a80; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:720px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-family:Georgia,serif; font-size:26px; margin:6px 0 4px; }
+  h2 { font-size:17px; margin:0 0 10px; }
+  .sub { color:var(--mute); margin:0 0 18px; font-size:14.5px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-size:13.5px; font-weight:600; margin:12px 0 4px; }
+  label small { font-weight:400; color:var(--mute); }
+  input[type=text], input[type=password], select, textarea { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+  input[type=file] { width:100%; font:inherit; font-size:13.5px; }
+  textarea { min-height:70px; resize:vertical; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > div { flex:1 1 220px; }
+  button { font:inherit; font-weight:600; padding:11px 18px; border-radius:8px; border:0; background:var(--accent); color:var(--onaccent); cursor:pointer; }
+  button.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button.danger { background:transparent; color:var(--err); border:1px solid var(--err); padding:6px 12px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .status { font-size:14px; margin-top:10px; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--err); }
+  #log { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; white-space:pre-wrap; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:12px; max-height:220px; overflow:auto; display:none; }
+  ol.steps { padding-left:20px; margin:8px 0 0; font-size:14px; color:var(--mute); }
+  ol.steps li { margin:4px 0; }
+  .item { display:flex; gap:12px; align-items:center; border-top:1px solid var(--line); padding:10px 0; }
+  .item:first-child { border-top:0; }
+  .item img { width:44px; height:78px; object-fit:cover; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .item .t { flex:1; min-width:0; } .item .t b { display:block; } .item .t span { color:var(--mute); font-size:13px; }
+  a { color:var(--accent); }
+  details { border-top:1px solid var(--line); padding:10px 0; }
+  details:first-of-type { border-top:0; }
+  summary { cursor:pointer; font-weight:700; font-size:15px; padding:4px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:560px) { .grid2 { grid-template-columns:1fr; } }
+  input[type=color] { width:56px; height:38px; padding:2px; border:1px solid var(--line); border-radius:8px; background:var(--bg); }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .sw { width:34px; height:34px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; }
+  .mrow { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; border-top:1px solid var(--line); padding:10px 0; }
+  .mrow:first-child { border-top:0; }
+  .mrow .f { display:grid; gap:6px; min-width:0; }
+  .mrow .ctl { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .mrow .ctl button { padding:6px 10px; font-size:13px; }
+  .mrow .mini { font-size:12.5px; display:flex; align-items:center; gap:4px; font-weight:500; margin:0; }
+  .mrow input[type=text], .mrow select { padding:7px 9px; font-size:13.5px; }
+  .tag { font-size:11.5px; color:var(--mute); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="./">← Siteye dön</a>
+  <h1>Yönetici Paneli</h1>
+  <p class="sub">Yalnızca sen görürsün: yeni video ve simülasyonları buradan, ZIP kullanmadan ekle. Ziyaretçiler normal siteyi görür.</p>
+
+  <section class="card" id="connCard">
+    <h2>1. Bağlantı</h2>
+    <div id="connForm">
+      <div class="row">
+        <div><label for="owner">GitHub kullanıcı adı</label><input type="text" id="owner" autocomplete="off" autocapitalize="off"></div>
+        <div><label for="repo">Depo adı</label><input type="text" id="repo" autocomplete="off" autocapitalize="off"></div>
+      </div>
+      <label for="token">Erişim anahtarı (token) <small>yalnızca bu tarayıcıda saklanır</small></label>
+      <input type="password" id="token" autocomplete="off" placeholder="github_pat_...">
+      <ol class="steps">
+        <li>GitHub → profil resmin → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b></li>
+        <li><b>Repository access:</b> “Only select repositories” → bu siteyi seç. <b>Permissions → Contents: Read and write</b>.</li>
+        <li>Oluşan anahtarı buraya yapıştır. Kimseyle paylaşma.</li>
+      </ol>
+      <div class="btns"><button id="connBtn">Bağlan</button></div>
+    </div>
+    <div id="connOk" class="hidden"><span id="connInfo"></span><div class="btns"><button class="alt" id="discBtn">Bağlantıyı kes</button></div></div>
+    <div class="status" id="connStatus"></div>
+  </section>
+
+  <section class="card hidden" id="addCard">
+    <h2>2. Yeni içerik ekle</h2>
+    <label for="title">Başlık</label>
+    <input type="text" id="title" placeholder="Örn. Doppler Olayı">
+    <div class="row">
+      <div><label for="unit">Ünite</label><select id="unit"></select></div>
+      <div id="newUnitBox" class="hidden"><label for="newUnit">Yeni ünite adı</label><input type="text" id="newUnit" placeholder="Örn. Atom Fiziği"></div>
+    </div>
+    <label for="desc">Kısa açıklama <small>kartta görünür</small></label>
+    <textarea id="desc" placeholder="Örn. Kaynağın hızına göre frekans değişimi"></textarea>
+    <label for="video">Video <small>.mp4, en fazla ~80 MB</small></label>
+    <input type="file" id="video" accept="video/mp4,video/*">
+    <label for="sim">Simülasyon dosyası <small>.html — isteğe bağlı</small></label>
+    <input type="file" id="sim" accept=".html,text/html">
+    <label for="cover">Kapak resmi <small>isteğe bağlı; boş bırakırsan videodan otomatik alınır</small></label>
+    <input type="file" id="cover" accept="image/*">
+    <div class="btns"><button id="pubBtn">Yayınla</button></div>
+    <div class="status" id="pubStatus"></div>
+    <div id="log"></div>
+  </section>
+
+  <section class="card hidden" id="setCard">
+    <h2>4. Site ayarları</h2>
+    <p class="sub" style="margin-top:0">Değişiklikleri yaptıktan sonra en alttaki <b>Ayarları kaydet</b>’e bas. Site 1–2 dakikada güncellenir.</p>
+    <details open><summary>Yazılar</summary>
+      <label for="s_kicker">Logonun altındaki kısa slogan</label><input type="text" id="s_kicker">
+      <label for="s_quote">Özlü söz / açıklama</label><textarea id="s_quote"></textarea>
+      <label for="s_footer">Sayfa altı yazısı</label><input type="text" id="s_footer">
+      <label>Üç kutu <small>(başlık ve açıklama; “gizle” ile kaldırılır)</small></label>
+      <div id="s_feat"></div>
+    </details>
+    <details><summary>Hesap bağlantıları</summary>
+      <label for="s_tiktok">TikTok adresi <small>boş bırakırsan düğme gizlenir</small></label><input type="text" id="s_tiktok" placeholder="https://www.tiktok.com/@...">
+      <label for="s_instagram">Instagram adresi</label><input type="text" id="s_instagram" placeholder="https://www.instagram.com/...">
+      <label for="s_youtube">YouTube adresi</label><input type="text" id="s_youtube" placeholder="https://www.youtube.com/@...">
+    </details>
+    <details><summary>Renkler ve görünüm</summary>
+      <label>Hazır temalar</label>
+      <div class="swatches" id="s_sw"></div>
+      <div class="row">
+        <div><label for="s_accent">Vurgu rengi (düğmeler, sekmeler)</label><input type="color" id="s_accent" value="#1f3a68"></div>
+        <div><label for="s_bg">Sayfa zemin rengi <small>(açık temada)</small></label><input type="color" id="s_bg" value="#faf7ef"></div>
+      </div>
+      <label class="mini" style="margin-top:12px"><input type="checkbox" id="s_wall" checked> Arka planda soluk fizik formülleri (duvar kâğıdı) görünsün</label>
+    </details>
+    <details><summary>Logo</summary>
+      <label for="s_logo">Yeni logo <small>PNG/JPG; şeffaf PNG en iyisi. Boş bırakırsan mevcut logo kalır</small></label>
+      <input type="file" id="s_logo" accept="image/*">
+      <div class="btns"><button class="alt" id="s_logoReset">Varsayılan logoya dön</button></div>
+    </details>
+    <details><summary>İletişim ve "Hakkında" yazısı</summary>
+      <label for="s_email">İletişim e-postası <small>İletişim ve İş birliği sayfalarında görünür; boş bırakırsan "yakında" yazar</small></label>
+      <input type="text" id="s_email" placeholder="ornek@alanadi.com" autocomplete="off">
+      <label for="s_about">"Hakkımızda" yazısı <small>Hakkında sayfasında görünür; paragraflar arasına boş satır bırak</small></label>
+      <textarea id="s_about" style="min-height:130px"></textarea>
+    </details>
+    <details><summary>Analiz ve e-bülten</summary>
+      <label for="s_gc">GoatCounter site kodu <small>goatcounter.com’da hesap açınca seçtiğin ad (ör. <b>physicsstudio</b> → physicsstudio.goatcounter.com). Boş bırakırsan analiz kapalı.</small></label>
+      <input type="text" id="s_gc" placeholder="physicsstudio" autocomplete="off" autocapitalize="off">
+      <label for="s_nlbd">Buttondown kullanıcı adı <small>E-bülten kutusu doğrudan sitede açılır. Kullanmıyorsan boş bırak.</small></label>
+      <input type="text" id="s_nlbd" placeholder="kullaniciadi" autocomplete="off" autocapitalize="off">
+      <label for="s_nlurl">Veya abone olma sayfası bağlantısı <small>Brevo, MailerLite vb. hizmetin “abone formu” bağlantısı (https://… ile başlamalı). Buton olarak görünür.</small></label>
+      <input type="text" id="s_nlurl" placeholder="https://...">
+      <label for="s_nltitle">E-bülten başlığı</label><input type="text" id="s_nltitle" placeholder="Yeni konulardan haberdar ol">
+      <label for="s_nltext">E-bülten açıklaması</label><textarea id="s_nltext" style="min-height:70px" placeholder="Yeni simülasyonlar, konu anlatımları ve duyurular için e-posta listesine katıl."></textarea>
+    </details>
+    <details><summary>Sayaç ve "Yakında" bölümü</summary>
+      <label class="mini" style="margin-top:8px"><input type="checkbox" id="s_stats" checked> Ana sayfada konu sayacı görünsün (ör. “21 konu · 21 simülasyon · 21 video”, otomatik güncellenir)</label>
+      <label class="mini" style="margin-top:10px"><input type="checkbox" id="s_search" checked> Ana sayfada arama kutusu ve tür filtresi (Hepsi / Simülasyon / Video) görünsün</label>
+      <label class="mini" style="margin-top:10px"><input type="checkbox" id="s_soonShow" checked> "Yakında" bölümü görünsün</label>
+      <label for="s_soonTitle">Bölüm başlığı</label><input type="text" id="s_soonTitle">
+      <label>Yakında kartları <small>(başlık ve açıklama; “gizle” ile kaldırılır)</small></label>
+      <div id="s_soon"></div>
+    </details>
+    <details><summary>Üniteler <span class="tag">(ad, sıra, gizle)</span></summary><div id="s_units"></div></details>
+    <details><summary>Konu kartları <span class="tag">(başlık, açıklama, ünite, sıra, gizle)</span></summary><div id="s_cards"></div></details>
+    <div class="btns"><button id="s_save">Ayarları kaydet</button><button class="alt" id="s_reset">Tüm ayarları varsayılana döndür</button></div>
+    <div class="status" id="s_status"></div>
+  </section>
+
+  <section class="card hidden" id="listCard">
+    <h2>3. Panelden eklenen içerikler</h2>
+    <div id="list"><span class="sub">Henüz içerik yok.</span></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var UNITS = ['Kuvvet ve Hareket', 'Enerji, İş ve Momentum', 'Dönme ve Kütle Çekim', 'Isı ve Hal Değişimi', 'Titreşim ve Dalgalar', 'Optik', 'Elektrik ve Manyetizma', 'Modern Fizik'];
+  var $ = function (id) { return document.getElementById(id); };
+  var LS_T = 'ps_admin_token', LS_R = 'ps_admin_repo', API = 'https://api.github.com';
+  var cfg = { owner: '', repo: '', token: '', branch: 'main' };
+  var DATA = 'icerik/konular.json';
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function setStatus(id, msg, kind) { var e = $(id); e.textContent = msg || ''; e.className = 'status' + (kind ? ' ' + kind : ''); }
+  var logEl = $('log');
+  function log(m) { logEl.style.display = 'block'; logEl.textContent += m + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+
+  /* --- varsayılan depo bilgisi: adresten tahmin et (kullanici.github.io/depo/admin.html) --- */
+  function guessRepo() {
+    var host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+    var owner = host.endsWith('.github.io') ? host.split('.')[0] : '';
+    var repo = parts.length > 1 ? parts[0] : (owner ? owner + '.github.io' : '');
+    return { owner: owner, repo: repo };
+  }
+  var saved = lsGet(LS_R).split('/'), g = guessRepo();
+  $('owner').value = saved[0] || g.owner; $('repo').value = saved[1] || g.repo;
+
+  /* --- GitHub API --- */
+  function gh(method, path, body) {
+    return fetch(API + path, {
+      method: method,
+      headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      if (r.status === 204) return {};
+      return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e; } return j; });
+    });
+  }
+  function contentsPath(p) { return '/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + p.split('/').map(encodeURIComponent).join('/'); }
+  function getFile(p) {
+    return gh('GET', contentsPath(p) + '?ref=' + encodeURIComponent(cfg.branch)).catch(function (e) { if (e.status === 404) return null; throw e; });
+  }
+  function putFile(p, b64, msg, sha) {
+    var body = { message: msg, content: b64, branch: cfg.branch }; if (sha) body.sha = sha;
+    return gh('PUT', contentsPath(p), body);
+  }
+  function delFile(p, msg) {
+    return getFile(p).then(function (f) { if (!f) return null; return gh('DELETE', contentsPath(p), { message: msg, sha: f.sha, branch: cfg.branch }); });
+  }
+  function textToB64(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64ToText(b) { return decodeURIComponent(escape(atob(b.replace(/\s/g, '')))); }
+  function fileToB64(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { var s = String(fr.result); res(s.slice(s.indexOf(',') + 1)); };
+      fr.onerror = function () { rej(new Error('Dosya okunamadı: ' + file.name)); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function readList() {
+    return getFile(DATA).then(function (f) {
+      if (!f) return { sha: null, list: [] };
+      var list = []; try { list = JSON.parse(b64ToText(f.content)); } catch (e) {}
+      return { sha: f.sha, list: Array.isArray(list) ? list : [] };
+    });
+  }
+  function writeList(list, sha, msg) { return putFile(DATA, textToB64(JSON.stringify(list, null, 2) + '\n'), msg, sha); }
+
+  function slug(s) {
+    var m = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'İ': 'i' };
+    return String(s).toLowerCase().replace(/[çğıöşüİ]/g, function (c) { return m[c] || c; }).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'icerik';
+  }
+
+  /* --- videodan kapak --- */
+  function coverFromVideo(file) {
+    return new Promise(function (res) {
+      var v = document.createElement('video'), url = URL.createObjectURL(file), done = false;
+      function fin(val) { if (done) return; done = true; URL.revokeObjectURL(url); res(val); }
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+      v.addEventListener('loadedmetadata', function () { v.currentTime = Math.min(6, Math.max(0.1, (v.duration || 2) / 2)); });
+      v.addEventListener('seeked', function () {
+        try {
+          var w = 360, h = Math.round(w * v.videoHeight / v.videoWidth), c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(v, 0, 0, w, h);
+          var d = c.toDataURL('image/jpeg', 0.82); fin(d.slice(d.indexOf(',') + 1));
+        } catch (e) { fin(null); }
+      });
+      v.addEventListener('error', function () { fin(null); });
+      setTimeout(function () { fin(null); }, 12000);
+    });
+  }
+
+  /* --- bağlantı --- */
+  function showConnected(on) {
+    $('connForm').classList.toggle('hidden', on); $('connOk').classList.toggle('hidden', !on);
+    $('addCard').classList.toggle('hidden', !on); $('listCard').classList.toggle('hidden', !on); $('setCard').classList.toggle('hidden', !on);
+    if (on) $('connInfo').textContent = '✓ Bağlı: ' + cfg.owner + '/' + cfg.repo + ' (' + cfg.branch + ')';
+  }
+  function connect(tok, owner, repo) {
+    cfg.token = tok; cfg.owner = owner; cfg.repo = repo;
+    return gh('GET', '/repos/' + owner + '/' + repo).then(function (r) {
+      if (r.permissions && r.permissions.push === false) throw new Error('Bu anahtarın yazma izni yok (Contents: Read and write gerekli).');
+      cfg.branch = r.default_branch || 'main';
+      lsSet(LS_T, tok); lsSet(LS_R, owner + '/' + repo);
+      showConnected(true); setStatus('connStatus', '');
+      return refreshList().then(loadSettings);
+    });
+  }
+  $('connBtn').addEventListener('click', function () {
+    var t = $('token').value.trim(), o = $('owner').value.trim(), r = $('repo').value.trim();
+    if (!t || !o || !r) { setStatus('connStatus', 'Kullanıcı adı, depo adı ve anahtar gerekli.', 'err'); return; }
+    setStatus('connStatus', 'Bağlanılıyor…');
+    connect(t, o, r).catch(function (e) { setStatus('connStatus', 'Bağlanamadı: ' + e.message + (e.status === 401 ? ' (anahtar geçersiz veya süresi dolmuş)' : e.status === 404 ? ' (depo bulunamadı ya da anahtar bu depoya yetkili değil)' : ''), 'err'); });
+  });
+  $('discBtn').addEventListener('click', function () { lsSet(LS_T, ''); cfg.token = ''; $('token').value = ''; showConnected(false); setStatus('connStatus', 'Bağlantı kesildi.'); });
+
+  /* --- ünite seçimi --- */
+  var sel = $('unit');
+  UNITS.forEach(function (u) { var o = document.createElement('option'); o.value = u; o.textContent = u; sel.appendChild(o); });
+  var oNew = document.createElement('option'); oNew.value = '__new'; oNew.textContent = '+ Yeni ünite…'; sel.appendChild(oNew);
+  sel.addEventListener('change', function () { $('newUnitBox').classList.toggle('hidden', sel.value !== '__new'); });
+
+  /* --- liste --- */
+  function refreshList() {
+    return readList().then(function (d) {
+      var box = $('list'); box.textContent = '';
+      if (!d.list.length) { var s = document.createElement('span'); s.className = 'sub'; s.textContent = 'Henüz içerik yok.'; box.appendChild(s); return; }
+      d.list.slice().reverse().forEach(function (e) {
+        var it = document.createElement('div'); it.className = 'item';
+        var im = document.createElement('img'); if (e.cover) im.src = e.cover; it.appendChild(im);
+        var t = document.createElement('div'); t.className = 't';
+        var b = document.createElement('b'); b.textContent = e.title; var sp = document.createElement('span'); sp.textContent = (e.unit || '') + (e.sim ? ' · simülasyon' : '') + (e.video ? ' · video' : '');
+        t.appendChild(b); t.appendChild(sp); it.appendChild(t);
+        var del = document.createElement('button'); del.className = 'danger'; del.textContent = 'Sil';
+        del.addEventListener('click', function () { removeItem(e, del); });
+        it.appendChild(del); box.appendChild(it);
+      });
+    }).catch(function (e) { setStatus('pubStatus', 'Liste okunamadı: ' + e.message, 'err'); });
+  }
+  function removeItem(e, btn) {
+    if (!confirm('“' + e.title + '” silinsin mi?')) return;
+    btn.disabled = true; logEl.textContent = '';
+    var files = [e.video, e.cover, e.sim].filter(Boolean);
+    files.reduce(function (p, f) { return p.then(function () { log('Siliniyor: ' + f); return delFile(f, 'Panel: ' + e.title + ' silindi'); }); }, Promise.resolve())
+      .then(function () { return readList(); })
+      .then(function (d) { var nl = d.list.filter(function (x) { return x.id !== e.id; }); return writeList(nl, d.sha, 'Panel: ' + e.title + ' listeden çıkarıldı'); })
+      .then(function () { log('Tamam. Site 1–2 dakika içinde güncellenir.'); setStatus('pubStatus', '“' + e.title + '” silindi.', 'ok'); return refreshList(); })
+      .catch(function (er) { btn.disabled = false; setStatus('pubStatus', 'Silinemedi: ' + er.message, 'err'); });
+  }
+
+  /* --- yayınla --- */
+  $('pubBtn').addEventListener('click', function () {
+    var title = $('title').value.trim(), unit = sel.value === '__new' ? $('newUnit').value.trim() : sel.value, desc = $('desc').value.trim();
+    var vf = $('video').files[0], sf = $('sim').files[0], cf = $('cover').files[0];
+    if (!title) { setStatus('pubStatus', 'Başlık yaz.', 'err'); return; }
+    if (!unit) { setStatus('pubStatus', 'Ünite seç ya da yeni ünite adı yaz.', 'err'); return; }
+    if (!vf && !sf) { setStatus('pubStatus', 'En az bir video ya da simülasyon dosyası seç.', 'err'); return; }
+    if (vf && vf.size > 80 * 1024 * 1024) { setStatus('pubStatus', 'Video 80 MB’dan büyük; önce küçült.', 'err'); return; }
+    var id = slug(title) + '-' + Date.now().toString(36), entry = { id: id, title: title, unit: unit, desc: desc, added: new Date().toISOString() };
+    var btn = $('pubBtn'); btn.disabled = true; logEl.textContent = ''; setStatus('pubStatus', 'Yükleniyor… sayfayı kapatma.');
+    var msg = 'Panel: ' + title + ' eklendi';
+    var chain = Promise.resolve();
+    if (vf) chain = chain.then(function () { log('Video okunuyor (' + Math.round(vf.size / 1024) + ' KB)…'); return fileToB64(vf); })
+      .then(function (b) { log('Video yükleniyor…'); entry.video = 'icerik/videolar/' + id + '.mp4'; return putFile(entry.video, b, msg); });
+    chain = chain.then(function () {
+      if (cf) { return fileToB64(cf).then(function (b) { return { b: b, ext: (cf.name.split('.').pop() || 'jpg').toLowerCase() }; }); }
+      if (vf) { log('Kapak videodan alınıyor…'); return coverFromVideo(vf).then(function (b) { return b ? { b: b, ext: 'jpg' } : null; }); }
+      return null;
+    }).then(function (c) {
+      if (!c) { log('Kapak yok (kart renkli zeminle görünür).'); return; }
+      log('Kapak yükleniyor…'); entry.cover = 'icerik/kapak/' + id + '.' + c.ext; return putFile(entry.cover, c.b, msg);
+    });
+    if (sf) chain = chain.then(function () { log('Simülasyon yükleniyor…'); return fileToB64(sf); })
+      .then(function (b) { entry.sim = 'icerik/sim/' + id + '.html'; return putFile(entry.sim, b, msg); });
+    chain.then(function () { log('Liste güncelleniyor…'); return readList(); })
+      .then(function (d) { d.list.push(entry); return writeList(d.list, d.sha, msg); })
+      .then(function () {
+        log('Tamam! Site 1–2 dakika içinde güncellenir (Eylemler sekmesinde yeşil işareti bekle).');
+        setStatus('pubStatus', '“' + title + '” yayınlandı. 1–2 dakika sonra sitede görünür.', 'ok');
+        ['title', 'desc', 'newUnit'].forEach(function (k) { $(k).value = ''; }); ['video', 'sim', 'cover'].forEach(function (k) { $(k).value = ''; });
+        btn.disabled = false; return refreshList();
+      })
+      .catch(function (e) { btn.disabled = false; log('HATA: ' + e.message); setStatus('pubStatus', 'Hata: ' + e.message, 'err'); });
+  });
+
+
+  /* ================= Site ayarları ================= */
+  var SET = 'icerik/ayarlar.json', base = null, S = {}, setSha = null, logoPending = null;
+  var THEMES = [['Lacivert', '#1f3a68', '#faf7ef'], ['Yeşil', '#1b6b4a', '#f6f8f2'], ['Bordo', '#8c2f39', '#faf5f2'], ['Mor', '#5b3f9a', '#f8f6fc'], ['Turuncu', '#c2570c', '#fbf6ee'], ['Siyah', '#14171c', '#f4f4f2']];
+  function mk(tag, props, kids) { var e = document.createElement(tag); Object.keys(props || {}).forEach(function (k) { if (k === 'text') e.textContent = props[k]; else if (k === 'cls') e.className = props[k]; else e[k] = props[k]; }); (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
+
+  function readBase() {
+    return fetch('index.html?v=' + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), o = { units: [], cards: [], feat: [], social: {} };
+      o.kicker = (d.querySelector('.kicker') || {}).textContent || ''; o.quote = (d.querySelector('.lead') || {}).textContent || ''; o.footer = (d.querySelector('footer .fline') || d.querySelector('footer .wrap') || {}).textContent || '';
+      [].forEach.call(d.querySelectorAll('.feat > div'), function (x) { o.feat.push({ t: x.querySelector('b').textContent, d: x.querySelector('span').textContent }); });
+      [].forEach.call(d.querySelectorAll('.social a[data-p]'), function (a) { o.social[a.getAttribute('data-p')] = a.getAttribute('href'); });
+      o.soonTitle = (d.querySelector('#yakinda h2') || {}).textContent || 'Yakında'; o.soon = [];
+      [].forEach.call(d.querySelectorAll('#yakinda .soon-item'), function (x) { o.soon.push({ t: x.querySelector('b').textContent, d: x.querySelector('span:last-child').textContent }); });
+      [].forEach.call(d.querySelectorAll('.unit'), function (u) {
+        var n = u.getAttribute('data-name'); o.units.push(n);
+        [].forEach.call(u.querySelectorAll('.card'), function (c) { o.cards.push({ key: c.getAttribute('data-key'), title: c.querySelector('h3').textContent, desc: c.querySelector('.cbody p').textContent, unit: n }); });
+      });
+      return o;
+    });
+  }
+  function loadSettings() {
+    return Promise.all([readBase(), getFile(SET), readList()]).then(function (r) {
+      base = r[0]; var f = r[1]; setSha = f ? f.sha : null; S = {}; if (f) { try { S = JSON.parse(b64ToText(f.content)); } catch (e) {} }
+      r[2].list.forEach(function (e) { if (base.units.indexOf(e.unit) < 0) base.units.push(e.unit); base.cards.push({ key: e.id, title: e.title, desc: e.desc || '', unit: e.unit }); });
+      renderSettings();
+    }).catch(function (e) { setStatus('s_status', 'Ayarlar okunamadı: ' + e.message, 'err'); });
+  }
+  function renderSettings() {
+    var th = S.theme || {}, soc = S.social || {};
+    $('s_kicker').value = S.kicker != null ? S.kicker : base.kicker;
+    $('s_quote').value = S.quote != null ? S.quote : base.quote;
+    $('s_footer').value = S.footer != null ? S.footer : base.footer;
+    var fb = $('s_feat'); fb.textContent = '';
+    base.feat.forEach(function (f, i) {
+      var cur = (S.features && S.features[i]) || {};
+      fb.appendChild(mk('div', { cls: 'mrow' }, [mk('div', { cls: 'f' }, [
+        mk('input', { type: 'text', value: cur.t != null ? cur.t : f.t, id: 'f_t' + i }), mk('input', { type: 'text', value: cur.d != null ? cur.d : f.d, id: 'f_d' + i })]),
+        mk('div', { cls: 'ctl' }, [mk('label', { cls: 'mini' }, [mk('input', { type: 'checkbox', id: 'f_h' + i, checked: !!cur.hidden }), document.createTextNode('gizle')])])]));
+    });
+    ['tiktok', 'instagram', 'youtube'].forEach(function (p) { $('s_' + p).value = soc[p] != null ? soc[p] : (base.social[p] || ''); });
+    var sn = S.soon || {};
+    $('s_gc').value = (S.analytics && S.analytics.goatcounter) || ''; var nlS = S.newsletter || {}; $('s_nlbd').value = nlS.buttondown || ''; $('s_nlurl').value = nlS.url || ''; $('s_nltitle').value = nlS.title || ''; $('s_nltext').value = nlS.text || '';
+    $('s_email').value = (S.contact && S.contact.email) || ''; $('s_about').value = S.about || '';
+    $('s_search').checked = S.showSearch !== false; $('s_stats').checked = S.showStats !== false; $('s_soonShow').checked = !sn.hidden; $('s_soonTitle').value = sn.title != null ? sn.title : base.soonTitle;
+    var sb = $('s_soon'); sb.textContent = '';
+    base.soon.forEach(function (f, i) {
+      var cur = (sn.items && sn.items[i]) || {};
+      sb.appendChild(mk('div', { cls: 'mrow' }, [mk('div', { cls: 'f' }, [mk('input', { type: 'text', value: cur.t != null ? cur.t : f.t, id: 'so_t' + i }), mk('input', { type: 'text', value: cur.d != null ? cur.d : f.d, id: 'so_d' + i })]),
+        mk('div', { cls: 'ctl' }, [mk('label', { cls: 'mini' }, [mk('input', { type: 'checkbox', id: 'so_h' + i, checked: !!cur.hidden }), document.createTextNode('gizle')])])]));
+    });
+    $('s_accent').value = th.accent || '#1f3a68'; $('s_bg').value = th.bg || '#faf7ef'; $('s_wall').checked = th.wallpaper !== false;
+    var sw = $('s_sw'); sw.textContent = '';
+    THEMES.forEach(function (t) { var b = mk('button', { cls: 'sw', title: t[0], type: 'button' }); b.style.background = t[1]; b.addEventListener('click', function () { $('s_accent').value = t[1]; $('s_bg').value = t[2]; }); sw.appendChild(b); });
+    // üniteler
+    var un = S.unitNames || {}, hid = S.hiddenUnits || [], order = S.unitOrder && S.unitOrder.length ? S.unitOrder.slice() : [];
+    base.units.forEach(function (n) { if (order.indexOf(n) < 0) order.push(n); });
+    order = order.filter(function (n) { return base.units.indexOf(n) >= 0; });
+    var ub = $('s_units'); ub.textContent = '';
+    order.forEach(function (n) {
+      var row = mk('div', { cls: 'mrow' }, [mk('div', { cls: 'f' }, [mk('input', { type: 'text', value: un[n] || n }), mk('span', { cls: 'tag', text: 'Asıl ad: ' + n })]),
+        mk('div', { cls: 'ctl' }, [mk('label', { cls: 'mini' }, [mk('input', { type: 'checkbox', checked: hid.indexOf(n) >= 0 }), document.createTextNode('gizle')]), mk('button', { cls: 'alt', text: '↑', type: 'button' }), mk('button', { cls: 'alt', text: '↓', type: 'button' })])]);
+      row.setAttribute('data-orig', n); wireMove(row); ub.appendChild(row);
+    });
+    // kartlar
+    var cs = S.cards || {}, list = base.cards.slice();
+    list.sort(function (a, b) { var oa = cs[a.key] && typeof cs[a.key].order === 'number' ? cs[a.key].order : 9999, ob = cs[b.key] && typeof cs[b.key].order === 'number' ? cs[b.key].order : 9999; return oa - ob; });
+    var cb = $('s_cards'); cb.textContent = '';
+    list.forEach(function (c) {
+      var cur = cs[c.key] || {}, selU = mk('select', {});
+      base.units.forEach(function (n) { var o = mk('option', { value: n, text: (un[n] || n) }); if (n === (cur.unit || c.unit)) o.selected = true; selU.appendChild(o); });
+      var row = mk('div', { cls: 'mrow' }, [mk('div', { cls: 'f' }, [mk('input', { type: 'text', value: cur.title || c.title }), mk('input', { type: 'text', value: cur.desc != null ? cur.desc : c.desc }), selU]),
+        mk('div', { cls: 'ctl' }, [mk('label', { cls: 'mini' }, [mk('input', { type: 'checkbox', checked: !!cur.hidden }), document.createTextNode('gizle')]), mk('button', { cls: 'alt', text: '↑', type: 'button' }), mk('button', { cls: 'alt', text: '↓', type: 'button' })])]);
+      row.setAttribute('data-key', c.key); row.setAttribute('data-title0', c.title); wireMove(row); cb.appendChild(row);
+    });
+  }
+  function wireMove(row) {
+    var b = row.querySelectorAll('.ctl button');
+    b[0].addEventListener('click', function () { var p = row.previousElementSibling; if (p) row.parentNode.insertBefore(row, p); });
+    b[1].addEventListener('click', function () { var n = row.nextElementSibling; if (n) row.parentNode.insertBefore(n, row); });
+  }
+  function collectSettings() {
+    var o = { kicker: $('s_kicker').value.trim(), quote: $('s_quote').value.trim(), footer: $('s_footer').value.trim(), features: [], social: {}, theme: { accent: $('s_accent').value, bg: $('s_bg').value, wallpaper: $('s_wall').checked }, unitNames: {}, unitOrder: [], hiddenUnits: [], cards: {} };
+    base.feat.forEach(function (f, i) { o.features.push({ t: $('f_t' + i).value.trim(), d: $('f_d' + i).value.trim(), hidden: $('f_h' + i).checked }); });
+    ['tiktok', 'instagram', 'youtube'].forEach(function (p) { o.social[p] = $('s_' + p).value.trim(); });
+    o.analytics = { goatcounter: $('s_gc').value.trim().toLowerCase() }; o.newsletter = { buttondown: $('s_nlbd').value.trim(), url: $('s_nlurl').value.trim(), title: $('s_nltitle').value.trim(), text: $('s_nltext').value.trim() };
+    o.contact = { email: $('s_email').value.trim() }; o.about = $('s_about').value.trim();
+    o.showSearch = $('s_search').checked; o.showStats = $('s_stats').checked; o.soon = { hidden: !$('s_soonShow').checked, title: $('s_soonTitle').value.trim(), items: [] };
+    base.soon.forEach(function (f, i) { o.soon.items.push({ t: $('so_t' + i).value.trim(), d: $('so_d' + i).value.trim(), hidden: $('so_h' + i).checked }); });
+    [].forEach.call($('s_units').children, function (row) {
+      var n = row.getAttribute('data-orig'), v = row.querySelector('input[type=text]').value.trim(); o.unitOrder.push(n);
+      if (v && v !== n) o.unitNames[n] = v; if (row.querySelector('input[type=checkbox]').checked) o.hiddenUnits.push(n);
+    });
+    [].forEach.call($('s_cards').children, function (row, i) {
+      var ins = row.querySelectorAll('input[type=text]'), k = row.getAttribute('data-key');
+      o.cards[k] = { title: ins[0].value.trim(), desc: ins[1].value.trim(), unit: row.querySelector('select').value, hidden: row.querySelector('input[type=checkbox]').checked, order: i };
+    });
+    if (logoPending === 'reset') { /* logo yok → varsayılan */ } else if (logoPending) o.logo = logoPending; else if (S.logo) o.logo = S.logo;
+    return o;
+  }
+  function shrinkLogo(file) {
+    return new Promise(function (res, rej) {
+      var im = new Image(), url = URL.createObjectURL(file);
+      im.onload = function () {
+        var k = Math.min(1, 480 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var d = c.toDataURL('image/png'); res(d.slice(d.indexOf(',') + 1));
+      };
+      im.onerror = function () { rej(new Error('Logo okunamadı')); }; im.src = url;
+    });
+  }
+  $('s_logo').addEventListener('change', function () { if ($('s_logo').files[0]) logoPending = 'pending'; });
+  $('s_logoReset').addEventListener('click', function () { logoPending = 'reset'; $('s_logo').value = ''; setStatus('s_status', 'Kaydedince varsayılan logoya dönülür.'); });
+  $('s_save').addEventListener('click', function () {
+    var btn = $('s_save'); btn.disabled = true; setStatus('s_status', 'Kaydediliyor…');
+    var f = $('s_logo').files[0], pre = Promise.resolve();
+    if (f) pre = shrinkLogo(f).then(function (b) { var path = 'icerik/logo.png'; return getFile(path).then(function (ex) { return putFile(path, b, 'Panel: logo güncellendi', ex ? ex.sha : null); }).then(function () { logoPending = path + '?v=' + Date.now().toString(36); }); });
+    pre.then(function () { var o = collectSettings(); return getFile(SET).then(function (ex) { return putFile(SET, textToB64(JSON.stringify(o, null, 2) + '\n'), 'Panel: site ayarları güncellendi', ex ? ex.sha : null).then(function () { S = o; logoPending = null; $('s_logo').value = ''; }); }); })
+      .then(function () { setStatus('s_status', 'Kaydedildi. Site 1–2 dakika içinde güncellenir.', 'ok'); btn.disabled = false; })
+      .catch(function (e) { setStatus('s_status', 'Kaydedilemedi: ' + e.message, 'err'); btn.disabled = false; });
+  });
+  $('s_reset').addEventListener('click', function () {
+    if (!confirm('Tüm site ayarları varsayılana dönsün mü? (Eklediğin videolar ve simülasyonlar silinmez.)')) return;
+    delFile(SET, 'Panel: site ayarları sıfırlandı').then(function () { S = {}; logoPending = null; renderSettings(); setStatus('s_status', 'Varsayılan ayarlara dönüldü. Site 1–2 dakikada güncellenir.', 'ok'); })
+      .catch(function (e) { setStatus('s_status', 'Hata: ' + e.message, 'err'); });
+  });
+
+  /* --- açılışta kayıtlı bağlantıyı dene --- */
+  var tok = lsGet(LS_T);
+  if (tok && $('owner').value && $('repo').value) {
+    setStatus('connStatus', 'Bağlanılıyor…');
+    connect(tok, $('owner').value, $('repo').value).catch(function (e) { setStatus('connStatus', 'Kayıtlı bağlantı çalışmadı: ' + e.message, 'err'); });
+  }
+})();
+</script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script></body>
+</html>
