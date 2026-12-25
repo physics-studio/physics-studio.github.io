@@ -1002,7 +1002,7 @@ function drawXray(P, tm, d) {
     ctx.stroke(); ctx.restore();
     rich(nm + '  μ = ' + trn(mu, 1) + ' /cm', xc, y - 40, { size: 12, align: 'center', color: '#37474f', style: 'normal', weight: 'bold' });
     rich('geçen: %' + fmt0(I * 100), fx - 14, y - 22, { size: 12, align: 'right', color: '#bf360c', style: 'normal', weight: 'bold' });
-    const w = 0.08 + 0.92 * (1 - I), v = Math.round(255 * w); ctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ctx.fillRect(fx, y - 34, 70, 68); ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.strokeRect(fx + 0.5, y - 34, 69, 68);
+    if (window.koyuKoru) koyuKoru(true); const w = 0.08 + 0.92 * (1 - I), v = Math.round(255 * w); ctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ctx.fillRect(fx, y - 34, 70, 68); if (window.koyuKoru) koyuKoru(false); ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.strokeRect(fx + 0.5, y - 34, 69, 68);
   });
   rich('FİLM', fx + 35, 86, { size: 12, align: 'center', color: '#37474f', style: 'normal', weight: 'bold' });
   rich('x = ' + d + ' cm', xc, 286, { size: 12.5, align: 'center', color: '#37474f', style: 'normal', weight: 'bold' });
