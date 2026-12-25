@@ -895,10 +895,10 @@ function drawTopic(P, tm) {
   rich('Aynı tork, farklı eylemsizlik: açısal hız = ' + fmt1(om) + ' rad/s', 28, 86, { size: 13.5, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
   analysisBox('Dönme Gözlemi:', ['Her bir kütle: ' + fmt1(P.m) + ' kg ,  eksene uzaklık: ' + fmt1(P.r) + ' m', { t: 'Kütleler eksenden uzaklaştıkça eylemsizlik momenti artar.', color: PURPLE, bold: true }, { t: 'Kütle arttıkça eylemsizlik momenti artar.', color: BLUE, bold: true },
 { t: 'Anlık açısal hız: ' + fmt2(om) + ' rad/s (t = ' + fmt1(tl) + ' s)', color: GREEN }, 'Eylemsizlik momenti büyükse aynı torkla cisim daha yavaş hızlanır.']);
-const g1 = plot(64, 604, 205, 110, { xmax: 1.2, ymax: 4.2, xl: 'r (m)', yl: 'eylemsizlik', xt: [[0.4, '0,4'], [0.8, '0,8'], [1.2, '1,2']], yt: [] });
-  curve(g1.X, g1.Y, (r) => Math.min(4.2, 2 * P.m * r * r), 0.1, 1.2, PURPLE, 2.2, 40); dotAt(g1.X(P.r), g1.Y(Math.min(4.2, I)), RED, 5); rich('eylemsizlik momenti – uzaklık', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
-  const g2 = plot(350, 604, 170, 110, { xmax: 6, ymax: 80, xl: 't (s)', yl: 'ω (rad/s)', xt: [[3, '3'], [6, '6']], yt: [] });
-  curve(g2.X, g2.Y, (t) => Math.min(80, al * t), 0, 6, GREEN, 2.2, 20); curve(g2.X, g2.Y, (t) => Math.min(80, (P.tau / (2 * P.m * 0.8 * 0.8)) * t), 0, 6, 'rgba(120,120,120,0.6)', 1.6, 20); dotAt(g2.X(tl), g2.Y(Math.min(80, om)), GREEN, 5); rich('ω – t (gri: r = 0,8 m)', 420, 487, { size: 12.5, style: 'normal', color: '#444' });
+const g1 = plot(64, 604, 205, 110, { xmax: 1.2, ymax: 2 * P.m * 1.44 * 1.1, xl: 'r (m)', yl: 'eylemsizlik', xt: [[0.4, '0,4'], [0.8, '0,8'], [1.2, '1,2']], yt: [] });
+  curve(g1.X, g1.Y, (r) => 2 * P.m * r * r, 0.1, 1.2, PURPLE, 2.2, 40); dotAt(g1.X(P.r), g1.Y(I), RED, 5); rich('eylemsizlik momenti – uzaklık', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
+  const g2 = plot(350, 604, 170, 110, { xmax: 6, ymax: Math.max(al, P.tau / (2 * P.m * 0.8 * 0.8)) * 6.6, xl: 't (s)', yl: 'ω (rad/s)', xt: [[3, '3'], [6, '6']], yt: [] });
+  curve(g2.X, g2.Y, (t) => al * t, 0, 6, GREEN, 2.2, 20); curve(g2.X, g2.Y, (t) => (P.tau / (2 * P.m * 0.8 * 0.8)) * t, 0, 6, 'rgba(120,120,120,0.6)', 1.6, 20); dotAt(g2.X(tl), g2.Y(om), GREEN, 5); rich('ω – t (gri: r = 0,8 m)', 420, 487, { size: 12.5, style: 'normal', color: '#444' });
 }
 
 /* =====================================================================

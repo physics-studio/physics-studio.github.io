@@ -907,7 +907,7 @@ function drawTopic(P, tm) {
     ctx.strokeStyle = '#2f353b'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     // üreteç
     ctx.beginPath(); ctx.moveTo(60, 150); ctx.lineTo(60, 128); ctx.stroke(); ctx.beginPath(); ctx.moveTo(60, 206); ctx.lineTo(60, 238); ctx.stroke(); GZ.cell(60, 150, 208); ctx.strokeStyle = '#2f353b'; ctx.lineWidth = 2.6;
-    rich('+', 82, 166, { size: 16, style: 'normal', weight: 'bold', color: RED }); rich(fmt0(V) + ' V', 90, 200, { size: 15, style: 'normal', weight: 'bold', color: PURPLE });
+    rich('+', 82, 166, { size: 16, style: 'normal', weight: 'bold', color: RED }); rich((Math.abs(V - Math.round(V)) < 0.05 ? fmt0(V) : fmt1(V)) + ' V', 90, 200, { size: 15, style: 'normal', weight: 'bold', color: PURPLE });
     let path;
     if (!par) {
       ctx.beginPath(); ctx.moveTo(60, 128); ctx.lineTo(60, 100); ctx.lineTo(190, 100); ctx.stroke(); zig(190, 100, 260, 'R₁ = ' + fmt0(R1) + ' Ω', RED); ctx.strokeStyle = '#2f353b'; ctx.lineWidth = 2.6;

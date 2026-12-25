@@ -896,7 +896,7 @@ function drawTopic(P, tm) {
     ctx.fillStyle = Math.round(P.sys) === 5 ? '#102a43' : '#f7efe0'; ctx.fillRect(16, 64, 548, 238);
     const x0 = 40, dx = 13, yc = 170;
     for (let i = 0; i < N; i++) {
-      const xb = x0 + i * dx, ph = om * tm - k * (xb - x0) * 8;
+      const xb = x0 + i * dx, ph = om * tm - k * (xb - x0);
       let px = xb, py = yc;
       if (w.both) { py = yc + 22 * P.A * Math.sin(ph) * 0.7; px = xb + 8 * P.A * Math.sin(ph - 0.8); }
       else if (w.enine) py = yc + 28 * P.A * Math.sin(ph); else px = xb + 9 * P.A * Math.sin(ph);

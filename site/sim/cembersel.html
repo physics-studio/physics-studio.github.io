@@ -945,7 +945,7 @@ const GZ_HEAD = ["DÜZGÜN ÇEMBERSEL HAREKET", "Çizgisel Hız  ·  Açısal H�
 function autoParams(tm, P) { return { T: Math.round((3.5 + 2.5 * Math.sin(tm / 12 * Math.PI * 2 - 1.57)) * 2) / 2 }; }
 function drawTopic(P, tm) {
   const w = 2 * Math.PI / P.T, v = w * P.r, am = v * v / P.r, Fm = P.m * am, f = 1 / P.T;
-  const ang = w * tm, cx = 170, cy = 180, R = 40 + P.r * 30, bx = cx + R * Math.cos(ang), by = cy - R * Math.sin(ang);
+  const ang = w * tm, cx = 220, cy = 190, R = 30 + P.r * 20, bx = cx + R * Math.cos(ang), by = cy - R * Math.sin(ang);
   clipScene(() => {
     ctx.fillStyle = '#f7efe0'; ctx.fillRect(16, 64, 548, 238);
     ctx.save(); ctx.strokeStyle = 'rgba(80,80,80,0.55)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.restore();
@@ -953,7 +953,7 @@ function drawTopic(P, tm) {
     ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.fill(); rich('O', cx - 14, cy + 16, { size: 13, weight: 'bold' });
     rich('r = ' + fmt1(P.r) + ' m', (cx + bx) / 2 + 6, (cy + by) / 2 + 16, { size: 12, color: '#6d4c41', weight: 'bold', style: 'normal' });
     GZ.ball(bx, by, 11 + P.m * 1.6, '#90caf9', '#1565c0');
-    const tx = -Math.sin(ang), ty = -Math.cos(ang), L = 18 + v * 5;
+    const tx = -Math.sin(ang), ty = -Math.cos(ang), L = Math.min(18 + v * 5, 64);
     arrowC(bx, by, bx + tx * L, by + ty * L, GREEN, 3.5); rich('v', bx + tx * L + 6, by + ty * L - 4, { size: 14, weight: 'bold', color: GREEN });
     const Lf = 14 + Fm * 1.3 > 90 ? 90 : 14 + Fm * 1.3, nx = (cx - bx) / R, ny = (cy - by) / R;
     arrowC(bx, by, bx + nx * Lf, by + ny * Lf, RED, 3.5); rich('F{m}', bx + nx * Lf * 0.5 + 8, by + ny * Lf * 0.5 - 6, { size: 13, weight: 'bold', color: RED });

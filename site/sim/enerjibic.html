@@ -633,7 +633,8 @@ function plot(gx, zy, gw, gh, o) {
   drawArrow(gx, zy + (ymin < 0 ? -ymin * ys + 6 : 6), gx, zy - gh - 8);
   drawArrow(gx - 8, Y(0), gx + gw + 14, Y(0));
   rich(o.yl || '', gx + 8, zy - gh - 2, { size: 13 });
-  rich(o.xl || '', Math.min(gx + gw + 16, 548), Y(0) + 4, { size: 13 });
+  { const t = o.xl || '', xx = Math.min(gx + gw + 16, 548); ctx.save(); ctx.font = 'italic 13px ' + FONT; const xw = ctx.measureText(t.replace(/[{}]/g, '')).width; ctx.restore();
+    if (xx + xw > W - 4) rich(t, W - 6, Y(0) + 29, { size: 13, align: 'right' }); else rich(t, xx, Y(0) + 4, { size: 13 }); }
   (o.xt || []).forEach(([v, l]) => rich(l, X(v), Y(0) + 15, { size: 11.5, style: 'normal', align: 'center' }));
   (o.yt || []).forEach(([v, l]) => rich(l, gx - 6, Y(v) + 4, { size: 11.5, style: 'normal', align: 'right' }));
   return { X, Y };
