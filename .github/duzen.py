@@ -76,6 +76,29 @@ def ana_sayfa(s):
 
 CDN, YEREL = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js', '/mathjax/tex-chtml.js'
 
+# marka: başlıktaki, ana sayfadaki ve alt bilgideki eski logo/ad yayında değiştirilir (title, meta, JSON-LD'ye dokunulmaz)
+AD = 'Physics Studio Interactive'
+YAZI = ('<span class="psm-y" aria-hidden="true"><span class="psm-a"><b>P</b>hysics <b>S</b>tudio</span>'
+        '<span class="psm-i"><i>I</i>NTERACTIVE</span></span>')
+
+def marka(yol, s):
+    on = '/img/isaret.svg'
+    s = re.sub(r'<a class="(brand|ed-brand)" href="([^"]*)"><img [^>]*><span>Physics\.Studio</span></a>',
+               lambda m: '<a class="%s psm" href="%s" aria-label="%s"><img src="%s" alt="" width="34" height="34">%s</a>'
+               % (m.group(1), m.group(2), AD, on, YAZI), s)
+    alt = '<div class="psm psm-alt" role="img" aria-label="%s"><img src="%s" alt="">%s</div>' % (AD, on, YAZI)
+    s = re.sub(r'(<footer\b[^>]*>\s*<div class="p?wrap">)', lambda m: m.group(1) + alt, s)
+    s = re.sub(r'(<p class="fline">© )Physics\.Studio', lambda m: m.group(1) + AD, s)
+    if yol == 'index.html':
+        s, k = re.subn(r'<h1><img class="logo"[^>]*></h1>',
+                       '<h1><span class="psm psm-kahraman" role="img" aria-label="%s"><img src="%s" alt="" width="132" height="132">%s</span></h1>'
+                       % (AD, on, YAZI), s)
+        if not k:
+            uyar('ana sayfa logosu bulunamadı')
+    if yol == 'hakkinda.html':
+        s = re.sub(r'<main\b.*?</main>', lambda m: m.group(0).replace('Physics.Studio', AD), s, flags=re.S)
+    return s
+
 def sayfa(yol, s):
     s = s.replace(CDN, YEREL)
     s = s.replace('Tema seçimin, test ilerlemen ve bu çerez tercihin.',
@@ -114,7 +137,7 @@ for klasor, _, dosyalar in os.walk(kok):
         p = os.path.join(klasor, f)
         s = oku(p)
         yol = os.path.relpath(p, kok).replace(os.sep, '/')
-        donusmus = sayfa(yol, s)
+        donusmus = marka(yol, sayfa(yol, s))
         yeni, k = re.subn(r'(<nav class="topnav(?: home)?"[^>]*>)(.*?)(</nav>)',
                           lambda m: m.group(1) + menu('home' in m.group(1)) + m.group(3), donusmus, flags=re.S)
         if k and '/duzen.js' not in yeni:
