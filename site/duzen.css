@@ -185,8 +185,8 @@ html body .psm.psm-alt img{width:30px;height:30px}
   html body .hero .psm-kahraman .psm-i{font-size:9px}
 }
 /* koyu tema: beyaz zeminli simülasyon çizimleri kısılır */
-html[data-theme="dark"] :is(#stage,#atisLab canvas){filter:brightness(.8)}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(#stage,#atisLab canvas){filter:brightness(.8)}}
+html[data-theme="dark"] #atisLab canvas{filter:brightness(.8)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #atisLab canvas{filter:brightness(.8)}}
 /* konu sayfasına gömülü simülasyon: tek çerçeve, tek satır */
 html body .ed-sim .ed-inst{border:1px solid var(--line,#d8d2c0)!important;border-radius:var(--r);overflow:hidden}
 html body .ed-sim .ed-inst iframe{border:0!important}

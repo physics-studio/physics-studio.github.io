@@ -277,6 +277,8 @@
     var b = $('btnGo'); b.textContent = on ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (on && !raf) raf = requestAnimationFrame(frame);
   }
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
   function fullReset(stop) { if (stop) setRunning(false); resetSim(); labels(); draw(); readout(); }
 
   $('btnGo').addEventListener('click', function () { setRunning(!sim.running); });

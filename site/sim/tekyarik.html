@@ -883,6 +883,7 @@ function autoParams(tm, P) { return { a: Math.round((7 + 5.5 * Math.sin(tm / 15 
 function drawTopic(P, tm) {
   const lam = P.lam * SCx, a = P.a * SCx, wallX = 130, cy = 183, k = 2 * Math.PI / lam, ph = tm * 3.2, NS = 11;
   clipScene(() => {
+    if (window.koyuKoru) koyuKoru(true); /* dalga deseni ve üstündeki beyaz yazılar iki temada aynı */
     const cs = 5;
     for (let gx = 20; gx < 564; gx += cs) for (let gy = 66; gy < 300; gy += cs) {
       let v;
@@ -894,9 +895,12 @@ function drawTopic(P, tm) {
     { const C = ['#e2dfd8', '#bdb9b0', '#8f8b82', '#a6a298']; GZ.block(wallX - 6, 60, 12, cy - a / 2 - 60, C); GZ.block(wallX - 6, cy + a / 2, 12, 306 - cy - a / 2, C); }
     arrowC(40, 90, 100, 90, '#fff', 2.5); rich('düzlem dalga', 24, 78, { size: 12, style: 'normal', color: '#fff', weight: 'bold' });
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(wallX + 12, cy - a / 2); ctx.lineTo(wallX + 12, cy + a / 2); ctx.stroke(); rich('a', wallX + 18, cy + 4, { size: 12.5, color: '#fff', weight: 'bold' });
+    if (window.koyuKoru) koyuKoru(false);
   });
   const ratio = P.a / P.lam, strong = ratio <= 1.2, th1 = ratio > 1 ? Math.asin(1 / ratio) * 180 / Math.PI : 90;
+  if (window.koyuKoru) koyuKoru(true); 
   rich(strong ? 'BELİRGİN KIRINIM (a ≲ λ)' : 'KIRINIM ZAYIF (a ≫ λ)', 300, 88, { size: 14, style: 'normal', weight: 'bold', color: strong ? '#fff' : '#ffe082' });
+  if (window.koyuKoru) koyuKoru(false);
   analysisBox('Anlık Kırınım Analizi:', [
     'λ = ' + fmt1(P.lam) + ' cm ,  yarık genişliği a = ' + fmt1(P.a) + ' cm ,  a/λ = ' + fmt2(ratio),
     { t: strong ? 'a ≲ λ: dalga yarıktan geçince hemen her yöne yayılır (belirgin kırınım).' : 'a > λ: dalga büyük oranda doğrultusunu korur, yalnızca kenarlarda yayılır.', color: strong ? GREEN : ORANGE, bold: true },

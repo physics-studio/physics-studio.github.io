@@ -890,8 +890,9 @@ function drawTopic(P, tm) {
     ctx.fillStyle = '#f7efe0'; ctx.fillRect(16, 64, 548, 238);
     VS.forEach((m, i) => {
       const y = 140 + i * 55, v = vOf(i, P.T), tt = Math.min(tmax * t * 1.0 * 1, tmax * 1.0) ; const dist = Math.min(1, v * t * tmax / P.d);
-      ctx.fillStyle = m.c; ctx.fillRect(70, y - 16, 440, 32); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.strokeRect(70, y - 16, 440, 32);
-      rich(m.ad, 28, y + 5, { size: 12.5, weight: 'bold', color: '#37474f', style: 'normal', align: 'left' }); rich(fmt0(v) + ' m/s', 290, y + 5, { size: 12.5, weight: 'bold', color: '#37474f', style: 'normal', align: 'center' });
+      if (window.koyuKoru) koyuKoru(true); /* çubuk rengi ve içindeki yazı iki temada aynı */
+      ctx.fillStyle = m.c; ctx.fillRect(70, y - 16, 440, 32); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.strokeRect(70, y - 16, 440, 32); if (window.koyuKoru) koyuKoru(false);
+      rich(m.ad, 28, y + 5, { size: 12.5, weight: 'bold', color: '#37474f', style: 'normal', align: 'left' }); if (window.koyuKoru) koyuKoru(true); rich(fmt0(v) + ' m/s', 290, y + 5, { size: 12.5, weight: 'bold', color: '#37474f', style: 'normal', align: 'center' }); if (window.koyuKoru) koyuKoru(false);
       const x = 70 + 440 * dist; ctx.fillStyle = 'rgba(255,87,34,0.8)'; ctx.fillRect(x - 6, y - 16, 12, 32); ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(70, y, 7, 0, 7); ctx.fill();
       ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(510, y, 7, 0, 7); ctx.fill();
     });
