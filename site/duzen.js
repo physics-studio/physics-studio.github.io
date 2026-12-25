@@ -166,8 +166,8 @@
     });
     esitle();
   }
-  /* ayar düğmesi: masaüstünde konu sayfasına gömülüyken gerekmez (kutu zaten görünür) */
-  function dugmeli() { if (window === window.top) return true; try { return window.top.matchMedia('(max-width:720px)').matches; } catch (e) { return true; } }
+  /* ayar düğmesi: konu sayfasına gömülüyken gerekmez (kutu sahnenin altında görünür) */
+  function dugmeli() { return window === window.top; }
   function esitle() {
     satirlar.forEach(function (s) {
       var a = s.asil, W = a.ownerDocument.defaultView;
@@ -251,6 +251,7 @@
   }
   ac.onclick = function () {
     if (!kutu) return;
+    if (panel.classList.contains('acik')) { kapatPanel(); return; }
     kur(); panel.classList.add('acik'); document.body.classList.add('ayar-acik'); ac.setAttribute('aria-expanded', 'true');
     var tuval = sahne.contentDocument.querySelector('canvas');
     if (tuval) scrollTo({ top: sahne.getBoundingClientRect().top + scrollY + tuval.getBoundingClientRect().top - ustBant(), behavior: 'smooth' });
@@ -564,7 +565,13 @@
   var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ps-buyut'; btn.hidden = true;
   var buyuk = false;
   function etiket() { btn.textContent = buyuk ? '⊖' : '⊕'; btn.setAttribute('aria-label', buyuk ? 'Çizimi küçült' : 'Çizimi büyüt'); btn.title = btn.getAttribute('aria-label'); btn.setAttribute('aria-pressed', buyuk); }
-  function yerlestir() { var e = document.querySelector('#bar .eylem'); var h = e || grup; if (btn.parentNode !== h) h.appendChild(btn); }
+  function yerlestir() {
+    var e = document.querySelector('#bar .eylem'); var h = e || grup; if (btn.parentNode !== h) h.appendChild(btn);
+    /* telefonda ayar düğmesi çizimin üstünde yüzmez, araç çubuğunda durur (tam ekranda çubuk gizlenebilir) */
+    var a = document.getElementById('ayar-ac'); if (!a) return;
+    var yer = mq.matches && !R.classList.contains('fs') && window === window.top ? h : document.body;
+    if (a.parentNode !== yer) yer.appendChild(a);
+  }
   function belge() { try { return sahne.contentDocument; } catch (e) { return null; } }
   function uygula() {
     var d = belge(); if (!d || !d.documentElement) return;
@@ -620,6 +627,6 @@
   sahne.addEventListener('load', function () { buyuk = false; kur(); });
   var d0 = belge(); if (d0 && d0.readyState === 'complete' && d0.body && d0.body.firstChild) kur();
   mq.addEventListener('change', function () { kur(); yerlestir(); });
-  new MutationObserver(uygula).observe(R, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(function () { yerlestir(); uygula(); }).observe(R, { attributes: true, attributeFilter: ['class'] });
   yerlestir(); etiket();
 })();
