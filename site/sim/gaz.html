@@ -636,10 +636,11 @@ function plot(gx, zy, gw, gh, o) {
   rich(o.xl || '', Math.min(gx + gw + 16, 548), Y(0) + 4, { size: 13 });
   (o.xt || []).forEach(([v, l]) => rich(l, X(v), Y(0) + 15, { size: 11.5, style: 'normal', align: 'center' }));
   (o.yt || []).forEach(([v, l]) => rich(l, gx - 6, Y(v) + 4, { size: 11.5, style: 'normal', align: 'right' }));
+  Y.kirp = [gx - 2, zy - gh - 4, gw + 16, gh + 10];
   return { X, Y };
 }
 function curve(X, Y, f, x0, x1, color, lw, n) {
-  n = n || 100; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
+  n = n || 100; ctx.save(); if (Y.kirp) { ctx.beginPath(); ctx.rect(...Y.kirp); ctx.clip(); } ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
   for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) { st = false; continue; } if (!st) { ctx.moveTo(X(x), Y(y)); st = true; } else ctx.lineTo(X(x), Y(y)); }
   ctx.stroke(); ctx.restore();
 }
@@ -914,11 +915,11 @@ function drawTopic(P, tm) {
     'Ortalama kinetik enerji: E{k} = (3/2)·k·T = ' + (1.5 * 1.381e-23 * P.T * 1e21).toFixed(2).replace('.', ',') + ' × 10⁻²¹ J (yalnız T\'ye bağlı)',
     'Kural: T sabit → P ∝ 1/V ;  V sabit → P ∝ T ;  P sabit → V ∝ T.']);
   const g1 = plot(64, 604, 205, 110, { xmax: 8, ymax: 50, xl: 'V (L)', yl: 'P (atm)', xt: [[2, '2'], [4, '4'], [6, '6'], [8, '8']], yt: [[25, '25'], [50, '50']] });
-  curve(g1.X, g1.Y, (v) => Math.min(60, RGAS * P.n * 200 / v), 1.2, 8, '#99a', 1.2, 80); curve(g1.X, g1.Y, (v) => Math.min(60, RGAS * P.n * 600 / v), 1.2, 8, '#99a', 1.2, 80);
-  curve(g1.X, g1.Y, (v) => Math.min(60, RGAS * P.n * P.T / v), 1.2, 8, RED, 2, 80); dotAt(g1.X(P.V), g1.Y(clamp(Pr, 0, 55)), RED);
+  curve(g1.X, g1.Y, (v) => RGAS * P.n * 200 / v, 1.2, 8, '#99a', 1.2, 80); curve(g1.X, g1.Y, (v) => RGAS * P.n * 600 / v, 1.2, 8, '#99a', 1.2, 80);
+  curve(g1.X, g1.Y, (v) => RGAS * P.n * P.T / v, 1.2, 8, RED, 2, 80); dotAt(g1.X(P.V), g1.Y(clamp(Pr, 0, 50)), RED);
   rich('P – V  (T = sabit eğrileri)', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
   const g2 = plot(350, 604, 190, 110, { xmax: 600, ymax: 50, xl: 'T (K)', yl: 'P (atm)', xt: [[200, '200'], [400, '400'], [600, '600']], yt: [[25, '25'], [50, '50']] });
-  curve(g2.X, g2.Y, (t) => RGAS * P.n * t / P.V, 0, 600, BLUE, 2, 60); dotAt(g2.X(P.T), g2.Y(clamp(Pr, 0, 55)), BLUE);
+  curve(g2.X, g2.Y, (t) => RGAS * P.n * t / P.V, 0, 600, BLUE, 2, 60); dotAt(g2.X(P.T), g2.Y(clamp(Pr, 0, 50)), BLUE);
   rich('P – T  (V sabit: doğru)', 440, 487, { size: 12.5, style: 'normal', color: '#444' });
 }
 

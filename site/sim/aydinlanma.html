@@ -636,10 +636,11 @@ function plot(gx, zy, gw, gh, o) {
   rich(o.xl || '', Math.min(gx + gw + 16, 548), Y(0) + 4, { size: 13 });
   (o.xt || []).forEach(([v, l]) => rich(l, X(v), Y(0) + 15, { size: 11.5, style: 'normal', align: 'center' }));
   (o.yt || []).forEach(([v, l]) => rich(l, gx - 6, Y(v) + 4, { size: 11.5, style: 'normal', align: 'right' }));
+  Y.kirp = [gx - 2, zy - gh - 4, gw + 16, gh + 10];
   return { X, Y };
 }
 function curve(X, Y, f, x0, x1, color, lw, n) {
-  n = n || 100; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
+  n = n || 100; ctx.save(); if (Y.kirp) { ctx.beginPath(); ctx.rect(...Y.kirp); ctx.clip(); } ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
   for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) { st = false; continue; } if (!st) { ctx.moveTo(X(x), Y(y)); st = true; } else ctx.lineTo(X(x), Y(y)); }
   ctx.stroke(); ctx.restore();
 }
@@ -906,7 +907,7 @@ function drawTopic(P, tm) {
 { t: 'Aydınlanma (yüzeyin birim alanına düşen akı): ' + fmt1(E) + ' lx', color: BLUE, bold: true },
 { t: 'Filtre olmasaydı: ' + fmt1(P.I / (P.d * P.d)) + ' lx', color: GREEN },
 'Uzaklık 2 katına çıkarsa E dörtte birine iner; filtre E’yi aynı oranda azaltır.']);
-  const g1 = plot(64, 604, 205, 110, { xmax: 4, ymax: P.I / 0.25 * 1.0 / 1 > 1500 ? 1500 : P.I / 0.25, xl: 'd (m)', yl: 'E (lx)', xt: [[0, '0'], [4, '4']], yt: [] });
+  const g1 = plot(64, 604, 205, 110, { xmax: 4, ymax: P.I / 0.25, xl: 'd (m)', yl: 'E (lx)', xt: [[0, '0'], [4, '4']], yt: [] });
   curve(g1.X, g1.Y, (dd) => Math.min(P.I / 0.25, P.I / (dd * dd) * TT), 0.5, 4, BLUE, 2, 60); dotAt(g1.X(P.d), g1.Y(E), BLUE, 5); rich('E – d (1/d² eğrisi)', 140, 487, { size: 12.5, style: 'normal', color: '#444' });
   const g2 = plot(350, 604, 170, 110, { xmax: 500, ymax: 500 / (P.d * P.d) * 1.1 * TT, xl: 'I (cd)', yl: 'E', xt: [[0, '0'], [500, '500']], yt: [] });
   curve(g2.X, g2.Y, (ii) => ii / (P.d * P.d) * TT, 0, 500, PURPLE, 2, 60); dotAt(g2.X(P.I), g2.Y(E), PURPLE, 5); rich('E – I (doğrusal)', 420, 487, { size: 12.5, style: 'normal', color: '#444' });

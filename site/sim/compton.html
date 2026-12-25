@@ -890,12 +890,12 @@ function drawTopic(P, tm) {
     rich('gelen foton  λ = ' + fmt2(P.lam) + ' nm', 40, 110, { size: 12, color: '#ffe082', align: 'left', style: 'normal' });
     const L = 110, sx = ex + L * Math.cos(-th), sy = ey + L * Math.sin(-th);
     ctx.strokeStyle = '#ff8a65'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + L * Math.cos(-th) * Math.min(1, ph * 1.6), ey + L * Math.sin(-th) * Math.min(1, ph * 1.6)); ctx.stroke();
-    rich('saçılan foton  λ′ = ' + fmt3(l2) + ' nm', Math.min(520, sx + 8), Math.max(100, sy - 8), { size: 11.5, color: '#ffab91', align: 'left', style: 'normal' });
+    rich('saçılan foton  λ′ = ' + l2.toFixed(5).replace('.', ',') + ' nm', Math.min(520, sx + 8), Math.max(100, sy - 8), { size: 11.5, color: '#ffab91', align: 'left', style: 'normal' });
     const ea = Math.atan2(1, (1 + E1 / 511) * Math.tan(th / 2)), ex2 = ex + 70 * Math.cos(ea) * Math.min(1, ph * 1.4), ey2 = ey + 70 * Math.sin(ea) * Math.min(1, ph * 1.4); if (P.th > 0) { ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex2, ey2); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 130, ey); ctx.stroke(); ctx.setLineDash([]); rich('θ = ' + fmt0(P.th) + '°', ex + 60, ey - 16, { size: 12, weight: 'bold', color: '#fff', align: 'center', style: 'normal' });
   });
   rich('Foton elektronla çarpışınca dalga boyu uzar', 28, 86, { size: 13.5, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
-  analysisBox('Anlık Compton Analizi:', ['θ = ' + fmt0(P.th) + '° ,  λ = ' + fmt2(P.lam) + ' nm → λ′ = ' + fmt3(l2) + ' nm', { t: 'Dalga boyu artışı Δλ = ' + fmt3(dl) + ' nm', color: PURPLE, bold: true }, { t: 'Foton enerjisi: ' + fmt2(E1) + ' keV → ' + fmt2(E2) + ' keV', color: BLUE, bold: true },
+  analysisBox('Anlık Compton Analizi:', ['θ = ' + fmt0(P.th) + '° ,  λ = ' + fmt2(P.lam) + ' nm → λ′ = ' + l2.toFixed(5).replace('.', ',') + ' nm', { t: 'Dalga boyu artışı Δλ = ' + dl.toFixed(5).replace('.', ',') + ' nm', color: PURPLE, bold: true }, { t: 'Foton enerjisi: ' + fmt2(E1) + ' keV → ' + fmt2(E2) + ' keV', color: BLUE, bold: true },
     { t: 'Elektrona aktarılan enerji ≈ ' + fmt2(Ek) + ' keV', color: GREEN, bold: true }, 'Kural: Saçılan foton uzun dalga boylu ve daha az enerjilidir.']);
   const g1 = plot(64, 604, 205, 110, { xmax: 180, ymax: 0.005, xl: 'θ (°)', yl: 'Δλ (nm)', xt: [[90, '90'], [180, '180']], yt: [] });
   curve(g1.X, g1.Y, (a) => LC * (1 - Math.cos(a * Math.PI / 180)), 0, 180, ORANGE, 2.2, 36); dotAt(g1.X(P.th), g1.Y(dl), RED, 5); rich('Δλ – θ', 150, 487, { size: 12.5, style: 'normal', color: '#444' });

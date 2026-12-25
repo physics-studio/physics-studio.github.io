@@ -637,10 +637,11 @@ function plot(gx, zy, gw, gh, o) {
   rich(o.xl || '', Math.min(gx + gw + 16, 548), Y(0) + 4, { size: 13 });
   (o.xt || []).forEach(([v, l]) => rich(l, X(v), Y(0) + 15, { size: 11.5, style: 'normal', align: 'center' }));
   (o.yt || []).forEach(([v, l]) => rich(l, gx - 6, Y(v) + 4, { size: 11.5, style: 'normal', align: 'right' }));
+  Y.kirp = [gx - 2, zy - gh - 4, gw + 16, gh + 10];
   return { X, Y };
 }
 function curve(X, Y, f, x0, x1, color, lw, n) {
-  n = n || 100; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
+  n = n || 100; ctx.save(); if (Y.kirp) { ctx.beginPath(); ctx.rect(...Y.kirp); ctx.clip(); } ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
   for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) { st = false; continue; } if (!st) { ctx.moveTo(X(x), Y(y)); st = true; } else ctx.lineTo(X(x), Y(y)); }
   ctx.stroke(); ctx.restore();
 }
@@ -912,10 +913,10 @@ function drawTopic(P, tm) {
     { t: 'Levhada kalma süresi: t = L/v{0} = ' + (T * 1e9).toFixed(1).replace('.', ',') + ' ns', color: PURPLE },
     { t: hit ? 'y = ½at² > d/2 → parçacık levhaya çarpar (sapma yeterince büyük).' : 'Çıkıştaki sapma: y = ½at² = ' + fmt2(yEx * 100) + ' cm ;  sapma açısı tanα = v{y}/v{0} → ' + fmt1(ang) + '°', color: GREEN, bold: true },
     'Yatayda sabit hız, düşeyde ivmeli hareket ;  ' + (P.pr ? 'proton ağır: az sapar.' : 'elektron (+) levhaya sapar.')]);
-  const g1 = plot(64, 604, 205, 110, { xmax: 500, ymax: Math.max(yEx * 100 * 1.5, 0.5), xl: 'V (V)', yl: 'sapma y (cm)', xt: [[250, '250'], [500, '500']] });
-  curve(g1.X, g1.Y, (V) => 0.5 * (q * V / d / m) * T * T * 100, 50, 500, BLUE, 2, 60); dotAt(g1.X(P.V), g1.Y(yEx * 100), RED); rich('sapma – gerilim', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
-  const g2 = plot(350, 604, 170, 110, { xmax: 30, ymax: Math.max(0.5 * (q * P.V / d / m) * (L / 5e6) ** 2 * 100, 0.5) * 1.05, xl: 'v₀', yl: 'y (cm)', xt: [[15, '15'], [30, '30']] });
-  curve(g2.X, g2.Y, (u) => 0.5 * a * (L / (u * 1e6)) ** 2 * 100, 5, 30, GREEN, 2, 60); dotAt(g2.X(P.v0), g2.Y(yEx * 100), RED); rich('sapma – giriş hızı', 430, 487, { size: 12.5, style: 'normal', color: '#444' });
+  const g1 = plot(64, 604, 205, 110, { xmax: 500, ymax: Math.max(Math.min(0.5 * (q * 500 / d / m) * T * T * 100, d * 50) * 1.2, 0.05), xl: 'V (V)', yl: 'sapma y (cm)', xt: [[250, '250'], [500, '500']] });
+  curve(g1.X, g1.Y, (V) => Math.min(0.5 * (q * V / d / m) * T * T * 100, d * 50), 50, 500, BLUE, 2, 60); dotAt(g1.X(P.V), g1.Y(Math.min(yEx * 100, d * 50)), RED); rich('sapma – gerilim', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
+  const g2 = plot(350, 604, 170, 110, { xmax: 30, ymax: Math.max(Math.min(0.5 * (q * P.V / d / m) * (L / 5e6) ** 2 * 100, d * 50), 0.05) * 1.1, xl: 'v₀', yl: 'y (cm)', xt: [[15, '15'], [30, '30']] });
+  curve(g2.X, g2.Y, (u) => Math.min(0.5 * a * (L / (u * 1e6)) ** 2 * 100, d * 50), 5, 30, GREEN, 2, 60); dotAt(g2.X(P.v0), g2.Y(Math.min(yEx * 100, d * 50)), RED); rich('sapma – giriş hızı', 430, 487, { size: 12.5, style: 'normal', color: '#444' });
 }
 
 /* =====================================================================

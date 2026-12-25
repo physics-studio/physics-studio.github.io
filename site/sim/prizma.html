@@ -636,10 +636,11 @@ function plot(gx, zy, gw, gh, o) {
   rich(o.xl || '', Math.min(gx + gw + 16, 548), Y(0) + 4, { size: 13 });
   (o.xt || []).forEach(([v, l]) => rich(l, X(v), Y(0) + 15, { size: 11.5, style: 'normal', align: 'center' }));
   (o.yt || []).forEach(([v, l]) => rich(l, gx - 6, Y(v) + 4, { size: 11.5, style: 'normal', align: 'right' }));
+  Y.kirp = [gx - 2, zy - gh - 4, gw + 16, gh + 10];
   return { X, Y };
 }
 function curve(X, Y, f, x0, x1, color, lw, n) {
-  n = n || 100; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
+  n = n || 100; ctx.save(); if (Y.kirp) { ctx.beginPath(); ctx.rect(...Y.kirp); ctx.clip(); } ctx.strokeStyle = color; ctx.lineWidth = lw || 1.8; ctx.beginPath(); let st = false;
   for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) { st = false; continue; } if (!st) { ctx.moveTo(X(x), Y(y)); st = true; } else ctx.lineTo(X(x), Y(y)); }
   ctx.stroke(); ctx.restore();
 }

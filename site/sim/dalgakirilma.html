@@ -898,7 +898,7 @@ function drawTopic(P, tm) {
     arc(Math.PI - i, Math.PI, 46, BLUE); rich('i', bx - 62, py - 8 + 6 * 0, { size: 13, weight: 'bold', color: BLUE, align: 'center' });
     if (kir) { arc(0, r, 46, RED); rich('r', bx + 60, py + 14, { size: 13, weight: 'bold', color: RED, align: 'center' }); } else { arc(0, Math.PI - Math.PI + 0, 0.1, RED); ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, py, 46, Math.PI, Math.PI + 0, false); ctx.restore(); ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, py, 62, Math.PI - r, Math.PI, true); ctx.restore(); }
     rich(kir ? (d2s ? 'DERİN' : 'SIĞ') : 'su', 150, 90, { size: 13, weight: 'bold', color: '#1a4f8a', align: 'center' }); rich(kir ? (d2s ? 'SIĞ' : 'DERİN') : 'engel', 445, 90, { size: 13, weight: 'bold', color: '#1a4f8a', align: 'center' });
-    rich('gelen dalga', 90, 265, { size: 12, weight: 'bold', color: BLUE, align: 'center' }); rich(kir ? 'kırılan dalga' : 'yansıyan dalga', kir ? 470 : 100, kir ? 265 : 140, { size: 12, weight: 'bold', color: RED, align: 'center' });
+    rich('gelen dalga', 90, 140, { size: 12, weight: 'bold', color: BLUE, align: 'center' }); rich(kir ? 'kırılan dalga' : 'yansıyan dalga', kir ? 470 : 100, 265, { size: 12, weight: 'bold', color: RED, align: 'center' });
   });
   rich(kir ? 'KIRILMA' : 'YANSIMA', 28, 86, { size: 14.5, style: 'normal', weight: 'bold', color: PURPLE, align: 'left' });
   const idg = P.ang, rdg = r * 180 / Math.PI;
@@ -916,7 +916,7 @@ function drawTopic(P, tm) {
   const g1 = plot(64, 604, 205, 110, { xmax: 90, ymax: 90, xl: 'i (°)', yl: 'r (°)', xt: [[30, '30'], [60, '60']], yt: [[45, '45']] });
   curve(g1.X, g1.Y, (a) => { if (!kir) return a; const q = (v2 / v1) * Math.sin(a * Math.PI / 180); return q > 1 ? NaN : Math.asin(q) * 180 / Math.PI; }, 0, 60, GREEN, 2.2, 60); ctx.save(); ctx.strokeStyle = '#ccc'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(g1.X(0), g1.Y(0)); ctx.lineTo(g1.X(90), g1.Y(90)); ctx.stroke(); ctx.restore(); dotAt(g1.X(idg), g1.Y(rdg), RED, 5.5); rich(kir ? 'r – i (kesik çizgi: r = i)' : 'r – i: r = i', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
   const g2 = plot(350, 604, 170, 110, { xmax: 3, ymax: 45, xl: '', yl: 'λ (göreli)', xt: [[0.75, kir ? 'ilk' : 'gelen'], [2.25, kir ? 'son' : 'yans.']], yt: [] });
-  [[0.75, lam1, BLUE], [2.25, lam2, RED]].forEach(([x, l, c]) => { ctx.save(); ctx.fillStyle = c; ctx.fillRect(g2.X(x - 0.4), g2.Y(l), g2.X(x + 0.4) - g2.X(x - 0.4), g2.Y(0) - g2.Y(l)); ctx.restore(); }); rich('dalga boyu: ' + (kir ? 'ortam değişince değişir' : 'yansımada değişmez'), 420, 487, { size: 12.5, style: 'normal', color: '#444' });
+  [[0.75, lam1, BLUE], [2.25, lam2, RED]].forEach(([x, l, c]) => { ctx.save(); ctx.fillStyle = c; ctx.fillRect(g2.X(x - 0.4), g2.Y(l), g2.X(x + 0.4) - g2.X(x - 0.4), g2.Y(0) - g2.Y(l)); ctx.restore(); }); rich((kir ? 'kırılmada λ değişir' : 'yansımada λ aynı'), 420, 487, { size: 12.5, style: 'normal', color: '#444' });
 }
 
 /* =====================================================================

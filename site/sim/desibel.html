@@ -879,6 +879,7 @@ const GZ_BRAND = "baslik";
 const GZ_HEAD = ["SES ŞİDDETİ VE DESİBEL", "Şiddet  ·  Uzaklık  ·  Ses Düzeyi (dB)  ·  Fizik"];
 
 const I0 = 1e-12;
+const us = (x) => { const [m, e] = x.toExponential(2).split('e'); return m.replace('.', ',') + '×10' + String(+e).replace(/./g, (c) => ({ '-': '⁻' }[c] || '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])); };
 function drawTopic(P, tm) {
   const I = P.P / (4 * Math.PI * P.r * P.r), B = 10 * Math.log10(I / I0), SX = 60, CY = 186;
   const refs = [[30, 'fısıltı'], [60, 'konuşma'], [80, 'trafik'], [100, 'çekiç'], [120, 'jet motoru']];
@@ -895,8 +896,8 @@ function drawTopic(P, tm) {
   });
   analysisBox('Anlık Ses Analizi:', [
     'Kaynağın ses gücü: P = ' + fmt1(P.P) + ' W   ;   dinleyicinin uzaklığı: r = ' + fmt1(P.r) + ' m',
-    { t: 'Şiddet: I = P / (4πr²) = ' + fmt1(P.P) + ' / (4π·' + fmt1(P.r) + '²) = ' + I.toExponential(2).replace('.', ',').replace('e-', '×10⁻').replace('e+', '×10') + ' W/m²', bold: true, color: BLUE },
-    { t: 'Ses düzeyi: β = 10·log(I/I{0}) = 10·log(' + (I / I0).toExponential(2).replace('.', ',').replace('e+', '×10') + ') = ' + fmt1(B) + ' dB', bold: true, color: RED },
+    { t: 'Şiddet: I = P / (4πr²) = ' + fmt1(P.P) + ' / (4π·' + fmt1(P.r) + '²) = ' + us(I) + ' W/m²', bold: true, color: BLUE },
+    { t: 'Ses düzeyi: β = 10·log(I/I{0}) = 10·log(' + us(I / I0) + ') = ' + fmt1(B) + ' dB', bold: true, color: RED },
     'Uzaklık 2 katına çıkarsa: I → I/4 ve β → β − 6 dB ;   güç 2 katına çıkarsa: β → β + 3 dB',
     'Kural: Ses küre yüzeyine (4πr²) yayılır; şiddet uzaklığın karesiyle ters orantılıdır.']);
   const g1 = plot(64, 604, 205, 110, { xmax: 20, ymax: P.P / (4 * Math.PI) * 1.1, xl: 'r (m)', yl: 'I (W/m²)', xt: [[5, '5'], [10, '10'], [20, '20']], yt: [] });

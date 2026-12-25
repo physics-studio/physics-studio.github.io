@@ -893,7 +893,7 @@ function drawTopic(P, tm) {
     GZ.block(70, 120, 60, 110, 'blue'); GZ.block(430, 120, 60, 110, 'red'); rich('N', 100, 180, { size: 18, color: '#fff', weight: 'bold', align: 'center', style: 'normal' }); rich('S', 460, 180, { size: 18, color: '#fff', weight: 'bold', align: 'center', style: 'normal' });
     for (let j = 0; j < 4; j++) arrowC(140, 140 + j * 26, 420, 140 + j * 26, 'rgba(25,118,210,0.5)', 1.8);
     if (m === 1) {
-      const dsp = -Math.min(46, 14 + F * 22) * (0.5 - 0.5 * Math.cos(tm * 2.2)), cx = 280, cy = 175 + dsp, hl = 70, ux = Math.cos(al), uy = -Math.sin(al); ctx.strokeStyle = '#37474f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - hl * ux, cy + hl * (-uy)); ctx.lineTo(cx + hl * ux, cy + hl * uy); ctx.stroke();
+      const dsp = -Math.min(30, 10 + F * 14) * (0.5 - 0.5 * Math.cos(tm * 2.2)), cx = 280, cy = 190 + dsp, hl = 55, ux = Math.cos(al), uy = -Math.sin(al); ctx.strokeStyle = '#37474f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - hl * ux, cy + hl * (-uy)); ctx.lineTo(cx + hl * ux, cy + hl * uy); ctx.stroke();
       const fx = 0, fy = -Math.min(70, F * 24 + (F > 0 ? 8 : 0)); if (F > 0.02) { arrowC(cx, cy, cx, cy + (ux > 0 ? fy : fy), RED, 4); rich('F', cx + 10, cy + fy / 2, { size: 15, weight: 'bold', color: RED, align: 'left' }); }
       rich('i', cx + hl * ux + 8, cy + hl * uy, { size: 13, weight: 'bold', color: ORANGE }); rich('α = ' + fmt0(P.a) + '°', cx - hl * ux - 40, cy + 40, { size: 12, color: '#555', style: 'normal' });
     } else {

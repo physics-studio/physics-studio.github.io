@@ -884,16 +884,16 @@ function pAir(h) { return 101325 * Math.exp(-h / 8400); }
 function drawTopic(P, tm) {
   const Pa = pAir(P.h), H = Pa / (P.rho * G9), HH = 11;
   const SC = 2.0 / 1;                       // px per cm baz; sütunu 0–14 m'ye ölçekle
-  const TUBE = H <= 1.1 ? 1.1 : 14, colPx = clamp(H / TUBE * 190, 6, 200), dish = 270, tx = 270;
+  const TUBE = H <= 1.1 ? 1.1 : 14, colPx = clamp(H / TUBE * 170, 6, 180), dish = 270, tx = 270;
   clipScene(() => {
     const LQ = P.rho > 5000 ? ['#8d98a3', '#f3f6f8', '#b6c0c9', '#76818c'] : P.rho > 1500 ? ['#6d4c41', '#a1887f', '#8d6e63', '#5d4037'] : ['rgba(40,120,210,0.85)', 'rgba(130,195,245,0.8)', 'rgba(66,165,245,0.85)', 'rgba(30,110,200,0.9)'];
     GZ.floor(16, 564, dish + 14, 'wood', 18); GZ.shadow(tx, dish + 13, 95, 0.22);
     ctx.fillStyle = 'rgba(225,240,250,0.35)'; ctx.fillRect(tx - 80, dish - 30, 160, 42); ctx.fillStyle = GZ.lg(tx - 80, 0, tx + 80, 0, LQ); ctx.fillRect(tx - 78, dish - 22, 156, 33); GZ.tex(tx - 78, dish - 22, 156, 33, 0.1);
     GZ.glass([[tx - 80, dish - 32], [tx - 80, dish + 12], [tx + 80, dish + 12], [tx + 80, dish - 32]], 3.5);
-    ctx.fillStyle = 'rgba(225,240,250,0.5)'; ctx.fillRect(tx - 14, dish - 22 - 200, 28, 208);
+    ctx.fillStyle = 'rgba(225,240,250,0.5)'; ctx.fillRect(tx - 14, dish - 22 - 180, 28, 188);
     ctx.fillStyle = GZ.lg(tx - 12, 0, tx + 12, 0, LQ); ctx.fillRect(tx - 12, dish - 22 - colPx, 24, colPx + 8);
-    ctx.fillStyle = 'rgba(250,252,255,0.92)'; ctx.fillRect(tx - 12, dish - 222, 24, 200 - colPx);
-    GZ.glass([[tx - 13.5, dish - 8], [tx - 13.5, dish - 214], [tx - 6, dish - 223], [tx + 6, dish - 223], [tx + 13.5, dish - 214], [tx + 13.5, dish - 8]], 3); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(tx - 9, dish - 212, 2.5, 196); rich('boşluk (vakum)', tx + 24, dish - 222 + 24, { size: 11.5, style: 'normal', color: '#555' });
+    ctx.fillStyle = 'rgba(250,252,255,0.92)'; ctx.fillRect(tx - 12, dish - 202, 24, 180 - colPx);
+    GZ.glass([[tx - 13.5, dish - 8], [tx - 13.5, dish - 194], [tx - 6, dish - 203], [tx + 6, dish - 203], [tx + 13.5, dish - 194], [tx + 13.5, dish - 8]], 3); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(tx - 9, dish - 192, 2.5, 176); rich('boşluk (vakum)', tx + 24, dish - 202 + 24, { size: 11.5, style: 'normal', color: '#555' });
     arrowC(tx - 70, dish - 50, tx - 70, dish - 22, '#d32f2f', 3); rich('P{açık}', tx - 120, dish - 36, { size: 12.5, color: '#d32f2f', weight: 'bold' });
     ctx.save(); ctx.strokeStyle = GREEN; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(tx + 30, dish - 22 - colPx); ctx.lineTo(tx + 130, dish - 22 - colPx); ctx.stroke(); ctx.restore();
     rich('h = ' + (H >= 1 ? fmt2(H) + ' m' : fmt1(H * 100) + ' cm'), tx + 134, dish - 18 - colPx, { size: 13, weight: 'bold', color: GREEN });
