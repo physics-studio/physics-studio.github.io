@@ -913,7 +913,7 @@ function drawTopic(P, tm) {
       const T = P.F; net = T - G; a = net / P.m; const c = [290, 193];
       arrowC(c[0], c[1], c[0], c[1] + G * 1.0, '#c62828', 3.5); rich('G = ' + fmt0(G), c[0] + 8, c[1] + G * 0.5, { size: 12, weight: 'bold', color: '#c62828', align: 'left' });
       arrowC(c[0], c[1], c[0], c[1] - T * 1.0, BLUE, 3.5); rich('T = ' + fmt0(T), c[0] - 8, c[1] - T * 0.5, { size: 12, weight: 'bold', color: BLUE, align: 'right' });
-      lines = ['Düşey: T − G = ' + fmt0(T) + ' − ' + fmt0(G) + ' = ' + fmt0(net) + ' N', Math.abs(net) < 0.5 ? 'Net kuvvet = 0: denge (cisim durur ya da sabit hızla gider)' : net > 0 ? 'Net kuvvet yukarı: ivme yukarı, a = ' + fmt2(a) + ' m/s²' : 'Net kuvvet aşağı: ivme aşağı, a = ' + fmt2(-a) + ' m/s²'];
+      lines = ['Düşey: T − G = ' + fmt0(T) + ' − ' + fmt0(G) + ' = ' + fmt0(net) + ' N', Math.abs(net) < 0.5 ? 'Net kuvvet = 0: denge (cisim durur ya da sabit hızla gider)' : net > 0 ? 'Net kuvvet yukarı: ivme yukarı, a = ' + fmt2(a) + ' m/s²' : 'Net kuvvet aşağı: ivme aşağı, a = ' + fmt2(-a) + ' m/s²', 'Cisme yalnızca iki kuvvet etki eder: ağırlık (G) ve ip gerilmesi (T).'];
     }
   });
   rich(['', 'Yatay zeminde ip ile çekilen cisim', 'Eğik düzlemdeki cisim', 'İpte asılı cisim'][m], 28, 86, { size: 14, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
