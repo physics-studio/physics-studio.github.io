@@ -255,8 +255,23 @@ const c=$('sahne'),x=c.getContext('2d');let W=0,H=0,olc={s:1,x:0,y:0};
 function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
  const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
-function duvar(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f3ede0');g.addColorStop(1,'#e3d9c4');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let i=0;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=32){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}}
+/* Ay, Mars ve Jüpiter: açık tonlu temsili manzara (koyu çizgiler ve yazılar okunur kalsın) */
+function manzara(){const g=P().g,k=g===1.6?'ay':g===3.7?'mars':g===24.8?'jupiter':'';if(!k)return false;
+ const gecis=(a,b,r1,r2)=>{const l=x.createLinearGradient(0,a,0,b);l.addColorStop(0,r1);l.addColorStop(1,r2);return l;};
+ const disk=(a,b,rx,ry,r)=>{x.fillStyle=r;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill();};
+ const sirt=(yuk,renk)=>{x.fillStyle=renk;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+8;i+=8)x.lineTo(i,H-yuk*(.72+.18*Math.sin(i*.019+yuk)+.1*Math.sin(i*.047)));x.lineTo(W,H);x.fill();};
+ if(k==='ay'){x.fillStyle=gecis(0,H,'#b9bfd2','#e4e5ea');x.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++)disk((i*197.3)%W,(i*89.7)%(H*.6),i%9?1:1.8,i%9?1:1.8,'#fff');
+  disk(86,70,17,17,'#5b8fd0');disk(81,66,8,5,'#7fae7b');disk(92,77,5,6,'#7fae7b');
+  sirt(H*.24,'#c9cad0');sirt(H*.14,'#b7b9c0');}
+ else if(k==='mars'){x.fillStyle=gecis(0,H,'#e2ae8c','#f6e2cd');x.fillRect(0,0,W,H);
+  disk(86,70,12,12,'rgba(255,252,244,.95)');sirt(H*.3,'#e3b293');sirt(H*.17,'#d39a78');}
+ else{x.fillStyle='#f0ddbb';x.fillRect(0,0,W,H);
+  ['#e4c69c','#f6ead2','#d9b08c','#efdcb8','#e2bd98','#f4e7cc'].forEach((r,i)=>{x.fillStyle=r;const y=i*H/6;x.beginPath();x.moveTo(0,y);for(let a=0;a<=W+20;a+=20)x.lineTo(a,y+Math.sin(a/90+i*2)*5);x.lineTo(W,y+H/11);x.lineTo(0,y+H/11);x.fill();});
+  disk(W*.2,H*.63,34,17,'#d3977c');}
+ return true;}
+function duvar(){if(!manzara()){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f3ede0');g.addColorStop(1,'#e3d9c4');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let i=0;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=32){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}}}
 function zemin(y,puruz){const g=x.createLinearGradient(0,y,0,H);g.addColorStop(0,'#a9794a');g.addColorStop(.12,'#8c5f36');g.addColorStop(1,'#5f3f22');x.fillStyle=g;x.fillRect(0,y,W,H-y);
  x.strokeStyle='rgba(255,235,200,.55)';x.lineWidth=1;const n=Math.round(puruz*200);for(let i=0;i<n;i++){const px=(i+.5)*W/n;x.beginPath();x.moveTo(px-2,y+6);x.lineTo(px+2,y+1);x.stroke();}}
 function ok(x1,y1,x2,y2,renk,yazi){const a=Math.atan2(y2-y1,x2-x1);if(Math.hypot(x2-x1,y2-y1)<5)return;x.strokeStyle=x.fillStyle=renk;x.lineWidth=2.5;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
