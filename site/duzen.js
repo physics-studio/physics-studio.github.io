@@ -437,7 +437,7 @@
     var h = s.querySelector('h2'); if (!h) return;
     var b = el('button'), ad = h.textContent; b.type = 'button'; h.textContent = ''; h.appendChild(b);
     function ciz() { var kp = s.classList.contains('kapali'); b.textContent = (kp ? '▸ ' : '▾ ') + ad; b.setAttribute('aria-expanded', !kp); }
-    if (i > 0) s.classList.add('kapali');
+    if (i > 0 || matchMedia('(max-width:720px)').matches) s.classList.add('kapali'); /* telefonda hepsi kapalı başlar */
     b.onclick = function () { s.classList.toggle('kapali'); ciz(); }; s._ciz = ciz; ciz();
   });
   function suzgec() {
