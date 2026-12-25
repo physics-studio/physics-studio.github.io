@@ -508,16 +508,10 @@
   }
 })();
 
-/* ===== telefon: kısa çerez metni ve simülasyona hızlı ulaşım ===== */
+/* ===== telefon: simülasyona hızlı ulaşım ===== */
 (function () {
   function el(t, c, m) { var e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; }
   var R = document.documentElement;
-
-  var p = document.querySelector('#ps-cz .cz-1 p'), ayrinti = p && p.querySelector('a');
-  if (p && ayrinti && matchMedia('(max-width:640px)').matches) {
-    p.textContent = 'Ölçüm için Google Analytics çerezi kullanalım mı? Reddetsen de site aynı çalışır. ';
-    p.appendChild(ayrinti);
-  }
 
   var bar = document.getElementById('bar'), grup = bar && bar.querySelector('.group'), sahne = document.getElementById('stage');
   if (window !== window.top || !document.body.classList.contains('izle') || !grup || !sahne) return;

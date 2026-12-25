@@ -116,8 +116,6 @@ def marka(yol, s):
 
 def sayfa(yol, s):
     s = s.replace(CDN, YEREL)
-    s = s.replace('Tema seçimin, test ilerlemen ve bu çerez tercihin.',
-                  'Tema seçimin, test ilerlemen, favorilerin, son baktığın sayfalar ve bu çerez tercihin.')
     if yol == 'index.html':
         s = ana_sayfa(s)
     if yol == 'test.html':
