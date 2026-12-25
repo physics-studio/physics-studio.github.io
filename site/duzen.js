@@ -217,11 +217,11 @@
   /* tuval yalnızca sahneyse (yüksekliği genişliğini aşmıyorsa) ekrana sığdırılır; sahne + analiz + grafik taşıyan uzun tuvaller geniş kalır.
      Sahne daralınca başlık iki satıra çıkıp tuvali aşağı itebilir; o zaman yalnızca daha da küçültülür (ileri geri salınmaz). */
   function sigdir(d) {
-    var st = d.getElementById('ps-yanli'), tuval = d.querySelector('canvas'), cubuk = document.getElementById('bar');
+    var st = d.getElementById('ps-yanli'), tuval = d.querySelector('canvas');
     if (!st || !tuval || !tuval.width || tuval.height > tuval.width) return;
     var c = tuval.getBoundingClientRect(); if (st.dataset.ust && c.top <= +st.dataset.ust + 2) return;
     var kap = tuval.closest('body>.container, body>.card');
-    var bos = innerHeight - (sahne.getBoundingClientRect().top + scrollY) - c.top - (cubuk ? cubuk.offsetHeight : 0) - 20;
+    var bos = innerHeight - (sahne.getBoundingClientRect().top + scrollY) - c.top - 20;
     var ek = kap ? Math.max(0, kap.getBoundingClientRect().width - c.width) : 0;
     var kural = d.getElementById('ps-sig') || d.head.appendChild(d.createElement('style')); kural.id = 'ps-sig';
     kural.textContent = 'html:root body:not(.rec)>:is(.container,.card){max-width:' + Math.max(320, Math.floor(bos * tuval.width / tuval.height + ek)) + 'px!important}';
@@ -231,6 +231,7 @@
   function sahneyiUydur() {
     var s = document.getElementById('topic'), o = s && s.options[s.selectedIndex], ad = o ? o.textContent.trim() : '';
     if (h1.textContent !== ad) h1.textContent = ad;
+    var cb = document.getElementById('bar'); if (cb) R.style.setProperty('--cubuk-y', cb.offsetHeight + 16 + 'px');
     var ust = document.querySelector('.phead'); yan.style.top = Math.max(8, ust ? ust.getBoundingClientRect().bottom + 8 : 8) + 'px';
     try {
       var d = sahne.contentDocument; if (!d || !d.body) return;
@@ -579,7 +580,7 @@
   var STIL = '#ps-kaydir{width:100%}html.ps-tel #ps-kaydir.buyuk{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch}'
     + 'html.ps-tel #ps-kaydir.buyuk canvas{width:220%!important;max-width:none!important;max-height:none!important;height:auto!important;touch-action:pan-x pan-y!important}'
     + '#ps-metin{display:none;box-sizing:border-box;width:100%;margin:8px 0;padding:12px 14px;border:1px solid #cfc8b6;border-radius:10px;background:#fff;color:#16140f;font:14px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}'
-    + 'html.ps-tel #ps-metin:not(:empty){display:block}#ps-metin b{display:block;font-size:15px;margin-bottom:4px}#ps-metin ul{margin:0;padding-left:18px}#ps-metin li{margin:3px 0;list-style:disc}#ps-metin sub{font-size:11px}';
+    + 'html.ps-tel #ps-metin:not(:empty){display:block}#ps-metin summary::after{content:"▾"}#ps-metin[open] summary::after{content:"▴"}#ps-metin summary{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:32px;cursor:pointer}#ps-metin summary b{font-size:15px}#ps-metin summary span{font-size:13px;text-decoration:underline;white-space:nowrap}#ps-metin[open] summary span{visibility:hidden}#ps-metin ul{margin-top:6px}#ps-metin ul{margin:0;padding-left:18px}#ps-metin li{margin:3px 0;list-style:disc}#ps-metin sub{font-size:11px}';
   function kur() {
     var d = belge(); if (!d || !d.body || !mq.matches) { uygula(); return; }
     var W = sahne.contentWindow, cv = d.getElementById('simCanvas') || d.querySelector('canvas');
@@ -588,17 +589,19 @@
     var kay = d.createElement('div'); kay.id = 'ps-kaydir'; cv.parentNode.insertBefore(kay, cv); kay.appendChild(cv);
     var ortak = typeof W.analysisBox === 'function', ayri = !ortak && typeof W.drawAnalysis === 'function' && typeof W.rich === 'function';
     if (ortak || ayri) {
-      var metin = d.createElement('div'); metin.id = 'ps-metin'; kay.parentNode.insertBefore(metin, kay.nextSibling);
+      var metin = d.createElement('details'); metin.id = 'ps-metin'; /* kapalı durur: aynı metin çizimde de var, isteyen büyük yazıyla açar */ kay.parentNode.insertBefore(metin, kay.nextSibling);
       var yaz = function (hedef, s) { String(s).split(/(\{[^}]*\})/).forEach(function (p) { if (!p) return; if (p[0] === '{') { var a = d.createElement('sub'); a.textContent = p.slice(1, -1); hedef.appendChild(a); } else hedef.appendChild(d.createTextNode(p)); }); };
       var son = '', bekleyen = null, zaman = 0;
       var ciz = function () {
         zaman = 0; if (!bekleyen) return;
         var imza = JSON.stringify(bekleyen); if (imza === son) return; son = imza;
-        metin.textContent = '';
-        var h = d.createElement('b'); yaz(h, bekleyen[0]); metin.appendChild(h);
-        var ul = d.createElement('ul');
+        var h = metin.querySelector('summary b'), ul = metin.querySelector('ul');
+        if (!h) {
+          var oz = d.createElement('summary'); h = d.createElement('b'); var ip = d.createElement('span'); ip.textContent = 'Büyük yazıyla oku';
+          oz.appendChild(h); oz.appendChild(ip); ul = d.createElement('ul'); metin.appendChild(oz); metin.appendChild(ul);
+        }
+        h.textContent = ''; yaz(h, String(bekleyen[0]).replace(/:\s*$/, '')); ul.textContent = '';
         [].forEach.call(bekleyen[1] || [], function (l) { var o = typeof l === 'string' ? { t: l } : l, li = d.createElement('li'); yaz(li, o.t); if (o.color) li.style.color = o.color; if (o.bold) li.style.fontWeight = '700'; ul.appendChild(li); });
-        metin.appendChild(ul);
       };
       /* çizimden sonra, saniyede en çok dört kez yazılır */
       var al = function (baslik, satirlar) { bekleyen = [baslik, satirlar]; if (!zaman) zaman = setTimeout(ciz, son ? 250 : 0); };

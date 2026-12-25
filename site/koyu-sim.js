@@ -1,5 +1,5 @@
 /* Koyu tema: simülasyon çizimlerinin renkleri çizilirken koyuya çevrilir (çizim kodu değişmez).
-   Yayında .github/duzen.py, kendi koyu görünümü olmayan simülasyonlara bu dosyayı ekler.
+   Yayında .github/duzen.py, kendi koyu görünümü olmayan simülasyonlara ve laboratuvarlara bu dosyayı ekler.
    Sahnesi zaten karanlık olan çizimler (gece, uzay…) olduğu gibi kalır.
    Rengi fiziksel anlam taşıyan çizimi koyuKoru(true) … koyuKoru(false) arasına alın. */
 (function () {
@@ -41,7 +41,8 @@
     if (bellek.size > 5000) bellek.clear();
     bellek.set(an, s); return s;
   }
-  function acik() { return koyu && !koruma && !gece; }
+  var karanlik = new WeakSet(); /* laboratuvar: zemini zaten karanlık olan tuvaller */
+  function acik(cx) { return koyu && !koruma && !gece && !(cx && karanlik.has(cx)); }
   var asil = new WeakMap(); /* okunan renk, yazılan asıl renk olsun (iki kez çevrilmesin) */
   [['fillStyle', dolguT, true], ['strokeStyle', cizgiT, false]].forEach(function (t) {
     var ad = t[0], d = t[1];
@@ -51,7 +52,7 @@
       set: function (v) {
         if (typeof v !== 'string') { d.set.call(this, v); return; }
         var o = asil.get(this);
-        if (!acik()) { d.set.call(this, v); if (o) delete o[ad + d.get.call(this)]; return; }
+        if (!acik(this)) { d.set.call(this, v); if (o) delete o[ad + d.get.call(this)]; return; }
         d.set.call(this, cevir(v, t[2])); if (!o) asil.set(this, o = {}); o[ad + d.get.call(this)] = v;
       }
     });
@@ -68,6 +69,15 @@
   /* ortak sahne alanına (16,64,548,238) koyu bir zemin boyanıyorsa bu bir gece sahnesidir: analiz kutusuna kadar renklere dokunulmaz */
   var doldur = P.fillRect;
   P.fillRect = function (x, y, w, h) {
+    var cv = this.canvas;
+    if (koyu && cv.closest && cv.closest('#atisLab')) { /* tuvalin tümü boyanıyorsa: karanlık sahne mi? */
+      var t = this.getTransform();
+      if (x <= 0 && y <= 0 && w * t.a >= cv.width * 0.95 && h * t.d >= cv.height * 0.95) {
+        var z = this.fillStyle;
+        karanlik.delete(this);
+        if (typeof z === 'string') { var k = rgba(z); if (k[3] > 0.9 && k[0] * 0.3 + k[1] * 0.59 + k[2] * 0.11 < 80) { karanlik.add(this); dolguT.set.call(this, z); } }
+      }
+    }
     if (x === 0 && y === 0 && w >= 500) gece = false;
     if (koyu && x === 16 && y === 64 && w === 548 && h === 238) {
       var renk = this.fillStyle;
@@ -87,10 +97,26 @@
     + 'html.ps-koyu :is(h1,h2,h3,h4,label,legend,.fncontrols b,.settings b){color:#e8e6df!important}'
     + 'html.ps-koyu #ps-metin{background:#1c2027!important;color:#e8e6df!important;border-color:#3a4150!important}'
     + 'html.ps-koyu :is(input,select){color-scheme:dark}';
+  /* laboratuvarlar: renk değişkenleri ve elle yazılmış açık zeminler */
+  var L = 'html.ps-koyu #atisLab ';
+  stil.textContent += 'html.ps-koyu #atisLab{--bg:#14171c;--kart:#1c2027;--cizgi:#3a4150;--yazi:#f1eee4;--soluk:#a9a395;--vurgu:#c2531a;--x:#58c97a;--y:#7fa8ff;--g:#ff7b72}'
+    + L + 'button[aria-pressed=true],' + L + 'button[aria-selected=true]{color:#14171c!important}'
+    + L + ':is(#ek_gruplar button[aria-selected=true],.komut .ana,#ek_gorunum .ek-ana,#ek_siniflar button[aria-selected=true],#deney button.ana){color:#fff!important}'
+    + L + ':is(#sahneKutu,#grafikler canvas,#ek_grafikler canvas){background:#14171c!important}'
+    + L + ':is(#okuma span,#ek_okuma span,#zoom button){background:rgba(28,32,39,.92)!important;color:#f1eee4!important}'
+    + L + ':is(select,textarea,input[type=number],#deney button:not(.ana),#ek_sema,#ek_siniflar button:not([aria-selected=true]),#ek_gorunus button:not([aria-pressed=true])){background:#232833!important;color:#f1eee4!important;border-color:#3a4150!important}'
+    + L + ':is(input,select){color-scheme:dark}';
   R.appendChild(stil);
   bak();
-  new MutationObserver(bak).observe(R, { attributes: true, attributeFilter: ['data-theme'] });
-  if (mq.addEventListener) mq.addEventListener('change', bak);
+  function degisti() { /* laboratuvar tuvalleri yalnız gerekince çizilir: temayla yeniden çizdir */
+    var once = koyu; bak();
+    var lab = document.getElementById('atisLab'); if (once === koyu || !lab) return;
+    window.dispatchEvent(new Event('resize'));
+    lab.style.paddingRight = '13px'; /* laboratuvarlar boyut değişimini izler: 1 px oynatmak yeniden çizdirir */
+    setTimeout(function () { lab.style.paddingRight = ''; }, 120);
+  }
+  new MutationObserver(degisti).observe(R, { attributes: true, attributeFilter: ['data-theme'] });
+  if (mq.addEventListener) mq.addEventListener('change', degisti);
   document.addEventListener('DOMContentLoaded', function () {
     bak();
     new MutationObserver(bak).observe(document.body, { attributes: true, attributeFilter: ['class'] });

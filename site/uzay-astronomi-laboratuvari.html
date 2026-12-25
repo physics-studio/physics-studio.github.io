@@ -120,10 +120,10 @@ const EKCFG={ad:'Uzay ve Astronomi Laboratuvarı',anahtar:'ps-uzay-deney',modlar
  ciz(z,p,t,gizli){const{x,W,H}=z,d=(p.g+3*t)%29.53,th=2*Math.PI*d/29.53,cx=W*.56,cy=H*.36,R=Math.min(W*.3,H*.22),f=Math.PI+th,mx=cx+R*Math.cos(f),my=cy-R*Math.sin(f);
   for(let i=-2;i<=2;i++)z.ok([8,cy+i*34],[W*.14,cy+i*34],'#e0a100',2);z.yazi('Güneş ışığı',10,cy-82,'#8a6400',11,'left');
   z.daire(cx,cy,R,null,'rgba(23,21,15,.25)',1.5);z.daire(cx,cy,22,'#3b7fc4','#17150f',1.5);z.yazi('Dünya',cx,cy+38,'#17150f',11);
-  z.daire(mx,my,13,'#55585f','#17150f',1);x.beginPath();x.arc(mx,my,13,Math.PI/2,Math.PI*1.5);x.fillStyle='#f4efdc';x.fill();z.yazi('Ay',mx,my-19,'#17150f',11);
-  const ix=W/2,iy=H*.78,r=Math.min(H*.14,70),c=Math.cos(th);z.kutu(ix-r-28,iy-r-28,2*r+56,2*r+44,'#1c2740',12);z.yazi('Dünya’dan görünüş',ix,iy-r-12,'#fff',11);
-  if(gizli){z.yazi('?',ix,iy+14,'#fff',40);return;}
-  z.daire(ix,iy,r,'#3a4256');x.save();x.translate(ix,iy);if(th>Math.PI)x.scale(-1,1);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2);x.ellipse(0,0,r*Math.abs(c),r,0,Math.PI/2,-Math.PI/2,c>0);x.fillStyle='#f4efdc';x.fill();x.restore();},
+  window.koyuKoru&&koyuKoru(true);z.daire(mx,my,13,'#55585f','#17150f',1);x.beginPath();x.arc(mx,my,13,Math.PI/2,Math.PI*1.5);x.fillStyle='#f4efdc';x.fill();window.koyuKoru&&koyuKoru(false);z.yazi('Ay',mx,my-19,'#17150f',11);
+  const ix=W/2,iy=H*.78,r=Math.min(H*.14,70),c=Math.cos(th);window.koyuKoru&&koyuKoru(true);z.kutu(ix-r-28,iy-r-28,2*r+56,2*r+44,'#1c2740',12);z.yazi('Dünya’dan görünüş',ix,iy-r-12,'#fff',11);
+  window.koyuKoru&&koyuKoru(false);if(gizli){window.koyuKoru&&koyuKoru(true);z.yazi('?',ix,iy+14,'#fff',40);window.koyuKoru&&koyuKoru(false);return;}window.koyuKoru&&koyuKoru(true);
+  z.daire(ix,iy,r,'#3a4256');x.save();x.translate(ix,iy);if(th>Math.PI)x.scale(-1,1);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2);x.ellipse(0,0,r*Math.abs(c),r,0,Math.PI/2,-Math.PI/2,c>0);x.fillStyle='#f4efdc';x.fill();x.restore();window.koyuKoru&&koyuKoru(false);},
  oku(p,t,tr){const d=(p.g+3*t)%29.53;return[this.ad_(d),'gün '+tr(d,0),'aydınlık görünen: %'+tr(this.isik(d),0)];},
  grafik:{y:'Aydınlık görünen kısım (%)',x:'gün',x0:0,x1:29.53,f:()=>u=>(1-Math.cos(2*Math.PI*u/29.53))/2*100,isaret:p=>p.g,not:'Dolunaya kadar büyür, sonra küçülür.'},
  deney:{baslik:'Ay’ın yüzde kaçı aydınlık görünür?',soru:'Bu günde Ay’ın aydınlık görünen kısmı yüzde kaç?',birim:'%',hane:0,gizli:'Evre = ?',sonuc:p=>(1-Math.cos(2*Math.PI*p.g/29.53))/2*100,sorular:['Dolunayda Güneş, Dünya ve Ay nasıl dizildi?','Ay’ın yarısı hep aydınlıkken neden farklı evreler görüyoruz?','İlk dördün ile son dördün arasındaki fark ne?']},

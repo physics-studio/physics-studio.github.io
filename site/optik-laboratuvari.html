@@ -437,8 +437,8 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
  ayar:[['a','Kaynak–cisim uzaklığı',20,50,1,'cm',0,30],['L','Kaynak–perde uzaklığı',60,150,5,'cm',0,90],['h','Cismin boyu',5,15,1,'cm',0,10],['s','Kaynağın boyu (0: noktasal)',0,10,1,'cm',0,0]],
  boy:p=>{const d=p.h*p.L/p.a,e=p.s*(p.L-p.a)/p.a;return{tam:Math.max(0,d-e),dis:d+e};},
  ciz(z,p,t,gizli){const{x,W,H}=z,o=H*.47,sol=34,sx=(W-80)/150,cx=sol+p.a*sx,px=sol+p.L*sx,b=this.boy(p),k=Math.min(H*.8/60,H*.78/b.dis),su=p.s*k/2,cu=p.h*k/2;
-  z.kutu(px,H*.05,12,H*.84,'#e5ddc9',3,'#8a836f');z.yazi('perde',px+6,H*.05+H*.84+14,'#4a525c',11);
-  if(!gizli){const d=b.dis*k/2,u=b.tam*k/2;x.fillStyle='rgba(23,21,15,.3)';x.fillRect(px,o-d,12,2*d);x.fillStyle='rgba(23,21,15,.92)';x.fillRect(px,o-u,12,2*u);
+  window.koyuKoru&&koyuKoru(true);z.kutu(px,H*.05,12,H*.84,'#e5ddc9',3,'#8a836f');window.koyuKoru&&koyuKoru(false);z.yazi('perde',px+6,H*.05+H*.84+14,'#4a525c',11);
+  if(!gizli){const d=b.dis*k/2,u=b.tam*k/2;window.koyuKoru&&koyuKoru(true);x.fillStyle='rgba(23,21,15,.3)';x.fillRect(px,o-d,12,2*d);x.fillStyle='rgba(23,21,15,.92)';x.fillRect(px,o-u,12,2*u);window.koyuKoru&&koyuKoru(false);
    for(const[y1,y2]of[[-su,-cu],[su,cu],[su,-cu],[-su,cu]]){const m=(y2-y1)/(cx-sol);z.cizgi([sol,o+y1],[px,o+y1+m*(px-sol)],'rgba(224,138,0,.75)',1.5);if(!p.s&&y1!==0){}}}
   if(p.s){z.kutu(sol-6,o-su,12,2*su,'#ffc107',5,'#e08a00');}else z.daire(sol,o,9,'#ffc107','#e08a00');
   z.kutu(cx-4,o-cu,8,2*cu,'#4a525c',2);z.yazi('cisim',cx,o+cu+15,'#4a525c',11);z.yazi('kaynak',sol,o+Math.max(su,9)+15,'#4a525c',11);

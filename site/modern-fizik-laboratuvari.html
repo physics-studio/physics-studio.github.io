@@ -218,8 +218,8 @@ EKCFG.modlar.push(
   z.cizgi([22,y1+22],[22,y2-6],'#4a525c',2);metal(x,8,176,30,30,6,'#fff6e6','#f0e2c0','#cdbb8a');z.yazi('V',23,196,'#17150f',14);
   const bos=y2-y1-40,cy=y1+28+(((bos/2-v*1e3*10*t*22)%bos)+bos)%bos;kure(x,cx,cy,7*p.r/.8,'#ffe9a0','#b98a10');z.ok([cx+22,cy],[cx+22,cy+36],'#1d5fd0',2.5);z.yazi('mg',cx+38,cy+32,'#1d5fd0',12);const fe=36*Math.min(2.2,p.V/this.Vd(p));if(fe>3){z.ok([cx-22,cy],[cx-22,cy-fe],'#d93025',2.5);z.yazi('qE',cx-38,cy-8,'#d93025',12);}
   panel(z,276,'Mikroskoptan görünen (10 kat hızlı)');const oy=(276+H)/2+4,R=Math.max(20,Math.min((H-340)/2,W*.27));
-  x.save();x.beginPath();x.arc(cx,oy,R,0,7);x.clip();x.fillStyle='#20281f';x.fillRect(cx-R,oy-R,2*R,2*R);for(let i=-3;i<=3;i++)z.cizgi([cx-R,oy+i*R/3.5],[cx+R,oy+i*R/3.5],'rgba(200,255,200,.25)',1);
-  const yol=-v*1e3*10*t*R/.6,dy=((yol+R)%(2*R)+2*R)%(2*R)-R;x.shadowColor='#fff2a8';x.shadowBlur=12;kure(x,cx,oy+dy,5,'#fffbe0','#ffd21f');x.shadowBlur=0;x.restore();z.daire(cx,oy,R,null,'#8c5f36',5);
+  window.koyuKoru&&koyuKoru(true);x.save();x.beginPath();x.arc(cx,oy,R,0,7);x.clip();x.fillStyle='#20281f';x.fillRect(cx-R,oy-R,2*R,2*R);for(let i=-3;i<=3;i++)z.cizgi([cx-R,oy+i*R/3.5],[cx+R,oy+i*R/3.5],'rgba(200,255,200,.25)',1);
+  const yol=-v*1e3*10*t*R/.6,dy=((yol+R)%(2*R)+2*R)%(2*R)-R;x.shadowColor='#fff2a8';x.shadowBlur=12;kure(x,cx,oy+dy,5,'#fffbe0','#ffd21f');x.shadowBlur=0;x.restore();z.daire(cx,oy,R,null,'#8c5f36',5);window.koyuKoru&&koyuKoru(false);
   const asili=Math.abs(p.V-this.Vd(p))<1;z.yazi('daire çapı 1,2 mm',62,H-18,'#4a525c',10);z.yazi(asili?'ASILI':v>0?'↑ yükseliyor':'↓ düşüyor',W-52,H-18,asili?'#2f8f4e':'#a8430f',13);},
  oku(p,t,tr){const v=this.v(p);return['hız = '+tr(Math.abs(v)*1000,3)+' mm/s',Math.abs(p.V-this.Vd(p))<1?'damla dengede':v>0?'yukarı':'aşağı'];},
  grafik:{y:'Denge gerilimi (V)',x:'elektron sayısı',x0:1,x1:8,f(p){return u=>EKCFG.modlar.find(m=>m.id==='millikan').Vd({r:p.r,n:u});},isaret:p=>p.n,not:'Yük hep e’nin tam katı olduğundan yalnız tam sayılarda damla vardır.'},
@@ -238,8 +238,8 @@ EKCFG.modlar.push(
   for(let i=0;i<9;i++){const u=(t*1.1+i/9)%1,px=x0+22+(xs+12-x0-22)*u;let py=cy;if(px>xp2)py=cy-sy*(.11+.89*(px-xp2)/(xs+12-xp2));else if(px>xp1)py=cy-sy*.11*Math.pow((px-xp1)/(xp2-xp1),2);elek(x,px,py,3.5);}
   x.shadowColor='#2ee66b';x.shadowBlur=16;z.daire(xs+12,cy-sy,6,'#35d36c');x.shadowBlur=0;
   z.yazi('katot',34,cy+46,'#17150f',11);z.yazi('anot',W*.24,cy+46,'#17150f',11);z.yazi('ekran',xs,cy+124,'#17150f',11);
-  panel(z,344,'Ekrandaki nokta (önden bakış)');const oy=(344+H)/2+8,R=Math.max(20,Math.min((H-386)/2,70));z.daire(W/2,oy,R,'#1d2b20','#8c5f36',4);z.cizgi([W/2-R,oy],[W/2+R,oy],'rgba(200,255,200,.3)',1);z.cizgi([W/2,oy-R],[W/2,oy+R],'rgba(200,255,200,.3)',1);
-  const ny=Y/0.045*R;z.yazi('ekran yarıçapı 4,5 cm',66,H-18,'#4a525c',10);x.shadowColor='#2ee66b';x.shadowBlur=14;z.daire(W/2,oy-ny,5,'#8dffb0');x.shadowBlur=0;z.yazi(z.tr(Math.abs(Y*100),1)+' cm',W/2+R+34,oy-ny+4,'#a8430f',13);},
+  panel(z,344,'Ekrandaki nokta (önden bakış)');const oy=(344+H)/2+8,R=Math.max(20,Math.min((H-386)/2,70));window.koyuKoru&&koyuKoru(true);z.daire(W/2,oy,R,'#1d2b20','#8c5f36',4);z.cizgi([W/2-R,oy],[W/2+R,oy],'rgba(200,255,200,.3)',1);z.cizgi([W/2,oy-R],[W/2,oy+R],'rgba(200,255,200,.3)',1);
+  const ny=Y/0.045*R;z.yazi('ekran yarıçapı 4,5 cm',66,H-18,'#4a525c',10);x.shadowColor='#2ee66b';x.shadowBlur=14;z.daire(W/2,oy-ny,5,'#8dffb0');x.shadowBlur=0;window.koyuKoru&&koyuKoru(false);z.yazi(z.tr(Math.abs(Y*100),1)+' cm',W/2+R+34,oy-ny+4,'#a8430f',13);},
  oku(p,t,tr){return['elektron hızı = '+tr(this.v(p)/1e7,2)+'×10⁷ m/s','sapma = '+tr(this.y(p)*100,1)+' cm'];},
  grafik:{y:'Ekrandaki sapma (cm)',x:'B (mT)',x0:0,x1:0.35,f(p){return u=>100*EKCFG.modlar.find(m=>m.id==='thomson').y({Va:p.Va,Vp:p.Vp,B:u});},isaret:p=>p.B,not:'Sapmanın sıfır olduğu yerde E = vB.'},
  deney:{baslik:'Noktayı ortaya getir',soru:'Kaç mT manyetik alanda demet hiç sapmaz?',birim:'mT',hane:3,gizli:'B = ?',sonuc:p=>(p.Vp/0.05)/Math.sqrt(2*1.75882e11*p.Va)*1000,sorular:['Dengede v = E/B: hız nasıl ölçülür?','e/m bulmak için sonra hangi alanı kapatırsın?','e/m’nin büyük çıkması elektron için ne söyler?']},
@@ -294,8 +294,8 @@ EKCFG.modlar.push(
   if(p.g==='a'){for(const s of[-13,13]){x.shadowColor='#d93025';x.shadowBlur=10;z.daire(xs+20,cy+s*1.0,6,'#d93025');x.shadowBlur=0;}z.yazi('dedektör',xs+52,cy-30,'#d93025',11);}
   else for(const s of[-13,13])for(let k=0;k<3;k++){const r=((t*40+k*30)%90)+6;x.strokeStyle='rgba(29,95,208,'+(1-r/96)*.5+')';x.lineWidth=1.5;x.beginPath();x.arc(xs+9,cy+s,r,-.8,.8);x.stroke();}
   metal(x,xe,cy-66,10,132,3,'#4f8a5b','#2f6b3b','#1d4527');z.yazi('ekran',xe+5,cy+84,'#17150f',11);
-  const ust=250,n=this.nokta(p),say=Math.min(n.length,Math.floor(20+t*t*14+t*30));z.kutu(8,ust,W-16,H-ust-8,'#16201a',12,'#8c5f36');z.yazi('Ekranda biriken izler: '+say+' elektron',W/2,ust+18,'#d9f2c9',12);
-  const h=H-ust-58;z.cizgi([W/2-10/32*(W/2-18),H-20],[W/2+10/32*(W/2-18),H-20],'#d9f2c9',2);z.yazi('20 µm',W/2+10/32*(W/2-18)+26,H-16,'#d9f2c9',10);for(let i=0;i<say;i++){x.fillStyle='#8dffb0';x.fillRect(W/2+n[i][0]/32*(W/2-18),ust+28+n[i][1]*h,2,2);}},
+  const ust=250,n=this.nokta(p),say=Math.min(n.length,Math.floor(20+t*t*14+t*30));window.koyuKoru&&koyuKoru(true);z.kutu(8,ust,W-16,H-ust-8,'#16201a',12,'#8c5f36');z.yazi('Ekranda biriken izler: '+say+' elektron',W/2,ust+18,'#d9f2c9',12);
+  const h=H-ust-58;z.cizgi([W/2-10/32*(W/2-18),H-20],[W/2+10/32*(W/2-18),H-20],'#d9f2c9',2);z.yazi('20 µm',W/2+10/32*(W/2-18)+26,H-16,'#d9f2c9',10);for(let i=0;i<say;i++){x.fillStyle='#8dffb0';x.fillRect(W/2+n[i][0]/32*(W/2-18),ust+28+n[i][1]*h,2,2);}window.koyuKoru&&koyuKoru(false);},
  oku(p,t,tr){return['λ = '+tr(this.lam(p),2)+' pm',p.g==='a'?'saçak yok':'saçak aralığı = '+tr(this.lam(p)/p.d,1)+' µm'];},
  grafik:{y:'Saçak aralığı (µm)',x:'yarık aralığı (µm)',x0:0.6,x1:2,f(p){return u=>EKCFG.modlar.find(m=>m.id==='yarik').lam(p)/u;},isaret:p=>p.d,not:'Ekran uzaklığı 1 m.'},
  deney:{baslik:'Saçaklar ne kadar aralıklı?',soru:'Komşu iki parlak saçak arası kaç µm? (ekran 1 m, dedektör kapalı)',birim:'µm',hane:1,gizli:'Δx = ?',sonuc:p=>EKCFG.modlar.find(m=>m.id==='yarik').lam(p)/p.d,sorular:['Elektronlar tek tek geçerken desen nasıl oluşuyor?','Dedektörü açınca ne değişti?','Gerilimi artırınca saçaklar neden sıklaşıyor?']},
@@ -312,7 +312,7 @@ EKCFG.modlar.push(
   for(let i=0;i<4;i++){const u=(t*.9+i/4)%1;z.daire(-56+56*u,0,3,'#ff6a5e');z.daire(u<.5?L*u*2:L*(2-2*u),0,3,'#ff6a5e');z.daire(0,u<.5?-L*u*2:-L*(2-2*u),3,'#ff6a5e');}
   x.restore();
   const R=Math.min(W*.19,66),oy=352,N=this.N(p);
-  const sacak=(a,kay,ad,renk,yazi)=>{z.yazi(ad,a,oy-R-14,renk,12);x.save();x.beginPath();x.arc(a,oy,R,0,7);x.clip();x.fillStyle='#2a1206';x.fillRect(a-R,oy-R,2*R,2*R);for(let k=-5;k<=5;k++){const m=a+(k+kay)*R/2.2,g=x.createLinearGradient(m-R/4.6,0,m+R/4.6,0);g.addColorStop(0,'rgba(255,190,60,0)');g.addColorStop(.5,'rgba(255,200,70,.95)');g.addColorStop(1,'rgba(255,190,60,0)');x.fillStyle=g;x.fillRect(m-R/4.4,oy-R,R/2.2,2*R);}x.restore();z.daire(a,oy,R,null,'#8c5f36',4);z.cizgi([a,oy-R-5],[a,oy+R+5],'#fff',1.5,[4,4]);z.yazi(yazi,a,oy+R+18,renk,12);};
+  const sacak=(a,kay,ad,renk,yazi)=>{z.yazi(ad,a,oy-R-14,renk,12);window.koyuKoru&&koyuKoru(true);x.save();x.beginPath();x.arc(a,oy,R,0,7);x.clip();x.fillStyle='#2a1206';x.fillRect(a-R,oy-R,2*R,2*R);for(let k=-5;k<=5;k++){const m=a+(k+kay)*R/2.2,g=x.createLinearGradient(m-R/4.6,0,m+R/4.6,0);g.addColorStop(0,'rgba(255,190,60,0)');g.addColorStop(.5,'rgba(255,200,70,.95)');g.addColorStop(1,'rgba(255,190,60,0)');x.fillStyle=g;x.fillRect(m-R/4.4,oy-R,R/2.2,2*R);}x.restore();window.koyuKoru&&koyuKoru(false);z.daire(a,oy,R,null,'#8c5f36',4);z.cizgi([a,oy-R-5],[a,oy+R+5],'#fff',1.5,[4,4]);z.yazi(yazi,a,oy+R+18,renk,12);};
   sacak(W*.27,gizli?0:N,'Beklenen (esir olsaydı)','#1d5fd0',gizli?'kayma = ?':'kayma '+z.tr(N,2)+' saçak');
   sacak(W*.73,0,'Gözlenen (1887)','#2f7d46','kayma yok sayıldı');
   const gl=34,gr=W-16,alt=H-30,ust=oy+R+40,maks=this.N({a:90,L:11}),X=a=>gl+a/180*(gr-gl),Y=v=>alt-v/maks*(alt-ust);

@@ -25,6 +25,6 @@ Ortak davranışlar `duzen.js` / `duzen.css` ile gelir; sayfaya özel kod gerekm
 - Tuval yalnızca sahneyse yüksekliği genişliğini aşmasın (geniş ekranda ekrana sığdırılır); uzun tuval "sahne + analiz" sayılır ve geniş tutulur.
 
 **Koyu tema** (simülasyon)
-- Ek kod gerekmez: yayında `site/koyu-sim.js` eklenir ve çizim renkleri koyuya çevrilir. `class="analysis"` bölümü olan simülasyonlar kendi koyu görünümünü kullanır.
+- Ek kod gerekmez: yayında `site/koyu-sim.js` eklenir ve çizim renkleri koyuya çevrilir. `class="analysis"` bölümü olan simülasyonlar kendi koyu görünümünü kullanır. Laboratuvarlara da eklenir; rengi anlam taşıyan çizimi (gölge, perde, gökyüzü…) `koyuKoru(true)`/`koyuKoru(false)` arasına alın.
 - Rengi fiziksel anlam taşıyan çizimi (girişim saçağı, renk haritası gibi) `koyuKoru(true)` … `koyuKoru(false)` arasına alın: `if (window.koyuKoru) koyuKoru(true);`
 

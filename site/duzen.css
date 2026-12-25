@@ -105,15 +105,17 @@ html body .lab-baslik .lab-eylem button{width:34px;height:30px;min-height:0;padd
 
 /* ===== simülasyon (geniş ekran): laboratuvar yerleşimi ===== */
 aside#yan{display:none}
-html:not(.fs) body.yanli aside#yan{display:flex;flex-direction:column;gap:8px;position:fixed;right:8px;bottom:8px;width:290px;z-index:40;overflow:auto;font:14px "Public Sans",system-ui,sans-serif}
+html:not(.fs) body.yanli aside#yan{display:flex;flex-direction:column;gap:8px;position:fixed;right:8px;bottom:var(--cubuk-y,150px);width:290px;z-index:40;overflow:auto;font:14px "Public Sans",system-ui,sans-serif}
 body.yanli :is(#stage,#ozet2,footer,.pfooter,.flinks){box-sizing:border-box}
-html:not(.fs) body.yanli{padding-right:306px!important;padding-bottom:76px!important}
+html:not(.fs) body.yanli{padding-right:306px!important;padding-bottom:8px!important}
 html:not(.fs) body.yanli #stage{max-width:none!important;margin:8px 0 0 8px;width:calc(100% - 8px)!important;border-radius:var(--r)}
-/* oynatma çubuğu altta */
-html:not(.fs) body.yanli #bar{position:fixed!important;top:auto!important;bottom:8px;left:8px;right:306px;max-width:none;margin:0;z-index:41;padding:8px 12px}
-html:not(.fs) body.yanli #bar .group{flex-wrap:nowrap;justify-content:center;align-items:center;gap:12px}
+/* üst başlık sağ panelin üstünde de sürer */
+html:not(.fs) body.yanli .phead{align-self:stretch!important;margin-right:-306px!important;max-width:none!important;width:auto!important}
+/* oynatma düğmeleri sağ panelin altında: çizimin üstüne binmez */
+html:not(.fs) body.yanli #bar{position:fixed!important;top:auto!important;left:auto!important;bottom:8px;right:8px;width:290px;box-sizing:border-box;margin:0;z-index:41;padding:8px}
+html:not(.fs) body.yanli #bar .group{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 html:not(.fs) body.yanli #bar :is(a.home,#ps-tgl){display:none!important}
-html:not(.fs) body.yanli #bar #startBtn{flex:1;max-width:520px;order:1}
+html:not(.fs) body.yanli #bar #startBtn{flex:1 1 100%;order:1}
 html:not(.fs) body.yanli #bar #resetBtn{order:2}
 html:not(.fs) body.yanli #bar label{order:3}
 html:not(.fs) body.yanli #bar .fsrow{order:4;width:auto;margin:0}
