@@ -5,7 +5,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 (function(){
  var ana=/^\/(index\.html)?$/.test(location.pathname),KEY='ps-yukle-gizle',olay=null,el=null,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(!ana)return;
- /* yükleme şeridi ilk ziyarette gösterilmez (çerez bandıyla üst üste binmesin) */
+ /* yükleme şeridi ilk ziyarette gösterilmez (ilk izlenimi kalabalıklaştırmasın) */
  var ilk=true;try{var Z='ps-ziyaret',n=+localStorage.getItem(Z)||0;if(!sessionStorage.getItem(Z)){n++;localStorage.setItem(Z,String(n));sessionStorage.setItem(Z,'1')}ilk=n<2}catch(e){}
  function gizliMi(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<14*864e5}catch(e){return false}}
  function kur(){

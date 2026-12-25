@@ -1,4 +1,4 @@
-/* Ortak düzen: menü, tema düğmesi, arama önerileri, mobil laboratuvar, izle ayar paneli, çerez bandı. */
+/* Ortak düzen: menü, tema düğmesi, arama önerileri, mobil laboratuvar, izle ayar paneli. */
 .topnav a{white-space:nowrap}
 .phead #ps-tgl,#ed-top #ps-tgl{position:static!important;flex:none;width:40px;height:40px;margin:0;box-shadow:none;border-radius:50%;border:1.5px solid var(--line,#d8d2c0);background:var(--card,#fff);color:var(--ink,#16140f);font-size:20px;cursor:pointer}
 @media (min-width:1100px){body .phead .topnav,#ed-top .topnav{flex-wrap:nowrap}}
@@ -45,15 +45,6 @@
   body.ayar-acik #ayar-ac{display:none}
 }
 
-/* çerez bandı (telefon): daha az yer kaplar; iki seçenek eşit kalır */
-@media (max-width:640px){
-  html body #ps-cz .cz-1{gap:6px}
-  html body #ps-cz .cz-1 p{font-size:12.5px;line-height:1.35;margin:0}
-  html body #ps-cz .cz-1 .czb{flex-wrap:nowrap;gap:6px}
-  html body #ps-cz .cz-1 .czb button{flex:1 1 0;min-width:0;min-height:40px;font-size:13px;padding:4px 6px}
-  html body #ps-cz .cz-1 .czb button.cz-link{flex:0 1 auto;font-size:12.5px;line-height:1.2;padding:4px 2px}
-  html body:has(#ps-cz:not([hidden])){padding-bottom:140px!important}
-}
 
 /* ===== görünüm: tek köşe yarıçapı, tek ana renk, okunaklı menü, soluk arka plan ===== */
 :root{--r:10px;--ana:#a8430f;--ana-yazi:#fff}
@@ -214,14 +205,6 @@ html body :is(header.phead .phead-q input,#ed-top #q2){box-sizing:border-box;hei
   #ic-pano a{display:block;padding:11px 16px;color:inherit;text-decoration:none;font-weight:600}
 }
 
-/* telefon: kısa çerez bandı */
-@media (max-width:640px){
-  html body #ps-cz{padding-top:6px;padding-bottom:6px}
-  html body #ps-cz .cz-1{gap:4px}
-  html body #ps-cz .cz-1 p{font-size:12px;line-height:1.3}
-  html body #ps-cz .cz-1 .czb button{min-height:34px}
-  html body:has(#ps-cz:not([hidden])){padding-bottom:110px!important}
-}
 /* telefon, simülasyon sayfası: arama simge arkasında, araçlar iki satırda */
 #ara-ac{display:none}
 @media (max-width:720px){

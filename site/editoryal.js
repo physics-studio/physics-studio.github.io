@@ -12,7 +12,7 @@
   i.addEventListener('load',function(){
    try{
     var d=i.contentDocument,s=d.createElement('style');
-    s.textContent='body{padding:8px 6px!important;min-height:0!important}#ozet2,#ps-cz,#ps-tgl,.bar a,.bar select,.bar [class*="tsel"],footer,.bnav,.ed-bn{display:none!important}';
+    s.textContent='body{padding:8px 6px!important;min-height:0!important}#ozet2,#ps-tgl,.bar a,.bar select,.bar [class*="tsel"],footer,.bnav,.ed-bn{display:none!important}';
     d.head.appendChild(s);
     var gizle=function(){[].forEach.call(d.querySelectorAll('a,button'),function(x){if(x.textContent.trim()==='Çerez ayarları')x.style.display='none';});};
     var boy=function(){var h=Math.ceil(d.body.getBoundingClientRect().height);if(h>200&&Math.abs(h-i.clientHeight)>2)i.style.height=h+'px';};
