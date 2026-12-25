@@ -15,6 +15,21 @@ for kart in re.findall(r'<article class="card[^"]*" data-key=.*?</article>', oku
     temiz = lambda m: html.unescape(re.sub(r'<[^>]+>', '', m)).strip()
     dizin.append({'ad': temiz(ad.group(1)), 'dal': temiz(dal.group(1)) if dal else '', 'url': '/' + yol.group(1).lstrip('./')})
 assert dizin, 'arama dizini boş: ana sayfa kart yapısı değişmiş'
+# ana sayfada kartı olmayan alt simülasyonlar da aranabilsin ve sayıya katılsın
+ek = 0
+for ad, dal, kimlik in [('Lorenz Sistemi', 'Kaos, Olasılık ve Matematik', 'lorenz'), ('Sarkaç Dalgası', 'Dalgalar ve Optik', 'sdalga')]:
+    if os.path.exists(os.path.join(kok, 'sim', kimlik + '.html')):
+        dizin.append({'ad': ad, 'dal': dal, 'url': '/izle.html?konu=' + kimlik})
+        ek += 1
+app = os.path.join(kok, 'app.js')
+js = open(app, encoding='utf-8').read()
+js, k = re.subn(r'var sim = 0, vid = 0;', 'var sim = %d, vid = 0;' % ek, js)
+assert k == 1, 'simülasyon sayacı bulunamadı: app.js değişmiş'
+open(app, 'w', encoding='utf-8').write(js)
+ana = os.path.join(kok, 'index.html')
+s = open(ana, encoding='utf-8').read()
+s = re.sub(r'(<p class="stats" id="stats">[^<]*?)(\d+)( simülasyon)', lambda m: m.group(1) + str(int(m.group(2)) + ek) + m.group(3), s, count=1)
+open(ana, 'w', encoding='utf-8').write(s)
 json.dump(dizin, open(os.path.join(kok, 'arama.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 # testteki gruplama: eski 9 ünite yerine ana sayfadaki 7 fizik dalı (kayıtlı ilerleme konu bazlıdır, etkilenmez)
