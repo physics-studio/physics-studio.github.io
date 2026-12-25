@@ -428,9 +428,9 @@ const EKCFG={ad:'Dalga Laboratuvarı',anahtar:'ps-dalga-ek-deney',anaGrup:'Dalga
  ayar:[['lam','Dalga boyu',400,700,10,'nm',0,550],['a','Yarık genişliği',5,20,1,'µm',0,10],['D','Perde uzaklığı',1,2,0.1,'m',1,1.5]],
  ciz(z,p,t,gizli){const{x,W,H}=z,l=p.lam,r=l<450?'90,60,220':l<495?'30,110,230':l<570?'30,160,70':l<590?'215,170,0':l<620?'230,120,0':'210,40,40',cx=W/2,ya=H*.14,yp=H*.62,s=(W-30)/0.9,yarik=4+p.a;
   z.kutu(15,ya,cx-15-yarik/2,10,'#4a525c',2);z.kutu(cx+yarik/2,ya,cx-15-yarik/2,10,'#4a525c',2);for(let j=0;j<4;j++){const y=ya-(((j-t*.8)%4+4)%4)*H*.03-4;z.cizgi([cx-60,y],[cx+60,y],'rgba('+r+',.6)',2);}
-  z.yazi('yarık a = '+p.a+' µm',cx,ya+28,'#17150f',11);z.kutu(15,yp,W-30,54,'#1a1712',6);if(gizli){z.yazi('?',cx,yp+38,'#fff',30);return;}
+  z.yazi('yarık a = '+p.a+' µm',cx,ya+28,'#17150f',11);window.koyuKoru&&koyuKoru(true);z.kutu(15,yp,W-30,54,'#1a1712',6);window.koyuKoru&&koyuKoru(false);if(gizli){z.yazi('?',cx,yp+38,'#fff',30);return;}
   const I=X=>{const th=Math.atan(X/p.D),b=Math.PI*p.a*1000*Math.sin(th)/l;return b?Math.pow(Math.sin(b)/b,2):1;};
-  for(let i=16;i<W-16;i++){const v=I((i-cx)/s);x.fillStyle='rgba('+r+','+Math.min(1,Math.pow(v,.45))+')';x.fillRect(i,yp+3,1,48);}
+  window.koyuKoru&&koyuKoru(true);for(let i=16;i<W-16;i++){const v=I((i-cx)/s);x.fillStyle='rgba('+r+','+Math.min(1,Math.pow(v,.45))+')';x.fillRect(i,yp+3,1,48);}window.koyuKoru&&koyuKoru(false);
   x.beginPath();for(let i=16;i<W-16;i++){const y=yp-4-I((i-cx)/s)*H*.2;i>16?x.lineTo(i,y):x.moveTo(i,y);}x.strokeStyle='rgb('+r+')';x.lineWidth=2;x.stroke();
   const yw=Math.tan(Math.asin(l/1000/p.a))*p.D*s;for(const k of[-1,1])z.cizgi([cx+k*yw,yp-8],[cx+k*yw,yp+66],'#4a525c',1.5,[4,3]);z.etiket('orta aydınlık: '+z.tr(2*yw/s*100,1)+' cm',cx,yp+82);
   for(const m of[-.4,-.2,0,.2,.4])z.yazi(Math.round(m*100)+' cm',cx+m*s,yp+102,'#4a525c',10);},

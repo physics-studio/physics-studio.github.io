@@ -325,11 +325,11 @@ function gezegenCiz(k,R,y0,ne){
   for(let j=1;j<5;j++)elips(R()*W,y0+(H-y0)*j/5,70+R()*120,3+R()*4,'rgba(255,230,195,.18)');
  }
 }
-function arkaPlan(){const d=window.devicePixelRatio||1,y0=Math.round(gorus.y0),ne=yer(),anahtar=[W,H,y0,d,mod==='limit',ne].join();
+function arkaPlan(){const d=window.devicePixelRatio||1,y0=Math.round(gorus.y0),ne=yer(),anahtar=[W,H,y0,d,mod==='limit',ne,document.documentElement.classList.contains('ps-koyu')].join();
  if(anahtar!==arkaAnahtar){arkaAnahtar=anahtar;arka.width=Math.round(W*d);arka.height=Math.round(H*d);const k=arka.getContext('2d');k.setTransform(d,0,0,d,0,0);const R=rastgele(12345);
-  if(ne!=='dunya'){gezegenCiz(k,R,y0,ne);x.drawImage(arka,0,0,W,H);return;}
+  if(ne!=='dunya'){window.koyuKoru&&koyuKoru(true);gezegenCiz(k,R,y0,ne);window.koyuKoru&&koyuKoru(false);x.drawImage(arka,0,0,W,H);return;}
   const gok=k.createLinearGradient(0,0,0,y0);gok.addColorStop(0,'#5b9bd8');gok.addColorStop(.55,'#a6cdee');gok.addColorStop(1,'#eaf3f8');k.fillStyle=gok;k.fillRect(0,0,W,H);
-  const gx=W*.82,gy=H*.17,gn=k.createRadialGradient(gx,gy,4,gx,gy,90);gn.addColorStop(0,'rgba(255,252,230,1)');gn.addColorStop(.16,'rgba(255,238,170,.9)');gn.addColorStop(1,'rgba(255,238,170,0)');k.fillStyle=gn;k.fillRect(gx-90,gy-90,180,180);
+  window.koyuKoru&&koyuKoru(true);const gx=W*.82,gy=H*.17,gn=k.createRadialGradient(gx,gy,4,gx,gy,90);gn.addColorStop(0,'rgba(255,252,230,1)');gn.addColorStop(.16,'rgba(255,238,170,.9)');gn.addColorStop(1,'rgba(255,238,170,0)');k.fillStyle=gn;k.fillRect(gx-90,gy-90,180,180);window.koyuKoru&&koyuKoru(false);
   const bulut=(bx,by,b)=>{for(let i=0;i<16;i++){const px=bx+(R()-.5)*b*2.4,py=by+(R()-.5)*b*.5-(i%3)*b*.12,pr=b*(.35+R()*.45);const g=k.createRadialGradient(px,py-pr*.3,0,px,py,pr);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.65,'rgba(250,252,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=g;k.beginPath();k.arc(px,py,pr,0,7);k.fill();}};
   for(let i=0;i<Math.ceil(W/170);i++)bulut(60+i*170+R()*60,70+R()*Math.max(40,y0*.4),22+R()*16);
   const dag=(taban,yuk,renk1,renk2,adimX)=>{const g=k.createLinearGradient(0,taban-yuk,0,taban);g.addColorStop(0,renk1);g.addColorStop(1,renk2);k.fillStyle=g;k.beginPath();k.moveTo(0,taban);let tepe=false;
