@@ -276,3 +276,6 @@ html body :is(header.phead .phead-q input,#ed-top #q2){box-sizing:border-box;hei
 body.tst-acik .qintro{display:none}
 /* dokunmatik: laboratuvar kaydırıcıları */
 @media (pointer:coarse){html body #atisLab input[type=range]{height:40px}}
+
+/* geniş ekranda ana sayfa dar sütunda kalmasın */
+@media (min-width:1500px){html body.ed main.wrap:has(#laboratuvarlar){max-width:1360px}html body.ed .hero .wrap{max-width:1320px}}
