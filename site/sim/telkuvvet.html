@@ -892,16 +892,29 @@ function drawTopic(P, tm) {
     ctx.fillStyle = '#f7efe0'; ctx.fillRect(16, 64, 548, 238);
     GZ.block(70, 120, 60, 110, 'blue'); GZ.block(430, 120, 60, 110, 'red'); rich('N', 100, 180, { size: 18, color: '#fff', weight: 'bold', align: 'center', style: 'normal' }); rich('S', 460, 180, { size: 18, color: '#fff', weight: 'bold', align: 'center', style: 'normal' });
     for (let j = 0; j < 4; j++) arrowC(140, 140 + j * 26, 420, 140 + j * 26, 'rgba(25,118,210,0.5)', 1.8);
+    // ⊗: sayfanın içine, ⊙: sayfadan dışarı
+    const yon = (x, y, R, icine) => { ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = RED; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); if (icine) { const d = R * 0.7; ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke(); } else { ctx.fillStyle = RED; ctx.arc(x, y, R * 0.32, 0, 7); ctx.fill(); } ctx.restore(); };
+    rich('B', 424, 134, { size: 14, weight: 'bold', color: BLUE, align: 'right' });
     if (m === 1) {
-      const dsp = -Math.min(30, 10 + F * 14) * (0.5 - 0.5 * Math.cos(tm * 2.2)), cx = 280, cy = 190 + dsp, hl = 55, ux = Math.cos(al), uy = -Math.sin(al); ctx.strokeStyle = '#37474f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - hl * ux, cy + hl * (-uy)); ctx.lineTo(cx + hl * ux, cy + hl * uy); ctx.stroke();
-      const fx = 0, fy = -Math.min(70, F * 24 + (F > 0 ? 8 : 0)); if (F > 0.02) { arrowC(cx, cy, cx, cy + (ux > 0 ? fy : fy), RED, 4); rich('F', cx + 10, cy + fy / 2, { size: 15, weight: 'bold', color: RED, align: 'left' }); }
-      rich('i', cx + hl * ux + 8, cy + hl * uy, { size: 13, weight: 'bold', color: ORANGE }); rich('α = ' + fmt0(P.a) + '°', cx - hl * ux - 40, cy + 40, { size: 12, color: '#555', style: 'normal' });
+      // kuvvet sayfaya doğru: tel içeri itildikçe küçülür, kesik çizgi ilk konumu gösterir
+      const cx = 280, cy = 180, ux = Math.cos(al), uy = -Math.sin(al), s = 1 - Math.min(0.24, 0.05 + F * 0.05) * (0.5 - 0.5 * Math.cos(tm * 2.2)), hl = 75;
+      const tel = (h, renk, kalin, kesik) => { ctx.save(); ctx.strokeStyle = renk; ctx.lineWidth = kalin; ctx.setLineDash(kesik); ctx.beginPath(); ctx.moveTo(cx - h * ux, cy - h * uy); ctx.lineTo(cx + h * ux, cy + h * uy); ctx.stroke(); ctx.restore(); };
+      tel(hl, 'rgba(55,71,79,0.35)', 2, [5, 4]); tel(hl * s, '#37474f', 6 * s, []);
+      arrowC(cx + 26 * ux, cy + 26 * uy, cx + 62 * ux, cy + 62 * uy, ORANGE, 3); rich('i', cx + (hl + 8) * ux + 6, cy + (hl + 8) * uy + 4, { size: 14, weight: 'bold', color: ORANGE });
+      if (F > 0.001) { yon(cx, cy, 13, true); rich('F (sayfaya doğru)', cx + 22, cy + 30, { size: 13, weight: 'bold', color: RED, align: 'left' }); }
+      rich('α = ' + fmt0(P.a) + '°', cx - 62, cy - 34, { size: 12, color: '#555', style: 'normal', align: 'right' });
     } else {
-      const ang = P.i * 0 + (tm * 1.0) % (2 * Math.PI), cx = 280, cy = 180, w = 60, hh = 40, ca = Math.cos(ang), sa = Math.sin(ang);
-      ctx.strokeStyle = '#37474f'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx - w, cy - hh * ca); ctx.lineTo(cx + w, cy - hh * ca); ctx.lineTo(cx + w, cy + hh * ca); ctx.lineTo(cx - w, cy + hh * ca); ctx.closePath(); ctx.stroke();
-      ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 3; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(cx - w - 20, cy); ctx.lineTo(cx + w + 20, cy); ctx.stroke(); ctx.setLineDash([]);
-      const l = Math.min(40, F * 14 + 10); arrowC(cx, cy - hh * ca, cx, cy - hh * ca - l * Math.sign(sa || 1) * 1, RED, 3.5); arrowC(cx, cy + hh * ca, cx, cy + hh * ca + l * Math.sign(sa || 1), RED, 3.5); rich('F', cx + 8, cy - hh * ca - 14, { size: 13, color: RED, weight: 'bold' }); rich('−F', cx + 8, cy + hh * ca + 20, { size: 13, color: RED, weight: 'bold' });
-      rich('çerçeve döner', 290, 280, { size: 12.5, color: '#555', align: 'center', style: 'normal' });
+      // eksen B'ye dik; akım taşıyan düşey kenarlar B'ye dik olduğundan kuvvet sayfaya dik
+      const ang = (tm * 1.0) % (2 * Math.PI), cx = 280, cy = 178, w = 85, hh = 62, ca = Math.cos(ang), sa = Math.sin(ang);
+      const xA = cx + w * ca, xB = cx - w * ca, hA = hh * (1 - 0.14 * sa), hB = hh * (1 + 0.14 * sa);
+      ctx.save(); ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 3; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(cx, cy - hh - 24); ctx.lineTo(cx, cy + hh + 24); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = '#37474f'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(xA, cy - hA); ctx.lineTo(xB, cy - hB); ctx.lineTo(xB, cy + hB); ctx.lineTo(xA, cy + hA); ctx.closePath(); ctx.stroke(); ctx.restore();
+      // komütatör sayesinde sağdaki kenarda akım hep yukarı, kuvvet hep içeri
+      const sag = Math.max(xA, xB), sol = Math.min(xA, xB);
+      arrowC(sag, cy + 44, sag, cy + 18, ORANGE, 3); arrowC(sol, cy - 44, sol, cy - 18, ORANGE, 3); rich('i', sag + 10, cy + 36, { size: 13, weight: 'bold', color: ORANGE });
+      yon(sag, cy - 12, 11, true); yon(sol, cy + 12, 11, false); rich('F', sag + 16, cy - 8, { size: 14, weight: 'bold', color: RED }); rich('F', sol - 18, cy + 16, { size: 14, weight: 'bold', color: RED, align: 'right' });
+      rich('dönme ekseni', cx + 8, cy - hh - 16, { size: 11.5, color: '#6d4c41', style: 'normal', align: 'left' });
+      rich('⊗ sayfaya doğru  ·  ⊙ sayfadan dışarı', 290, 290, { size: 12, color: '#555', align: 'center', style: 'normal' });
     }
   });
   rich(m === 1 ? 'Akım taşıyan tele manyetik kuvvet etki eder' : 'Zıt yönlü kuvvetler çerçeveyi döndürür', 28, 86, { size: 13.5, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
