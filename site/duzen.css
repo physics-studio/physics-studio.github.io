@@ -269,3 +269,10 @@ html body :is(header.phead .phead-q input,#ed-top #q2){box-sizing:border-box;hei
   html body.ed.izle.tel #bar .group input[type=range]{width:28px}
   html body.ed.izle.tel #bar .group :is(#startBtn,#resetBtn){padding-left:5px;padding-right:5px}
 }
+
+/* telefonda ana sayfada da arama kutusu */
+@media (max-width:700px){html body .ed-top:has(#q2){display:flex;width:100%;box-sizing:border-box;padding:8px 64px 0 12px}html body .ed-top #q2{display:block;flex:1 1 auto;min-width:0;width:100%!important;max-width:none!important;min-height:44px}}
+/* karışık test: çözerken yalnız soru */
+body.tst-acik .qintro{display:none}
+/* dokunmatik: laboratuvar kaydırıcıları */
+@media (pointer:coarse){html body #atisLab input[type=range]{height:40px}}

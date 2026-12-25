@@ -29,6 +29,7 @@
 
   function rate(p, k) { var t = p.topics[k]; return t && t.t ? t.c / t.t : null; }
   function setup() {
+    document.body.classList.remove('tst-acik');
     var p = loadP(), nWrong = Object.keys(p.wrong).length, tot = 0, cor = 0;
     Object.keys(p.topics).forEach(function (k) { tot += p.topics[k].t; cor += p.topics[k].c; });
     if ((sel.mode === 'yanlis' && !nWrong) || (sel.mode === 'zayif' && tot < 5)) sel.mode = 'karisik';   // veri yoksa seçili mod geçersiz kalmasın
@@ -58,6 +59,7 @@
   function start() {
     var p = loadP(), us = Object.keys(sel.units).filter(function (k) { return sel.units[k]; });
     if (!us.length) { alert('En az bir ünite seç.'); return; }
+    document.body.classList.add('tst-acik'); /* test sürerken tanıtım yazısı yer kaplamaz */
     var keys = {}; UNITS.forEach(function (u) { if (sel.units[u.k]) u.t.forEach(function (k) { keys[k] = 1; }); });
     var pool = POOL.filter(function (q) { return keys[q.k]; });
     if (sel.mode === 'yanlis') pool = pool.filter(function (q) { return p.wrong[q.k + '#' + q.i]; });
