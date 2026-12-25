@@ -2,8 +2,9 @@
 
 Siteyi yayınlayan depo (Physics.Studio, https://physicsstudio.com.tr).
 
-- Kaynak dosyalar ZIP paketlerindedir; kökte yayınlanmayan kopya tutulmaz.
-- Yayın `.github/workflows/yayinla.yml` ile yapılır: kök dizindeki ZIP'ler ada göre (ASCII sırasıyla) `_site` içine açılır, sonra `icerik/` ve `google*.html` eklenir. Aynı yola sahip dosyada sonraki ZIP kazanır.
+- Sayfalar, betikler ve görseller `site/` klasöründedir; yayınlanan adres yapısı bu klasörle aynıdır. İçerik verileri (`*.json`) depo kökündeki `icerik/` klasöründedir.
+- Yayın `.github/workflows/yayinla.yml` ile yapılır: `site/` kopyalanır, sonra `icerik/` ve `google*.html` eklenir.
+- ZIP paketi kullanılmaz; kökte bir `.zip` varsa yayın hata verip durur (önceki yayın açık kalır).
 - Değişiklikler dev dalından PR ile gelir; `main` birleştirilince site yayınlanır.
 - Üst menü, `duzen.css`/`duzen.js` bağlantıları ve `arama.json` yayın sırasında `.github/duzen.py` ile eklenir; menüyü değiştirmek için bu betik düzenlenir (sayfalardaki menü HTML'i yayında ezilir).
 
@@ -18,7 +19,7 @@ Ortak davranışlar `duzen.js` / `duzen.css` ile gelir; sayfaya özel kod gerekm
 - Sürgü, onay kutusu ve listelerin `id` değeri vardır.
 
 **Simülasyon** (`izle.html` içindeki ortak yerleşim)
-- Ayar kutusu `.fncontrols` ya da `.settings` sınıfını taşır; geniş ekranda sağ panele, telefonda "Ayarlar" paneline taşınır.
+- Ayar kutusu `.fncontrols` ya da `.settings` sınıfını taşır; geniş ekranda sahnenin altında gösterilir, telefonda ayrıca "Ayarlar" panelinden açılır.
 - Kutudaki her sürgünün/kutunun bir `<label>` metni ve `id` değeri olur. Kutuya yazı koyacaksan durum yazıları için `.fn-state` kullan; diğer düz yazılar panele taşınmaz.
 - Sahne ilk `<canvas>` öğesidir; kök kapsayıcı `.container` ya da `.card` olur.
 - Tuval yalnızca sahneyse yüksekliği genişliğini aşmasın (geniş ekranda ekrana sığdırılır); uzun tuval "sahne + analiz" sayılır ve geniş tutulur.

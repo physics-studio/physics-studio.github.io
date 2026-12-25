@@ -20,15 +20,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Siteyi hazirla
         run: |
-          mkdir _site
-          for ZIP in $(ls *.zip | LC_ALL=C sort); do
-            echo "Kullanilan ZIP: $ZIP"
-            unzip -q -o "$ZIP" -d _site
-          done
+          # ZIP paketi artık kullanılmıyor: eski bir paket yeni dosyaları ezmesin diye yayın durur.
+          if ls *.zip >/dev/null 2>&1; then
+            echo "::error::Kökte ZIP var. İçindeki dosyaları site/ (icerik/ için depo kökündeki icerik/) altına açıp ZIP'i silin."
+            exit 1
+          fi
+          cp -a site _site
           if [ -d icerik ]; then cp -r icerik _site/; fi
           cp google*.html _site/ 2>/dev/null || true
-          rm -f _site/reklam.js   # reklam kodu kaldırıldı
-          rm -f _site/ads.txt _site/icerik/reklam.json   # reklam dosyaları kaldırıldı
           test -f _site/index.html
       - name: Site haritasini guncelle
         run: |

@@ -1,0 +1,88 @@
+{
+ "yayilma": [
+  {
+   "id": "CJQ7QR_6F5E",
+   "baslik": "Şimşek neden gök gürültüsünden önce gelir?",
+   "aciklama": "Şimşek ve gök gürültüsü aynı anda oluşur. Işık saniyede yaklaşık 300.000 km hızla ilerler, ses ise havada yaklaşık 340 m/s hızla yayılır. Bu yüzden önce şimşeği görür, sonra gürültüyü duyarız.",
+   "tarih": "2026-12-18"
+  }
+ ],
+ "genlesme": [
+  {
+   "id": "NftkR_yMH0Q",
+   "baslik": "Kışın su boruları neden patlar?",
+   "aciklama": "Su donup buza dönüşürken hacmi yaklaşık %9 artar. Kapalı bir boruda buzun genleşecek yeri kalmazsa basınç çok yükselir ve boru çatlayabilir.",
+   "tarih": "2026-12-18"
+  }
+ ],
+ "kaldirma": [
+  {
+   "id": "GGgF4z_W-vo",
+   "baslik": "Çelik gemi neden batmaz?",
+   "aciklama": "Çelik geminin neden batmadığını anlatan kısa video."
+  },
+  {
+   "id": "9t-XoaJ2szs",
+   "baslik": "Buzdağının çoğu neden suyun altında?",
+   "aciklama": "Buzun yoğunluğu deniz suyundan biraz küçüktür, bu yüzden buzdağı yüzer. Ama yoğunluklar birbirine yakın olduğu için hacminin yaklaşık %90'ı suyun altında kalır.",
+   "tarih": "2026-12-19"
+  }
+ ],
+ "doppler": [
+  {
+   "id": "TfeOsT_Ky5M",
+   "baslik": "Yarış arabası neden \"vıııın uuun\" diye geçer?",
+   "aciklama": "Yarış arabası yanımızdan geçerken sesin nasıl değiştiğini anlatan kısa video."
+  }
+ ],
+ "ayna": [
+  {
+   "id": "Asf53wtr14g",
+   "baslik": "Kaşıkta neden ters görünürsün? Çukur ayna",
+   "aciklama": "Kaşığın çukur yüzünde görüntünün neden ters göründüğünü anlatan kısa video."
+  }
+ ],
+ "acikhava": [
+  {
+   "id": "QGOUxoXG4fg",
+   "baslik": "Pipetle içerken suyu sen mi çekiyorsun?",
+   "aciklama": "Pipetle içerken suyun neden yukarı çıktığını anlatan kısa video."
+  }
+ ],
+ "grafik": [
+  {
+   "id": "dFII8NfCCi0",
+   "baslik": "Hız grafiğine bakarak araba kaç metre gitti?",
+   "aciklama": "Hız grafiğine bakarak aracın gittiği yolun nasıl bulunacağını anlatan kısa video."
+  }
+ ],
+ "kutlecekim": [
+  {
+   "id": "Zqxf81AMnnU",
+   "baslik": "Ay neden Dünya'ya düşmüyor?",
+   "aciklama": "Ay'ın Dünya'ya neden düşmediğini anlatan kısa video."
+  }
+ ],
+ "direncbag": [
+  {
+   "id": "YpY-vkkjKyI",
+   "baslik": "Seri mi paralel mi daha parlak yanar?",
+   "aciklama": "Seri ve paralel bağlı lambalardan hangisinin daha parlak yandığını anlatan kısa video."
+  }
+ ],
+ "serbest": [
+  {
+   "id": "bMHn4bb9bCo",
+   "baslik": "Çekiç mi tüy mü önce düşer? Serbest düşme",
+   "aciklama": "Çekiç ile tüyün hangisinin önce düşeceğini anlatan kısa video."
+  }
+ ],
+ "hidrostatik": [
+  {
+   "id": "8IEnSO9eloQ",
+   "baslik": "Derine dalınca kulak neden ağrır?",
+   "aciklama": "Derinlere indikçe su basıncı artar. Kulak zarının iki yanındaki basınç farkı zarı içeri doğru iter ve ağrıya yol açar. Burnu sıkıp hafifçe üflemek iç basıncı dengelemeye yardım eder.",
+   "tarih": "2026-12-19"
+  }
+ ]
+}

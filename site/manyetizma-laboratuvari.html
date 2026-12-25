@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var k=null,a=0,r=0;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5){a=o.a?1:0;r=o.r?1:0}}catch(e){}}var A=a?'granted':'denied',R=r?'granted':'denied';gtag('consent','default',{analytics_storage:A,ad_storage:R,ad_user_data:R,ad_personalization:R,wait_for_update:500});})();</script>
+<script>(function(){var k=null,a=0,r=0;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5){a=o.a?1:0;r=o.r?1:0}}catch(e){}}var d={};function ekle(u,c){var s=document.createElement('script');s.async=true;s.src=u;if(c)s.crossOrigin='anonymous';document.head.appendChild(s)}window.psYukle=function(a,r){r=0;if(a&&!d.a){d.a=1;ekle('https://www.googletagmanager.com/gtag/js?id=G-LNEPEXPTLP');window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});ekle('https://www.googletagmanager.com/gtm.js?id=GTM-W6GRZFKJ')}};window.psYukle(a,r)})();</script>
+<!-- Google tag (gtag.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LNEPEXPTLP');</script>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manyetizma Laboratuvarı: Akımın Alanı, Lorentz Kuvveti, İndüksiyon · Physics.Studio</title>
+<meta name="description" content="Akımın manyetik alanı, yüklü parçacığa etkiyen manyetik kuvvet ve indüksiyon için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
+<link rel="canonical" href="https://physicsstudio.com.tr/manyetizma-laboratuvari.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manyetizma Laboratuvarı · Physics.Studio">
+<meta property="og:description" content="Akımın manyetik alanı, yüklü parçacığa etkiyen manyetik kuvvet ve indüksiyon için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
+<meta property="og:url" content="https://physicsstudio.com.tr/manyetizma-laboratuvari.html">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editoryal.css?v=zzzb2">
+<link rel="stylesheet" href="editoryal-sayfa.css?v=zzzc1">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="phq">.phead-q{margin:0}.phead-q input{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line,#d8d2c0);border-radius:999px;background:var(--card,#fff);color:inherit;width:150px;max-width:100%}body.ed .phead-q input{border-radius:0}.phead-q input:focus-visible{outline:3px solid #8fb2f0}@media (max-width:560px){.phead-q input{width:100%;box-sizing:border-box}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Manyetizma Laboratuvarı", "url": "https://physicsstudio.com.tr/manyetizma-laboratuvari.html", "description": "Akımın manyetik alanı, yüklü parçacığa etkiyen manyetik kuvvet ve indüksiyon için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.", "applicationCategory": "EducationalApplication", "operatingSystem": "Tüm modern tarayıcılar", "inLanguage": "tr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@type": "Organization", "name": "Physics.Studio", "url": "https://physicsstudio.com.tr/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Physics.Studio", "item": "https://physicsstudio.com.tr/"}, {"@type": "ListItem", "position": 2, "name": "Manyetizma Laboratuvarı", "item": "https://physicsstudio.com.tr/manyetizma-laboratuvari.html"}]}]}</script>
+<style id="atis-css">#atisLab{--bg:#f5f1e6;--kart:#fbf8f0;--cizgi:#d9d2c0;--yazi:#17150f;--soluk:#6b6557;--vurgu:#a8430f;--x:#1f7a3a;--y:#1d5fd0;--g:#c62828}
+#atisLab,#atisLab *{box-sizing:border-box}
+#atisLab{margin:0;background:var(--bg);color:var(--yazi);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#atisLab{max-width:1100px;margin:0 auto;padding:12px;background:var(--bg);color:var(--yazi);font:15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+#atisLab h1{font-family:inherit;letter-spacing:0;font-size:22px;margin:2px 0 8px}
+#atisLab button{font:inherit;color:var(--yazi);background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+#atisLab button[aria-pressed=true],#atisLab button[aria-selected=true]{background:var(--yazi);color:#fff;border-color:var(--yazi)}
+#atisLab button:focus-visible,#atisLab input:focus-visible,#atisLab canvas:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+#atisLab [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#atisLab,#atisLab *{animation:none!important;transition:none!important}}
+#atisLab .sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+#atisLab .sekme button{padding:6px 4px;font-size:14px;line-height:1.2}
+#atisLab #sahneKutu{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff}
+#atisLab #sahne{display:block;width:100%;height:clamp(340px,100vw,480px);touch-action:none}
+#atisLab #okuma{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;font-variant-numeric:tabular-nums}
+#atisLab #okuma span{background:rgba(251,248,240,.92);border:1px solid var(--cizgi);border-radius:8px;padding:2px 8px;font-size:13px}
+#atisLab .komut{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+#atisLab .komut .ana{background:var(--vurgu);color:#fff;border-color:var(--vurgu);font-weight:700;flex:1 1 140px}
+#atisLab #ipucu{margin:4px 0;color:var(--soluk);font-size:13px}
+#atisLab .alt{display:flex;gap:6px;margin:12px 0 8px;overflow-x:auto}
+#atisLab .alt button{white-space:nowrap}
+#atisLab .panel{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:12px}
+#atisLab .ayar{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-bottom:6px}
+#atisLab .ayar input{grid-column:1/3;width:100%;accent-color:var(--yazi);height:28px}
+#atisLab .ayar output{font-weight:700;font-variant-numeric:tabular-nums}
+#atisLab #ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px}
+#atisLab .hazir{display:flex;gap:6px;flex-wrap:wrap}
+#atisLab #grafikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+#atisLab #grafikler canvas{width:100%;height:190px;display:block;background:#fff;border:1px solid var(--cizgi);border-radius:10px}
+#atisLab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+#atisLab th,#atisLab td{border-bottom:1px solid var(--cizgi);padding:5px 4px;text-align:right}
+#atisLab th:first-child,#atisLab td:first-child{text-align:left}
+#atisLab .tablo{overflow-x:auto}
+#atisLab .f{font-family:"Times New Roman",Georgia,serif;font-size:18px;margin:4px 0}
+#atisLab #formuller li{margin-bottom:6px}
+#atisLab #durum{font-size:13px;line-height:1.45;border:1px solid var(--vurgu);border-radius:10px;padding:8px 10px;margin:0 0 8px}
+#atisLab #enerjiNot{margin:0;font-size:13px}
+#atisLab #deney{font-size:13px;line-height:1.45}
+#atisLab #deney p{margin:0 0 8px}
+#atisLab #deney input[type=number],#atisLab #deney textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px;border:1px solid #d9d2c0;border-radius:8px;background:#fff;color:#17150f;margin:2px 0 8px}
+#atisLab #deney button{font:inherit;padding:8px 10px;margin:0 6px 6px 0;border:1px solid #d9d2c0;border-radius:8px;background:#fffdf6;color:#17150f;cursor:pointer}
+#atisLab #deney button.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;font-weight:700}
+#atisLab #deney .kayit{border-top:1px solid #d9d2c0;padding:6px 0}
+#atisLab #zoom{position:absolute;left:8px;top:44px;display:flex;flex-direction:column;gap:6px}
+#atisLab #zoom button{width:40px;padding:0;font-size:20px;background:rgba(251,248,240,.92)}
+#atisLab #degerler{margin:6px 0;padding:8px 12px;font-variant-numeric:tabular-nums}
+#atisLab #degerler b{display:block}
+#atisLab select{font:inherit;width:100%;min-height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:6px;margin-bottom:10px}
+@media (min-width:700px){#atisLab{max-width:none;height:calc(100vh - var(--hh,66px));height:calc(100dvh - var(--hh,66px));padding:8px;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 290px;gap:0 8px}
+#atisLab h1{font-family:inherit;letter-spacing:0;grid-column:2;grid-row:1;font-size:18px;align-self:center;margin:0 0 8px}
+#atisLab #konular{grid-column:1;grid-row:1}
+#atisLab #sol{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;min-height:0}
+#atisLab #sahneKutu{flex:1;min-height:0}
+#atisLab #sahne{position:absolute;inset:0;height:100%;min-height:0}
+#atisLab #ipucu{display:none}
+#atisLab #sol .komut{margin:8px 0 0}
+#atisLab #sol .komut .ana{flex:1 1 120px}
+#atisLab #yan{grid-column:2;grid-row:2/4;overflow-y:auto;min-height:0}
+#atisLab #yan .komut button,#atisLab #yan .alt button{padding:6px 9px;font-size:13px}
+#atisLab #yan .alt{flex-wrap:wrap}
+#atisLab #ayarlar,#atisLab #grafikler{grid-template-columns:1fr;align-content:start}
+#atisLab #yan #degerler{margin:0 0 6px;font-size:13px}
+#atisLab #yan .alt{margin:6px 0;gap:4px}}
+#atisLab #okuma{right:8px}
+@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:nowrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px;white-space:nowrap}}
+@media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
+@media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}</style>
+</head>
+<body class="page ed">
+<header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
+<main id="atisLab">
+
+<h1>Manyetizma Laboratuvarı</h1>
+<div class="sekme" role="tablist" id="konular">
+<button role="tab" data-m="akim">Akımın Alanı</button>
+<button role="tab" data-m="parcacik">Parçacık</button>
+<button role="tab" data-m="induksiyon">İndüksiyon</button>
+</div>
+<div id="sol">
+<div id="sahneKutu">
+<canvas id="sahne" tabindex="0" aria-label="Manyetizma sahnesi. Pusulayı ya da çubuğu sürükleyebilirsin; sol ve sağ ok tuşları da çalışır."></canvas>
+<div id="okuma" aria-live="polite"></div>
+</div>
+<div class="komut"><button id="baslat" class="ana" style="flex:0 0 auto;margin-right:8px">▶ Başlat</button><button id="sifirla">↺ Sıfırla</button></div>
+</div>
+<div id="yan">
+<div id="degerler" class="panel"></div>
+<div class="alt" role="tablist" id="paneller">
+<button role="tab" data-p="ayarlar">Ayarlar</button>
+<button role="tab" data-p="deney">🧪 Deney</button>
+<button role="tab" data-p="araclar">Araçlar</button>
+<button role="tab" data-p="grafikler">Grafikler</button>
+<button role="tab" data-p="formuller">Formüller</button>
+</div>
+<section class="panel" id="ayarlar"></section>
+<section class="panel" id="deney" hidden></section>
+<section class="panel" id="araclar" hidden></section>
+<section class="panel" id="grafikler" hidden></section>
+<section class="panel" id="formuller" hidden></section>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id), RAD=Math.PI/180;
+const tr=(v,h=1)=>Number(v).toLocaleString('tr-TR',{minimumFractionDigits:h,maximumFractionDigits:h,useGrouping:false});
+const temiz=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AYAR={I:['Akım I',-10,10,0.5,'A',1],d:['Telden uzaklık d',1,20,0.5,'cm',1],Rh:['Halka yarıçapı r',2,20,0.5,'cm',1],N:['Sarım sayısı N',20,500,10,'',0],Lb:['Bobin boyu ℓ',10,50,1,'cm',0],
+ v:['Hız v',0.2,3,0.1,'×10⁶ m/s',1],B:['Manyetik alan B',50,500,10,'mT',0],
+ Bi:['Manyetik alan B',0.1,2,0.1,'T',1],L:['Çubuk boyu ℓ',0.2,1,0.05,'m',2],vc:['Çubuğun hızı v',-5,5,0.5,'m/s',1],R:['Direnç R',0.5,10,0.5,'Ω',1]};
+const TIP={tel:'Düz tel',halka:'Halka (merkez)',bobin:'Bobin (içi)'};
+const PAR={p:['Proton',1,1],d:['Döteron',2,1],a:['Alfa',4,2],ap:['Antiproton',1,-1]};
+const TIPAYAR={tel:['I','d'],halka:['I','Rh'],bobin:['I','N','Lb']};
+const MOD={akim:{ayar:['I','d'],v:{tip:'tel',I:5,d:5,Rh:5,N:100,Lb:20}},parcacik:{ayar:['v','B'],v:{par:'p',yon:1,v:1,B:100}},induksiyon:{ayar:['Bi','L','vc','R'],v:{Bi:0.5,L:0.6,vc:2,R:2,yon:1}}};
+const ILK=JSON.stringify(Object.fromEntries(Object.entries(MOD).map(([k,v])=>[k,v.v])));
+let mod='akim',panel='ayarlar',surukle=null,faz=0,prob=null,cubuk=0,ters=1;
+const gor={cizgi:true,vektor:true,akim:true,deger:true};
+const P=()=>MOD[mod].v;
+/* ---------- fizik ---------- */
+const alanB=(p=P())=>p.tip==='tel'?20*p.I/p.d:p.tip==='halka'?20*Math.PI*p.I/p.Rh:40*Math.PI*p.N*p.I/p.Lb; // µT
+const yaricap=(p=P())=>{const[,m,q]=PAR[p.par];return 1.044e-8*(m/Math.abs(q))*p.v*1e6/(p.B/1000)*100;}; // cm
+const periyot=(p=P())=>2*Math.PI*yaricap(p)/100/(p.v*1e6)*1e6; // µs
+function ind(p=P()){const e=p.Bi*p.L*p.vc*ters,I=e/p.R;return{e,I,F:Math.abs(p.Bi*I*p.L),G:e*I};}
+let basladi=false,ilerleme=0;
+const kapali=()=>deney.gizli()||!basladi;
+/* ---------- çizim ---------- */
+const c=$('sahne'),x=c.getContext('2d');let W=0,H=0,olc={s:1,x:0,y:0};
+function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+ const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
+function duvar(){x.fillStyle='#f6f1e4';x.fillRect(0,0,W,H);x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let i=16;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=16;j<H;j+=32){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}}
+function cizgi(a,b,renk,en=2,kesik){x.strokeStyle=renk;x.lineWidth=en;x.setLineDash(kesik?[6,5]:[]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.setLineDash([]);}
+function yazi(t,a,b,renk='#17150f',hiza='center'){x.font='bold 12px system-ui';x.textAlign=hiza;x.fillStyle=renk;x.fillText(t,a,b);}
+function okUc(a,b,renk){const g=Math.atan2(b[1]-a[1],b[0]-a[0]);x.fillStyle=renk;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(b[0]-9*Math.cos(g-.45),b[1]-9*Math.sin(g-.45));x.lineTo(b[0]-9*Math.cos(g+.45),b[1]-9*Math.sin(g+.45));x.fill();}
+function ok(a,b,renk,en=3){if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;cizgi(a,b,renk,en);okUc(a,b,renk);}
+function isaret(cx,cy,disari,r=11,renk='#17150f'){x.strokeStyle=x.fillStyle=renk;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();if(disari){x.beginPath();x.arc(cx,cy,r*.3,0,7);x.fill();}else{const k=r*.65;cizgi([cx-k,cy-k],[cx+k,cy+k],renk,2);cizgi([cx-k,cy+k],[cx+k,cy-k],renk,2);}}
+function alanFonu(disari,x0,y0,w,h){const a=44;for(let i=x0+a/2;i<x0+w;i+=a)for(let j=y0+a/2;j<y0+h;j+=a){if(disari){x.fillStyle='rgba(29,95,208,.45)';x.beginPath();x.arc(i,j,2.6,0,7);x.fill();}else{cizgi([i-4,j-4],[i+4,j+4],'rgba(29,95,208,.45)',1.4);cizgi([i-4,j+4],[i+4,j-4],'rgba(29,95,208,.45)',1.4);}}}
+function pusula(cx,cy,aci){x.fillStyle='#fffdf6';x.strokeStyle='#6b4d0e';x.lineWidth=2;x.beginPath();x.arc(cx,cy,17,0,7);x.fill();x.stroke();
+ [[0,'#c62828'],[Math.PI,'#8a8578']].forEach(([e,r])=>{const a=aci+e;x.fillStyle=r;x.beginPath();x.moveTo(cx+15*Math.cos(a),cy+15*Math.sin(a));x.lineTo(cx+5*Math.cos(a+1.57),cy+5*Math.sin(a+1.57));x.lineTo(cx+5*Math.cos(a-1.57),cy+5*Math.sin(a-1.57));x.fill();});}
+function cizAkim(){const p=P(),cx=W/2,cy=H/2,gizli=kapali(),B=alanB();
+ if(p.tip==='tel'){const s=(Math.min(W,H)/2-28)/22;olc={s,x:cx,y:cy};
+  if(gor.cizgi&&p.I&&!gizli)for(const d of[2,4,7,11,16,22]){x.strokeStyle='rgba(29,95,208,.45)';x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,d*s,0,7);x.stroke();
+   for(let k=0;k<4;k++){const a=k*Math.PI/2+.6,y=p.I>0?-1:1,u=[cx+d*s*Math.cos(a),cy+d*s*Math.sin(a)];okUc([u[0]+y*Math.sin(a)*6,u[1]-y*Math.cos(a)*6],[u[0]-y*Math.sin(a)*4,u[1]+y*Math.cos(a)*4],'rgba(29,95,208,.8)');}}
+  x.fillStyle='#d9a15f';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();isaret(cx,cy,p.I>=0,13);yazi(p.I>0?'akım bize doğru':p.I<0?'akım içeri doğru':'akım yok',cx,H-10);
+  const a=prob===null?0:prob,q=[cx+p.d*s*Math.cos(a),cy+p.d*s*Math.sin(a)];cizgi([cx,cy],q,'#a8430f',1.4,true);
+  const yon=a+(p.I>=0?-1:1)*Math.PI/2;pusula(q[0],q[1],p.I&&!gizli?yon:-Math.PI/2);x.fillStyle='rgba(255,253,246,.95)';x.fillRect(q[0]-34,q[1]+21,68,17);yazi('d = '+tr(p.d)+' cm',q[0],q[1]+34,'#a8430f');
+  if(gor.vektor&&p.I&&!gizli){const L=Math.min(80,18+Math.sqrt(Math.abs(B))*7),bas=[q[0]+22*Math.cos(yon),q[1]+22*Math.sin(yon)],son=[bas[0]+L*Math.cos(yon),bas[1]+L*Math.sin(yon)];ok(bas,son,'#1d5fd0');yazi('B',son[0]+12*Math.cos(yon),son[1]+12*Math.sin(yon)+4,'#1d5fd0');}}
+ else if(p.tip==='halka'){const R=Math.min(W*.3,30+p.Rh*7),e=R*.34,yon=Math.sign(p.I);olc={s:1,x:cx,y:cy};
+  if(gor.cizgi&&yon&&!gizli)for(const k of[-.55,0,.55]){const u=cx+k*R*1.1;cizgi([u,cy+H*.3],[u,cy-H*.3],'rgba(29,95,208,.45)',1.6);okUc([u,cy+yon*H*.1],[u,cy-yon*H*.22],'rgba(29,95,208,.85)');}
+  x.strokeStyle='#b9772f';x.lineWidth=7;x.beginPath();x.ellipse(cx,cy,R,e,0,0,7);x.stroke();
+  if(yon){[[cx,cy+e,1],[cx,cy-e,-1]].forEach(([u,v,k])=>okUc([u-10*yon*k,v],[u+10*yon*k,v],'#c62828'));yazi('I',cx+16,cy+e+18,'#c62828');}
+  cizgi([cx,cy],[cx+R,cy],'#a8430f',1.4,true);yazi('r = '+tr(p.Rh)+' cm',cx+R/2,cy-6,'#a8430f');
+  if(gor.vektor&&yon&&!gizli){ok([cx,cy],[cx,cy-yon*(30+Math.min(60,Math.sqrt(Math.abs(B))*5))],'#1d5fd0',4);yazi('B',cx-14,cy-yon*36,'#1d5fd0');}}
+ else{const gen=Math.min(W*.74,120+p.Lb*7),bas=cx-gen/2,n=Math.round(6+p.N/25),h=54,yon=Math.sign(p.I);olc={s:1,x:cx,y:cy};
+  const halka=(on)=>{for(let i=0;i<n;i++){const u=bas+gen*(i+.5)/n;x.strokeStyle=on?'#b9772f':'#d9b98c';x.lineWidth=4;x.beginPath();x.ellipse(u,cy,gen/n*.45,h,0,on?-Math.PI/2:Math.PI/2,on?Math.PI/2:Math.PI*1.5);x.stroke();}};
+  halka(false);
+  if(gor.cizgi&&yon&&!gizli){for(const v of[-24,0,24]){cizgi([bas-24,cy+v],[bas+gen+24,cy+v],'rgba(29,95,208,.55)',1.6);okUc([cx-8*yon,cy+v],[cx+8*yon,cy+v],'rgba(29,95,208,.9)');}
+   for(const k of[-1,1])for(const u of[h+28,h+66]){x.strokeStyle='rgba(29,95,208,.35)';x.lineWidth=1.4;x.beginPath();x.moveTo(bas-24,cy+k*24);x.bezierCurveTo(bas-80,cy+k*u,bas+gen+80,cy+k*u,bas+gen+24,cy+k*24);x.stroke();}}
+  halka(true);
+  if(yon){for(let i=1;i<n;i+=3){const u=bas+gen*(i+.5)/n+gen/n*.45;okUc([u,cy-8*yon],[u,cy+8*yon],'#c62828');}yazi('I',bas+gen*1.5/n+14,cy-h-8,'#c62828');}
+  if(yon&&!gizli){yazi('N',yon>0?bas+gen+38:bas-38,cy-8,'#c62828');yazi('S',yon>0?bas-38:bas+gen+38,cy-8,'#1d5fd0');}
+  cizgi([bas,cy+h+14],[bas+gen,cy+h+14],'#a8430f',1.4);yazi('ℓ = '+tr(p.Lb,0)+' cm · N = '+p.N,cx,cy+h+30,'#a8430f');}}
+function cizParcacik(){const p=P(),[ad,,q]=PAR[p.par],s=Math.min(W/60,H/60),x0=W*.22,y0=H/2,rc=yaricap()*s,yon=Math.sign(q)*p.yon;olc={s,x:x0,y:y0};
+ alanFonu(p.yon<0,x0,0,W-x0,H);x.fillStyle='rgba(29,95,208,.05)';x.fillRect(x0,0,W-x0,H);cizgi([x0,0],[x0,H],'rgba(29,95,208,.5)',1.4,true);yazi(p.yon>0?'B sayfaya doğru (×)':'B bize doğru (•)',W-8,H-10,'#1d5fd0','right');
+ cizgi([0,y0],[x0,y0],'#6b6557',1.4,true);
+ // 10 cm ölçek
+ cizgi([10,H-14],[10+10*s,H-14],'#17150f',3);yazi('10 cm',10+5*s,H-22);
+ const nok=a=>[x0+rc*Math.sin(a),y0-yon*rc*(1-Math.cos(a))];
+ let amax=Math.PI;for(let a=.02;a<=Math.PI;a+=.02){const n=nok(a);if(n[0]>W+20||n[1]<-20||n[1]>H+20){amax=a;break;}}
+ const gizli=kapali();
+ if(!gizli){if(gor.cizgi){x.strokeStyle='#a8430f';x.lineWidth=2.5;x.beginPath();for(let a=0;a<=amax+1e-9;a+=amax/80){const n=nok(a);a?x.lineTo(...n):x.moveTo(...n);}x.stroke();}}
+ const yol=x0+rc*amax,t=(faz*p.v*110)%(yol+40),a=t<x0?0:Math.min(amax,(t-x0)/rc),g=gizli?[x0*.5,y0]:t<x0?[t,y0]:nok(a);
+ if(!gizli&&gor.vektor&&a>0){const v=[Math.cos(a),-yon*Math.sin(a)];ok(g,[g[0]+v[0]*46,g[1]+v[1]*46],'#1f7a3a');yazi('v',g[0]+v[0]*58,g[1]+v[1]*58+4,'#1f7a3a');
+  const m=[x0,y0-yon*rc],dx=m[0]-g[0],dy=m[1]-g[1],l=Math.hypot(dx,dy),L=Math.min(46,l);ok(g,[g[0]+dx/l*L,g[1]+dy/l*L],'#c62828');yazi('F',g[0]+dx/l*(L+12),g[1]+dy/l*(L+12)+4,'#c62828');
+  if(m[1]>0&&m[1]<H){cizgi(m,g,'rgba(23,21,15,.4)',1,true);x.fillStyle='#17150f';x.beginPath();x.arc(m[0],m[1],3,0,7);x.fill();}}
+ x.fillStyle=q>0?'#c62828':'#1d5fd0';x.beginPath();x.arc(g[0],g[1],10,0,7);x.fill();yazi(q>0?'+':'−',g[0],g[1]+4,'#fff');yazi(ad,8,y0-16,'#17150f','left');}
+function cizInd(){const p=P(),d=ind(),x1=W*.2,x2=W*.9,h=Math.min(H*.62,60+p.L*280),u=H/2-h/2,a=H/2+h/2,cx=x1+30+(x2-x1-60)*(0.5+cubuk/2);olc={s:1,x:W/2,y:H/2,cx,u,a};
+ alanFonu(p.yon<0,x1,u-22,x2-x1,h+44);
+ cizgi([x1,u],[x2,u],'#4a525c',5);cizgi([x1,a],[x2,a],'#4a525c',5);cizgi([x1,u],[x1,a],'#4a525c',3);
+ // direnç
+ x.fillStyle='#f3d9a4';x.strokeStyle='#6b4d0e';x.lineWidth=2;x.fillRect(x1-11,H/2-30,22,60);x.strokeRect(x1-11,H/2-30,22,60);yazi('R',x1,H/2+4);
+ cizgi([cx,u-14],[cx,a+14],'#b9772f',10);
+ yazi('ℓ = '+tr(p.L,2)+' m',cx,a+32,'#a8430f');yazi(p.yon>0?'B ×':'B •',x2-4,u-30,'#1d5fd0','right');
+ const hiz=p.vc*ters;if(gor.vektor&&hiz){ok([cx,u-30],[cx+hiz*14,u-30],'#1f7a3a');yazi('v',cx+hiz*14+Math.sign(hiz)*12,u-26,'#1f7a3a');}
+ if(!kapali()&&d.I){const yon=Math.sign(d.I)*p.yon; // + : çubukta yukarı
+  if(gor.akim){ok([cx+16,H/2+yon*24],[cx+16,H/2-yon*24],'#c62828');yazi('I',cx+30,H/2+4,'#c62828');ok([(x1+cx)/2+yon*18,u-9],[(x1+cx)/2-yon*18,u-9],'#c62828',2);ok([(x1+cx)/2-yon*18,a+10],[(x1+cx)/2+yon*18,a+10],'#c62828',2);}
+  if(gor.vektor){const L=Math.min(70,14+d.F*30)*Math.sign(hiz);ok([cx-8,H/2+h*.3],[cx-8-L,H/2+h*.3],'#c62828');yazi('F',cx-8-L-Math.sign(hiz)*10,H/2+h*.3+4,'#c62828');}}}
+function okuma(){const p=P(),o=[];
+ if(!kapali()&&gor.deger){
+  if(mod==='akim')o.push('B = '+tr(Math.abs(alanB()),1)+' µT');
+  else if(mod==='parcacik')o.push('r = '+tr(yaricap(),1)+' cm','periyot = '+tr(periyot(),2)+' µs');
+  else{const d=ind();o.push('ε = '+tr(Math.abs(d.e),2)+' V','I = '+tr(Math.abs(d.I),2)+' A','F = '+tr(d.F,2)+' N','P = '+tr(d.G,2)+' W');}}
+ else o.push(mod==='akim'?TIP[p.tip]:mod==='parcacik'?PAR[p.par][0]:'Raylar üzerinde çubuk');
+ if(!basladi&&!deney.gizli()){o.length=0;o.push('▶ Başlat’a bas');}
+ $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');}
+function ciz(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=basladi&&!deney.gizli()?'⏸ Durdur':'▶ Başlat';[W,H]=boyut(c);if(!W)return;duvar();({akim:cizAkim,parcacik:cizParcacik,induksiyon:cizInd})[mod]();okuma();if(panel==='grafikler')grafikCiz();}
+const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let onceki=0;function dongu(z){const dt=Math.min(0.05,(z-onceki)/1000||0);onceki=z;const p=P();
+ if(mod!=='akim'&&!surukle&&!document.hidden&&!(azHareket&&mod==='parcacik')){
+  if(mod==='parcacik'){if(!kapali()){faz+=dt;[W,H]=boyut(c);duvar();cizParcacik();}}
+  else if(p.vc&&!azHareket){cubuk+=p.vc*ters*dt*0.3;if(Math.abs(cubuk)>1){cubuk=Math.sign(cubuk);ters=-ters;okuma();}[W,H]=boyut(c);duvar();cizInd();}}
+ requestAnimationFrame(dongu);}
+function oynat(){basladi=true;faz=0;ters=1;ciz();}
+function yeni(){if(deney.adim==='sonuc'){deney.adim='hazirla';deney.simdi=null;deneyYaz();}ciz();}
+/* ---------- grafik ---------- */
+const eks=u=>tr(u,Number.isInteger(+u.toFixed(6))?0:Number.isInteger(+(u*10).toFixed(6))?1:2);
+function egri(k,baslik,xad,xmin,xmax,ymin,ymax,f,pt,not){const[w,h,g]=boyut(k);g.clearRect(0,0,w,h);g.fillStyle='#17150f';g.font='bold 12px system-ui';g.textAlign='left';g.fillText(baslik,8,16);
+ const L=38,R=10,T=28,B=30,Xg=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R),Yg=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
+ g.font='11px system-ui';g.fillStyle='#6b6557';g.strokeStyle='#d9d2c0';g.lineWidth=1;g.textAlign='right';[ymin,0,ymax].filter((u,i,a)=>a.indexOf(u)===i).forEach(u=>{g.beginPath();g.moveTo(L,Yg(u));g.lineTo(w-R,Yg(u));g.stroke();g.fillText(eks(u),L-5,Yg(u)+4);});
+ g.fillText(eks(xmax),w-R,h-16);g.textAlign='center';g.fillText(xad,w/2,h-4);g.textAlign='left';g.fillText(eks(xmin),L,h-16);
+ g.save();g.beginPath();g.rect(L,T,w-L-R,h-T-B);g.clip();g.strokeStyle='#1d5fd0';g.lineWidth=2;g.beginPath();let once=null;
+ for(let i=0;i<=600;i++){const v=xmin+(xmax-xmin)*i/600,u=f(v);if(u===null||(once!==null&&Math.abs(u-once)>(ymax-ymin)/2)){once=null;continue;}once===null?g.moveTo(Xg(v),Yg(u)):g.lineTo(Xg(v),Yg(u));once=u;}g.stroke();g.restore();
+ if(pt&&pt[1]>=ymin&&pt[1]<=ymax){g.fillStyle='#a8430f';g.beginPath();g.arc(Xg(pt[0]),Yg(pt[1]),5,0,7);g.fill();}}
+function grafikCiz(){const k=$('grafikler'),p=P();if(deney.gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';k.dataset.m='';return;}
+ if(k.dataset.m!==mod){k.dataset.m=mod;k.innerHTML='<canvas role="img" aria-label="Manyetizma grafiği"></canvas><p id="grafikNot"></p>';}
+ let not;const tavan=v=>{const a=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-3))));return Math.ceil(v/a)*a;};
+ if(mod==='akim'){const I=Math.abs(p.I)||1,an=p.tip==='tel'?'d':p.tip==='halka'?'Rh':'N',A=AYAR[an],f=v=>Math.abs(alanB({...p,I,[an]:v}));
+  egri(k.children[0],'Alan B (µT)',an==='N'?'sarım sayısı N':an==='d'?'uzaklık d (cm)':'yarıçap r (cm)',A[1],A[2],0,tavan(Math.max(f(A[1]),f(A[2]))),f,[p[an],Math.abs(alanB())],null);not=p.tip==='bobin'?'Bobinin içinde B, sarım sayısıyla doğru orantılıdır.':'Uzaklık (ya da yarıçap) 2 katına çıkınca B yarıya iner.';}
+ else if(mod==='parcacik'){const f=v=>yaricap({...p,B:v});egri(k.children[0],'Yarıçap r (cm)','alan B (mT)',50,500,0,tavan(f(50)),f,[p.B,yaricap()],null);not='r = m·v / (|q|·B): alan büyüdükçe yol daha çok kıvrılır.';}
+ else{const f=v=>Math.abs(p.Bi*p.L*v),m=tavan(f(5));egri(k.children[0],'İndüksiyon emk’si |ε| (V)','çubuğun hızı (m/s)',0,5,0,m,f,[Math.abs(p.vc),f(p.vc)],null);not='emk hızla doğru orantılıdır; çubuk durunca akım da durur.';}
+ $('grafikNot').textContent=not;}
+/* ---------- deney ---------- */
+const DKEY='ps-manyetizma-deney';
+const deney={acik:false,adim:'hazirla',simdi:null,kayit:[],uyari:'',gizli(){return this.acik&&this.adim==='hazirla';}};
+try{const k=JSON.parse(localStorage.getItem(DKEY));if(Array.isArray(k))deney.kayit=k;}catch(e){}
+const sakla=()=>{try{localStorage.setItem(DKEY,JSON.stringify(deney.kayit));}catch(e){}};
+const DENEY={
+ akim:{ad:'Akımın Alanı',baslik:'Akım çevresinde ne kadar alan oluşturur?',soru:'Manyetik alanın büyüklüğü kaç µT olur?',birim:'µT',SORU:['Uzaklığı ya da yarıçapı 2 katına çıkar: B nasıl değişti?','Akımın yönünü ters çevir: alanda ne değişti?','Aynı akımla düz tel, halka ve bobini karşılaştır.']},
+ parcacik:{ad:'Parçacık',baslik:'Yüklü parçacık alanda nasıl döner?',soru:'Yörüngenin yarıçapı kaç cm olur?',birim:'cm',SORU:['Hızı 2 katına çıkar: yarıçap ve periyot nasıl değişti?','Proton yerine alfa parçacığı seç: neden daha geniş döndü?','Antiprotonda yön neden ters? Manyetik kuvvet hızın büyüklüğünü değiştirir mi?']},
+ induksiyon:{ad:'İndüksiyon',baslik:'Hareket eden çubukta ne kadar gerilim oluşur?',soru:'İndüksiyon emk’si kaç volt olur?',birim:'V',SORU:['Hızı 2 katına çıkar: emk, akım ve güç kaç katına çıktı?','Kuvvet hangi yönde? Çubuğu sabit hızda tutmak için ne yapmak gerekir?','Direnci değiştir: emk değişti mi, akım değişti mi?']}};
+const deger=(k,v)=>{const a=AYAR[k];return tr(v,a[5])+(a[4]==='°'?'°':a[4]?' '+a[4]:'');};
+const olcu=(k,v)=>tr(v,2)+' '+DENEY[k.mod].birim;
+const bu=()=>deney.kayit.filter(k=>k.mod===mod);
+const kosul=()=>(mod==='akim'?TIP[P().tip]+', ':mod==='parcacik'?PAR[P().par][0]+', ':'')+MOD[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,P()[k])).join(', ');
+const rapor=()=>'PHYSICS.STUDIO LAB · Manyetizma Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+const kaydirici=(on,k)=>{const a=AYAR[k];return`<div class="ayar"><label for="${on}_${k}">${a[0]}</label><output id="${on}o_${k}">${deger(k,P()[k])}</output><input type="range" id="${on}_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${P()[k]}"></div>`;};
+const sec=(oz,liste,secili,ad)=>`<div class="hazir" role="group" aria-label="${ad}" style="margin:0 0 8px">${liste.map(([k,a])=>`<button data-sec="${oz}" data-deger="${k}" aria-pressed="${secili===k}">${a}</button>`).join('')}</div>`;
+const tipSec=()=>{const p=P();return mod==='akim'?sec('tip',Object.entries(TIP),p.tip,'Akım biçimi'):mod==='parcacik'?sec('par',Object.entries(PAR).map(([k,v])=>[k,v[0]]),p.par,'Parçacık')+sec('yon',[['1','B içeri ×'],['-1','B dışarı •']],String(p.yon),'Alan yönü'):sec('yon',[['1','B içeri ×'],['-1','B dışarı •']],String(p.yon),'Alan yönü');};
+function secim(e){const t=e.target.closest('[data-sec]');if(!t)return false;const p=P(),k=t.dataset.sec;p[k]=k==='yon'?+t.dataset.deger:t.dataset.deger;if(k==='tip')MOD.akim.ayar=TIPAYAR[p.tip];faz=0;ayarKur();return true;}
+function deneyYaz(){const d=$('deney'),D=DENEY[mod];let h='';
+ if(!deney.acik)h=`<p><b>Deney: ${D.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ana" data-d="basla">Deneyi başlat</button>`;
+ else if(deney.adim==='hazirla')h=`<p><b>1. Ayarla</b></p>`+tipSec()+MOD[mod].ayar.map(k=>kaydirici('d',k)).join('')
+  +`<p><b>2. Tahmin et</b></p><label for="d_tahmin">${D.soru}</label><input type="number" id="d_tahmin" inputmode="decimal" min="0" step="0.01"><p style="color:var(--vurgu)">${deney.uyari}</p><button class="ana" data-d="at">3. Tahminimi kaydet ve göster</button><button data-d="cik">Deneyden çık</button>`;
+ else{const k=deney.simdi,f=Math.abs(k.sonuc-k.tahmin),son=`Fark: ${olcu(k,f)}. ${f<=Math.abs(k.sonuc)*.05?'Çok yakın tahmin!':k.tahmin<k.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}`;
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(k,k.tahmin)}<br>Sonuç: <b>${olcu(k,k.sonuc)}</b><br>${son}</p><p><b>5. Ölç ve grafiği incele</b></p><button data-d="grafik">Grafiği aç</button>
+  <p><b>6. Çıkarım yap</b><br>${D.SORU[bu().length%D.SORU.length]}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button>`;}
+ if(bu().length)h+=`<p style="margin-top:10px"><b>Bu deneyin geçmişi (${bu().length})</b></p>`+bu().map((k,i)=>`<div class="kayit"><b>${i+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k,k.tahmin)} · sonuç ${olcu(k,k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+`<button data-d="rapor">Raporu kopyala</button><button data-d="sil">Bu geçmişi sil</button><div id="d_rapor"></div>`;
+ d.innerHTML=h;
+ MOD[mod].ayar.forEach(k=>{const e=$('d_'+k);if(e)e.addEventListener('input',()=>{P()[k]=+e.value;$('do_'+k).textContent=deger(k,P()[k]);ayarYaz();ciz();});});
+ if($('d_cikarim'))$('d_cikarim').addEventListener('input',e=>{deney.simdi.cikarim=e.target.value;});}
+function tahminEt(t){ters=1;const s=mod==='akim'?Math.abs(alanB()):mod==='parcacik'?yaricap():Math.abs(ind().e);deney.uyari='';deney.simdi={mod,tahmin:t,sonuc:s,kosul:kosul()};deney.adim='sonuc';deneyYaz();guncelle();oynat();}
+$('deney').addEventListener('click',e=>{if(secim(e)){deneyYaz();ciz();return;}
+ const b=e.target.closest('[data-d]');if(!b)return;const n=b.dataset.d;
+ if(n==='basla'){deney.acik=true;deney.adim='hazirla';deney.uyari='';}
+ else if(n==='cik'){deney.acik=false;}
+ else if(n==='at'){const v=parseFloat(String($('d_tahmin').value).replace(',','.'));
+  if(!(v>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else if(mod==='akim'&&!P().I)deney.uyari='Akım sıfır: başka bir değer seç.';else if(mod==='induksiyon'&&!P().vc)deney.uyari='Çubuk duruyor: hıza bir değer ver.';else return tahminEt(v);}
+ else if(n==='grafik'){panelSec('grafikler');return;}
+ else if(n==='kaydet'){deney.kayit.push(deney.simdi);if(deney.kayit.length>40)deney.kayit.shift();sakla();deney.adim='hazirla';deney.simdi=null;}
+ else if(n==='sil'){deney.kayit=deney.kayit.filter(k=>k.mod!==mod);sakla();}
+ else if(n==='rapor'){const m=rapor(),k=$('d_rapor');k.innerHTML='<p id="d_durum"></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();
+  const soyle=s=>{if($('d_durum'))$('d_durum').textContent=s;};(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>soyle('Kopyalandı.'),()=>soyle('Metni seçip elle kopyala.'));return;}
+ deneyYaz();guncelle();});
+/* ---------- paneller ---------- */
+function ayarKur(){$('ayarlar').innerHTML=tipSec()+MOD[mod].ayar.map(k=>kaydirici('a',k)).join('');MOD[mod].ayar.forEach(k=>$('a_'+k).addEventListener('input',e=>{P()[k]=+e.target.value;ayarYaz();yeni();}));ayarYaz();}
+function ayarYaz(){const p=P();MOD[mod].ayar.forEach(k=>{if($('a_'+k)){$('a_'+k).value=p[k];$('ao_'+k).textContent=deger(k,p[k]);}});
+ $('degerler').innerHTML='<b>'+(mod==='akim'?TIP[p.tip]:mod==='parcacik'?PAR[p.par][0]:'Raylar üzerinde çubuk')+'</b>'+MOD[mod].ayar.map(k=>`${AYAR[k][0].split(' ').pop()} = ${deger(k,p[k])}`).join(' · ');}
+$('ayarlar').addEventListener('click',e=>{if(secim(e))yeni();});
+function aracKur(){const l={akim:[['cizgi','Alan çizgileri'],['vektor','B vektörü'],['deger','Sayıları göster']],parcacik:[['cizgi','Yörünge'],['vektor','v ve F okları'],['deger','Sayıları göster']],induksiyon:[['akim','Akım okları'],['vektor','v ve F okları'],['deger','Sayıları göster']]}[mod];
+ $('araclar').innerHTML='<div class="komut">'+l.map(([a,ad])=>`<button data-a="${a}" aria-pressed="${gor[a]}">${ad}</button>`).join('')+'</div><p style="font-size:13px;color:var(--soluk)">'+({akim:'Düz telde pusulayı sürükleyerek uzaklığı değiştir.',parcacik:'Parçacık yolunu tekrar tekrar izler. Sol alttaki çizgi 10 cm’dir.',induksiyon:'Çubuk rayın ucuna gelince geri döner; akım ve kuvvet de yön değiştirir.'})[mod]+'</p>';}
+$('araclar').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;gor[a]=!gor[a];b.setAttribute('aria-pressed',gor[a]);ciz();});
+const FORMUL={akim:[['Düz tel: B = μ₀·I / (2π·d)','Halka merkezi: B = μ₀·I / (2r)','Bobin içi: B = μ₀·N·I / ℓ','μ₀ = 4π·10⁻⁷ T·m/A'],[['Telin alanı tel boyunca, akım yönündedir.','Alan teli çevreleyen çemberler şeklindedir (sağ el kuralı).'],['Bobinin alanı yalnız sarım sayısına bağlıdır.','Akıma ve boya da bağlıdır: N/ℓ önemlidir.']]],
+ parcacik:[['F = q·v·B   (v ⟂ B)','r = m·v / (|q|·B)','T = 2π·m / (|q|·B)'],[['Manyetik kuvvet parçacığı hızlandırır.','Kuvvet hıza diktir; yalnız yönü değiştirir, iş yapmaz.'],['Hızlı parçacığın periyodu daha kısadır.','Periyot hızdan bağımsızdır.']]],
+ induksiyon:[['ε = B·ℓ·v','I = ε / R','F = B·I·ℓ','P = ε·I = F·v'],[['Manyetik alan varsa her zaman akım oluşur.','Akı değişmelidir; duran çubukta emk oluşmaz.'],['İndüklenen kuvvet hareketi destekler.','Lenz yasası: hareketi zorlaştıran yöndedir.']]]};
+function formulYaz(){const[f,h]=FORMUL[mod];$('formuller').innerHTML=f.map(a=>`<div class="f">${a}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+h.map(([y,d])=>`<li><s>${y}</s><br>${d}</li>`).join('')+'</ul><p style="font-size:13px">'+({akim:'Model: çok uzun düz tel, ince halka, ideal uzun bobin; boşlukta. Yer’in manyetik alanı ihmal edilir.',parcacik:'Model: düzgün alan, ışık hızından çok yavaş parçacık. Ekrandaki hareket yavaşlatılmıştır.',induksiyon:'Model: sürtünmesiz ve dirençsiz raylar; çubuk sabit hızla çekilir.'})[mod]+'</p>';}
+function sekmeKur(kutu,sec){const b=[...$(kutu).querySelectorAll('[role=tab]')];b.forEach((t,i)=>{t.onclick=()=>sec(t.dataset.m||t.dataset.p);t.onkeydown=e=>{const j={ArrowRight:(i+1)%b.length,ArrowLeft:(i+b.length-1)%b.length,Home:0,End:b.length-1}[e.key];if(j===undefined)return;e.preventDefault();b[j].focus();b[j].click();};});}
+const isaretle=(kutu,anahtar,v)=>$(kutu).querySelectorAll('[role=tab]').forEach(t=>{const s=t.dataset[anahtar]===v;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;});
+function panelSec(p){panel=p;isaretle('paneller','p',p);['ayarlar','deney','araclar','grafikler','formuller'].forEach(i=>$(i).hidden=i!==p);if(p==='deney')deneyYaz();if(p==='ayarlar')ayarYaz();if(p==='grafikler')grafikCiz();}
+function modSec(m){mod=m;basladi=false;ilerleme=0;faz=0;ters=1;deney.adim='hazirla';deney.simdi=null;deney.uyari='';isaretle('konular','m',m);ayarKur();aracKur();formulYaz();deneyYaz();guncelle();panelSec(panel);}
+function guncelle(){ciz();}
+/* ---------- sürükleme ---------- */
+const konum=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+const sinirla=(k,v)=>{const a=AYAR[k];return +Math.max(a[1],Math.min(a[2],Math.round(v/a[3])*a[3])).toFixed(2);};
+const kilit=()=>deney.acik&&deney.adim==='sonuc';
+c.addEventListener('pointerdown',e=>{const[a,b]=konum(e),p=P();
+ if(mod==='akim'&&p.tip==='tel'&&!kilit()){const q=prob||0,u=olc.x+p.d*olc.s*Math.cos(q),v=olc.y+p.d*olc.s*Math.sin(q);if(Math.hypot(a-u,b-v)<32)surukle='pusula';}
+ else if(mod==='induksiyon'&&Math.abs(a-olc.cx)<30&&b>olc.u-30&&b<olc.a+30)surukle='cubuk';
+ if(surukle){basladi=true;c.setPointerCapture(e.pointerId);}});
+c.addEventListener('pointermove',e=>{if(!surukle)return;const[a,b]=konum(e),p=P();
+ if(surukle==='pusula'){prob=Math.atan2(b-olc.y,a-olc.x);p.d=sinirla('d',Math.hypot(a-olc.x,b-olc.y)/olc.s);ayarYaz();}
+ else cubuk=Math.max(-1,Math.min(1,((a-W*.2-30)/(W*.7-60))*2-1));
+ ciz();});
+['pointerup','pointercancel'].forEach(o=>c.addEventListener(o,()=>{if(surukle){surukle=null;deneyYaz();}}));
+c.addEventListener('keydown',e=>{const y={ArrowRight:1,ArrowLeft:-1}[e.key];if(!y||kilit())return;e.preventDefault();const p=P(),k={akim:'I',parcacik:'B',induksiyon:'vc'}[mod];p[k]=sinirla(k,p[k]+y*AYAR[k][3]);ayarYaz();yeni();});
+$('baslat').onclick=()=>{if(deney.gizli())return;if(basladi){basladi=false;ciz();}else oynat();};
+$('sifirla').onclick=()=>{Object.entries(JSON.parse(ILK)).forEach(([k,v])=>Object.assign(MOD[k].v,v));MOD.akim.ayar=TIPAYAR.tel;prob=null;cubuk=0;Object.assign(gor,{cizgi:true,vektor:true,akim:true,deger:true});deney.acik=false;modSec(mod);};
+sekmeKur('konular',modSec);sekmeKur('paneller',panelSec);new ResizeObserver(()=>ciz()).observe($('sahneKutu'));
+modSec('akim');panelSec('ayarlar');requestAnimationFrame(dongu);
+(function(){const hd=document.querySelector('.phead'),m=document.getElementById('atisLab');if(!hd||!m)return;const f=()=>m.style.setProperty('--hh',hd.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);})();
+const hashSec=()=>{try{const h=(location.hash||'').slice(1),b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&["akim", "parcacik", "induksiyon"].includes(h))b.click();}catch(e){}};hashSec();addEventListener('hashchange',hashSec);
+</script>
+<nav class="labbag" aria-label="Diğer laboratuvarlar" style="max-width:1100px;margin:6px auto 14px;padding:0 12px;font-size:14px">Diğer laboratuvarlar: <a href="atis-laboratuvari.html">Hareket Laboratuvarı</a> · <a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> · <a href="enerji-laboratuvari.html">Enerji ve Momentum Laboratuvarı</a> · <a href="optik-laboratuvari.html">Optik Laboratuvarı</a> · <a href="elektrik-laboratuvari.html">Elektrik Laboratuvarı</a> · <a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> · <a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> · <a href="dalga-laboratuvari.html">Dalga Laboratuvarı</a> · <a href="termodinamik-laboratuvari.html">Termodinamik Laboratuvarı</a> · <a href="kuvvet-laboratuvari.html">Kuvvet Laboratuvarı</a> · <a href="modern-fizik-laboratuvari.html">Modern Fizik Laboratuvarı</a> · <a href="uzay-astronomi-laboratuvari.html">Uzay ve Astronomi Laboratuvarı</a></nav>
+<footer class="pfooter"><div class="pwrap">
+  <nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav>
+  <p class="fline">© Physics.Studio · TikTok, Instagram ve YouTube: @physics.studio0</p>
+</div></footer>
+<script src="sayfa.js"></script>
+<script src="ortak.js"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script><style id="ps-cz-css">#ps-cz{position:fixed;left:12px;right:12px;bottom:12px;z-index:10001;max-width:640px;margin:0 auto;background:#fff;color:#1a1d23;border:1.5px solid #d8d2c0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:16px 18px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-height:calc(100vh - 24px);overflow:auto}
+#ps-cz[hidden],#ps-cz [hidden]{display:none!important}#ps-cz b.czt{display:block;font-size:17px;margin-bottom:4px}#ps-cz p{margin:0 0 12px}#ps-cz a{color:#1f3a68;text-decoration:underline}
+#ps-cz .czb{display:flex;gap:8px;flex-wrap:wrap}#ps-cz button{flex:1 1 150px;min-height:44px;border-radius:10px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;border:1.5px solid #1f3a68;background:transparent;color:#1f3a68;padding:8px 12px}
+#ps-cz button.cz-ok{background:#1f3a68;color:#fff}#ps-cz button.cz-link{flex:0 0 100%;min-height:36px;border:0;text-decoration:underline;font-weight:600}
+#ps-cz button:focus-visible,#ps-cz input:focus-visible+.czs{outline:3px solid #8fb2f0;outline-offset:2px}
+#ps-cz .czr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e6e1d3}#ps-cz .czr:first-of-type{border-top:0}#ps-cz .czr div{flex:1}#ps-cz .czr b{display:block;font-size:15px}#ps-cz .czr small{display:block;color:#5b6270;font-size:13.5px;line-height:1.45}
+#ps-cz label.czk{position:relative;flex:0 0 52px;height:30px;margin-top:2px;cursor:pointer}#ps-cz label.czk input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#ps-cz .czs{position:absolute;inset:0;border-radius:999px;background:#c9c4b6;transition:background .15s}#ps-cz .czs::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+#ps-cz input:checked+.czs{background:#2e7d32}#ps-cz input:checked+.czs::after{transform:translateX(22px)}#ps-cz input:disabled+.czs{opacity:.55;cursor:not-allowed}
+html[data-theme="dark"] #ps-cz{background:#1c2027;color:#f1eee4;border-color:#3a4150}html[data-theme="dark"] #ps-cz a,html[data-theme="dark"] #ps-cz button{color:#8fb2f0;border-color:#8fb2f0}html[data-theme="dark"] #ps-cz button.cz-ok{background:#8fb2f0;color:#101318}html[data-theme="dark"] #ps-cz .czr{border-color:#2b303a}html[data-theme="dark"] #ps-cz .czr small{color:#a3a9b5}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-cz{background:#1c2027;color:#f1eee4;border-color:#3a4150}html:not([data-theme="light"]) #ps-cz a,html:not([data-theme="light"]) #ps-cz button{color:#8fb2f0;border-color:#8fb2f0}html:not([data-theme="light"]) #ps-cz button.cz-ok{background:#8fb2f0;color:#101318}html:not([data-theme="light"]) #ps-cz .czr{border-color:#2b303a}html:not([data-theme="light"]) #ps-cz .czr small{color:#a3a9b5}}
+/*ps-cz-bar*/
+#ps-cz{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border-width:1px 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.16);max-height:80vh}
+#ps-cz .cz-1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:1080px;margin:0 auto}
+#ps-cz .cz-1 .czt{display:none}
+#ps-cz .cz-1 p{flex:1 1 380px;margin:0;font-size:13.5px;line-height:1.45}
+#ps-cz .cz-1 .czb{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
+#ps-cz .cz-1 .czb button{flex:0 0 auto;min-width:132px;min-height:40px;font-size:14px;padding:6px 14px}
+#ps-cz .cz-1 .czb button.cz-link{flex:0 0 auto;min-width:0;min-height:40px;padding:6px 4px;font-size:13.5px}
+#ps-cz .cz-1 button.cz-no,#ps-cz .cz-1 button.cz-all{background:#eef2fb!important;color:#1f3a68!important;border:1.5px solid #1f3a68!important;font-weight:700}
+#ps-cz .cz-2{max-width:640px;margin:0 auto}
+@media (max-width:640px){#ps-cz{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}#ps-cz .cz-1 p{flex:1 1 100%;font-size:13px}#ps-cz .cz-1 .czb{flex:1 1 100%;flex-wrap:wrap}#ps-cz .cz-1 .czb button{flex:1 1 0;min-width:0}#ps-cz .cz-1 .czb button.cz-link{flex:0 0 100%;min-height:30px;padding:2px}}
+html[data-theme="dark"] #ps-cz .cz-1 button.cz-no,html[data-theme="dark"] #ps-cz .cz-1 button.cz-all{background:#232a36!important;color:#8fb2f0!important;border-color:#8fb2f0!important}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-cz .cz-1 button.cz-no,html:not([data-theme="light"]) #ps-cz .cz-1 button.cz-all{background:#232a36!important;color:#8fb2f0!important;border-color:#8fb2f0!important}}
+/*ps-cz-pad*/
+body:has(#ps-cz:not([hidden])){padding-bottom:84px!important}
+@media (max-width:640px){body:has(#ps-cz:not([hidden])){padding-bottom:200px!important}}
+body:has(#ps-cz .cz-2:not([hidden])){padding-bottom:78vh!important}
+@media print{#ps-cz{display:none}}</style>
+<div id="ps-cz" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
+<div class="cz-1"><b class="czt">Tercihin</b>
+<p>Siteyi geliştirmek için ölçüm çerezleri (Google Analytics) kullanmak istiyoruz. Zorunlu olanlar dışındakini sen seçersin. Reddedersen site aynı şekilde çalışır. <a href="gizlilik.html#cerezler">Ayrıntılar</a></p>
+<div class="czb"><button type="button" class="cz-no">Sadece zorunlu</button><button type="button" class="cz-ok cz-all">Tümünü kabul et</button><button type="button" class="cz-link cz-pref">Tercihleri yönet</button></div></div>
+<div class="cz-2" hidden><b class="czt">Çerez tercihleri</b>
+<div class="czr"><div><b>Zorunlu</b><small>Tema seçimin, test ilerlemen ve bu çerez tercihin. Sadece senin tarayıcında tutulur, kapatılamaz.</small></div><label class="czk" aria-label="Zorunlu (her zaman açık)"><input type="checkbox" checked disabled><span class="czs"></span></label></div>
+<div class="czr"><div><b>Analitik</b><small>Google Analytics: hangi konuların ilgi gördüğünü ve sitenin nasıl kullanıldığını toplu olarak ölçer.</small></div><label class="czk" aria-label="Analitik çerezler"><input type="checkbox" class="cz-a"><span class="czs"></span></label></div>
+<div class="czb" style="margin-top:6px"><button type="button" class="cz-save">Seçimimi kaydet</button><button type="button" class="cz-ok cz-all">Tümünü kabul et</button></div></div>
+</div>
+<script>(function(){var el=document.getElementById('ps-cz');if(!el)return;var p1=el.querySelector('.cz-1'),p2=el.querySelector('.cz-2'),ia=el.querySelector('.cz-a'),ir=el.querySelector('.cz-r');
+function get(){var k=null;try{k=localStorage.getItem('ps-cerez')}catch(e){}if(k&&k.charAt(0)==='{'){try{var o=JSON.parse(k);if(o.t&&Date.now()-o.t<6048e5)return o}catch(e){}}return null}
+function sil(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga|^_gid|^_gcl/.test(n)){['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}})}
+function kaydet(a,r){try{localStorage.setItem('ps-cerez',JSON.stringify({a:a?1:0,r:r?1:0,t:Date.now()}))}catch(e){}el.hidden=true;var A=a?'granted':'denied',R=r?'granted':'denied';if(window.gtag)gtag('consent','update',{analytics_storage:A,ad_storage:R,ad_user_data:R,ad_personalization:R});if(a||r)window.psYukle&&psYukle(a,r);if(!a)sil()}
+function ac(pref){var s=get()||{a:0,r:0};ia.checked=!!s.a;if(ir)ir.checked=!!s.r;p1.hidden=!!pref;p2.hidden=!pref;el.hidden=false;if(pref){var f=el.querySelector('.cz-a');if(f)f.focus()}}
+[].forEach.call(el.querySelectorAll('.cz-all'),function(b){b.onclick=function(){kaydet(1,0)}});
+el.querySelector('.cz-no').onclick=function(){kaydet(0,0)};el.querySelector('.cz-pref').onclick=function(){ac(true)};el.querySelector('.cz-save').onclick=function(){kaydet(ia.checked,ir?ir.checked:0)};
+window.psCerezAc=function(){ac(true)};
+var fl=document.querySelector('.flinks');if(!fl&&document.body){fl=document.createElement('nav');fl.className='flinks';fl.setAttribute('aria-label','Alt bağlantılar');fl.style.cssText='display:flex;justify-content:center;padding:10px 12px;font-size:13px';document.body.appendChild(fl)}if(fl&&!fl.querySelector('.cz-fl')){var a=document.createElement('a');a.href='#';a.className='cz-fl';a.textContent='Çerez ayarları';a.onclick=function(e){e.preventDefault();ac(true)};fl.appendChild(a)}
+if(!get())ac(false);})();</script>
+<script src="olcum.js?v=202612041750" defer></script>
+<script src="editoryal-sayfa.js?v=d64" defer></script>
+<script src="/pwa.js?v=zzzj1" defer></script>
+</body>
+</html>

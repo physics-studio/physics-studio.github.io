@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sarkaç Dalgası · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label for="rA">Genlik:</label><input id="rA" type="range" min="4" max="10" step="1" value="8"><output id="o_rA" for="rA"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>SARKAÇ DALGASI</h1><p>15 Sarkaç · T = 2π√(L/g) · 20 Saniyede Hizalanma</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Aynı çubuğa asılmış, boyları azalan on beş sarkaç. Üstte yandan görünüş, altta bobların yatay konumlarını gösteren dalga. Başlangıçta hepsi aynı anda bırakılır, sonra dalga desenleri oluşur ve 20 saniye sonunda yeniden hizalanırlar."></canvas>
+  </div>
+  <p class="formula" aria-label="Periyot iki pi çarpı L bölü g kökü. n numaralı sarkacın periyodu yirmi bölü dokuz artı n.">T = 2π√(L/g) &nbsp;&nbsp; L<sub>n</sub> = g·T<sub>n</sub>² / 4π² &nbsp;&nbsp; T<sub>n</sub> = 20 / (9 + n)</p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>t = <b id="vT">0,0</b> s &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Başlamaya hazır</span></li>
+      <li>20 saniyede salınım sayıları: <b id="vN">10, 11, … , 24</b></li>
+      <li>En uzun sarkaç: L = <b id="vL1">–</b>, T = <b id="vT1">–</b></li>
+      <li>En kısa sarkaç: L = <b id="vL2">–</b>, T = <b id="vT2">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Sarkaçlar 20 saniyede tam sayıda salınım yapacak biçimde ayarlanır: birincisi 10, ikincisi 11, sonuncusu 24 salınım. Bu yüzden t = 20 s anında hepsi başladığı konuma geri döner. Aradaki anlarda salınım sayıları farklı olduğundan bobların oluşturduğu çizgi dalga, sonra düğüm ve rastgele görünümlü bir dağılım gösterir. Çizimde küçük açı yaklaşımı kullanılır: θ = θ₀·cos(2πt/T). g = 9,8 m/s² alınmıştır. Boylar ölçeklidir; gerçek bir düzenekte sarkaçların aynı doğrultuda sallanması için sarkaçlar özenle ayarlanmalıdır. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Sarkaç Dalgası. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var st, G = 9.8, TC = 20, N0 = 10, NP = 15, SP = 36, X0 = 62;
+  function Tn(i) { return TC / (N0 + i); }
+  function Ln(i) { var T = Tn(i); return G * T * T / (4 * Math.PI * Math.PI); }
+  function reset(p) { st = { t: 0 }; }
+  function step(dt, p) { st.t = Math.min(TC, st.t + dt * 1.0); }
+  function ang(i, p) { return p.rA * Math.PI / 180 * Math.cos(2 * Math.PI * st.t / Tn(i)); }
+  function draw(p) {
+    var i, sc = 250 / Ln(0), a, x, y, bx;
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css('--card-line'); ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(30, 46); ctx.lineTo(610, 46); ctx.stroke();
+    var pts = [];
+    for (i = 0; i < NP; i++) {
+      a = ang(i, p); x = X0 + SP * i; var L = Ln(i) * sc;
+      bx = x + L * Math.sin(a); y = 46 + L * Math.cos(a);
+      ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, 46); ctx.lineTo(bx, y); ctx.stroke();
+      ctx.fillStyle = css('--blue'); ctx.beginPath(); ctx.arc(bx, y, 9, 0, 6.2832); ctx.fill();
+      pts.push([x, 0]);
+    }
+    // alt panel: dalga
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1; ctx.strokeRect(30, 360, 580, 200);
+    ctx.beginPath(); ctx.moveTo(30, 460); ctx.lineTo(610, 460); ctx.stroke();
+    for (i = 0; i < NP; i++) { pts[i][1] = 460 - 90 * (Ln(i) * Math.sin(ang(i, p))) / (Ln(0) * Math.sin(p.rA * Math.PI / 180)); }
+    ctx.strokeStyle = css('--red'); ctx.lineWidth = 2; ctx.beginPath();
+    for (i = 0; i < NP; i++) { if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]); else ctx.lineTo(pts[i][0], pts[i][1]); }
+    ctx.stroke();
+    for (i = 0; i < NP; i++) { ctx.fillStyle = css('--red'); ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 5, 0, 6.2832); ctx.fill(); }
+    ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted');
+    ctx.fillText('Yandan görünüş (en uzun sarkaç solda)', 14, 24); ctx.fillText('Bobların denge konumundan yatay uzaklığı (dalga)', 38, 552);
+    ctx.fillText('t = ' + f(st.t, 1) + ' s / 20 s', 500, 24);
+  }
+  function info(p) {
+    return { vT: f(st.t, 1), vL1: f(Ln(0), 3) + ' m', vT1: f(Tn(0), 3) + ' s', vL2: f(Ln(NP - 1), 3) + ' m', vT2: f(Tn(NP - 1), 3) + ' s',
+      vN: '10, 11, … , 24',
+      vStatus: st.t === 0 ? 'Başlamaya hazır (hepsi hizalı)' : (st.t >= TC ? 'Yeniden hizalandı' : 'Sarkaçlar sallanıyor') };
+  }
+  return { sliders: [{ id: 'rA', reset: true, fmt: function (v) { return f(v, 0) + '°'; } }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return st.t >= TC; } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

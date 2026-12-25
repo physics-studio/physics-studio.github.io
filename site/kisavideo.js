@@ -1,0 +1,3 @@
+/* Kısa video: sayfa açılışında YouTube'a istek gitmez; tıklayınca youtube-nocookie iframe'i yüklenir. */
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kvplay');if(!b)return;var c=b.closest('.kvcard'),id=c&&c.getAttribute('data-id');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
+var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1';f.title=c.getAttribute('data-baslik')||'Kısa video';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';c.textContent='';c.appendChild(f);try{f.focus({preventScroll:true})}catch(x){}})})();

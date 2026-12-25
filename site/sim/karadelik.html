@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kara Delikte Işık · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label for="rB">Etki parametresi b:</label><input id="rB" type="range" min="0.5" max="6" step="0.01" value="3.4"><output id="o_rB" for="rB"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>KARA DELİKTE IŞIK</h1><p>Schwarzschild Kara Deliği · Foton Küresi · Işığın Sapması</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Kara deliğin çevresinde ışık ışınları. Siyah daire olay ufku, kesikli daire foton küresi. Küçük etki parametresiyle gelen ışık yakalanır, büyük etki parametresiyle gelen ışık sapar ve uzaklaşır."></canvas>
+  </div>
+  <p class="formula" aria-label="Schwarzschild yarıçapı r s eşittir 2 G M bölü c kare. Foton küresi 1,5 r s. Kritik etki parametresi üç karekök üç bölü iki çarpı r s, yaklaşık 2,6 r s.">r<sub>s</sub> = 2GM / c² &nbsp;&nbsp; foton küresi: r = 1,5 r<sub>s</sub> &nbsp;&nbsp; b<sub>kritik</sub> = (3√3/2) r<sub>s</sub> ≈ 2,6 r<sub>s</sub></p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>Süre: <b id="vT">0,0 s</b> &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Işık yola çıkmaya hazır</span></li>
+      <li>Etki parametresi: <b id="vB">–</b> &nbsp;·&nbsp; Kritik değer (bu simülasyonun hesabı): <b id="vBc">–</b></li>
+      <li>Sonuç: <b id="vRes">–</b></li>
+      <li>Işığın sapma açısı: <b id="vDef">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Birimler: uzaklıklar Schwarzschild yarıçapı r<sub>s</sub> cinsinden verilir ve çizim ölçekli değildir. Işık, dönmeyen ve yüksüz bir kara delikte (Schwarzschild) hareket eden foton olarak hesaplanır: yörünge denklemi d²u/dφ² = −u + 1,5·r<sub>s</sub>·u² (u = 1/r) sayısal olarak çözülür. Etki parametresi b, ışığın deliğe çok uzaktan gelirken delikten olan dik uzaklığıdır. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Kara Delikte Işık. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var SC = 58, CX = 320, CY = 300, RSC = 1;  // 1 r_s = 58 px
+  var st, BC = 0;
+  // u = 1/r (r_s = 1): u' = w, w' = -u + 1.5 u^2 (φ'ye göre)
+  function trace(b) {
+    var pts = [], u = 0, w = 1 / b, ph = 0, h = 0.002, n = 0, res = 'sapar', s = 0, px, py;
+    function fn(u, w) { return [w, -u + 1.5 * u * u]; }
+    pts.push([ph, u]);
+    while (n < 60000) {
+      var k1 = fn(u, w), k2 = fn(u + 0.5 * h * k1[0], w + 0.5 * h * k1[1]), k3 = fn(u + 0.5 * h * k2[0], w + 0.5 * h * k2[1]), k4 = fn(u + h * k3[0], w + h * k3[1]);
+      u += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); w += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); ph += h; n++;
+      if (u >= 1) { res = 'yakalanır'; pts.push([ph, 1]); break; }
+      if (u <= 0.0001 && ph > 0.1) { pts.push([ph, Math.max(u, 0)]); break; }
+      pts.push([ph, u]);
+    }
+    var xy = [], arc = [0], i, r, rr = [];
+    for (i = 0; i < pts.length; i++) {
+      r = 1 / Math.max(pts[i][1], 1e-4);
+      if (r <= 9) { if (xy.length) arc.push(arc[arc.length - 1] + Math.hypot(r * Math.cos(pts[i][0]) - xy[xy.length - 1][0], r * Math.sin(pts[i][0]) - xy[xy.length - 1][1])); xy.push([r * Math.cos(pts[i][0]), r * Math.sin(pts[i][0])]); }
+    }
+    var defl = res === 'sapar' ? (pts[pts.length - 1][0] - Math.PI) * 180 / Math.PI : null;
+    return { xy: xy, arc: arc, res: res, defl: defl, rmin: 1 / Math.max.apply(null, pts.map(function (q) { return q[1]; })) };
+  }
+  function crit() { var lo = 2.0, hi = 3.2, i; for (i = 0; i < 40; i++) { var m = (lo + hi) / 2; if (trace(m).res === 'yakalanır') lo = m; else hi = m; } return (lo + hi) / 2; }
+  function reset(p) { if (!BC) BC = crit(); st = { t: 0, s: 0, tr: trace(p.rB), ref: [] };
+    var bs = [1.5, 2.2, 2.7, 3.0, 3.5, 4.2, 5.0, 5.8], i; for (i = 0; i < bs.length; i++) st.ref.push(trace(bs[i])); }
+  function step(dt, p) { st.t += dt; st.s += dt * 3.6; }
+  function path(tr, sFrac, y0, sign) {
+    var i, X, Y; ctx.beginPath();
+    for (i = 0; i < tr.xy.length; i++) { if (tr.arc[i] > sFrac) break; X = CX + tr.xy[i][0] * SC; Y = CY + sign * (-tr.xy[i][1]) * SC; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+    ctx.stroke();
+  }
+  function draw(p) {
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.45; ctx.strokeStyle = css('--muted'); st.ref.forEach(function (tr) { path(tr, 1e9, CY, 1); }); ctx.globalAlpha = 1;
+    // kritik daire (b_kritik) ve foton küresi
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = css('--amber'); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(CX, CY, 1.5 * SC, 0, 6.2832); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = css('--rod'); ctx.beginPath(); ctx.arc(CX, CY, RSC * SC, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = css('--blue'); ctx.lineWidth = 3; path(st.tr, st.s, CY, 1);
+    // foton
+    var tr = st.tr, i = 0; while (i < tr.arc.length - 1 && tr.arc[i] < st.s) i++;
+    var X = CX + tr.xy[i][0] * SC, Y = CY - tr.xy[i][1] * SC;
+    ctx.fillStyle = css('--red'); ctx.beginPath(); ctx.arc(X, Y, 6, 0, 6.2832); ctx.fill();
+    ctx.restore();
+    ctx.font = '13px system-ui, sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'left';
+    ctx.fillText('Olay ufku r = rs (siyah daire)', 20, H - 40);
+    ctx.fillStyle = css('--amber'); ctx.fillText('Foton küresi r = 1,5 rs (kesikli daire)', 20, H - 20);
+    ctx.fillStyle = css('--blue'); ctx.fillText('Seçilen ışın', 400, H - 20);
+    ctx.fillStyle = css('--muted'); ctx.fillText('Soluk çizgiler: örnek ışınlar', 400, H - 40);
+  }
+  function info(p) {
+    var tr = st.tr, end = st.s >= tr.arc[tr.arc.length - 1];
+    return { vT: f(st.t, 1) + ' s', vB: f(p.rB, 2) + ' r<sub>s</sub>', vBc: f(BC, 3) + ' r<sub>s</sub>',
+      vRes: tr.res === 'yakalanır' ? 'Işık olay ufkunu geçer, yakalanır (en yakın nokta r = r<sub>s</sub>)' : 'Işık sapar ve uzaklaşır (en yakın nokta r ≈ ' + f(tr.rmin, 2) + ' r<sub>s</sub>)',
+      vDef: tr.res === 'yakalanır' ? 'yok (ışık kaçamaz)' : f(tr.defl, 1) + '°',
+      vStatus: st.t === 0 ? 'Işık yola çıkmaya hazır' : (end ? (tr.res === 'yakalanır' ? 'Yakalandı' : 'Uzaklaştı') : 'Işık ilerliyor') };
+  }
+  return { sliders: [{ id: 'rB', reset: true, fmt: function (v) { return f(v, 2) + ' rs'; } }],
+    reset: reset, step: step, draw: draw, info: info,
+    done: function () { var tr = st.tr; return st.s >= tr.arc[tr.arc.length - 1] + 20; }, tr: function (b) { return trace(b); }, crit: function () { return BC || crit(); } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

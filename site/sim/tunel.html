@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kuantum Tünelleme · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label for="rE">Parçacık enerjisi E:</label><input id="rE" type="range" min="0.2" max="0.95" step="0.01" value="0.6"><output id="o_rE" for="rE"></output></div>
+  <div class="row"><label for="rW">Engel genişliği a:</label><input id="rW" type="range" min="1" max="6" step="0.1" value="2.5"><output id="o_rW" for="rW"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>KUANTUM TÜNELLEME</h1><p>Dalga Paketi · Potansiyel Engeli · Geçiş Olasılığı</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Tek boyutlu bir dalga paketi soldan bir potansiyel engeline gelir. Parçacığın enerjisi engelin yüksekliğinden küçük olsa da dalga paketinin bir kısmı engelin ötesine geçer."></canvas>
+  </div>
+  <p class="formula" aria-label="i h çubuk ψ nin zamana göre türevi eşittir eksi h çubuk kare bölü 2 m çarpı ψ nin konuma göre ikinci türevi artı V x çarpı ψ. Olasılık yoğunluğu ψ nin mutlak değerinin karesidir.">iħ ∂ψ/∂t = −(ħ²/2m) ∂²ψ/∂x² + V(x) ψ &nbsp;&nbsp; olasılık yoğunluğu = |ψ|²</p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>Süre: <b id="vT">0,0</b> &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Dalga paketi yola çıkmaya hazır</span></li>
+      <li>Enerji / engel yüksekliği: <b id="vE">–</b> (E &lt; V<sub>0</sub>)</li>
+      <li>Engelin soluna yansıyan olasılık: <b id="vR">–</b></li>
+      <li>Engelin sağına geçen olasılık: <b id="vTr">–</b> &nbsp;·&nbsp; engelin içinde kalan: <b id="vIn">–</b></li>
+      <li>Kutu kenarındaki sönümleme bölgesinde soğurulan: <b id="vAb">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Model: tek boyutlu Schrödinger denklemi ħ = m = 1 birimleriyle sayısal olarak çözülür (adım-bölme yöntemiyle). Engel yüksekliği V₀ = 1 sabittir; enerji ve genişlik değiştirilebilir. Gaus biçimli bir dalga paketi soldan gelir. Dalga paketinin bir kısmı engelden geçer ve bu oran, simülasyonun sonunda engelin sağında bulunan olasılık toplamıdır. Çizimdeki yükseklikler ölçekli değildir; birimler gerçek bir parçacığa ait değildir. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Kuantum Tünelleme. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var N = 1024, L = 204.8, DXg = L / N, V0 = 1.0, XB = 110, DTs = 0.1, SIG = 5, X0 = 50;
+  var st, re = new Float64Array(N), im = new Float64Array(N), Vx = new Float64Array(N), kk = new Float64Array(N), mask = new Float64Array(N);
+  var tmr = new Float64Array(N), tmi = new Float64Array(N);
+  function fft(a, b, inv) {
+    var n = N, i, j = 0, k, t;
+    for (i = 0; i < n - 1; i++) { if (i < j) { t = a[i]; a[i] = a[j]; a[j] = t; t = b[i]; b[i] = b[j]; b[j] = t; } k = n >> 1; while (k <= j) { j -= k; k >>= 1; } j += k; }
+    for (var len = 2; len <= n; len <<= 1) {
+      var ang = 2 * Math.PI / len * (inv ? -1 : 1), wr = Math.cos(ang), wi = Math.sin(ang);
+      for (i = 0; i < n; i += len) { var cr = 1, ci = 0, h = len >> 1;
+        for (j = 0; j < h; j++) {
+          var ur = a[i + j], ui = b[i + j], vr = a[i + j + h] * cr - b[i + j + h] * ci, vi = a[i + j + h] * ci + b[i + j + h] * cr;
+          a[i + j] = ur + vr; b[i + j] = ui + vi; a[i + j + h] = ur - vr; b[i + j + h] = ui - vi;
+          var nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr; } }
+    }
+    if (inv) for (i = 0; i < n; i++) { a[i] /= n; b[i] /= n; }
+  }
+  function setup(p) {
+    var i, k0 = Math.sqrt(2 * p.rE), x, nrm = 0, a = p.rW;
+    for (i = 0; i < N; i++) {
+      x = i * DXg; var g = Math.exp(-(x - X0) * (x - X0) / (4 * SIG * SIG));
+      re[i] = g * Math.cos(k0 * x); im[i] = g * Math.sin(k0 * x); nrm += g * g;
+      Vx[i] = (x >= XB && x <= XB + a) ? V0 : 0;
+      var kq = i < N / 2 ? i : i - N; kk[i] = 2 * Math.PI * kq / L;
+      var d = Math.min(x, L - x), e = 20; mask[i] = d < e ? Math.exp(-Math.pow((e - d) / e, 2) * 0.05) : 1;
+    }
+    nrm = Math.sqrt(nrm * DXg); nrm = Math.sqrt(1 / (nrm * nrm)); var s = 0; for (i = 0; i < N; i++) s += re[i] * re[i] + im[i] * im[i]; s = Math.sqrt(s * DXg);
+    for (i = 0; i < N; i++) { re[i] /= s; im[i] /= s; }
+  }
+  function advance() {
+    var i, c, s, r, q;
+    for (i = 0; i < N; i++) { c = Math.cos(Vx[i] * DTs / 2); s = -Math.sin(Vx[i] * DTs / 2); r = re[i] * c - im[i] * s; q = re[i] * s + im[i] * c; re[i] = r; im[i] = q; }
+    fft(re, im, false);
+    for (i = 0; i < N; i++) { c = Math.cos(kk[i] * kk[i] * DTs / 2); s = -Math.sin(kk[i] * kk[i] * DTs / 2); r = re[i] * c - im[i] * s; q = re[i] * s + im[i] * c; re[i] = r; im[i] = q; }
+    fft(re, im, true);
+    for (i = 0; i < N; i++) { c = Math.cos(Vx[i] * DTs / 2); s = -Math.sin(Vx[i] * DTs / 2); r = re[i] * c - im[i] * s; q = re[i] * s + im[i] * c; re[i] = r * mask[i]; im[i] = q * mask[i]; }
+  }
+  function probs(p) {
+    var i, L1 = 0, M = 0, R1 = 0, x;
+    for (i = 0; i < N; i++) { x = i * DXg; var d = (re[i] * re[i] + im[i] * im[i]) * DXg; if (x < XB) L1 += d; else if (x <= XB + p.rW) M += d; else R1 += d; }
+    return [L1, M, R1];
+  }
+  function tend(p) { return (XB - X0 + 45) / Math.sqrt(2 * p.rE); }
+  function reset(p) { setup(p); st = { t: 0, acc: 0, p: { rE: p.rE, rW: p.rW } }; }
+  function step(dt, p) {
+    st.acc += dt * 12; var n = Math.floor(st.acc);
+    st.acc -= n; while (n-- > 0 && st.t < tend(st.p)) { advance(); st.t += DTs; }
+  }
+  function draw(p) {
+    var i, X, Y, sx = W / L, base = 420, amp = 330, pk0 = 1 / (Math.sqrt(2 * Math.PI) * SIG);
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    // engel
+    ctx.fillStyle = css('--box-line'); ctx.fillRect(XB * sx, 40, st.p.rW * sx, base - 40);
+    ctx.strokeStyle = css('--navy'); ctx.lineWidth = 2; ctx.strokeRect(XB * sx, 40, st.p.rW * sx, base - 40);
+    // enerji çizgisi (engel yüksekliğinin st.p.rE/V0 oranı)
+    var ey = base - (base - 40) * st.p.rE / V0;
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = css('--amber'); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, ey); ctx.lineTo(W, ey); ctx.stroke(); ctx.setLineDash([]);
+    // |psi|^2
+    ctx.fillStyle = css('--blue'); ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(0, base);
+    for (i = 0; i < N; i += 2) { Y = base - Math.min(1.1, (re[i] * re[i] + im[i] * im[i]) / (pk0 * pk0 * 2 * Math.PI * SIG * SIG / Math.sqrt(2 * Math.PI) / SIG * 0 + 0.07)) * 0 - Math.min(380, (re[i] * re[i] + im[i] * im[i]) * 2.2 * 100 * amp / 100 * 1); ctx.lineTo(i * DXg * sx, Y); }
+    ctx.lineTo(W, base); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = css('--blue'); ctx.lineWidth = 1.5; ctx.beginPath();
+    for (i = 0; i < N; i += 2) { Y = base - Math.min(380, (re[i] * re[i] + im[i] * im[i]) * 2.2 * amp); if (i) ctx.lineTo(i * DXg * sx, Y); else ctx.moveTo(0, Y); }
+    ctx.stroke();
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, base); ctx.lineTo(W, base); ctx.stroke();
+    ctx.font = '13px system-ui, sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'left';
+    ctx.fillText('Engel (V₀)', XB * sx - 6, 32); ctx.fillStyle = css('--amber'); ctx.fillText('Parçacık enerjisi E', 14, ey - 8);
+    ctx.fillStyle = css('--blue'); ctx.fillText('|ψ|²: parçacığı bulma olasılığı yoğunluğu', 14, base + 36);
+    ctx.fillStyle = css('--muted'); ctx.fillText('Soldaki alan: yansıyan · sağdaki alan: geçen', 14, base + 60);
+  }
+  function info(p) {
+    var q = probs(st.p), fin = st.t >= tend(st.p);
+    return { vT: f(st.t, 0) + ' / ' + f(tend(st.p), 0), vE: f(st.p.rE, 2) + ' / ' + f(V0, 2),
+      vR: f(100 * q[0], 1).replace(/^/, '%'), vTr: '%' + f(100 * q[2], 1), vIn: '%' + f(100 * q[1], 1), vAb: '%' + f(100 - 100 * (q[0] + q[1] + q[2]), 1),
+      vStatus: st.t === 0 ? 'Dalga paketi yola çıkmaya hazır' : (fin ? 'Bitti: son geçiş oranı yukarıda' : 'Dalga paketi ilerliyor') };
+  }
+  return { sliders: [{ id: 'rE', reset: true, fmt: function (v) { return f(v, 2) + ' (V₀ = 1)'; } }, { id: 'rW', reset: true, fmt: function (v) { return f(v, 1); } }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return st.t >= tend(st.p); }, probs: function () { return probs(st.p); }, adv: function () { advance(); st.t += DTs; } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

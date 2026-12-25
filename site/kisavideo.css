@@ -1,0 +1,13 @@
+/* Konu sayfalarında "Kısa video" bölümü (tıklayınca yükle) */
+.kvrow{max-width:100%;min-width:0;display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin:6px 0 4px}
+.kvcard{flex:0 1 auto;width:min(100%,280px);max-width:100%;min-width:0;aspect-ratio:9/16;position:relative;overflow:hidden;box-sizing:border-box;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.kvplay{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;width:100%;height:100%;padding:22px;background:linear-gradient(160deg,var(--ink) 0%,var(--ink) 55%,var(--accent) 160%)}
+.kvplay:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.kvico{width:68px;height:68px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px}
+.kvbas{font:700 19px/1.25 "Public Sans",sans-serif}
+.kvnot{font-size:12px;opacity:.75}
+.kvcard iframe{position:absolute;top:0;left:0;width:100%;height:100%;max-width:100%;border:0;display:block}
+.kvtxt{flex:1 1 220px;min-width:0}
+.kvtxt p{margin:0 0 14px}
+.kvtxt .kvkanal{font-size:14px;color:var(--mute);margin-top:14px}
+@media (max-width:640px){.kvrow{justify-content:center}.kvcard{width:min(100%,320px);max-width:100%}.kvtxt{flex-basis:100%;text-align:left}}

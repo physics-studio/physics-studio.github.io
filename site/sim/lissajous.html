@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lissajous Şekilleri · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label id="l_gL">x : y oranı:</label><div class="seg" id="gL" role="group" aria-labelledby="l_gL" style="grid-column:2 / 4"><button type="button" data-v="1" aria-pressed="true">1:2</button><button type="button" data-v="2" aria-pressed="false">3:2</button><button type="button" data-v="3" aria-pressed="false">3:4</button><button type="button" data-v="4" aria-pressed="false">5:4</button></div></div>
+  <div class="row"><label for="rD">Faz farkı δ:</label><input id="rD" type="range" min="0" max="180" step="5" value="90"><output id="o_rD" for="rD"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>LISSAJOUS ŞEKİLLERİ</h1><p>x = sin(at + δ) · y = sin(bt) · Frekans Oranı ve Faz Farkı</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Kare bir çerçevede, yatay ve dikey doğrultuda aynı anda titreşen bir noktanın çizdiği kapalı eğri. Seçilen frekans oranına göre eğri sekiz, düğüm ya da örgü biçimini alır. Kenarlara iz düşüm çizgileri her bir titreşimi ayrı ayrı gösterir."></canvas>
+  </div>
+  <p class="formula" aria-label="x eşittir sinüs a t artı delta. y eşittir sinüs b t. a ve b yatay ve dikey titreşimin frekanslarıdır.">x = sin(a·t + δ) &nbsp;&nbsp; y = sin(b·t) &nbsp;&nbsp; (a : b = yatay : dikey frekans)</p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>t = <b id="vT">0,0</b> s &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Başlamaya hazır</span></li>
+      <li>Oran (yatay : dikey): <b id="vR">–</b> &nbsp;·&nbsp; δ = <b id="vDl">–</b></li>
+      <li>Konum: x = <b id="vX">–</b>, y = <b id="vY">–</b></li>
+      <li>Eğri bir tam kapanır: <b id="vC">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Nokta, yatayda ve dikeyde aynı anda ve birbirinden bağımsız olarak titreşir. Oranlar tam sayı oranı olduğundan eğri t = 2π anında başladığı yere gelir ve kapanır. Bir kenara değme sayısı o doğrultudaki frekansla ilgilidir: sağ kenara a kez, üst kenara b kez dokunur. Faz farkı bazı değerlerde eğri aynı yoldan geri döner ve ince bir eğriye dönüşür (örneğin 1:2 için δ = 45° ve 135°). Çizim yalnızca bir modeldir: genlikler 1 birim alınmıştır. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Lissajous Şekilleri. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var st, PR = [[1, 2], [3, 2], [3, 4], [5, 4]];
+  var CX = 330, CY = 290, S = 200, TMAX = 2 * Math.PI;
+  function ab(p) { return PR[p.gL - 1]; }
+  function pos(t, p) { var q = ab(p); return [Math.sin(q[0] * t + p.rD * Math.PI / 180), Math.sin(q[1] * t)]; }
+  function reset(p) { st = { t: 0 }; }
+  function step(dt, p) { st.t = Math.min(TMAX, st.t + dt * 1.2); }
+  function draw(p) {
+    var q = ab(p), t, k, pt, first = true;
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css('--card-line'); ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+    ctx.strokeRect(CX - S, CY - S, 2 * S, 2 * S);
+    ctx.beginPath(); ctx.moveTo(CX - S, CY); ctx.lineTo(CX + S, CY); ctx.moveTo(CX, CY - S); ctx.lineTo(CX, CY + S); ctx.stroke();
+    // tam eğri (soluk)
+    ctx.strokeStyle = css('--muted'); ctx.globalAlpha = 0.28; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (t = 0; t <= TMAX + 0.001; t += 0.01) { pt = pos(t, p); if (first) { ctx.moveTo(CX + S * pt[0], CY - S * pt[1]); first = false; } else ctx.lineTo(CX + S * pt[0], CY - S * pt[1]); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    // çizilmiş iz
+    ctx.strokeStyle = css('--blue'); ctx.lineWidth = 2.5; ctx.beginPath(); first = true;
+    for (t = 0; t <= st.t; t += 0.01) { pt = pos(t, p); if (first) { ctx.moveTo(CX + S * pt[0], CY - S * pt[1]); first = false; } else ctx.lineTo(CX + S * pt[0], CY - S * pt[1]); }
+    pt = pos(st.t, p); ctx.lineTo(CX + S * pt[0], CY - S * pt[1]); ctx.stroke();
+    // iz düşüm çizgileri
+    var px = CX + S * pt[0], py = CY - S * pt[1];
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = css('--amber'); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, CY + S + 26); ctx.stroke();
+    ctx.strokeStyle = css('--green'); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(CX - S - 26, py); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = css('--amber'); ctx.beginPath(); ctx.arc(px, CY + S + 26, 6, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = css('--green'); ctx.beginPath(); ctx.arc(CX - S - 26, py, 6, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = css('--red'); ctx.beginPath(); ctx.arc(px, py, 8, 0, 6.2832); ctx.fill();
+    ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted');
+    ctx.fillText('Yatay titreşim: x = sin(' + q[0] + 't + δ)', 14, 24); ctx.fillText('Dikey titreşim: y = sin(' + q[1] + 't)', 14, 44);
+    ctx.fillText('Oran ' + q[0] + ' : ' + q[1], 14, H - 14);
+  }
+  function info(p) {
+    var q = ab(p), pt = pos(st.t, p);
+    return { vT: f(st.t, 1), vR: q[0] + ' : ' + q[1], vDl: f(p.rD, 0) + '°', vX: f(Math.abs(pt[0]) < 0.005 ? 0 : pt[0], 2), vY: f(Math.abs(pt[1]) < 0.005 ? 0 : pt[1], 2),
+      vC: st.t >= TMAX ? 'evet (t = 2π)' : 'çizim sürüyor',
+      vStatus: st.t === 0 ? 'Başlamaya hazır' : (st.t >= TMAX ? 'Eğri tamamlandı' : 'Nokta çiziyor') };
+  }
+  return { sliders: [{ id: 'rD', reset: true, fmt: function (v) { return f(v, 0) + '°'; } }], segs: [{ id: 'gL', value: 1 }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return st.t >= TMAX; } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

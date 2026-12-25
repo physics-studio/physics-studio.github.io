@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Galton Tahtası · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label for="rRate">Top sayısı (top/sn):</label><input id="rRate" type="range" min="2" max="40" step="1" value="12"><output id="o_rRate" for="rRate"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>GALTON TAHTASI</h1><p>Binom Dağılımı · Çan Eğrisi · Olasılık</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="Galton tahtası: 12 sıra çivi, her çivide topun sağa ya da sola gitme olasılığı eşit. Altta 13 kutuda biriken topların sayısı ve beklenen binom dağılımı çizilir."></canvas>
+  </div>
+  <p class="formula" aria-label="P k eşittir 12 üzerinden k bileşimi bölü 2 üzeri 12. P 6 eşittir 924 bölü 4096, yaklaşık 0,2256.">P(k) = C(12, k) / 2<sup>12</sup> &nbsp;&nbsp; P(6) = 924 / 4096 ≈ 0,2256</p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>Süre: <b id="vT">0,0 s</b> &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Bırakmaya hazır</span></li>
+      <li>Kutulara düşen top sayısı: <b id="vN">0</b></li>
+      <li>Orta kutuda (6. kutu) gözlenen oran: <b id="vObs">–</b> &nbsp;(beklenen: <b>924/4096 = %22,56</b>)</li>
+      <li>En dolu kutu: <b id="vMax">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Model: 12 sıra çivi; her çivide top eşit olasılıkla (1/2) sağa ya da sola gider ve seçimler birbirinden bağımsızdır. Kutu numarası, topun sağa gittiği çivi sayısıdır (0–12). Topların hareketi görsel bir canlandırmadır; sayılar rastgele seçimlerden gelir. Az sayıda topta çubuklar beklenen eğriden sapar, top sayısı arttıkça eğriye yaklaşır. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Galton Tahtası. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var ROWS = 12, DX = 36, DY = 24, X0 = 320, Y0 = 44, ROWT = 0.15, BINY = 546, BINTOP = 340;
+  var C = [1,12,66,220,495,792,924,792,495,220,66,12,1];
+  var st;
+  function reset() { st = { t: 0, acc: 0, balls: [], cnt: [0,0,0,0,0,0,0,0,0,0,0,0,0], n: 0 }; }
+  function spawn() {
+    var path = [], k = 0, i;
+    for (i = 0; i < ROWS; i++) { var r = Math.random() < 0.5 ? 1 : 0; path.push(r); k += r; }
+    st.balls.push({ path: path, k: k, t: 0 });
+  }
+  function step(dt, p) {
+    st.t += dt; st.acc += dt * p.rRate;
+    while (st.acc >= 1 && st.n + st.balls.length < 5000) { spawn(); st.acc -= 1; }
+    for (var i = st.balls.length - 1; i >= 0; i--) {
+      var b = st.balls[i]; b.t += dt;
+      if (b.t >= (ROWS + 1.3) * ROWT) { st.cnt[b.k]++; st.n++; st.balls.splice(i, 1); }
+    }
+  }
+  function pos(b) {
+    var u = b.t / ROWT, i, xs = X0;
+    if (u < 1) return [X0, (Y0 - 30) + 30 * u];
+    var seg = Math.min(ROWS, Math.floor(u) - 1), fr = Math.min(u - Math.floor(u), 1);
+    for (i = 0; i < seg; i++) xs += b.path[i] ? DX / 2 : -DX / 2;
+    var ys = Y0 + seg * DY;
+    if (seg >= ROWS) return [xs, ys + fr * 12];
+    var xe = xs + (b.path[seg] ? DX / 2 : -DX / 2);
+    return [xs + (xe - xs) * fr, ys + DY * fr];
+  }
+  function draw(p) {
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    var ink = css('--rod'), blue = css('--blue'), red = css('--red');
+    // çiviler
+    ctx.fillStyle = ink;
+    for (var i = 0; i < ROWS; i++) for (var j = 0; j <= i; j++) {
+      ctx.beginPath(); ctx.arc(X0 + (j - i / 2) * DX, Y0 + i * DY, 3.2, 0, 6.2832); ctx.fill();
+    }
+    // kutu duvarları
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var k = 0; k <= 13; k++) { var x = X0 + (k - 6.5) * DX; ctx.moveTo(x, BINTOP); ctx.lineTo(x, BINY); }
+    ctx.moveTo(X0 - 6.5 * DX, BINY); ctx.lineTo(X0 + 6.5 * DX, BINY); ctx.stroke();
+    // çubuklar
+    var N = Math.max(st.n, 1), mx = 0;
+    for (k = 0; k < 13; k++) mx = Math.max(mx, st.cnt[k], N * C[k] / 4096);
+    var sc = (BINY - BINTOP - 14) / Math.max(mx, 8);
+    ctx.fillStyle = blue; ctx.globalAlpha = 0.85;
+    for (k = 0; k < 13; k++) { var h = st.cnt[k] * sc; ctx.fillRect(X0 + (k - 6.5) * DX + 3, BINY - h, DX - 6, h); }
+    ctx.globalAlpha = 1;
+    // beklenen eğri
+    if (st.n > 0) {
+      ctx.strokeStyle = red; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (k = 0; k < 13; k++) { var cx = X0 + (k - 6) * DX, cy = BINY - st.n * C[k] / 4096 * sc; if (k) ctx.lineTo(cx, cy); else ctx.moveTo(cx, cy); }
+      ctx.stroke();
+    }
+    // toplar
+    ctx.fillStyle = css('--amber');
+    st.balls.forEach(function (b) { var q = pos(b); ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 6.2832); ctx.fill(); });
+    // etiketler
+    ctx.fillStyle = css('--muted'); ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center';
+    for (k = 0; k < 13; k++) ctx.fillText(String(k), X0 + (k - 6) * DX, BINY + 16);
+    ctx.textAlign = 'left'; ctx.fillStyle = blue; ctx.fillRect(30, H - 21, 14, 10); ctx.fillStyle = css('--muted'); ctx.fillText('Gözlenen top sayısı', 50, H - 12);
+    ctx.fillStyle = red; ctx.fillRect(210, H - 19, 18, 3); ctx.fillStyle = css('--muted'); ctx.fillText('Beklenen: N·C(12,k)/4096', 234, H - 12);
+  }
+  function info() {
+    var mxk = 0, k; for (k = 1; k < 13; k++) if (st.cnt[k] > st.cnt[mxk]) mxk = k;
+    return {
+      vT: f(st.t, 1) + ' s', vN: String(st.n),
+      vStatus: st.n === 0 && st.t === 0 ? 'Bırakmaya hazır' : 'Toplar düşüyor',
+      vObs: st.n ? '%' + f(100 * st.cnt[6] / st.n, 2) + ' (' + st.cnt[6] + ' / ' + st.n + ')' : '–',
+      vMax: st.n ? mxk + '. kutu (' + st.cnt[mxk] + ' top)' : '–'
+    };
+  }
+  return { sliders: [{ id: 'rRate', reset: false, fmt: function (v) { return f(v, 0) + ' top/sn'; } }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return st.n >= 5000; }, state: function () { return st; } };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>

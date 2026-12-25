@@ -1,0 +1,1 @@
+PDF.js (Mozilla) 6.2.108, legacy build (pdf.min.mjs, pdf.worker.min.mjs). Lisans: Apache-2.0 (LICENSE dosyası). Kaynak: https://github.com/mozilla/pdf.js (npm: pdfjs-dist). Site içinden sunulur; dış bağlantı yoktur.

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kütle Çekim Sapanı · Simülasyon · Physics.Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1d2230; --muted: #5d6475; --navy: #1f3a68;
+    --panel: #f4f4f4; --panel-line: #dddddd; --box: #eef3fb; --box-line: #cdd8ee;
+    --card-bg: #fcf9f2; --card-line: #1f3a68; --red: #c0302a; --blue: #286ec8;
+    --rod: #3c3c48; --amber: #b86b00; --green: #1b7f4b; --grid: rgba(31,58,104,.10); --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #14171c; --ink: #e8eaf0; --muted: #a9b0bf; --navy: #9db8ea;
+            --panel: #1d2128; --panel-line: #333a46; --box: #1a2332; --box-line: #2e3c58;
+            --card-bg: #101420; --card-line: #6f8fc7; --red: #ff6b61; --blue: #6aa8ff;
+            --rod: #cfd3de; --amber: #ffb454; --green: #5fd391; --grid: rgba(157,184,234,.12); --accent: #6aa8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    -webkit-user-select: none; user-select: none;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .controls, .settings {
+    width: 100%; max-width: 580px; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+  }
+  button {
+    font: inherit; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
+    min-height: 40px; padding: 0 18px; border-radius: 6px; touch-action: manipulation;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--bg); }
+  .settings { background: var(--box); border: 1px solid var(--box-line); }
+  .settings h2 {
+    margin: 0 0 8px; text-align: center; font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .row { display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 9.5em; align-items: center; gap: 8px; padding: 6px 0; }
+  .row label { font-size: 14px; }
+  .row output { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); margin: 0; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  .card { width: 100%; max-width: 580px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+          border-bottom: 3px solid var(--navy); padding: 4px 2px 6px; }
+  .head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; color: var(--navy); }
+  .head p { margin: 2px 0 0; font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic;
+            font-size: 14px; color: var(--muted); }
+  .head .site { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .stage { margin-top: 8px; border: 2px solid var(--card-line); border-radius: 10px; overflow: hidden;
+           background: var(--card-bg); line-height: 0; }
+  canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .analysis {
+    margin-top: 10px; background: var(--box); border: 1px solid var(--box-line); border-left: 5px solid var(--navy);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55;
+  }
+  .analysis h2 { margin: 0 0 4px; font-size: 15px; }
+  .analysis ul { margin: 0; padding-left: 18px; }
+  .analysis li b { font-variant-numeric: tabular-nums; }
+  .status { font-weight: 700; color: var(--red); }
+  .formula { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 18px; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 2px 0; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) {
+    body { padding: 8px; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row input { grid-column: 1 / -1; grid-row: 2; }
+    .row output { text-align: right; }
+    .head h1 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { text-transform:none; letter-spacing:0; padding:0 12px; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Oynatma denetimleri">
+  <button id="btnGo" class="primary" type="button" aria-pressed="false">Başlat</button>
+  <button id="btnReset" type="button">Sıfırla</button>
+  <label for="rSpeed">Hız:</label>
+  <input id="rSpeed" type="range" min="0.25" max="2" step="0.25" value="1" style="max-width:160px">
+  <output id="oSpeed" for="rSpeed">1×</output>
+</div>
+
+<div class="settings" role="group" aria-label="Simülasyon ayarları">
+  <h2>Simülasyon ayarları</h2>
+  <div class="row"><label for="rB">Geliş uzaklığı b:</label><input id="rB" type="range" min="-8" max="8" step="0.1" value="-3.2"><output id="o_rB" for="rB"></output></div>
+  <div class="row"><label for="rV">Aracın ilk hızı (Güneş çerçevesi):</label><input id="rV" type="range" min="0.1" max="1.5" step="0.05" value="0.5"><output id="o_rV" for="rV"></output></div>
+</div>
+
+<main class="card">
+  <div class="head">
+    <div><h1>KÜTLE ÇEKİM SAPANI</h1><p>Gezegen Çerçevesi · Güneş Çerçevesi · Hız Kazanımı</p></div>
+    <div class="site">physicsstudio.com.tr</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="640" height="600" role="img" aria-label="İki panel. Üstte Güneş çerçevesinde gezegen sağa doğru hareket eder, uzay aracı gezegene yaklaşıp sapar. Altta aynı olay gezegen çerçevesinde gösterilir; araç hiperbol benzeri bir yolla sapar ve hızının büyüklüğü girişte ve çıkışta aynı kalır."></canvas>
+  </div>
+  <p class="formula" aria-label="Gezegen çerçevesinde giriş ve çıkış hızının büyüklüğü eşittir. Güneş çerçevesinde araç hızı, gezegen çerçevesindeki hız artı gezegenin hızıdır.">Gezegen çerçevesinde: |<b>u</b><sub>giriş</sub>| = |<b>u</b><sub>çıkış</sub>| &nbsp;&nbsp; Güneş çerçevesinde: <b>v</b> = <b>u</b> + <b>V</b><sub>gezegen</sub></p>
+  <section class="analysis" aria-label="Anlık analiz">
+    <h2>Anlık Analiz</h2>
+    <ul>
+      <li>Süre: <b id="vT">0,0 s</b> &nbsp;·&nbsp; Durum: <span class="status" id="vStatus">Araç yola çıkmaya hazır</span></li>
+      <li>Gezegen çerçevesinde hız büyüklüğü (gezegenden 14 birim uzakta): giriş <b id="vU0">–</b>, çıkış <b id="vU1">–</b></li>
+      <li>Güneş çerçevesinde hız büyüklüğü: giriş <b id="vS0">–</b>, çıkış <b id="vS1">–</b></li>
+      <li>Güneş çerçevesinde değişim: <b id="vD">–</b></li>
+    </ul>
+  </section>
+  <p class="note">Bu bir ölçeksiz modeldir: gezegenin hızı V = 1 birim alınmış, uzaklıklar ve hızlar gerçek bir gezegene ait değildir ve birimsizdir. Gezegenin çekimi basit bir çekim kuvveti olarak ele alınır; araç yalnızca gezegenin çekiminden etkilenir. Güneş çerçevesindeki hız, gezegen çerçevesindeki çıkış hızına gezegenin hızı eklenerek bulunur: çıkış hızı gezegenin gidiş yönüne doğru dönmüşse araç hızlanır, ters yöne dönmüşse yavaşlar. Gezegen çerçevesinde ise hızın büyüklüğü değişmez. Kısayollar: Boşluk = başlat/durdur, R = sıfırla.</p>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+/* Kütle Çekim Sapanı. Tek dosya; dış kütüphane, çerez, ağ isteği ve veri toplama yok. */
+window.TOPIC = function (ctx, W, H, css, f) {
+
+  var MU = 12.0, VP = 1.0, R0 = 14, DT = 0.001, S = 13, RP = 0.5;
+  var st;
+  function accel(x, y) { var r2 = x * x + y * y, r3 = r2 * Math.sqrt(r2); return [-MU * x / r3, -MU * y / r3]; }
+  function rk(s, h) {
+    function d(q) { var a = accel(q[0], q[1]); return [q[2], q[3], a[0], a[1]]; }
+    var k1 = d(s), k2 = d([s[0] + .5 * h * k1[0], s[1] + .5 * h * k1[1], s[2] + .5 * h * k1[2], s[3] + .5 * h * k1[3]]),
+        k3 = d([s[0] + .5 * h * k2[0], s[1] + .5 * h * k2[1], s[2] + .5 * h * k2[2], s[3] + .5 * h * k2[3]]),
+        k4 = d([s[0] + h * k3[0], s[1] + h * k3[1], s[2] + h * k3[2], s[3] + h * k3[3]]);
+    return [s[0] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), s[1] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]), s[2] + h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]), s[3] + h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3])];
+  }
+  // Önceden hesapla: gezegen çerçevesinde yörünge
+  function plan(b, v0) {
+    var u = v0 + VP, s = [Math.sqrt(R0 * R0 - b * b), b, -u, 0], tr = [], t = 0, n = 0, passed = false, rmin = 1e9;
+    while (n < 60000) {
+      tr.push([t, s[0], s[1], s[2], s[3]]);
+      s = rk(s, DT); t += DT; n++;
+      var r = Math.hypot(s[0], s[1]); if (r < rmin) rmin = r;
+      if (r < RP) { return { crash: true, tr: tr }; }
+      if (n > 200 && r > R0 && (s[0] * s[2] + s[1] * s[3]) > 0) break;
+    }
+    tr.push([t, s[0], s[1], s[2], s[3]]);
+    return { tr: tr, u0: u, u1: Math.hypot(s[2], s[3]), rmin: rmin, crash: false };
+  }
+  function reset(p) { st = { t: 0, pl: plan(p.rB, p.rV) }; }
+  function step(dt, p) { st.t += dt * 1.6; }
+  function idx(t) { var tr = st.pl.tr, i = Math.min(tr.length - 1, Math.floor(t / (DT))); return i; }
+  function draw(p) {
+    var pl = st.pl, tr = pl.tr, i = idx(st.t), k, g = css('--grid');
+    ctx.fillStyle = css('--card-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css('--card-line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, 300); ctx.lineTo(W, 300); ctx.stroke();
+    ctx.font = '13px system-ui, sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'left';
+    ctx.fillText('Güneş çerçevesi (gezegen → sağa hareket eder)', 14, 20);
+    ctx.fillText('Gezegen çerçevesi (gezegen sabit)', 14, 320);
+    var t = tr[i][0], px0 = 2.2, ybase = 165;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 300); ctx.clip();
+    // üst panel: güneş çerçevesi (ölçek S px/birim); aracın konumu = gezegen + r
+    var ppx = function (tt) { return 20 + (px0 + VP * tt) * S; };
+    ctx.strokeStyle = css('--blue'); ctx.lineWidth = 2; ctx.beginPath();
+    for (k = 0; k <= i; k += 16) { var X = ppx(tr[k][0]) + tr[k][1] * S, Y = ybase - tr[k][2] * S; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+    ctx.stroke();
+    ctx.fillStyle = css('--amber'); ctx.beginPath(); ctx.arc(ppx(t), ybase, RP * S, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = css('--red'); ctx.beginPath(); ctx.arc(ppx(t) + tr[i][1] * S, ybase - tr[i][2] * S, 5, 0, 6.2832); ctx.fill();
+    ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(0, 301, W, 299); ctx.clip();
+    // alt panel: gezegen çerçevesi
+    var cx = 320, cy = 450, s2 = 18;
+    ctx.fillStyle = css('--amber'); ctx.beginPath(); ctx.arc(cx, cy, RP * s2, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = css('--blue'); ctx.lineWidth = 2; ctx.beginPath();
+    for (k = 0; k <= i; k += 16) { var X2 = cx + tr[k][1] * s2, Y2 = cy - tr[k][2] * s2; if (k) ctx.lineTo(X2, Y2); else ctx.moveTo(X2, Y2); }
+    ctx.stroke();
+    ctx.fillStyle = css('--red'); ctx.beginPath(); ctx.arc(cx + tr[i][1] * s2, cy - tr[i][2] * s2, 5, 0, 6.2832); ctx.fill();
+    ctx.restore();
+    // hız okları (alt panel)
+    ctx.fillStyle = css('--muted'); ctx.textAlign = 'right'; ctx.fillText('Mavi çizgi: araç yolu · Turuncu: gezegen · Kırmızı: araç', W - 12, H - 10);
+  }
+  function info(p) {
+    var pl = st.pl, tr = pl.tr, i = idx(st.t), end = i >= tr.length - 1, v = [tr[i][3] + VP, tr[i][4]];
+    if (pl.crash) return { vT: '–', vU0: '–', vU1: '–', vS0: '–', vS1: '–', vD: '–', vStatus: 'Araç gezegene çarpar (b çok küçük); b değerini artır' };
+    var s1 = Math.hypot(pl.tr[pl.tr.length - 1][3] + VP, pl.tr[pl.tr.length - 1][4]), s0 = Math.hypot(-p.rV, 0);
+    return { vT: f(st.t, 1) + ' s', vU0: f(pl.u0, 3), vU1: f(pl.u1, 3), vS0: f(s0, 3), vS1: end ? f(s1, 3) : '…',
+      vD: end ? (s1 > s0 ? 'hız büyüklüğü arttı: %' + f(100 * (s1 - s0) / s0, 0) : 'hız büyüklüğü azaldı: %' + f(100 * (s0 - s1) / s0, 0)) : 'araç henüz gezegenden ayrılmadı',
+      vStatus: st.t === 0 ? 'Araç yola çıkmaya hazır' : (end ? 'Araç gezegenden uzaklaştı' : 'Araç gezegene yaklaşıyor / sapıyor') };
+  }
+  return { sliders: [{ id: 'rB', reset: true, fmt: function (v) { return (v < 0 ? 'alttan ' : 'üstten ') + f(Math.abs(v), 2); } },
+      { id: 'rV', reset: true, fmt: function (v) { return f(v, 2) + ' birim'; } }],
+    reset: reset, step: step, draw: draw, info: info, done: function () { return idx(st.t) >= st.pl.tr.length - 1; }, plan: plan };
+
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var f = function (v, n) { return v.toFixed(n).replace('.', ','); };
+  var running = false, raf = 0, last = 0, speed = 1, P = {};
+  var T = window.TOPIC(ctx, W, H, css, f);
+  function readP() {
+    T.sliders.forEach(function (s) { P[s.id] = parseFloat($(s.id).value); });
+    (T.segs || []).forEach(function (s) { P[s.id] = s.value; });
+    return P;
+  }
+  function labels() {
+    readP();
+    T.sliders.forEach(function (s) { var t = s.fmt(P[s.id], P); $('o_' + s.id).textContent = t; $(s.id).setAttribute('aria-valuetext', t); });
+    speed = parseFloat($('rSpeed').value); $('oSpeed').textContent = f(speed, 2).replace(/,?0+$/, '') + '×';
+  }
+  function info() {
+    var d = T.info(P), k;
+    for (k in d) { var e = $(k); if (e) e.innerHTML = d[k]; }
+    $('live').textContent = d.vStatus ? d.vStatus.replace(/<[^>]+>/g, '') : '';
+  }
+  function draw() { T.draw(P); info(); }
+  function reset() { readP(); T.reset(P); setRunning(false); labels(); draw(); }
+  function setRunning(on) {
+    running = on && !(T.done && T.done());
+    var b = $('btnGo'); b.textContent = running ? 'Durdur' : 'Başlat'; b.setAttribute('aria-pressed', running ? 'true' : 'false');
+    if (running) { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  }
+  function frame(ts) {
+    raf = 0; if (!running) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    readP(); T.step(dt * speed, P); draw();
+    if (T.done && T.done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('btnGo').addEventListener('click', function () { if (!running && T.done && T.done()) reset(); setRunning(!running); });
+  $('btnReset').addEventListener('click', reset);
+  $('rSpeed').addEventListener('input', function () { labels(); });
+  T.sliders.forEach(function (s) {
+    $(s.id).addEventListener('input', function () { labels(); if (s.reset) reset(); else { readP(); if (T.onChange) T.onChange(s.id, P); draw(); } });
+  });
+  (T.segs || []).forEach(function (g) {
+    var btns = document.querySelectorAll('#' + g.id + ' button');
+    [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
+      [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+      g.value = parseFloat(b.getAttribute('data-v')); reset(); }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (tg === 'button') return; $('btnGo').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && running) setRunning(false); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (x) {} }
+  window.addEventListener('load', reset);
+  window.SIM = { T: T, P: P, reset: reset, readP: readP, draw: draw, setRunning: setRunning, isRunning: function () { return running; } };
+  reset();
+})();
+
+</script>
+</body>
+</html>
