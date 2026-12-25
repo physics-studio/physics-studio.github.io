@@ -152,7 +152,7 @@
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
 <main id="atisLab" class="ek-var">
-<div id="ek_ust"><h1>Termodinamik Laboratuvarı</h1><div id="ek_gruplar" role="tablist" aria-label="Sınıflar"><button role="tab" aria-selected="true" data-g="0">Isı ve Gaz</button><button role="tab" aria-selected="false" data-g="1">Makine ve İletim</button></div></div>
+<div id="ek_ust"><h1>Termodinamik Laboratuvarı</h1><div id="ek_gruplar" role="tablist" aria-label="Sınıflar"><button role="tab" aria-selected="true" data-g="0">Isı ve Gaz</button><button role="tab" aria-selected="false" data-g="1">İletim ve Isınma</button></div></div>
 
 
 <h1>Termodinamik Laboratuvarı</h1>
@@ -185,7 +185,7 @@
 </div>
 
 
-<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Isı Makinesi</button><button role="tab" data-n="1">Isı İletimi</button></div>
+<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Isı Makinesi</button><button role="tab" data-n="1">Isı İletimi</button><button role="tab" data-n="2">Isınma ve Öz Isı</button></div>
 <div id="ek_sol"><div id="ek_kutu"><canvas id="ek_sahne" role="img" aria-label="Deney sahnesi"></canvas><div id="ek_okuma"></div></div><p id="ek_ipucu"></p>
 <div class="ek-komut"><button class="ek-ana" id="ek_baslat">▶ Başlat</button><button id="ek_sifirla">↺ Sıfırla</button></div></div>
 <div id="ek_yan"><div id="ek_degerler" class="ek-panel"></div><div id="ek_paneller" role="tablist" aria-label="Paneller"><button role="tab" data-ep="ayarlar">Ayarlar</button><button role="tab" data-ep="deney">🧪 Deney</button><button role="tab" data-ep="grafikler">Grafik</button><button role="tab" data-ep="formuller">Formüller</button></div><section class="ek-panel" id="ek_ayarlar" hidden></section><section class="ek-panel" id="ek_deney" hidden></section><section class="ek-panel" id="ek_grafikler" hidden></section><section class="ek-panel" id="ek_formuller" hidden></section></div></div>
@@ -430,7 +430,7 @@ sekmeKur('konular',modSec);sekmeKur('paneller',panelSec);new ResizeObserver(()=>
 modSec('gaz');panelSec('ayarlar');requestAnimationFrame(dongu);
 </script>
 <script>
-const EKCFG={ad:'Termodinamik Laboratuvarı',anahtar:'ps-isi-ek-deney',anaGrup:'Isı ve Gaz',ekGrup:'Makine ve İletim',modlar:[
+const EKCFG={ad:'Termodinamik Laboratuvarı',anahtar:'ps-isi-ek-deney',anaGrup:'Isı ve Gaz',ekGrup:'İletim ve Isınma',modlar:[
 {id:'makine',ad:'Isı Makinesi',ipucu:'Sıcak kaynaktan ısı alınır; bir kısmı işe döner, kalanı soğuk kaynağa verilir.',
  ayar:[['Th','Sıcak kaynak T₁',400,900,10,'K',0,600],['Tc','Soğuk kaynak T₂',200,390,10,'K',0,300],['Q','Alınan ısı Q₁',100,1000,50,'J',0,500]],
  ciz(z,p,t){const{x,W,H}=z,v=1-p.Tc/p.Th,w=p.Q*v,k=Math.min(W*.6,300),cx=W*.42,ust=H*.17,alt=H*.84,orta=(ust+alt+40)/2,kal=q=>6+34*q/1000;
@@ -459,7 +459,26 @@ const EKCFG={ad:'Termodinamik Laboratuvarı',anahtar:'ps-isi-ek-deney',anaGrup:'
  grafik:{y:'Kararlı durumda ısı akışı (W)',x:'çubuk uzunluğu (m)',x0:.1,x1:1,f:p=>u=>({cu:400,al:237,fe:80,cam:1}[p.m])*p.A*1e-4*p.dT/u,isaret:p=>p.L,not:'Uzunluk arttıkça aynı sıcaklık farkında daha az ısı akar.'},
  deney:{baslik:'Saniyede kaç joule ısı iletilir?',soru:'Kararlı durumda ısı akış hızı kaç W olur?',birim:'W',hane:2,gizli:'Isı akışı = ?',sonuc:p=>({cu:400,al:237,fe:80,cam:1}[p.m])*p.A*1e-4*p.dT/p.L,sorular:['Kesit alanını 2 katına çıkar: akış ne oldu?','Bakır yerine cam kullan. Tencere sapları neden metal değil?','Uzunluğu 2 katına çıkarınca ne oldu?']},
  formul:['Q / Δt = k·A·ΔT / L','Bakır 400, alüminyum 237, demir 80, cam ≈ 1 W/(m·K)','1 cm² = 10⁻⁴ m²'],hata:[['Metal dokununca soğuktur çünkü sıcaklığı daha düşüktür.','Aynı odadaki metal ve tahta aynı sıcaklıktadır; metal ısıyı elinden daha hızlı alır.'],['İletimde madde bir uçtan diğerine taşınır.','Tanecikler titreşimi komşularına aktarır.']],
- not:'Renklerin yayılma hızı temsilidir.'}]};
+ not:'Renklerin yayılma hızı temsilidir.'},
+{id:'isinma',ad:'Isınma ve Öz Isı',ipucu:'Maddeyi ve kütleyi seç, ısıtıcıyı çalıştır.',
+ sec:['madde','Madde',[['su','Su'],['yag','Zeytinyağı'],['al','Alüminyum'],['fe','Demir'],['cu','Bakır']],'su'],
+ ayar:[['m','Kütle m',0.5,3,0.5,'kg',1,1],['G','Isıtıcı gücü',100,1000,50,'W',0,500],['sn','Isıtma süresi',30,300,30,'s',0,120]],
+ c:{su:4186,yag:1970,al:900,fe:450,cu:385},
+ dT(p){return p.G*p.sn/(p.m*this.c[p.madde]);},sure(){return 6;},
+ ciz(z,p,t,g,b){const{W,H,x}=z,u=b?Math.min(1,t/6):0,y=H*.74,w=Math.min(220,W*.45),cx=W*.4,sivi=p.madde==='su'||p.madde==='yag',dT=this.dT(p),T=20+dT*u;
+  z.yer(H*.86);z.kutu(cx-w/2-16,y,w+32,H*.12,'#4a525c',6);
+  for(let k=0;k<5;k++){const fx=cx-w*.4+k*w*.2,h=calis(u)?18+6*Math.sin(t*9+k):0;if(h){x.fillStyle='#e8641c';x.beginPath();x.moveTo(fx-9,y);x.quadraticCurveTo(fx,y-h*1.6,fx+9,y);x.fill();}}
+  const yuk=50+p.m*34;
+  if(sivi){z.kutu(cx-w/2,y-26-yuk,w,yuk,p.madde==='su'?'#8fc3ee':'#d8c552',4);z.cizgi([cx-w/2,y-30-yuk-20],[cx-w/2,y-24],'#4a525c',3);z.cizgi([cx+w/2,y-30-yuk-20],[cx+w/2,y-24],'#4a525c',3);z.cizgi([cx-w/2,y-24],[cx+w/2,y-24],'#4a525c',3);}
+  else z.kutu(cx-w*.35,y-24-yuk,w*.7,yuk,{al:'#c4c9cf',fe:'#7d8189',cu:'#c77b4a'}[p.madde],6,'#17150f');
+  z.etiket(p.m+' kg',cx,y-30-yuk/2);
+  const tx=Math.min(W-40,cx+w/2+50),th=H*.55,ty=y-th,oran=g?0:Math.min(1,(T)/400);z.kutu(tx-7,ty,14,th,'#fffdf6',7,'#4a525c');z.kutu(tx-4,y-8-(th-14)*oran,8,(th-14)*oran+8,'#c62828',3);z.daire(tx,y+4,11,'#c62828');
+  if(!g)z.etiket('T = '+z.tr(T,1)+' °C',tx,ty-10,'#c62828');
+  function calis(u){return b&&u<1;}},
+ oku(p,t,tr){const u=Math.min(1,t/6),dT=this.dT(p);return['verilen ısı Q = '+tr(p.G*p.sn*u/1000,1)+' kJ','ΔT = '+tr(dT*u,1)+' °C','c = '+this.c[p.madde]+' J/kg·°C',(p.madde==='su'&&20+dT>100)?'su 100 °C’ta kaynamaya başlar: bu model geçersiz':(p.madde==='yag'&&20+dT>200)?'dikkat: yağ bu sıcaklıkta duman çıkarır':'ilk sıcaklık 20 °C'];},
+ grafik:{y:'Sıcaklık (°C)',x:'ısıtma süresi (s)',x0:0,x1:300,f:function(p){const c={su:4186,yag:1970,al:900,fe:450,cu:385}[p.madde];return u=>20+p.G*u/(p.m*c);},isaret:p=>p.sn,not:'Eğim küçükse ısı sığası (m·c) büyüktür.'},
+ deney:{baslik:'Sıcaklık kaç derece artar?',soru:'Sıcaklık artışı ΔT kaç °C olur?',birim:'°C',hane:1,gizli:'ΔT = ?',sonuc(p){const c={su:4186,yag:1970,al:900,fe:450,cu:385}[p.madde];return p.G*p.sn/(p.m*c);},sorular:['Aynı ısıyla su mu demir mi daha çok ısınır? Neden?','Kütleyi iki katına çıkar: ΔT ne oldu?','Isının tamamı gerçekten maddeye geçer mi?']},
+ formul:['Q = m·c·ΔT','C = m·c','Q = güç × süre'],hata:[['Isı ve sıcaklık aynıdır.','Isı aktarılan enerjidir; sıcaklık ortalama hareketliliğin ölçüsüdür.']],not:'Isı kaybı yok sayıldı.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
 const tr=(n,d=1)=>(Math.abs(n)<0.5*Math.pow(10,-d)?0:n).toFixed(d).replace('.',',');
