@@ -98,7 +98,7 @@
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
 <main id="atisLab" class="ek-var">
-<div id="ek_ust"><h1>Akışkanlar Laboratuvarı</h1><div id="ek_gruplar" role="tablist" aria-label="Sınıflar"><button role="tab" aria-selected="true" data-g="0">Sıvılar</button><button role="tab" aria-selected="false" data-g="1">Akış ve Gaz Basıncı</button></div></div>
+<div id="ek_ust"><h1>Akışkanlar Laboratuvarı</h1><div id="ek_gruplar" role="tablist" aria-label="Sınıflar"><button role="tab" aria-selected="true" data-g="0">Sıvılar</button><button role="tab" aria-selected="false" data-g="1">Akış ve Basınç</button></div></div>
 
 
 <h1>Akışkanlar Laboratuvarı</h1>
@@ -169,7 +169,7 @@ main.ek-var > h1{display:none}
  #ek_yan{overflow-y:auto;min-height:0}#ek_paneller{flex-wrap:wrap}#ek_ipucu{display:none}
 }
 </style>
-<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Bernoulli İlkesi</button><button role="tab" data-n="1">Manometre</button><button role="tab" data-n="2">Açık Hava Basıncı</button></div>
+<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Bernoulli İlkesi</button><button role="tab" data-n="1">Manometre</button><button role="tab" data-n="2">Açık Hava Basıncı</button><button role="tab" data-n="3">Katı Basıncı</button><button role="tab" data-n="4">Hidrolik Sistem</button></div>
 <div id="ek_sol"><div id="ek_kutu"><canvas id="ek_sahne" role="img" aria-label="Deney sahnesi"></canvas><div id="ek_okuma"></div></div><p id="ek_ipucu"></p>
 <div class="ek-komut"><button class="ek-ana" id="ek_baslat">▶ Başlat</button><button id="ek_sifirla">↺ Sıfırla</button></div></div>
 <div id="ek_yan"><div id="ek_degerler" class="ek-panel"></div><div id="ek_paneller" role="tablist" aria-label="Paneller"><button role="tab" data-ep="ayarlar">Ayarlar</button><button role="tab" data-ep="deney">🧪 Deney</button><button role="tab" data-ep="grafikler">Grafik</button><button role="tab" data-ep="formuller">Formüller</button></div><section class="ek-panel" id="ek_ayarlar" hidden></section><section class="ek-panel" id="ek_deney" hidden></section><section class="ek-panel" id="ek_grafikler" hidden></section><section class="ek-panel" id="ek_formuller" hidden></section></div></div>
@@ -401,7 +401,7 @@ $('sifirla').onclick=()=>{Object.entries(JSON.parse(ILK)).forEach(([k,v])=>Objec
 sekmeKur('konular',modSec);sekmeKur('paneller',panelSec);new ResizeObserver(()=>ciz()).observe($('sahneKutu'));
 modSec('basinc');panelSec('ayarlar');requestAnimationFrame(dongu);
 (function(){const hd=document.querySelector('.phead'),m=document.getElementById('atisLab');if(!hd||!m)return;const f=()=>m.style.setProperty('--hh',hd.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);})();
-const hashSec=()=>{try{const h=(location.hash||'').slice(1),b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&["basinc", "kaldirma", "akis"].includes(h))b.click();}catch(e){}};hashSec();addEventListener('hashchange',hashSec);
+
 </script>
 <nav class="labbag" aria-label="Diğer laboratuvarlar" style="max-width:1100px;margin:6px auto 14px;padding:0 12px;font-size:14px">Diğer laboratuvarlar: <a href="atis-laboratuvari.html">Hareket Laboratuvarı</a> · <a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> · <a href="enerji-laboratuvari.html">Enerji ve Momentum Laboratuvarı</a> · <a href="optik-laboratuvari.html">Optik Laboratuvarı</a> · <a href="elektrik-laboratuvari.html">Elektrik Laboratuvarı</a> · <a href="manyetizma-laboratuvari.html">Manyetizma Laboratuvarı</a> · <a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> · <a href="dalga-laboratuvari.html">Dalga Laboratuvarı</a> · <a href="termodinamik-laboratuvari.html">Termodinamik Laboratuvarı</a> · <a href="kuvvet-laboratuvari.html">Kuvvet Laboratuvarı</a> · <a href="modern-fizik-laboratuvari.html">Modern Fizik Laboratuvarı</a> · <a href="uzay-astronomi-laboratuvari.html">Uzay ve Astronomi Laboratuvarı</a></nav>
 <footer class="pfooter"><div class="pwrap">
@@ -425,7 +425,7 @@ sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",
 <script src="editoryal-sayfa.js?v=d64" defer></script>
 <script src="/pwa.js?v=zzzj1" defer></script>
 <script>
-const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGrup:'Sıvılar',ekGrup:'Akış ve Gaz Basıncı',modlar:[
+const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGrup:'Sıvılar',ekGrup:'Akış ve Basınç',modlar:[
 {id:'bernoulli',ad:'Bernoulli İlkesi',ipucu:'Boruyu daralt: hız ve basınç nasıl değişiyor?',
  ayar:[['v','Giriş sürati v₁',0.5,3,0.1,'m/s',1,2],['k','Daralma oranı A₁/A₂',1,4,0.1,'',1,2]],
  ciz(z,p,t,gizli){const{x,W,H}=z,o=H*.68,R=Math.min(48,H*.13),r=R/p.k,x0=14,x1=W-14,L=x1-x0;
@@ -470,7 +470,31 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
  oku(p,t,tr){const P=this.P(p.y);return['P₀ = '+tr(P,1)+' kPa','cıva sütunu = '+tr(P*1000/(13600*9.8)*100,1)+' cm'];},
  grafik:{y:'Açık hava basıncı (kPa)',x:'yükseklik (m)',x0:0,x1:9000,f:p=>u=>101.3*Math.exp(-u/8400),isaret:p=>p.y,not:'Yükseldikçe üstteki hava azalır, basınç düşer.'},
  deney:{baslik:'Torricelli borusunda cıva kaç cm?',soru:'Cıva sütununun yüksekliği kaç cm’dir?',birim:'cm',hane:0,gizli:'h = ?',sonuc:p=>101.3*Math.exp(-p.y/8400)*1000/(13600*9.8)*100,sorular:['Boru çapını değiştirince sütun değişti mi? Neden?','Dağın tepesinde sütun neden kısaldı?','Cıva yerine su kullanılsaydı boru kaç metre olmalıydı?']},
- formul:['P₀ = ρ_cıva · g · h','Deniz seviyesi: h ≈ 76 cm, P₀ ≈ 101,3 kPa'],hata:[['Kalın boruda cıva daha az yükselir.','Sütun yüksekliği boru çapına bağlı değildir.']],not:'Basınç–yükseklik bağıntısı sıcaklığı sabit varsayan yaklaşık modeldir.'}]};
+ formul:['P₀ = ρ_cıva · g · h','Deniz seviyesi: h ≈ 76 cm, P₀ ≈ 101,3 kPa'],hata:[['Kalın boruda cıva daha az yükselir.','Sütun yüksekliği boru çapına bağlı değildir.']],not:'Basınç–yükseklik bağıntısı sıcaklığı sabit varsayan yaklaşık modeldir.'},
+{id:'kati',ad:'Katı Basıncı',ipucu:'Ağırlığı ve taban alanını değiştir; zemine ne kadar battığını izle.',
+ ayar:[['F','Cismin ağırlığı F',50,500,10,'N',0,200],['A','Taban alanı A',50,500,10,'cm²',0,100]],
+ sure(){return 1.5;},
+ ciz(z,p,t,g,b){const{W,H,x}=z,y=H*.6,P=p.F/(p.A/1e4)/1000,gen=Math.min(W*.6,30+p.A*.45),yuk=40+p.F*.14,u=b?Math.min(1,t/1.5):0,bat=Math.min(H*.25,P*1.1)*u;
+  z.yer(y);x.fillStyle='#f7f1e4';x.fillRect(W/2-gen/2,y-1,gen,bat+2);z.kutu(W/2-gen/2,y-yuk+bat,gen,yuk,'#b8481a',4,'#17150f');
+  z.ok([W/2,y-yuk+bat-60],[W/2,y-yuk+bat-6],'#c62828',5);z.etiket('F = '+p.F+' N',W/2+54,y-yuk+bat-34,'#c62828');z.etiket('A = '+p.A+' cm²',W/2,y+bat+24,'#1d5fd0');},
+ oku(p,t,tr){return['basınç P = '+tr(p.F/(p.A/1e4)/1000,1)+' kPa','A = '+tr(p.A/1e4,3)+' m²'];},
+ grafik:{y:'Basınç (kPa)',x:'taban alanı (cm²)',x0:50,x1:500,f:p=>u=>p.F/(u/1e4)/1000,isaret:p=>p.A,not:'Ağırlık sabitken alan büyüdükçe basınç azalır.'},
+ deney:{baslik:'Zemine etki eden basınç',soru:'Basınç kaç kPa olur?',birim:'kPa',hane:1,gizli:'P = ?',sonuc(p){return p.F/(p.A/1e4)/1000;},sorular:['Alanı iki katına çıkar: basınç ne oldu?','Ağırlığı iki katına çıkar: basınç ne oldu?','Kar ayakkabısı neden geniştir?']},
+ formul:['P = F / A','1 Pa = 1 N/m²','1 m² = 10 000 cm²'],hata:[['Basınç ile kuvvet aynı şeydir.','Basınç, birim yüzeye düşen dik kuvvettir.']],not:'Batma miktarı temsilîdir.'},
+{id:'hidrolik',ad:'Hidrolik Sistem',ipucu:'Küçük pistonu it; büyük pistonun kaldırdığı kuvveti gör.',
+ ayar:[['F1','Uygulanan kuvvet F₁',10,200,10,'N',0,50],['A1','Küçük piston alanı A₁',5,50,5,'cm²',0,10],['A2','Büyük piston alanı A₂',50,500,10,'cm²',0,200]],
+ sure(){return 2;},
+ ciz(z,p,t,g,b){const{W,H}=z,u=b?Math.min(1,t/2):0,w1=26+p.A1*.8,w2=Math.min(W*.45,60+p.A2*.28),cx1=W*.22,cx2=W*.68,alt=H*.82,sev=H*.52,d1=u*H*.18,d2=d1*p.A1/p.A2,s='#8fc3ee';
+  z.kutu(cx1-w1/2,sev+d1,w1,alt-sev-d1,s,0);z.kutu(cx2-w2/2,sev-d2,w2,alt-sev+d2,s,0);z.kutu(cx1,alt-30,cx2-cx1,30,s,0);
+  for(const[cx,w]of[[cx1,w1],[cx2,w2]]){z.cizgi([cx-w/2,H*.3],[cx-w/2,alt],'#4a525c',3);z.cizgi([cx+w/2,H*.3],[cx+w/2,alt-30],'#4a525c',3);}
+  z.cizgi([cx1-w1/2,alt],[cx2+w2/2,alt],'#4a525c',3);z.cizgi([cx1+w1/2,alt-30],[cx2-w2/2,alt-30],'#4a525c',3);z.cizgi([cx2+w2/2,alt-30],[cx2+w2/2,alt],'#4a525c',3);
+  z.kutu(cx1-w1/2+2,sev+d1-12,w1-4,14,'#6b645a',2);z.kutu(cx2-w2/2+2,sev-d2-12,w2-4,14,'#6b645a',2);z.kutu(cx2-w2*.35,sev-d2-60,w2*.7,46,'#b8481a',5,'#17150f');
+  z.ok([cx1,sev+d1-80],[cx1,sev+d1-16],'#c62828',5);z.etiket('F₁ = '+p.F1+' N',cx1,sev+d1-90,'#c62828');if(!g){z.ok([cx2,sev-d2-64],[cx2,sev-d2-124],'#1a8a4a',6);z.etiket('F₂ = '+z.tr(p.F1*p.A2/p.A1,0)+' N',cx2,sev-d2-134,'#1a8a4a');}
+  z.etiket('A₁ = '+p.A1+' cm²',cx1,alt+22);z.etiket('A₂ = '+p.A2+' cm²',cx2,alt+22);},
+ oku(p,t,tr){return['sıvıdaki basınç artışı = '+tr(p.F1/p.A1*10,0)+' kPa','F₂ = '+tr(p.F1*p.A2/p.A1,0)+' N','kazanç = '+tr(p.A2/p.A1,1)+' kat'];},
+ grafik:{y:'Büyük pistondaki kuvvet (N)',x:'büyük piston alanı (cm²)',x0:50,x1:500,f:p=>u=>p.F1*u/p.A1,isaret:p=>p.A2,not:'F₂, A₂ ile doğru orantılıdır.'},
+ deney:{baslik:'Kaç newton kaldırır?',soru:'Büyük pistondaki F₂ kuvveti kaç N olur?',birim:'N',hane:0,gizli:'F₂ = ?',sonuc(p){return p.F1*p.A2/p.A1;},sorular:['Küçük pistonun aldığı yol neden daha uzun?','Kuvvet kazanırken enerjiden kazanılır mı?']},
+ formul:['F₁ / A₁ = F₂ / A₂','A₁·d₁ = A₂·d₂'],hata:[['Hidrolik sistem enerji kazandırır.','Kuvvet artar, yol aynı oranda kısalır.']],not:'Sürtünme ve piston ağırlığı yok sayıldı.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
 const tr=(n,d=1)=>(Math.abs(n)<0.5*Math.pow(10,-d)?0:n).toFixed(d).replace('.',',');
@@ -572,5 +596,6 @@ window.EK={modSec,oynat,sahne,panelSec,git:n=>{t=n;basladi=true;calisiyor=false;
 requestAnimationFrame(dongu);if(!cfg.anaGrup)goster(true);
 })(EKCFG);
 </script>
+<script>const hashSec=()=>{try{const h=(location.hash||'').slice(1),M=["basinc", "kaldirma", "akis"];const b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&M.includes(h)){const g0=document.querySelector('#ek_gruplar [data-g="0"]');if(g0&&g0.getAttribute('aria-selected')!=='true')g0.click();b.click();return;}if(typeof EKCFG!=='undefined'){const n=EKCFG.modlar.findIndex(x=>x.id===h);if(n>=0){const g=document.querySelector('#ek_gruplar [data-g="1"]');if(g&&g.getAttribute('aria-selected')!=='true')g.click();const t=document.querySelector('#ek_konular [data-n="'+n+'"]');if(t)t.click();}}}catch(e){}};hashSec();addEventListener('hashchange',hashSec);</script>
 </body>
 </html>

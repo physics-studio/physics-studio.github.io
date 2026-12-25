@@ -92,7 +92,7 @@
 <main id="atisLab" class="ek-var ek-tek">
 <div id="ek_ust"><h1>Kuvvet Laboratuvarı</h1></div>
 
-<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Eğik Düzlem</button><button role="tab" data-n="1">Sürtünme</button><button role="tab" data-n="2">Tork ve Denge</button></div>
+<div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Eğik Düzlem</button><button role="tab" data-n="1">Sürtünme</button><button role="tab" data-n="2">Tork ve Denge</button><button role="tab" data-n="3">Vektör Toplama</button></div>
 <div id="ek_sol"><div id="ek_kutu"><canvas id="ek_sahne" role="img" aria-label="Deney sahnesi"></canvas><div id="ek_okuma"></div></div><p id="ek_ipucu"></p>
 <div class="ek-komut"><button class="ek-ana" id="ek_baslat">▶ Başlat</button><button id="ek_sifirla">↺ Sıfırla</button></div></div>
 <div id="ek_yan"><div id="ek_degerler" class="ek-panel"></div><div id="ek_paneller" role="tablist" aria-label="Paneller"><button role="tab" data-ep="ayarlar">Ayarlar</button><button role="tab" data-ep="deney">🧪 Deney</button><button role="tab" data-ep="grafikler">Grafik</button><button role="tab" data-ep="formuller">Formüller</button></div><section class="ek-panel" id="ek_ayarlar" hidden></section><section class="ek-panel" id="ek_deney" hidden></section><section class="ek-panel" id="ek_grafikler" hidden></section><section class="ek-panel" id="ek_formuller" hidden></section></div></div>
@@ -136,7 +136,28 @@ const EKCFG={ad:'Kuvvet Laboratuvarı',anahtar:'ps-kuvvet-deney',modlar:[
  oku(p,t,tr){const a=p.m1*10*p.d1,b=p.m2*10*p.d2;return['sol tork = '+tr(a,0)+' N·m','sağ tork = '+tr(b,0)+' N·m',Math.abs(a-b)<.5?'DENGEDE':a>b?'sola döner':'sağa döner'];},
  grafik:{y:'Net tork (N·m, + sağa)',x:'sağ uzaklık d₂ (m)',x0:.2,x1:2,f:p=>u=>(p.m2*u-p.m1*p.d1)*10,isaret:p=>p.d2,not:'Doğrunun sıfırı kestiği yer denge uzaklığıdır.'},
  deney:{baslik:'Denge için sağ kütle nereye konmalı?',soru:'Dengede olması için d₂ kaç metre olmalı?',birim:'m',hane:2,gizli:'Torklar = ?',sonuc:p=>p.m1*p.d1/p.m2,sorular:['Bulduğun uzaklığı d₂’ye yaz: denge sağlandı mı?','Sağ kütle 2 katına çıkarsa denge uzaklığı ne olur?','Kapı kolu neden menteşeden uzaktadır?']},
- formul:['τ = F·d','Denge: m₁·d₁ = m₂·d₂','F = m·g'],hata:[['Ağır olan taraf her zaman aşağı iner.','Kuvvet ile uzaklığın çarpımı belirler.'],['Tork ile iş aynıdır çünkü birimleri N·m.','Tork döndürme etkisidir; iş enerji aktarımıdır.']],not:'Çubuğun kütlesi yok sayılır; g = 10 m/s².'}]};
+ formul:['τ = F·d','Denge: m₁·d₁ = m₂·d₂','F = m·g'],hata:[['Ağır olan taraf her zaman aşağı iner.','Kuvvet ile uzaklığın çarpımı belirler.'],['Tork ile iş aynıdır çünkü birimleri N·m.','Tork döndürme etkisidir; iş enerji aktarımıdır.']],not:'Çubuğun kütlesi yok sayılır; g = 10 m/s².'},
+{id:'vektor',ad:'Vektör Toplama',ipucu:'İki kuvveti ve aralarındaki açıyı değiştir; bileşkeyi izle.',
+ sec:['yontem','Gösterim',[['uc','Uç uca'],['para','Paralelkenar'],['bilesen','Bileşenler'],['carp','k ile çarpma']],'uc'],
+ ayar:[['a','Kuvvet F₁',1,10,1,'N',0,6],['b','Kuvvet F₂',1,10,1,'N',0,8],['th','Aradaki açı θ',0,180,5,'°',0,90],['k','Sayı k (k·F₁)',-2,2,0.5,'',1,-1]],
+ son(p){const r=p.th*Math.PI/180,rx=p.a+p.b*Math.cos(r),ry=p.b*Math.sin(r);return{r,rx,ry,R:Math.hypot(rx,ry),f:Math.atan2(ry,rx)*180/Math.PI};},
+ sure(){return 2.4;},
+ ciz(z,p,t,g,b){const{W,H}=z,{r,rx,ry}=this.son(p),u=b?Math.min(1,t/2.4):1;
+  if(p.yontem==='carp'){const s=Math.min((W-40)/40,14),ox=W/2,y1=H*.38,y2=H*.66;z.ok([ox,y1],[ox+p.a*s,y1],'#1d5fd0',5);z.etiket('F₁ = '+p.a+' N',ox+p.a*s/2,y1-14,'#1d5fd0');
+   z.cizgi([ox,y1-30],[ox,y2+30],'#8a8272',1.5,[5,4]);const v=p.k*p.a*u;z.ok([ox,y2],[ox+v*s,y2],'#c62828',5);if(!g)z.etiket(z.tr(p.k,1)+'·F₁ = '+z.tr(p.k*p.a,1)+' N',ox+v*s/2,y2+26,'#c62828');return;}
+  const xs=[0,p.a,rx,p.b*Math.cos(r)],ys=[0,0,ry,p.b*Math.sin(r)],x0=Math.min(...xs),x1=Math.max(...xs),y1=Math.max(...ys,1),s=Math.min((W-90)/Math.max(x1-x0,1),(H-110)/y1,36),
+   ox=W/2-(x0+x1)/2*s,oy=H/2+y1*s/2,N=(a,c)=>[ox+a*s,oy-c*s],O=N(0,0),A=N(p.a,0),B=N(p.b*Math.cos(r),p.b*Math.sin(r)),C=N(rx,ry);
+  z.cizgi([12,oy],[W-12,oy],'#b9b09c',1);
+  z.ok(O,A,'#1d5fd0',5);z.etiket('F₁',(O[0]+A[0])/2,oy+20,'#1d5fd0');
+  if(p.yontem==='uc'){const q=Math.min(1,u*2),bas=[O[0]+(A[0]-O[0])*q,oy],uc=[bas[0]+B[0]-O[0],bas[1]+B[1]-O[1]];z.ok(bas,uc,'#1a8a4a',5);z.etiket('F₂',(bas[0]+uc[0])/2+18,(bas[1]+uc[1])/2,'#1a8a4a');}
+  else{z.ok(O,B,'#1a8a4a',5);z.etiket('F₂',(O[0]+B[0])/2-18,(O[1]+B[1])/2,'#1a8a4a');}
+  if(p.yontem==='para'){z.cizgi(A,C,'#1a8a4a',2,[6,4]);z.cizgi(B,C,'#1d5fd0',2,[6,4]);}
+  if(p.yontem==='bilesen'){z.cizgi(C,N(rx,0),'#8a8272',1.5,[5,4]);z.cizgi(C,N(0,ry),'#8a8272',1.5,[5,4]);z.ok(O,N(rx,0),'#8a4fbf',3);z.ok(O,N(0,ry),'#8a4fbf',3);if(!g){z.etiket('Rx = '+z.tr(rx,1),N(rx,0)[0],oy+40,'#8a4fbf');z.etiket('Ry = '+z.tr(ry,1),ox-34,N(0,ry)[1],'#8a4fbf');}}
+  const v=p.yontem==='uc'?Math.max(0,u*2-1):u;z.ok(O,[O[0]+(C[0]-O[0])*v,O[1]+(C[1]-O[1])*v],'#c62828',5);if(v===1&&!g)z.etiket('R',C[0]+14,C[1]-8,'#c62828');},
+ oku(p,t,tr){const{rx,ry,R,f}=this.son(p);return p.yontem==='carp'?['k·F₁ = '+tr(p.k*p.a,1)+' N',p.k<0?'yön ters':p.k>0?'yön aynı':'sıfır vektör']:p.yontem==='bilesen'?['Rx = '+tr(rx,1)+' N','Ry = '+tr(ry,1)+' N','R = '+tr(R,1)+' N']:['bileşke R = '+tr(R,1)+' N',R>0.05?'F₁ ile açısı = '+tr(f,0)+'°':'kuvvetler dengede'];},
+ grafik:{y:'Bileşke R (N)',x:'aradaki açı (°)',x0:0,x1:180,f:p=>u=>Math.hypot(p.a+p.b*Math.cos(u*Math.PI/180),p.b*Math.sin(u*Math.PI/180)),isaret:p=>p.th,not:'En büyük bileşke 0°’de, en küçük bileşke 180°’dedir.'},
+ deney:{baslik:'Bileşke kaç newton?',soru:'F₁ ile F₂’nin bileşkesi kaç N olur?',birim:'N',hane:1,gizli:'R = ?',sonuc(p){const r=p.th*Math.PI/180;return Math.hypot(p.a+p.b*Math.cos(r),p.b*Math.sin(r));},sorular:['Açıyı büyüttükçe bileşke nasıl değişti?','6 N ve 8 N ile en büyük ve en küçük bileşke kaç N?','Gösterimi değiştir: sonuç değişti mi?']},
+ formul:['R = √(F₁² + F₂² + 2F₁F₂·cosθ)','Rx = F₁ + F₂·cosθ','Ry = F₂·sinθ','|F₁ − F₂| ≤ R ≤ F₁ + F₂'],hata:[['Bileşke her zaman F₁ + F₂’dir.','Yalnız aynı yönlü vektörlerde böyledir.'],['−F daha küçük bir kuvvettir.','Büyüklüğü aynı, yönü terstir.']],not:'Bileşke formülü ileri bilgidir; 9. sınıfta çizimle bulunur.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
 const tr=(n,d=1)=>(Math.abs(n)<0.5*Math.pow(10,-d)?0:n).toFixed(d).replace('.',',');
