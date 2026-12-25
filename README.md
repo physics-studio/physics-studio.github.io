@@ -21,3 +21,4 @@ Ortak davranışlar `duzen.js` / `duzen.css` ile gelir; sayfaya özel kod gerekm
 - Ayar kutusu `.fncontrols` ya da `.settings` sınıfını taşır; geniş ekranda sağ panele, telefonda "Ayarlar" paneline taşınır.
 - Kutudaki her sürgünün/kutunun bir `<label>` metni ve `id` değeri olur. Kutuya yazı koyacaksan durum yazıları için `.fn-state` kullan; diğer düz yazılar panele taşınmaz.
 - Sahne ilk `<canvas>` öğesidir; kök kapsayıcı `.container` ya da `.card` olur.
+- Tuval yalnızca sahneyse yüksekliği genişliğini aşmasın (geniş ekranda ekrana sığdırılır); uzun tuval "sahne + analiz" sayılır ve geniş tutulur.
