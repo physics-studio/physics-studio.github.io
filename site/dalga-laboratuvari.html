@@ -246,7 +246,7 @@ const RENK=Array.from({length:513},(_,i)=>{const t=i/256-1,u=t>0?[248,252,255]:[
 function alan(w,h,q,p,s,cx,cy){const an=[w,h,p.lam,p.d,p.faz].join();if(harita&&harita.an===an)return harita;
  const n=w*h,k=2*Math.PI/p.lam,fz=p.faz*RAD,[a,b]=S(p),m={an,r:[new Float32Array(n),new Float32Array(n)],c:[new Float32Array(n),new Float32Array(n)],s:[new Float32Array(n),new Float32Array(n)]};
  [a,b].forEach((o,t)=>{const f=t?fz:0;for(let j=0,z=0;j<h;j++)for(let i=0;i<w;i++,z++){const r=Math.hypot(((i+.5)/q-cx)/s-o[0],(cy-(j+.5)/q)/s),g=.5/(1+.18*r);
-  m.r[t][z]=k*r;m.c[t][z]=g*Math.cos(k*r+f);m.s[t][z]=g*Math.sin(k*r+f);}});return harita=m;}
+  m.r[t][z]=k*r;m.c[t][z]=g*Math.cos(k*r-f);m.s[t][z]=g*Math.sin(k*r-f);}});return harita=m;}
 function cizHatlar(p,sx,sy){const c_=p.d/2,f=p.faz/360,N_=Math.ceil(p.d/p.lam)+1;x.save();x.lineWidth=1.6;
  for(const[kay,renk,kesik]of[[0,'rgba(196,72,12,.5)',[]],[.5,'rgba(23,21,15,.38)',[6,6]]]){x.strokeStyle=renk;x.setLineDash(kesik);
   for(let m=-N_;m<=N_;m++){const a=p.lam*(m+f+kay)/2;if(Math.abs(a)>=c_-1e-6)continue;const b=Math.sqrt(c_*c_-a*a);x.beginPath();

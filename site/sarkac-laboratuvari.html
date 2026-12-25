@@ -446,7 +446,7 @@ const EKCFG={ad:'Salınım Laboratuvarı',anahtar:'ps-sarkac-ek-deney',anaGrup:'
   x.strokeStyle='#1d5fd0';x.lineWidth=2;x.beginPath();for(let f=.2;f<=2.5;f+=.02){f>.2?x.lineTo(px(f),py(this.gen(p,f))):x.moveTo(px(f),py(this.gen(p,f)));}x.stroke();z.daire(px(p.f),py(A),6,'#a8430f');z.yazi('genlik – frekans',gx+gw/2,gy+18,'#1d5fd0',11);},
  oku(p,t,tr){const f0=Math.sqrt(p.k/p.m)/2/Math.PI;return['doğal frekans = '+tr(f0,2)+' Hz','genlik = '+tr(this.gen(p,p.f)*100,1)+' cm',Math.abs(p.f-f0)<.08?'REZONANS':'itme: '+tr(p.f,2)+' Hz'];},
  grafik:{y:'Genlik (cm)',x:'itme frekansı (Hz)',x0:.2,x1:2.5,f:p=>u=>{const w=2*Math.PI*u;return 200/Math.hypot(p.k-p.m*w*w,p.b*w);},isaret:p=>p.f,not:'Sönüm azaldıkça tepe yükselir ve sivrilir.'},
- deney:{baslik:'Hangi frekansta genlik en büyük olur?',soru:'Bu yayın doğal frekansı kaç Hz?',birim:'Hz',hane:2,gizli:'Doğal frekans = ?',sonuc:p=>Math.sqrt(p.k/p.m)/2/Math.PI,sorular:['İtme frekansını doğal frekansa getir: ne oldu?','Sönümü artır: tepe nasıl değişti?','Salıncakta neden belli aralıklarla itersin?']},
+ deney:{baslik:'Yayın doğal frekansı kaç hertz?',soru:'Bu yayın doğal frekansı kaç Hz?',birim:'Hz',hane:2,gizli:'Doğal frekans = ?',sonuc:p=>Math.sqrt(p.k/p.m)/2/Math.PI,sorular:['İtme frekansını doğal frekansa getir: ne oldu?','Sönümü artır: tepe nasıl değişti?','Salıncakta neden belli aralıklarla itersin?']},
  formul:['f₀ = (1/2π)·√(k / m)','Rezonans: itme frekansı ≈ f₀','Sönüm büyüdükçe en büyük genlik küçülür'],hata:[['Ne kadar hızlı itersen genlik o kadar büyür.','Genlik doğal frekansa yakınken en büyüktür.'],['Rezonans enerji üretir.','Enerji dışarıdan itmeyle gelir ve birikir.']],not:'İtme kuvvetinin genliği 2 N alındı.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);

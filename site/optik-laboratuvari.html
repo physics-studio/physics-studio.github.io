@@ -427,7 +427,7 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
   x.beginPath();x.ellipse(on+9,o,9,R*.55,0,0,7);x.fillStyle='rgba(29,95,208,.25)';x.fill();x.strokeStyle='#1d5fd0';x.lineWidth=2;x.stroke();z.yazi('göz merceği',on+12,o-R-8,'#1d5fd0',11);
   const gx=on-Math.min(70,W*.14);
   if(Math.abs(p.G)>0){const w=4+Math.abs(p.G),ince=p.G>0;x.beginPath();if(ince){x.ellipse(gx,o,w,R*.7,0,0,7);}else{x.moveTo(gx-w,o-R*.7);x.lineTo(gx+w,o-R*.7);x.quadraticCurveTo(gx,o,gx+w,o+R*.7);x.lineTo(gx-w,o+R*.7);x.quadraticCurveTo(gx,o,gx-w,o-R*.7);}x.fillStyle='rgba(31,122,58,.22)';x.fill();x.strokeStyle='#1f7a3a';x.lineWidth=2;x.stroke();z.yazi(ince?'ince kenarlı':'kalın kenarlı',gx,o+R+16,'#1f7a3a',11);}
-  for(const s of[-1,0,1]){const y=o+s*h,ym=o+s*h*(1+p.G*.025);z.cizgi([10,y],[gx,y],'#e08a00',2);z.cizgi([gx,y],[on+9,ym],'#e08a00',2);if(gizli)continue;const son=Math.min(ret,Math.max(f,ret)),e=(son-on-9)/(f-on-9);z.cizgi([on+9,ym],[on+9+(f-on-9)*e,ym+(o-ym)*e],'#e08a00',2);}
+  for(const s of[-1,0,1]){const y=o+s*h,ym=o+s*h*(1-p.G*.025);z.cizgi([10,y],[gx,y],'#e08a00',2);z.cizgi([gx,y],[on+9,ym],'#e08a00',2);if(gizli)continue;const son=Math.min(ret,Math.max(f,ret)),e=(son-on-9)/(f-on-9);z.cizgi([on+9,ym],[on+9+(f-on-9)*e,ym+(o-ym)*e],'#e08a00',2);}
   if(gizli)return;z.daire(f,o,5,'#17150f');const net=Math.abs(k)<.13;z.etiket(net?'net: odak retinada':f<ret?'bulanık: odak retinanın önünde':'bulanık: odak retinanın arkasında',W/2,H*.86,net?'#1f7a3a':'#c62828');},
  oku(p,t,tr){const k=this.kalan(p);return[Math.abs(k)<.13?'görüntü net':'kalan kusur = '+tr(Math.abs(k),2)+' D',p.tip==='miyop'?'gözlüksüz en uzak net nokta = '+tr(100/p.D,0)+' cm':'gereken mercek = +'+tr(p.D,2)+' D'];},
  grafik:{y:'Kalan kusur (D)',x:'gözlük merceği (D)',x0:-6,x1:6,f:p=>u=>Math.abs((p.tip==='miyop'?p.D:-p.D)+u),isaret:p=>p.G,not:'Kalan kusurun sıfır olduğu yer doğru gözlük numarasıdır.'},
@@ -444,7 +444,7 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
   z.kutu(cx-4,o-cu,8,2*cu,'#4a525c',2);z.yazi('cisim',cx,o+cu+15,'#4a525c',11);z.yazi('kaynak',sol,o+Math.max(su,9)+15,'#4a525c',11);
   if(!gizli)z.etiket('tam gölge '+z.tr(b.tam,1)+' cm'+(p.s?'  ·  yarı gölgeyle '+z.tr(b.dis,1)+' cm':''),W/2,H-10);},
  oku(p,t,tr){const b=this.boy(p);return['tam gölge = '+tr(b.tam,1)+' cm',p.s?'yarı gölge kuşağı = '+tr((b.dis-b.tam)/2,1)+' cm':'yarı gölge yok'];},
- grafik:{y:'Tam gölge boyu (cm)',x:'kaynak–cisim uzaklığı (cm)',x0:20,x1:50,f:p=>u=>Math.max(0,p.h*p.L/u-p.s*(p.L-u)/u),isaret:p=>p.a,not:'Cisim kaynaktan uzaklaştıkça gölge küçülür.'},
+ grafik:{y:'Tam gölge boyu (cm)',x:'kaynak–cisim uzaklığı (cm)',x0:20,x1:50,f:p=>u=>Math.max(0,p.h*p.L/u-p.s*(p.L-u)/u),isaret:p=>p.a,not:'Noktasal kaynakta cisim kaynaktan uzaklaştıkça gölge küçülür. Kaynak cisimden büyükse tam gölge tersine büyür.'},
  deney:{baslik:'Tam gölge kaç cm?',soru:'Perdedeki tam gölgenin boyu kaç cm’dir?',birim:'cm',hane:1,gizli:'gölge = ?',sonuc:p=>Math.max(0,p.h*p.L/p.a-p.s*(p.L-p.a)/p.a),sorular:['Perdeyi uzaklaştırınca gölge ne oldu?','Yarı gölge hangi kaynakta oluşur?','Cismi kaynağa yaklaştırınca gölge neden büyür?']},
  formul:['Noktasal kaynak: gölge = h·L / a','Geniş kaynak: tam gölge = h·L/a − s·(L−a)/a'],hata:[['Gölge cisimden çıkan bir şeydir.','Gölge, ışığın ulaşamadığı bölgedir.']],not:'Boylar sığmadığında dikey ölçek küçültülür; sayılara bak.'}]};
 (function(cfg){'use strict';
