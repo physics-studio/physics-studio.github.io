@@ -314,7 +314,7 @@ EKCFG.modlar.push(
   const R=Math.min(W*.19,66),oy=352,N=this.N(p);
   const sacak=(a,kay,ad,renk,yazi)=>{z.yazi(ad,a,oy-R-14,renk,12);window.koyuKoru&&koyuKoru(true);x.save();x.beginPath();x.arc(a,oy,R,0,7);x.clip();x.fillStyle='#2a1206';x.fillRect(a-R,oy-R,2*R,2*R);for(let k=-5;k<=5;k++){const m=a+(k+kay)*R/2.2,g=x.createLinearGradient(m-R/4.6,0,m+R/4.6,0);g.addColorStop(0,'rgba(255,190,60,0)');g.addColorStop(.5,'rgba(255,200,70,.95)');g.addColorStop(1,'rgba(255,190,60,0)');x.fillStyle=g;x.fillRect(m-R/4.4,oy-R,R/2.2,2*R);}x.restore();window.koyuKoru&&koyuKoru(false);z.daire(a,oy,R,null,'#8c5f36',4);z.cizgi([a,oy-R-5],[a,oy+R+5],'#fff',1.5,[4,4]);z.yazi(yazi,a,oy+R+18,renk,12);};
   sacak(W*.27,gizli?0:N,'Beklenen (esir olsaydı)','#1d5fd0',gizli?'kayma = ?':'kayma '+z.tr(N,2)+' saçak');
-  sacak(W*.73,0,'Gözlenen (1887)','#2f7d46','kayma yok sayıldı');
+  sacak(W*.73,0,'Gözlenen (1887)','#2f7d46','kayma gözlenmedi');
   const gl=34,gr=W-16,alt=H-30,ust=oy+R+40,maks=this.N({a:90,L:11}),X=a=>gl+a/180*(gr-gl),Y=v=>alt-v/maks*(alt-ust);
   if(alt-ust>24&&!gizli){z.cizgi([gl,alt],[gr,alt],'#2f7d46',2.5);z.cizgi([gl,ust],[gl,alt],'#4a525c',1.5);x.strokeStyle='#1d5fd0';x.lineWidth=2;x.beginPath();for(let a=0;a<=180;a+=3){const v=Y(this.N({a,L:p.L}));a?x.lineTo(X(a),v):x.moveTo(X(a),v);}x.stroke();z.daire(X(p.a),Y(N),5,'#1d5fd0','#fff',2);z.daire(X(p.a),alt,5,'#2f7d46','#fff',2);for(const a of[0,90,180])z.yazi(a+'°',X(a),alt+15,'#6b6557',10);}},
  oku(p,t,tr){return['beklenen kayma = '+tr(this.N(p),2)+' saçak','gözlenen ≈ 0'];},

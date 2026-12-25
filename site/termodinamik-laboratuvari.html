@@ -275,8 +275,8 @@ function cizDenge(){const p=P(),d=denge(),[ad,,renk]=MADDE[p.madde],w=Math.min(W
  etiket(ad,cx,by+b/2+4,'#17150f','center');
  if(acik()&&k>=1&&Tc-Ts>15)for(let i=0;i<14;i++){const f=(sim.t*.8+rast(i+9))%1;daire(cx+(rast(i)-.5)*b*1.8,by-f*(by-y),2+rast(i+3)*3,`rgba(255,255,255,${.9-f*.5})`);}
  termometre(x0+w+32,H*.3,taban-12,Ts,0,100,'#c62828');
- const g=deney.gizli();etiket('su: '+tr(Ts,1)+' °C',x0+8,y-10,'#1d5fd0');etiket('cisim: '+tr(Tc,0)+' °C',cx+b/2+8,Math.max(H*.2,by+14),'#a8430f');
- if(acik()&&sim.t>8.9&&!g)etiket('ısıl denge: '+tr(d.Td,1)+' °C',W/2,H*.2+14,'#1f7a3a','center');}
+ const g=deney.gizli();etiket(Ts>=100?'su: kaynıyor':'su: '+tr(Ts,1)+' °C',x0+8,y-10,'#1d5fd0');etiket(Ts>=100?'cisim':'cisim: '+tr(Tc,0)+' °C',cx+b/2+8,Math.max(H*.2,by+14),'#a8430f');
+ if(acik()&&sim.t>8.9&&!g)etiket(d.Td>=100?'su kaynar: bu model geçersiz':'ısıl denge: '+tr(d.Td,1)+' °C',W/2,H*.2+14,d.Td>=100?'#c62828':'#1f7a3a','center');}
 function puf(a,b,r,o){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,`rgba(170,184,200,${o})`);g.addColorStop(.6,`rgba(190,202,216,${o*.6})`);g.addColorStop(1,'rgba(205,215,228,0)');daire(a,b,r,g);}
 function kup(a,b,k,aci,o){x.save();x.translate(a+k/2,b+k/2);x.rotate(aci);const y=-k/2,g=x.createLinearGradient(y,y,-y,-y);g.addColorStop(0,'rgba(248,253,255,.97)');g.addColorStop(.45,'rgba(198,230,247,.9)');g.addColorStop(1,'rgba(128,190,226,.88)');
  x.fillStyle=g;x.strokeStyle='rgba(62,135,180,.85)';x.lineWidth=1.3;x.beginPath();x.roundRect(y,y,k,k,k*(.14+.3*(1-o)));x.fill();x.stroke();
@@ -329,7 +329,7 @@ function okuma(){const p=P(),o=[];
  if(deney.gizli())o.push(mod==='gaz'?'P = ?':mod==='denge'?'Denge sıcaklığı = ?':'Gereken ısı = ?');
  else if(!basladi)o.push('▶ Başlat’a bas');
  else if(gor.deger){if(mod==='gaz'){const d=gaz();o.push('P = nRT / V = '+tr(d.P,0)+' kPa','duvara çarpma sıklığı: '+tr(p.n*25/p.V*Math.sqrt(p.T/300),1)+' kat');}
-  else if(mod==='denge'){const d=denge();if(sim.t>8.9)o.push('denge: '+tr(d.Td,1)+' °C','suyun aldığı ısı: '+tr(d.Q,1)+' kJ');else o.push('ısı alışverişi sürüyor…');}
+  else if(mod==='denge'){const d=denge();if(d.Td>=100)o.push('su 100 °C’ta kaynamaya başlar: bu model geçersiz');else if(sim.t>8.9)o.push('denge: '+tr(d.Td,1)+' °C','suyun aldığı ısı: '+tr(d.Q,1)+' kJ');else o.push('ısı alışverişi sürüyor…');}
   else o.push('verilen ısı: '+tr(sim.Q,0)+' kJ','süre: '+tr(sim.Q/p.guc/60,1)+' dk');}
  const h=o.map(a=>'<span>'+a+'</span>').join('');if($('okuma').innerHTML!==h)$('okuma').innerHTML=h;}
 function dugmeler(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=deney.gizli()||!basladi?'▶ Başlat':calisiyor?'⏸ Durdur':'▶ Devam';}
@@ -392,7 +392,7 @@ $('deney').addEventListener('click',e=>{if(secim(e)){deneyYaz();ciz();return;}
  if(n==='basla'){deney.acik=true;deney.adim='hazirla';deney.uyari='';dur();}
  else if(n==='cik'){deney.acik=false;}
  else if(n==='at'){const v=parseFloat(String($('d_tahmin').value).replace(',','.'));
-  if(!(v>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else return tahminEt(v);}
+  if(!(v>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else if(mod==='denge'&&denge().Td>=100)deney.uyari='Bu değerlerle su kaynar, model geçersiz olur: cismin sıcaklığını ya da kütlesini azalt.';else return tahminEt(v);}
  else if(n==='grafik'){panelSec('grafikler');return;}
  else if(n==='kaydet'){deney.kayit.push(deney.simdi);if(deney.kayit.length>40)deney.kayit.shift();sakla();deney.adim='hazirla';deney.simdi=null;dur();}
  else if(n==='sil'){deney.kayit=deney.kayit.filter(k=>k.mod!==mod);sakla();}
@@ -475,7 +475,7 @@ const EKCFG={ad:'Termodinamik Laboratuvarı',anahtar:'ps-isi-ek-deney',anaGrup:'
   const tx=Math.min(W-40,cx+w/2+50),th=H*.55,ty=y-th,oran=g?0:Math.min(1,(T)/400);z.kutu(tx-7,ty,14,th,'#fffdf6',7,'#4a525c');z.kutu(tx-4,y-8-(th-14)*oran,8,(th-14)*oran+8,'#c62828',3);z.daire(tx,y+4,11,'#c62828');
   if(!g)z.etiket('T = '+z.tr(T,1)+' °C',tx,ty-10,'#c62828');
   function calis(u){return b&&u<1;}},
- oku(p,t,tr){const u=Math.min(1,t/6),dT=this.dT(p);return['verilen ısı Q = '+tr(p.G*p.sn*u/1000,1)+' kJ','ΔT = '+tr(dT*u,1)+' °C','c = '+this.c[p.madde]+' J/kg·°C',(p.madde==='su'&&20+dT>100)?'su 100 °C’ta kaynamaya başlar: bu model geçersiz':(p.madde==='yag'&&20+dT>200)?'dikkat: yağ bu sıcaklıkta duman çıkarır':'ilk sıcaklık 20 °C'];},
+ oku(p,t,tr){const u=Math.min(1,t/6),dT=this.dT(p);return['verilen ısı Q = '+tr(p.G*p.sn*u/1000,1)+' kJ','ΔT = '+tr(dT*u,1)+' °C','c = '+this.c[p.madde]+' J/kg·°C',(p.madde==='su'&&20+dT>100)?'su 100 °C’ta kaynamaya başlar: bu model geçersiz':(p.madde==='yag'&&20+dT>200)?'dikkat: yağ bu sıcaklıkta duman çıkarır':(p.madde==='al'&&20+dT>660)?'alüminyum 660 °C’ta erir: bu model geçersiz':(p.madde==='cu'&&20+dT>1085)?'bakır 1085 °C’ta erir: bu model geçersiz':'ilk sıcaklık 20 °C'];},
  grafik:{y:'Sıcaklık (°C)',x:'ısıtma süresi (s)',x0:0,x1:300,f:function(p){const c={su:4186,yag:1970,al:900,fe:450,cu:385}[p.madde];return u=>20+p.G*u/(p.m*c);},isaret:p=>p.sn,not:'Eğim küçükse ısı sığası (m·c) büyüktür.'},
  deney:{baslik:'Sıcaklık kaç derece artar?',soru:'Sıcaklık artışı ΔT kaç °C olur?',birim:'°C',hane:1,gizli:'ΔT = ?',sonuc(p){const c={su:4186,yag:1970,al:900,fe:450,cu:385}[p.madde];return p.G*p.sn/(p.m*c);},sorular:['Aynı ısıyla su mu demir mi daha çok ısınır? Neden?','Kütleyi iki katına çıkar: ΔT ne oldu?','Isının tamamı gerçekten maddeye geçer mi?']},
  formul:['Q = m·c·ΔT','C = m·c','Q = güç × süre'],hata:[['Isı ve sıcaklık aynıdır.','Isı aktarılan enerjidir; sıcaklık ortalama hareketliliğin ölçüsüdür.']],not:'Isı kaybı yok sayıldı.'}]};
