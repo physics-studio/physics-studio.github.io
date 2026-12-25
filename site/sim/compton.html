@@ -891,7 +891,7 @@ function drawTopic(P, tm) {
     const L = 110, sx = ex + L * Math.cos(-th), sy = ey + L * Math.sin(-th);
     ctx.strokeStyle = '#ff8a65'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + L * Math.cos(-th) * Math.min(1, ph * 1.6), ey + L * Math.sin(-th) * Math.min(1, ph * 1.6)); ctx.stroke();
     rich('saçılan foton  λ′ = ' + fmt3(l2) + ' nm', Math.min(520, sx + 8), Math.max(100, sy - 8), { size: 11.5, color: '#ffab91', align: 'left', style: 'normal' });
-    const ea = th / 2, ex2 = ex + 70 * Math.cos(ea) * Math.min(1, ph * 1.4), ey2 = ey + 70 * Math.sin(ea) * Math.min(1, ph * 1.4); ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex2, ey2); ctx.stroke();
+    const ea = Math.atan2(1, (1 + E1 / 511) * Math.tan(th / 2)), ex2 = ex + 70 * Math.cos(ea) * Math.min(1, ph * 1.4), ey2 = ey + 70 * Math.sin(ea) * Math.min(1, ph * 1.4); if (P.th > 0) { ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex2, ey2); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 130, ey); ctx.stroke(); ctx.setLineDash([]); rich('θ = ' + fmt0(P.th) + '°', ex + 60, ey - 16, { size: 12, weight: 'bold', color: '#fff', align: 'center', style: 'normal' });
   });
   rich('Foton elektronla çarpışınca dalga boyu uzar', 28, 86, { size: 13.5, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
