@@ -85,7 +85,8 @@
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
-@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}</style>
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:700px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) #atisLab.ek-acik,body:has(.ed-bn) #atisLab.ek-tek{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -102,14 +103,14 @@ const EKCFG={ad:'Kuvvet Laboratuvarı',anahtar:'ps-kuvvet-deney',modlar:[
 {id:'egik',ad:'Eğik Düzlem',ipucu:'Açıyı ve sürtünmeyi ayarla, kutuyu bırak.',
  ayar:[['th','Eğim açısı θ',5,60,1,'°',0,30],['mu','Sürtünme katsayısı μ',0,1,0.05,'',2,0.2],['m','Kütle m',1,10,0.5,'kg',1,2]],
  a(p){const r=p.th*Math.PI/180;return Math.max(0,10*(Math.sin(r)-p.mu*Math.cos(r)));},sure(p){const a=this.a(p);return a>0.001?Math.min(8,Math.sqrt(2*4/a)):3;},
- ciz(z,p,t){const{x,W,H}=z,r=p.th*Math.PI/180,L=Math.min((W-50)/Math.cos(r),(H*.62)/Math.sin(r)),bx=(W-L*Math.cos(r))/2,by=H*.86,tx=bx+L*Math.cos(r),ty=by-L*Math.sin(r);
+ ciz(z,p,t){const{x,W,H}=z,r=p.th*Math.PI/180,L=Math.min((W-120)/Math.cos(r),(H*.62)/Math.sin(r)),bx=(W-L*Math.cos(r))/2,by=H*.86,tx=bx+L*Math.cos(r),ty=by-L*Math.sin(r);
   z.yer(by);x.fillStyle='#c9bca3';x.beginPath();x.moveTo(bx,by);x.lineTo(tx,by);x.lineTo(tx,ty);x.closePath();x.fill();z.cizgi([bx,by],[tx,ty],'#5c3d20',4);
   const a=this.a(p),yol=Math.min(1,.5*a*t*t/4),b=38,u=L-b-(L-1.6*b)*yol,cx=bx+u*Math.cos(r),cy=by-u*Math.sin(r);
   x.save();x.translate(cx,cy);x.rotate(-r);z.kutu(-b/2,-b-2,b,b,'#b8481a',5,'#17150f');x.restore();
   const mx=cx-Math.sin(r)*(b/2+2),my=cy-Math.cos(r)*(b/2+2),k=58/10;
-  z.ok([mx,my],[mx,my+10*k],'#17150f');z.etiket('mg',mx+16,my+10*k);z.ok([mx,my],[mx-Math.sin(r)*10*Math.cos(r)*k,my-Math.cos(r)*10*Math.cos(r)*k],'#1d5fd0');z.etiket('N',mx-Math.sin(r)*68-10,my-Math.cos(r)*68,'#1d5fd0');
+  z.ok([mx,my],[mx,my+10*k],'#17150f');z.etiket('mg',mx+16,my+10*k);z.ok([mx,my],[mx-Math.sin(r)*10*Math.cos(r)*k,my-Math.cos(r)*10*Math.cos(r)*k],'#1d5fd0');z.etiket('N',mx-Math.sin(r)*10*Math.cos(r)*k-Math.sin(r)*16-8,my-Math.cos(r)*10*Math.cos(r)*k-Math.cos(r)*16,'#1d5fd0');
   const f=Math.min(p.mu*10*Math.cos(r),10*Math.sin(r));if(f>0){z.ok([mx,my],[mx+Math.cos(r)*f*k,my-Math.sin(r)*f*k],'#c62828');z.etiket('f',mx+Math.cos(r)*f*k+10,my-Math.sin(r)*f*k-4,'#c62828');}
-  z.etiket('θ = '+p.th+'°',bx+52,by-6);},
+  z.etiket('θ = '+p.th+'°',bx-34,by-6);},
  oku(p,t,tr){const r=p.th*Math.PI/180,a=this.a(p);return['ivme a = '+tr(a,2)+' m/s²','N = '+tr(p.m*10*Math.cos(r),1)+' N','sürtünme = '+tr(p.m*Math.min(p.mu*10*Math.cos(r),10*Math.sin(r)),1)+' N',a>0?'hız = '+tr(a*t,1)+' m/s':'kutu duruyor'];},
  grafik:{y:'İvme (m/s²)',x:'eğim açısı (°)',x0:0,x1:60,f:p=>u=>{const r=u*Math.PI/180;return Math.max(0,10*(Math.sin(r)-p.mu*Math.cos(r)));},isaret:p=>p.th,not:'tanθ, μ’den küçükken kutu kaymaz.'},
  deney:{baslik:'Kutu hangi ivmeyle kayar?',soru:'Kutunun ivmesi kaç m/s² olur? (kaymazsa 0)',birim:'m/s²',hane:2,gizli:'İvme = ?',sonuc(p){const r=p.th*Math.PI/180;return Math.max(0,10*(Math.sin(r)-p.mu*Math.cos(r)));},sorular:['Kütleyi değiştir: ivme değişti mi? Neden?','Kutunun kaymaya başladığı açıyı bul. tanθ ile μ’yü karşılaştır.','μ = 0 iken ivme neye eşit?']},
@@ -118,27 +119,28 @@ const EKCFG={ad:'Kuvvet Laboratuvarı',anahtar:'ps-kuvvet-deney',modlar:[
  ayar:[['F','Uygulanan kuvvet F',0,100,2,'N',0,30],['m','Kütle m',2,10,1,'kg',0,5],['ms','Statik μₛ',0.2,1,0.05,'',2,0.5],['mk','Kinetik μₖ',0.1,0.9,0.05,'',2,0.4]],
  son(p){const mk=Math.min(p.mk,p.ms),sinir=p.ms*p.m*10;return p.F<=sinir?{a:0,f:p.F,sinir}:{a:(p.F-mk*p.m*10)/p.m,f:mk*p.m*10,sinir};},
  sure(p){const{a}=this.son(p);return a>0?Math.min(6,Math.sqrt(2*5/a)):3;},
- ciz(z,p,t){const{W,H}=z,y=H*.72,{a,f}=this.son(p),b=46+p.m*3,cx=W*.28+Math.min(1,.5*a*t*t/5)*W*.44,k=1.1;z.yer(y);for(let j=6;j<W;j+=16)z.cizgi([j,y+8],[j-8,y+18],'#8c5f36',1.5);
+ ciz(z,p,t){const{W,H}=z,y=H*.72,{a,f}=this.son(p),b=46+p.m*3,cx=W*.28+Math.min(1,.5*a*t*t/5)*W*.44,k=Math.max(.15,Math.min(1.1,(W*.28-b/2-14)/Math.max(p.F,f,1)));z.yer(y);for(let j=6;j<W;j+=16)z.cizgi([j,y+8],[j-8,y+18],'#8c5f36',1.5);
   z.kutu(cx-b/2,y-b,b,b,'#b8481a',6,'#17150f');z.yazi(p.m+' kg',cx,y-b/2+5,'#fff',13);
-  if(p.F){z.ok([cx+b/2,y-b/2],[cx+b/2+p.F*k,y-b/2],'#1d5fd0',5);z.etiket('F = '+p.F+' N',cx+b/2+p.F*k/2,y-b/2-14,'#1d5fd0');}
-  if(f){z.ok([cx-b/2,y-6],[cx-b/2-f*k,y-6],'#c62828',5);z.etiket('f = '+z.tr(f,0)+' N',cx-b/2-f*k/2,y+36,'#c62828');}},
- oku(p,t,tr){const{a,f,sinir}=this.son(p);return['sürtünme = '+tr(f,0)+' N','en büyük statik = '+tr(sinir,0)+' N',a>0?'kayıyor: a = '+tr(a,2)+' m/s²':'duruyor'];},
+  if(p.F){z.ok([cx+b/2,y-b/2],[cx+b/2+p.F*k,y-b/2],'#1d5fd0',5);z.etiket('F = '+p.F+' N',Math.max(cx+b/2+p.F*k/2,cx+b/2+36),y-b-12,'#1d5fd0');}
+  if(f){z.ok([cx-b/2,y-6],[cx-b/2-f*k,y-6],'#c62828',5);z.etiket('f = '+z.tr(f,1)+' N',Math.min(cx-b/2-f*k/2,cx-b/2-36),y+36,'#c62828');}},
+ oku(p,t,tr){const{a,f,sinir}=this.son(p);return['sürtünme = '+tr(f,1)+' N','en büyük statik = '+tr(sinir,1)+' N',a>0?'kayıyor: a = '+tr(a,2)+' m/s²':'duruyor'];},
  grafik:{y:'Sürtünme kuvveti (N)',x:'uygulanan kuvvet (N)',x0:0,x1:100,f:p=>u=>u<=p.ms*p.m*10?u:Math.min(p.mk,p.ms)*p.m*10,isaret:p=>p.F,not:'Durgunken sürtünme F’ye eşittir; kayma başlayınca sabit kinetik değere iner.'},
  deney:{baslik:'Kutu hangi ivmeyle gider?',soru:'Kutunun ivmesi kaç m/s² olur? (durursa 0)',birim:'m/s²',hane:2,gizli:'İvme = ?',sonuc(p){return p.F<=p.ms*p.m*10?0:(p.F-Math.min(p.mk,p.ms)*p.m*10)/p.m;},sorular:['Kutuyu harekete geçiren en küçük kuvvet kaç N?','Kayma başlayınca sürtünme neden azaldı?','Kütle artınca eşik kuvvet nasıl değişti?']},
  formul:['fₛ ≤ μₛ·N','fₖ = μₖ·N','a = (F − fₖ) / m'],hata:[['Sürtünme her zaman μN kadardır.','Cisim dururken sürtünme uygulanan kuvvet kadardır.'],['Sürtünme her zaman harekete zarar verir.','Yürümek için sürtünme gerekir.']],not:'g = 10 m/s². μₖ, μₛ’den büyük seçilirse μₛ kullanılır.'},
 {id:'tork',ad:'Tork ve Denge',ipucu:'Tahterevallinin iki yanına kütle koy.',
  ayar:[['m1','Sol kütle m₁',1,10,0.5,'kg',1,4],['d1','Sol uzaklık d₁',0.2,2,0.1,'m',1,1.5],['m2','Sağ kütle m₂',1,10,0.5,'kg',1,6],['d2','Sağ uzaklık d₂',0.2,2,0.1,'m',1,0.6]],
- ciz(z,p,t){const{x,W,H}=z,cx=W/2,cy=H*.62,s=(W/2-34)/2,net=(p.m2*p.d2-p.m1*p.d1)*10,aci=Math.abs(net)<.5?0:Math.sign(net)*.24*Math.min(1,t*t*(.4+Math.abs(net)/80));
+ ciz(z,p,t,g){const{x,W,H}=z,cx=W/2,cy=H*.58,s=(W/2-52)/2,net=(p.m2*p.d2-p.m1*p.d1)*10,aci=Math.abs(net)<.5?0:Math.sign(net)*.24*Math.min(1,t*t*(.4+Math.abs(net)/80));
   z.yer(H*.82);x.fillStyle='#4a525c';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-28,H*.82);x.lineTo(cx+28,H*.82);x.fill();
   x.save();x.translate(cx,cy);x.rotate(aci);z.kutu(-s*2-14,-7,s*4+28,10,'#c99b62',4,'#5c3d20');for(let j=-2;j<=2;j+=.5)z.cizgi([j*s,-7],[j*s,3],'#5c3d20',1);
-  for(const[m,d,i,renk]of[[p.m1,p.d1,-1,'#1d5fd0'],[p.m2,p.d2,1,'#b8481a']]){const b=22+m*3.4;z.kutu(i*d*s-b/2,-7-b,b,b,renk,5,'#17150f');z.yazi(z.tr(m,1)+'',i*d*s,-7-b/2+4,'#fff',12);z.ok([i*d*s,3],[i*d*s,3+14+m*4],renk);}x.restore();
-  z.etiket('d₁ = '+z.tr(p.d1,1)+' m',cx-p.d1*s,H*.9,'#1d5fd0');z.etiket('d₂ = '+z.tr(p.d2,1)+' m',cx+p.d2*s,H*.95,'#b8481a');},
+  for(const[m,d,i,renk]of[[p.m1,p.d1,-1,'#1d5fd0'],[p.m2,p.d2,1,'#b8481a']]){const b=Math.max(44,22+m*3.4);z.kutu(i*d*s-b/2,-7-b,b,b,renk,5,'#17150f');z.yazi(z.tr(m,1)+' kg',i*d*s,-7-b/2+4,'#fff',11);z.ok([i*d*s,3],[i*d*s,3+12+m*3],renk);}x.restore();
+  z.etiket('d₁ = '+z.tr(p.d1,1)+' m',cx-p.d1*s,H*.9,'#1d5fd0');z.etiket(g?'d₂ = ?':'d₂ = '+z.tr(p.d2,2)+' m',cx+p.d2*s,H*.95,'#b8481a');},
  oku(p,t,tr){const a=p.m1*10*p.d1,b=p.m2*10*p.d2;return['sol tork = '+tr(a,0)+' N·m','sağ tork = '+tr(b,0)+' N·m',Math.abs(a-b)<.5?'DENGEDE':a>b?'sola döner':'sağa döner'];},
- grafik:{y:'Net tork (N·m, + sağa)',x:'sağ uzaklık d₂ (m)',x0:.2,x1:2,f:p=>u=>(p.m2*u-p.m1*p.d1)*10,isaret:p=>p.d2,not:'Doğrunun sıfırı kestiği yer denge uzaklığıdır.'},
- deney:{baslik:'Denge için sağ kütle nereye konmalı?',soru:'Dengede olması için d₂ kaç metre olmalı?',birim:'m',hane:2,gizli:'Torklar = ?',sonuc:p=>p.m1*p.d1/p.m2,sorular:['Bulduğun uzaklığı d₂’ye yaz: denge sağlandı mı?','Sağ kütle 2 katına çıkarsa denge uzaklığı ne olur?','Kapı kolu neden menteşeden uzaktadır?']},
+ grafik:{y:'Net tork (N·m, + sağa)',x:'sağ uzaklık d₂ (m)',x0:.2,x1:2,f:p=>u=>(p.m2*u-p.m1*p.d1)*10,isaret:p=>p.m1*p.d1/p.m2,not:'Doğrunun sıfırı kestiği yer denge uzaklığıdır.'},
+ deney:{baslik:'Denge için sağ kütle nereye konmalı?',soru:'Dengede olması için d₂ kaç metre olmalı?',birim:'m',hane:2,gizli:'Torklar = ?',gizliAyar:'d2',sahneAyar:(p,g)=>({d2:g?1:p.m1*p.d1/p.m2}),uyari:p=>{const d=p.m1*p.d1/p.m2;return d<.2||d>2?'Bu değerlerde denge uzaklığı '+d.toFixed(1).replace('.',',')+' m çıkıyor; çubukta 0,2–2 m arası var. m₁, d₁ veya m₂’yi değiştir.':'';},sonuc:p=>p.m1*p.d1/p.m2,sorular:['Bulduğun uzaklığı d₂’ye yaz: denge sağlandı mı?','Sağ kütle 2 katına çıkarsa denge uzaklığı ne olur?','Kapı kolu neden menteşeden uzaktadır?']},
  formul:['τ = F·d','Denge: m₁·d₁ = m₂·d₂','F = m·g'],hata:[['Ağır olan taraf her zaman aşağı iner.','Kuvvet ile uzaklığın çarpımı belirler.'],['Tork ile iş aynıdır çünkü birimleri N·m.','Tork döndürme etkisidir; iş enerji aktarımıdır.']],not:'Çubuğun kütlesi yok sayılır; g = 10 m/s².'},
 {id:'vektor',ad:'Vektör Toplama',ipucu:'İki kuvveti ve aralarındaki açıyı değiştir; bileşkeyi izle.',
  sec:['yontem','Gösterim',[['uc','Uç uca'],['para','Paralelkenar'],['bilesen','Bileşenler'],['carp','k ile çarpma']],'uc'],
+ ayarSec:(k,p)=>p.yontem==='carp'?(k==='a'||k==='k'):k!=='k',
  ayar:[['a','Kuvvet F₁',1,10,1,'N',0,6],['b','Kuvvet F₂',1,10,1,'N',0,8],['th','Aradaki açı θ',0,180,5,'°',0,90],['k','Sayı k (k·F₁)',-2,2,0.5,'',1,-1]],
  son(p){const r=p.th*Math.PI/180,rx=p.a+p.b*Math.cos(r),ry=p.b*Math.sin(r);return{r,rx,ry,R:Math.hypot(rx,ry),f:Math.atan2(ry,rx)*180/Math.PI};},
  sure(){return 2.4;},
@@ -148,12 +150,12 @@ const EKCFG={ad:'Kuvvet Laboratuvarı',anahtar:'ps-kuvvet-deney',modlar:[
   const xs=[0,p.a,rx,p.b*Math.cos(r)],ys=[0,0,ry,p.b*Math.sin(r)],x0=Math.min(...xs),x1=Math.max(...xs),y1=Math.max(...ys,1),s=Math.min((W-90)/Math.max(x1-x0,1),(H-110)/y1,36),
    ox=W/2-(x0+x1)/2*s,oy=H/2+y1*s/2,N=(a,c)=>[ox+a*s,oy-c*s],O=N(0,0),A=N(p.a,0),B=N(p.b*Math.cos(r),p.b*Math.sin(r)),C=N(rx,ry);
   z.cizgi([12,oy],[W-12,oy],'#b9b09c',1);
-  z.ok(O,A,'#1d5fd0',5);z.etiket('F₁',(O[0]+A[0])/2,oy+20,'#1d5fd0');
-  if(p.yontem==='uc'){const q=Math.min(1,u*2),bas=[O[0]+(A[0]-O[0])*q,oy],uc=[bas[0]+B[0]-O[0],bas[1]+B[1]-O[1]];z.ok(bas,uc,'#1a8a4a',5);z.etiket('F₂',(bas[0]+uc[0])/2+18,(bas[1]+uc[1])/2,'#1a8a4a');}
-  else{z.ok(O,B,'#1a8a4a',5);z.etiket('F₂',(O[0]+B[0])/2-18,(O[1]+B[1])/2,'#1a8a4a');}
-  if(p.yontem==='para'){z.cizgi(A,C,'#1a8a4a',2,[6,4]);z.cizgi(B,C,'#1d5fd0',2,[6,4]);}
-  if(p.yontem==='bilesen'){z.cizgi(C,N(rx,0),'#8a8272',1.5,[5,4]);z.cizgi(C,N(0,ry),'#8a8272',1.5,[5,4]);z.ok(O,N(rx,0),'#8a4fbf',3);z.ok(O,N(0,ry),'#8a4fbf',3);if(!g){z.etiket('Rx = '+z.tr(rx,1),N(rx,0)[0],oy+40,'#8a4fbf');z.etiket('Ry = '+z.tr(ry,1),ox-34,N(0,ry)[1],'#8a4fbf');}}
-  const v=p.yontem==='uc'?Math.max(0,u*2-1):u;z.ok(O,[O[0]+(C[0]-O[0])*v,O[1]+(C[1]-O[1])*v],'#c62828',5);if(v===1&&!g)z.etiket('R',C[0]+14,C[1]-8,'#c62828');},
+  const col=Math.abs(Math.sin(r))<.12,e1=col?8:0,eR=col?-8:0,e2=col&&Math.cos(r)<0?16:e1;z.ok([O[0],O[1]+e1],[A[0],A[1]+e1],'#1d5fd0',5);z.etiket('F₁',(O[0]+A[0])/2,oy+20+e1,'#1d5fd0');
+  if(p.yontem==='uc'){const q=Math.min(1,u*2),bas=[g?O[0]:O[0]+(A[0]-O[0])*q,g?O[1]:oy+e2],uc=[bas[0]+B[0]-O[0],bas[1]+B[1]-O[1]];z.ok(bas,uc,'#1a8a4a',5);z.etiket('F₂',(bas[0]+uc[0])/2+18,(bas[1]+uc[1])/2,'#1a8a4a');}
+  else{z.ok([O[0],O[1]+(col?0:0)],B,'#1a8a4a',5);z.etiket('F₂',(O[0]+B[0])/2-18,(O[1]+B[1])/2,'#1a8a4a');}
+  if(!g&&p.yontem==='para'){z.cizgi(A,C,'#1a8a4a',2,[6,4]);z.cizgi(B,C,'#1d5fd0',2,[6,4]);}
+  if(!g&&p.yontem==='bilesen'){z.cizgi(C,N(rx,0),'#8a8272',1.5,[5,4]);z.cizgi(C,N(0,ry),'#8a8272',1.5,[5,4]);z.ok(O,N(rx,0),'#8a4fbf',3);z.ok(O,N(0,ry),'#8a4fbf',3);if(!g){z.etiket('Rx = '+z.tr(rx,1),N(rx,0)[0],oy+40,'#8a4fbf');z.etiket('Ry = '+z.tr(ry,1),ox-34,N(0,ry)[1],'#8a4fbf');}}
+  if(g)return;const v=p.yontem==='uc'?Math.max(0,u*2-1):u,Rb=Math.hypot(rx,ry);z.ok([O[0],O[1]+eR],[O[0]+(C[0]-O[0])*v,O[1]+eR+(C[1]-O[1])*v],'#c62828',5);if(v===1&&Rb>.05)z.etiket('R',C[0]+14,C[1]-8+eR,'#c62828');},
  oku(p,t,tr){const{rx,ry,R,f}=this.son(p);return p.yontem==='carp'?['k·F₁ = '+tr(p.k*p.a,1)+' N',p.k<0?'yön ters':p.k>0?'yön aynı':'sıfır vektör']:p.yontem==='bilesen'?['Rx = '+tr(rx,1)+' N','Ry = '+tr(ry,1)+' N','R = '+tr(R,1)+' N']:['bileşke R = '+tr(R,1)+' N',R>0.05?'F₁ ile açısı = '+tr(f,0)+'°':'kuvvetler dengede'];},
  grafik:{y:'Bileşke R (N)',x:'aradaki açı (°)',x0:0,x1:180,f:p=>u=>Math.hypot(p.a+p.b*Math.cos(u*Math.PI/180),p.b*Math.sin(u*Math.PI/180)),isaret:p=>p.th,not:'En büyük bileşke 0°’de, en küçük bileşke 180°’dedir.'},
  deney:{baslik:'Bileşke kaç newton?',soru:'F₁ ile F₂’nin bileşkesi kaç N olur?',birim:'N',hane:1,gizli:'R = ?',sonuc(p){const r=p.th*Math.PI/180;return Math.hypot(p.a+p.b*Math.cos(r),p.b*Math.sin(r));},sorular:['Açıyı büyüttükçe bileşke nasıl değişti?','6 N ve 8 N ile en büyük ve en küçük bileşke kaç N?','Gösterimi değiştir: sonuç değişti mi?']},
@@ -166,7 +168,7 @@ const MODS=cfg.modlar,AZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const varsayilan=m=>{const p={};m.ayar.forEach(a=>p[a[0]]=a[7]);if(m.sec)p[m.sec[0]]=m.sec[3];return p;};
 const PAR=MODS.map(varsayilan);
 let i=0,t=0,basladi=false,calisiyor=false,panel='ayarlar',aktif=false,onceki=0,kare=0;
-let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:''},kayit=[];
+let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:'',cikarim:''},kayit=[];
 try{const k=JSON.parse(localStorage.getItem(cfg.anahtar));if(Array.isArray(k))kayit=k;}catch(e){}
 const sakla=()=>{try{localStorage.setItem(cfg.anahtar,JSON.stringify(kayit));}catch(e){}};
 const M=()=>MODS[i],P=()=>PAR[i],gizli=()=>deney.adim==='hazirla';
@@ -188,8 +190,9 @@ function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio|
  const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
 function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1e4';x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let a=20;a<W;a+=30){x.beginPath();x.moveTo(a,0);x.lineTo(a,H);x.stroke();}for(let b=20;b<H;b+=30){x.beginPath();x.moveTo(0,b);x.lineTo(W,b);x.stroke();}
- const tt=basladi&&!gizli()?t:0;M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
- const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(P(),tt,tr);
+ const tt=basladi&&!gizli()?t:0,dn=M().deney;let pp=P();if(dn.sahneAyar&&gizli())pp={...pp,...dn.sahneAyar(pp,true)};else if(dn.sahneAyar&&deney.adim==='sonuc'&&deney.kosul===kosul())pp={...pp,...dn.sahneAyar(pp,false)};
+ M().ciz(Z,pp,tt,gizli(),basladi&&!gizli());
+ const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(deney.adim==='sonuc'&&M().deney.sahneAyar&&deney.kosul===kosul()?{...P(),...M().deney.sahneAyar(P(),false)}:P(),tt,tr);
  const h=o.map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==h)E('okuma').innerHTML=h;
  const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
@@ -197,19 +200,20 @@ function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  requestAnimationFrame(dongu);}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
-const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
+const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].filter(o=>!(deney.adim!=='bos'&&o[0]==='carp')).map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
+const AL=()=>{const m=M();return m.ayar.filter(a=>(!m.ayarSec||m.ayarSec(a[0],P()))&&!(m.deney.gizliAyar===a[0]&&deney.adim!=='bos'));};
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
-function bagla(on){M().ayar.forEach(a=>{const e=E(on+'_'+a[0]);if(e)e.addEventListener('input',()=>{P()[a[0]]=+e.value;E(on+'o_'+a[0]).textContent=deger(a,P()[a[0]]);if(on==='d'){t=0;basladi=false;calisiyor=false;degerYaz();sahne();}else degisti();});});}
-function ayarKur(){E('ayarlar').innerHTML=secHtml()+M().ayar.map(a=>kaydir('a',a)).join('')+(M().not?`<p class="ek-not">${M().not}</p>`:'');bagla('a');}
-const kosul=()=>M().ayar.map(a=>a[1]+': '+deger(a,P()[a[0]])).join(', ')+(M().sec?', '+M().sec[2].find(o=>o[0]===P()[M().sec[0]])[1]:'');
+function bagla(on){AL().forEach(a=>{const e=E(on+'_'+a[0]);if(e)e.addEventListener('input',()=>{P()[a[0]]=+e.value;E(on+'o_'+a[0]).textContent=deger(a,P()[a[0]]);if(on==='d'){t=0;basladi=false;calisiyor=false;degerYaz();sahne();uyariYaz();}else degisti();});});}
+function ayarKur(){E('ayarlar').innerHTML=secHtml()+AL().map(a=>kaydir('a',a)).join('')+(M().not?`<p class="ek-not">${M().not}</p>`:'');bagla('a');}
+const kosul=()=>AL().map(a=>a[1]+': '+deger(a,P()[a[0]])).join(', ')+(M().sec?', '+M().sec[2].find(o=>o[0]===P()[M().sec[0]])[1]:'');
 function degerYaz(){E('degerler').innerHTML='<b>'+M().ad+'</b>'+kosul();}
 function formulYaz(){E('formuller').innerHTML=M().formul.map(f=>`<div class="ek-f">${f}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+M().hata.map(h=>`<li><s>${h[0]}</s> ${h[1]}</li>`).join('')+'</ul>';}
 function grafikCiz(){const g=M().grafik,k=E('grafikler');if(gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';return;}
  if(!k.querySelector('canvas'))k.innerHTML=`<canvas role="img" aria-label="${g.y} grafiği"></canvas><p class="ek-not"></p>`;
  const cv=k.querySelector('canvas'),[w,h,q]=boyut(cv),p=P(),f=g.f(p),a=g.x0,b=typeof g.x1==='function'?g.x1(p):g.x1;
- const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(...v);if(!(hi-lo>1e-9))hi=lo+1;
+ const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(0,...v);if(!(hi-lo>1e-9))hi=lo+1;
  const L=50,R=12,T=26,B=34,X=u=>L+(u-a)/(b-a)*(w-L-R),Y=u=>T+(hi-u)/(hi-lo)*(h-T-B),yaz=u=>tr(u,Math.abs(hi)>=100?0:Math.abs(hi)>=10?1:2);
  q.clearRect(0,0,w,h);q.fillStyle='#17150f';q.font='bold 12px system-ui';q.textAlign='left';q.fillText(g.y,8,16);q.font='11px system-ui';q.fillStyle='#6b6557';
  q.strokeStyle='#e3ddcc';for(const u of[lo,0,hi]){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
@@ -219,27 +223,29 @@ function grafikCiz(){const g=M().grafik,k=E('grafikler');if(gizli()){k.innerHTML
  if(u!==null&&u>=a&&u<=b){q.fillStyle='#a8430f';q.beginPath();q.arc(X(u),Y(f(u)),5,0,7);q.fill();}
  k.querySelector('p').textContent=g.not;}
 const gecmis=()=>kayit.filter(k=>k.mod===M().id);
+function uyariYaz(){const e=E('uyarim'),d=M().deney;if(e)e.textContent=d.uyari?(d.uyari(P())||''):'';}
 function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:'');let h='';
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
- else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
+ else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+AL().map(a=>kaydir('d',a)).join('')+`<p id="ek_uyarim" style="color:var(--vurgu,#a8430f)">${d.uyari?(d.uyari(P())||''):''}</p><p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p>${deney.kosul!==kosul()?`<p style="color:var(--vurgu,#a8430f)">Ayar değişti: yukarıdaki sonuç önceki ayarlara aittir. Yeni deneme başlat.</p><button data-e="yeni">Yeni deneme</button>`:''}<p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');const ck=E('cikarim');if(ck)ck.addEventListener('input',()=>{deney.cikarim=ck.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
- if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
+ if(n==='basla'){if(P().yontem==='carp')P().yontem='uc';deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
+ else if(n==='yeni'){deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
   if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
-  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
+  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:'',cikarim:''};deneyYaz();oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
- else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
+ else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:deney.cikarim||''});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad.replace(' Laboratuvarı','')+' Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
- deneyYaz();sahne();});
+ if(n==='basla'||n==='cik')ayarKur();deneyYaz();sahne();});
 E('ayarlar').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(!s)return;P()[M().sec[0]]=s.dataset.es;ayarKur();degisti();});
 function panelSec(p){panel=p;document.querySelectorAll('#ek_paneller button').forEach(b=>{const s=b.dataset.ep===p;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;E(b.dataset.ep).hidden=!s;});
  if(p==='grafikler')grafikCiz();if(p==='deney')deneyYaz();if(p==='ayarlar')ayarKur();}
