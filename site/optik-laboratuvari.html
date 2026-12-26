@@ -90,11 +90,12 @@
 #atisLab #yan .alt{margin:6px 0;gap:4px}}
 #atisLab #zoom{top:auto;bottom:8px}
 #atisLab #okuma{right:8px}
-@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:nowrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px;white-space:nowrap}}
+@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:wrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px;white-space:normal}}
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
 @media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
-@media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}</style>
+@media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;white-space:normal;font-size:10.5px;padding:1px 4px}}
+@media (min-width:700px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) #atisLab.ek-acik,body:has(.ed-bn) #atisLab.ek-tek{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -216,7 +217,8 @@ function isinlar(g){const p=P(),ayna=mod==='ayna',yon=ayna?-1:1,L=300,l=[[p.h,0]
   if(kapali())return;const n=L*prog;
   cizgi(O,[X(yon*n),Y(y0+u2*n)],r);okUc(O,[X(yon*Math.min(n,14)),Y(y0+u2*Math.min(n,14))],r);
   if(!g.sonsuz&&g.dg<0&&prog>=1)cizgi(O,[X(-yon*L),Y(y0-u2*L)],r,1.3,true);});}
-function eleman(g){const p=P(),boy=Math.min(H/2-18,Math.max(60,(p.h+4)*olc.s));
+function eleman(g){const p=P(),yh=Math.max(p.h,g.sonsuz?0:Math.abs(g.hg)),boy=Math.min(H/2-18,Math.max(60,(yh+4)*olc.s)),ek=Math.min(H/2-2,yh*olc.s);
+ if(ek>boy+1){cizgi([X(0),Y(0)-boy],[X(0),Y(0)-ek],'#4a525c',2,true);cizgi([X(0),Y(0)+boy],[X(0),Y(0)+ek],'#4a525c',2,true);}
  if(mod==='ayna'){const s=p.tip,k=Math.min(26,boy*.18);x.strokeStyle='#4a525c';x.lineWidth=4;x.beginPath();
   x.moveTo(X(0)-s*k,Y(0)-boy);x.quadraticCurveTo(X(0)+s*k,Y(0),X(0)-s*k,Y(0)+boy);x.stroke();
   x.lineWidth=1.2;for(let i=-8;i<=8;i++){const t=(i+8)/16,py=Y(0)-boy+2*boy*t,px=X(0)-s*k*(1-4*t*(1-t));cizgi([px+2,py],[px+10,py-7],'rgba(74,82,92,.7)',1.2);}}
@@ -237,7 +239,7 @@ function cizKirilma(){const p=P(),k=kirilma(),O=[W/2,H/2],R=Math.min(W*.46,H*.43
  yazi('n₁ = '+tr(p.n1,2),W-8,H/2-10,'#17150f','right');yazi('n₂ = '+tr(p.n2,2),W-8,H/2+20,'#17150f','right');
  if(gor.iletki){x.strokeStyle='rgba(23,21,15,.45)';x.lineWidth=1;const r=R*.62;x.beginPath();x.arc(O[0],O[1],r,0,7);x.stroke();
   for(let a=0;a<360;a+=5){const b=a*RAD,u=a%10?4:8;cizgi([O[0]+r*Math.sin(b),O[1]-r*Math.cos(b)],[O[0]+(r-u)*Math.sin(b),O[1]-(r-u)*Math.cos(b)],'rgba(23,21,15,.45)',1);
-   if(a%30===0){const d=a%180>90?180-a%180:a%180;x.font='10px system-ui';x.textAlign='center';x.fillStyle='#4b463a';x.fillText(d+'°',O[0]+(r-18)*Math.sin(b),O[1]-(r-18)*Math.cos(b)+3);}}}
+   if(a%30===0&&!(gor.deger&&[360-p.i,(k.tam?360-p.i:180-k.r),p.i].some(q=>Math.min(Math.abs(a-q),360-Math.abs(a-q))<26))){const d=a%180>90?180-a%180:a%180;x.font='10px system-ui';x.textAlign='center';x.fillStyle='#4b463a';x.fillText(d+'°',O[0]+(r-18)*Math.sin(b),O[1]-(r-18)*Math.cos(b)+3);}}}
  const nok=(aci,sx,sy,r=R)=>[O[0]+sx*r*Math.sin(aci*RAD),O[1]+sy*r*Math.cos(aci*RAD)];
  const G=nok(p.i,-1,-1);cizgi(G,O,'#c62828',3);okUc(G,nok(p.i,-1,-1,R*.5),'#c62828');x.fillStyle='#c62828';x.beginPath();x.arc(G[0],G[1],9,0,7);x.fill();
  if(!kapali()){const q=R*prog;x.globalAlpha=k.tam?1:.35;cizgi(O,nok(p.i,1,-1,q),'#c62828',k.tam?3:2);okUc(O,nok(p.i,1,-1,q*.6),'#c62828');x.globalAlpha=1;
@@ -252,13 +254,19 @@ function cizCetvel(){const a=[X(cet.a[0]),Y(cet.a[1])],b=[X(cet.b[0]),Y(cet.b[1]
 function okuma(){const p=P(),o=[];
  if(mod==='kirilma'){const k=kirilma();if(gor.deger)o.push('i = '+tr(p.i,0)+'°');if(!kapali()&&gor.deger)o.push(k.tam?'Tam yansıma':'r = '+tr(k.r)+'°');if(k.kritik!==null&&!kapali())o.push('sınır açısı = '+tr(k.kritik)+'°');}
  else{const g=goruntu();o.push(TIP[mod][p.tip]);if(!kapali()){if(g.sonsuz)o.push('Görüntü sonsuzda');else{o.push((g.dg>0?'Gerçek':'Sanal')+', '+(g.m<0?'ters':'düz')+', '+(Math.abs(Math.abs(g.m)-1)<0.01?'aynı boyda':Math.abs(g.m)>1?'büyük':'küçük'));
-    if(gor.deger)o.push('d_g = '+tr(g.dg)+' cm','boy = '+tr(Math.abs(g.hg))+' cm');const m=mod==='ayna'?-g.dg:g.dg;if(X(m)<4||X(m)>W-4)o.push('görüntü ekran dışında: uzaklaştır (−)');}}}
+    if(gor.deger)o.push('d_g = '+tr(g.dg)+' cm','boy = '+tr(Math.abs(g.hg))+' cm');const m=mod==='ayna'?-g.dg:g.dg;if(X(m)<4||X(m)>W-4||Math.abs(g.hg)*olc.s>H/2-4)o.push('görüntü ekran dışında: uzaklaştır (−)');}}}
  if(!basladi&&!deney.gizli()){o.length=0;o.push('▶ Başlat’a bas');}
  $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');}
-function ciz(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=basladi&&!deney.gizli()?'↻ Tekrar':'▶ Başlat';[W,H]=boyut(c);if(!W)return;olc={s:W/(W<500?72:110)*yakin,x:W*(mod==='ayna'?0.68:0.5),y:H/2};
+function olcHesap(){const s0=W/(W<500?72:110),ox=W*(mod==='ayna'?0.68:0.5);let f=1;
+ if(mod!=='kirilma'){const p=P(),g=goruntu(p);let xl=p.dc,xr=0,yv=p.h;
+  if(!g.sonsuz){const m=mod==='ayna'?-g.dg:g.dg;if(m<0)xl=Math.max(xl,-m);else xr=Math.max(xr,m);yv=Math.max(yv,Math.abs(g.hg));}
+  const gr=[(H/2-28)/Math.max(yv,1e-6),(ox-20)/Math.max(xl,1e-6)];if(xr>0)gr.push((W-ox-20)/xr);
+  f=Math.max(.35,Math.min(1,Math.min(...gr)/s0));}
+ return{s:s0*f*yakin,x:ox,y:H/2};}
+function ciz(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=basladi&&!deney.gizli()?'↻ Tekrar':'▶ Başlat';[W,H]=boyut(c);if(!W)return;olc=olcHesap();
  duvar();mod==='kirilma'?cizKirilma():cizSekil();if(gor.cetvel&&mod!=='kirilma')cizCetvel();okuma();$('zoom').hidden=mod==='kirilma';if(panel==='grafikler')grafikCiz();}
 function oynat(){basladi=true;const t0=performance.now();prog=0;(function kare(z){prog=Math.min(1,Math.max(0,(z-t0)/900));ciz();if(prog<1)requestAnimationFrame(kare);})(t0);}
-function yeni(){prog=1;if(deney.adim==='sonuc'){deney.adim='hazirla';deney.simdi=null;deneyYaz();}ciz();}
+function yeni(){prog=1;if(deney.adim==='sonuc')deneyYaz();ciz();}
 /* ---------- grafik ---------- */
 const eks=u=>tr(u,Number.isInteger(+u.toFixed(6))?0:Number.isInteger(+(u*10).toFixed(6))?1:2);
 function egri(k,baslik,xad,xmin,xmax,ymin,ymax,f,pt,not){const[w,h,g]=boyut(k);g.clearRect(0,0,w,h);g.fillStyle='#17150f';g.font='bold 12px system-ui';g.textAlign='left';g.fillText(baslik,8,16);
@@ -280,6 +288,8 @@ const deney={acik:false,adim:'hazirla',simdi:null,kayit:[],uyari:'',gizli(){retu
 try{const k=JSON.parse(localStorage.getItem(DKEY));if(Array.isArray(k))deney.kayit=k;}catch(e){}
 const sakla=()=>{try{localStorage.setItem(DKEY,JSON.stringify(deney.kayit));}catch(e){}};
 const SEKIL_SORU=['Cismi odağa yaklaştırdıkça görüntü nasıl değişti?','Cismi odakla eleman arasına koy: görüntü nasıl? Neden ekrana düşürülemez?','Elemanın türünü değiştir: görüntü için ne değişti?'];
+const IRAK_SORU='Cismi elemana yaklaştırıp uzaklaştır: görüntünün boyu ve konumu nasıl değişti? Görüntü hiç gerçek oldu mu?';
+const soruSec=(D,k)=>{const a=D.SORU.slice();if(k.mod!=='kirilma'&&k.tip<0)a[1]=IRAK_SORU;return a[bu().length%a.length];};
 const DENEY={
  ayna:{ad:'Ayna',baslik:'Aynada görüntü nerede oluşur?',soru:'Görüntü aynadan kaç cm uzakta oluşur? (sanalsa başına − koy)',birim:'cm',SORU:SEKIL_SORU},
  mercek:{ad:'Mercek',baslik:'Mercekte görüntü nerede oluşur?',soru:'Görüntü mercekten kaç cm uzakta oluşur? (sanalsa başına − koy)',birim:'cm',SORU:SEKIL_SORU},
@@ -289,7 +299,7 @@ const deger=(k,v)=>{const a=AYAR[k];return tr(v,a[5])+(a[4]==='°'?'°':a[4]?' '
 const olcu=(k,v)=>v===null?'tam yansıma':tr(v)+(k.mod==='kirilma'?'°':' cm');
 const bu=()=>deney.kayit.filter(k=>k.mod===mod);
 const kosul=()=>(mod==='kirilma'?'':TIP[mod][P().tip]+', ')+MOD[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,P()[k])).join(', ');
-const rapor=()=>'PHYSICS.STUDIO LAB · Optik Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+const rapor=()=>'PHYSICS STUDIO INTERACTIVE · Optik Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
 const kaydirici=(on,k)=>{const a=AYAR[k];return`<div class="ayar"><label for="${on}_${k}">${a[0]}</label><output id="${on}o_${k}">${deger(k,P()[k])}</output><input type="range" id="${on}_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${P()[k]}"></div>`;};
 const tipSec=()=>mod==='kirilma'?'':`<div class="hazir" role="group" aria-label="Tür">${[1,-1].map(t=>`<button data-tip="${t}" aria-pressed="${P().tip===t}">${TIP[mod][t]}</button>`).join('')}</div>`;
 function deneyYaz(){const d=$('deney'),D=DENEY[mod];let h='';
@@ -298,18 +308,19 @@ function deneyYaz(){const d=$('deney'),D=DENEY[mod];let h='';
   +`<p><b>2. Tahmin et</b></p><label for="d_tahmin">${D.soru}</label><input type="number" id="d_tahmin" step="0.1">${mod==='kirilma'?'<button data-d="tam">Tam yansıma olur</button>':''}<p style="color:var(--vurgu)">${deney.uyari}</p><button class="ana" data-d="at">3. Tahminimi kaydet ve göster</button><button data-d="cik">Deneyden çık</button>`;
  else{const k=deney.simdi;let son;
   if(k.tahmin===null||k.sonuc===null)son=k.tahmin===k.sonuc?'Doğru tahmin!':'Tahminin tutmadı.';
-  else{const f=Math.abs(k.sonuc-k.tahmin);son=`Fark: ${olcu(k,f)}. ${f<=Math.max(0.5,Math.abs(k.sonuc)*.05)?'Çok yakın tahmin!':Math.sign(k.tahmin)!==Math.sign(k.sonuc)?'Gerçek/sanal yönünü (işareti) kontrol et.':k.tahmin<k.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}`;}
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(k,k.tahmin)}<br>Sonuç: <b>${olcu(k,k.sonuc)}</b><br>${son}</p><p><b>5. Ölç ve grafiği incele</b></p><button data-d="cetvel">${mod==='kirilma'?'Açıölçeri aç':'Cetveli aç'}</button><button data-d="grafik">Grafiği aç</button>
-  <p><b>6. Çıkarım yap</b><br>${D.SORU[bu().length%D.SORU.length]}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button>`;}
+  else{const f=Math.abs(k.sonuc-k.tahmin);son=`Fark: ${olcu(k,f)}. ${f<=Math.max(0.5,Math.abs(k.sonuc)*.05)?'Çok yakın tahmin!':k.tahmin*k.sonuc<0?'Gerçek/sanal yönünü (işareti) kontrol et.':Math.abs(k.tahmin)<Math.abs(k.sonuc)?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(k,k.tahmin)}<br>Sonuç: <b>${olcu(k,k.sonuc)}</b><br>${son}</p>${k.kosul!==kosul()?'<p style="color:var(--vurgu)">Ayarlar sonuçtan sonra değişti; yukarıdaki sonuç önceki ayarlara aittir.</p><button data-d="yeni">Yeni deneme</button>':''}<p><b>5. Ölç ve grafiği incele</b></p><button data-d="cetvel">${mod==='kirilma'?'Açıölçeri aç':'Cetveli aç'}</button><button data-d="grafik">Grafiği aç</button>
+  <p><b>6. Çıkarım yap</b><br>${soruSec(D,k)}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button>`;}
  if(bu().length)h+=`<p style="margin-top:10px"><b>Bu deneyin geçmişi (${bu().length})</b></p>`+bu().map((k,i)=>`<div class="kayit"><b>${i+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k,k.tahmin)} · sonuç ${olcu(k,k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+`<button data-d="rapor">Raporu kopyala</button><button data-d="sil">Bu geçmişi sil</button><div id="d_rapor"></div>`;
  d.innerHTML=h;
  MOD[mod].ayar.forEach(k=>{const e=$('d_'+k);if(e)e.addEventListener('input',()=>{P()[k]=+e.value;$('do_'+k).textContent=deger(k,P()[k]);ayarYaz();ciz();});});
  if($('d_cikarim'))$('d_cikarim').addEventListener('input',e=>{deney.simdi.cikarim=e.target.value;});}
-function tahminEt(t){const s=mod==='kirilma'?kirilma().r:goruntu().dg;deney.uyari='';deney.simdi={mod,tahmin:t,sonuc:s,kosul:kosul()};deney.adim='sonuc';deneyYaz();guncelle();oynat();}
+function tahminEt(t){const s=mod==='kirilma'?kirilma().r:goruntu().dg;deney.uyari='';deney.simdi={mod,tahmin:t,sonuc:s,kosul:kosul(),tip:P().tip};deney.adim='sonuc';deneyYaz();guncelle();oynat();}
 $('deney').addEventListener('click',e=>{const t=e.target.closest('[data-tip]');if(t){P().tip=+t.dataset.tip;ayarYaz();deneyYaz();ciz();return;}
  const b=e.target.closest('[data-d]');if(!b)return;const n=b.dataset.d;
  if(n==='basla'){deney.acik=true;deney.adim='hazirla';deney.uyari='';gor.cetvel=false;}
  else if(n==='cik'){deney.acik=false;}
+ else if(n==='yeni'){deney.adim='hazirla';deney.simdi=null;deney.uyari='';prog=1;}
  else if(n==='at'||n==='tam'){if(mod!=='kirilma'&&goruntu().sonsuz){deney.uyari='Cisim odakta: görüntü sonsuzda. Uzaklığı değiştir.';}
   else if(n==='tam')return tahminEt(null);
   else{const v=parseFloat(String($('d_tahmin').value).replace(',','.'));if(!Number.isFinite(v))deney.uyari='Önce bir tahmin yaz.';else return tahminEt(v);}}
@@ -363,7 +374,7 @@ $('sifirla').onclick=()=>{Object.entries(JSON.parse(ILK)).forEach(([k,v])=>Objec
 sekmeKur('konular',modSec);sekmeKur('paneller',panelSec);new ResizeObserver(()=>ciz()).observe($('sahneKutu'));
 modSec('ayna');panelSec('ayarlar');
 (function(){const hd=document.querySelector('.phead'),m=document.getElementById('atisLab');if(!hd||!m)return;const f=()=>m.style.setProperty('--hh',hd.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);})();
-const hashSec=()=>{try{const h=(location.hash||'').slice(1),b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&["ayna", "mercek", "kirilma"].includes(h))b.click();}catch(e){}};hashSec();addEventListener('hashchange',hashSec);
+const hashSec=()=>{try{const h=(location.hash||'').slice(1),b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&["ayna", "mercek", "kirilma"].includes(h)){const g0=document.querySelector('#ek_gruplar [data-g="0"]');if(g0&&g0.getAttribute('aria-selected')!=='true')g0.click();b.click();}}catch(e){}};hashSec();addEventListener('hashchange',hashSec);
 </script>
 <nav class="labbag" aria-label="Diğer laboratuvarlar" style="max-width:1100px;margin:6px auto 14px;padding:0 12px;font-size:14px">Diğer laboratuvarlar: <a href="atis-laboratuvari.html">Hareket Laboratuvarı</a> · <a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> · <a href="enerji-laboratuvari.html">Enerji ve Momentum Laboratuvarı</a> · <a href="elektrik-laboratuvari.html">Elektrik Laboratuvarı</a> · <a href="manyetizma-laboratuvari.html">Manyetizma Laboratuvarı</a> · <a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> · <a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> · <a href="dalga-laboratuvari.html">Dalga Laboratuvarı</a> · <a href="termodinamik-laboratuvari.html">Termodinamik Laboratuvarı</a> · <a href="kuvvet-laboratuvari.html">Kuvvet Laboratuvarı</a> · <a href="modern-fizik-laboratuvari.html">Modern Fizik Laboratuvarı</a> · <a href="uzay-astronomi-laboratuvari.html">Uzay ve Astronomi Laboratuvarı</a></nav>
 <footer class="pfooter"><div class="pwrap">
@@ -387,22 +398,29 @@ sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",
 <script src="editoryal-sayfa.js?v=d64" defer></script>
 <script src="/pwa.js?v=zzzj1" defer></script>
 <script>
+const prizmaS=(i,A,n)=>{const D=Math.PI/180,r1=Math.asin(Math.sin(i*D)/n),q=n*Math.sin(A*D-r1);if(q>1+1e-9)return{r1,tam:true,i2:null,d:null};const i2=Math.asin(Math.min(1,q));return{r1,tam:false,i2,d:i+i2/D-A};};
 const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Görüntü ve Kırılma',ekGrup:'Işık Olayları',modlar:[
 {id:'prizma',ad:'Prizma',ipucu:'Gelme açısını değiştir: sapma açısı ne zaman en küçük oluyor?',
- ayar:[['i','Gelme açısı',45,80,1,'°',0,50],['A','Prizma tepe açısı',30,55,1,'°',0,45],['n','Kırılma indisi n',1.4,1.7,0.01,'',2,1.5]],
- sapma(i,A,n){const D=Math.PI/180,r1=Math.asin(Math.sin(i*D)/n),i2=Math.asin(Math.min(1,n*Math.sin(A*D-r1)));return{r1,i2,d:i+i2/D-A};},
+ ayar:[['i','Gelme açısı',20,80,1,'°',0,50],['A','Prizma tepe açısı',30,55,1,'°',0,45],['n','Kırılma indisi n',1.4,1.7,0.01,'',2,1.5]],
+ durgun:true,
+ sapma(i,A,n){return prizmaS(i,A,n);},
  ciz(z,p,t,gizli,calisti){const{x,W,H}=z,D=Math.PI/180,h=Math.min(H*.58,W*.55),cx=W*.47,ust=H*.16,a=p.A*D/2,b=h*Math.tan(a);
   x.beginPath();x.moveTo(cx,ust);x.lineTo(cx-b,ust+h);x.lineTo(cx+b,ust+h);x.closePath();x.fillStyle='rgba(29,95,208,.13)';x.fill();x.strokeStyle='#1d5fd0';x.lineWidth=2.5;x.stroke();
   const P=[cx-b*.52,ust+h*.52],g=a-p.i*D,uz=Math.min(W*.32,170),S=[P[0]-Math.cos(g)*uz,P[1]-Math.sin(g)*uz];
   z.cizgi(S,P,'#3b362a',4);z.cizgi([P[0]-Math.cos(a)*55,P[1]-Math.sin(a)*55],[P[0]+Math.cos(a)*40,P[1]+Math.sin(a)*40],'#8a836f',1,[4,4]);z.etiket('beyaz ışık',S[0]+30,S[1]+18);
   if(gizli)return;
-  [['#d32f2f',-.04],['#e6a100',0],['#5e35b1',.04]].forEach(([renk,dn])=>{const s=this.sapma(p.i,p.A,p.n+dn),g1=a-s.r1,dx=Math.cos(g1),dy=Math.sin(g1),nx=Math.cos(a),ny=-Math.sin(a);
-   const k=((cx-P[0])*nx+(ust-P[1])*ny)/(dx*nx+dy*ny),Q=[P[0]+dx*k,P[1]+dy*k],g2=-a+s.i2,R=[Q[0]+Math.cos(g2)*W*.4,Q[1]+Math.sin(g2)*W*.4];z.cizgi(P,Q,renk,2);z.cizgi(Q,R,renk,2.5);});
-  z.etiket('sapma δ = '+z.tr(this.sapma(p.i,p.A,p.n).d,1)+'°',W/2,H-22);},
- oku(p,t,tr){const s=this.sapma(p.i,p.A,p.n);return['sapma δ = '+tr(s.d,1)+'°','çıkış açısı = '+tr(s.i2*180/Math.PI,1)+'°'];},
- grafik:{y:'Sapma açısı (°)',x:'gelme açısı (°)',x0:45,x1:80,f:p=>u=>{const D=Math.PI/180,r=Math.asin(Math.sin(u*D)/p.n);return u+Math.asin(Math.min(1,p.n*Math.sin(p.A*D-r)))/D-p.A;},isaret:p=>p.i,not:'En küçük sapmada ışın prizmadan simetrik geçer.'},
- deney:{baslik:'Işın kaç derece sapar?',soru:'Sapma açısı kaç derecedir?',birim:'°',hane:1,gizli:'δ = ?',sonuc:p=>{const D=Math.PI/180,r=Math.asin(Math.sin(p.i*D)/p.n);return p.i+Math.asin(p.n*Math.sin(p.A*D-r))/D-p.A;},sorular:['Hangi renk daha çok saptı?','Tepe açısı büyüyünce sapma ne oldu?','Beyaz ışık neden renklere ayrılır?']},
- formul:['sin i₁ = n·sin r₁','r₁ + r₂ = A','δ = i₁ + i₂ − A'],hata:[['Prizma ışığa renk katar.','Renkler beyaz ışığın içinde zaten vardır; prizma ayırır.']],not:'Renkler görünsün diye ayrılma abartılmıştır. Sayılar ortadaki (sarı) ışın içindir.'},
+  const tamAd=[];
+  [['#d32f2f',-.04,'kırmızı'],['#e6a100',0,'sarı'],['#5e35b1',.04,'mor']].forEach(([renk,dn,ad])=>{const s=this.sapma(p.i,p.A,p.n+dn),g1=a-s.r1,dx=Math.cos(g1),dy=Math.sin(g1),nx=Math.cos(a),ny=-Math.sin(a);
+   const k=((cx-P[0])*nx+(ust-P[1])*ny)/(dx*nx+dy*ny),Q=[P[0]+dx*k,P[1]+dy*k];z.cizgi(P,Q,renk,2);
+   if(s.tam){tamAd.push(ad);const dn2=dx*nx+dy*ny,rx=dx-2*dn2*nx,ry=dy-2*dn2*ny;x.save();x.beginPath();x.moveTo(cx,ust);x.lineTo(cx-b,ust+h);x.lineTo(cx+b,ust+h);x.closePath();x.clip();z.cizgi(Q,[Q[0]+rx*h,Q[1]+ry*h],renk,2.5);x.restore();return;}
+   const g2=-a+s.i2,R=[Q[0]+Math.cos(g2)*W*.4,Q[1]+Math.sin(g2)*W*.4];z.cizgi(Q,R,renk,2.5);});
+  const o=this.sapma(p.i,p.A,p.n),nt=[];let yy=H-22;
+  if(o.tam)z.etiket('ikinci yüzde tam yansıma: '+(tamAd.length===3?'üç renk de':tamAd.join(', ')+' ışın')+' çıkamıyor',W/2,yy);else{z.etiket('sapma δ = '+z.tr(o.d,1)+'°',W/2,yy);if(o.i2<0){yy-=24;z.etiket('çıkış açısı eksi: ışın normalin öbür tarafında',W/2,yy);}}
+  if(tamAd.length&&!o.tam){yy-=24;z.etiket(tamAd.join(', ')+' ışın ikinci yüzde tam yansıyor',W/2,yy);}},
+ oku(p,t,tr){const s=this.sapma(p.i,p.A,p.n);if(s.tam)return['ikinci yüzde tam yansıma','sarı (ortadaki) ışın çıkamıyor'];const ci=s.i2*180/Math.PI;return['sapma δ = '+tr(s.d,1)+'°','çıkış açısı = '+tr(ci,1)+'°'+(ci<0?' (normalin öbür tarafında)':'')];},
+ grafik:{y:'Sapma açısı (°)',x:'gelme açısı (°)',x0:20,x1:80,ysifir:false,enkucuk:'en küçük sapma',f:p=>u=>prizmaS(u,p.A,p.n).d,isaret:p=>p.i,not:'En küçük sapmada ışın prizmadan simetrik geçer. Grafik, ikinci yüzde tam yansıma olan gelme açılarında kesilir.'},
+ deney:{baslik:'Işın kaç derece sapar?',soru:'Sapma açısı kaç derecedir?',birim:'°',hane:1,gizli:'δ = ?',uyari:p=>prizmaS(p.i,p.A,p.n).tam?'Bu ayarda ışın ikinci yüzde tam yansıyor; sapma açısı yok. Gelme açısını, tepe açısını veya indisi değiştir.':'',sonuc:p=>prizmaS(p.i,p.A,p.n).d,sorular:['Hangi renk daha çok saptı?','Tepe açısı büyüyünce sapma ne oldu?','Beyaz ışık neden renklere ayrılır?']},
+ formul:['sin i₁ = n·sin r₁','r₁ + r₂ = A','δ = i₁ + i₂ − A'],hata:[['Prizma ışığa renk katar.','Renkler beyaz ışığın içinde zaten vardır; prizma ayırır.']],not:'Renkler görünsün diye ayrılma abartılmıştır. Sayılar ortadaki (sarı) ışın içindir. Çıkış açısı eksiyse ışın çıkış yüzünün normalinin öbür tarafındadır.'},
 {id:'fiber',ad:'Fiber Optik',ipucu:'Açıyı sınır açısının altına indir: ışık nereye gidiyor?',
  ayar:[['q','Duvara gelme açısı',50,88,1,'°',0,75],['n1','Çekirdek indisi n₁',1.45,1.6,0.01,'',2,1.5],['n2','Kılıf indisi n₂',1.3,1.44,0.01,'',2,1.4]],
  ciz(z,p,t,gizli){const{x,W,H}=z,o=H*.46,d=Math.min(70,H*.18),sol=16,sag=W-16,kr=Math.asin(p.n2/p.n1),q=p.q*Math.PI/180,tam=q>=kr,m=Math.tan(Math.PI/2-q);
@@ -416,9 +434,9 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
    z.etiket(tam?'tam yansıma: ışık içeride kalır':'ışık kılıfa kaçar',W/2,H*.82,tam?'#1f7a3a':'#c62828');}},
  oku:(p,t,tr)=>{const k=Math.asin(p.n2/p.n1)*180/Math.PI;return['sınır açısı = '+tr(k,1)+'°',p.q>=k?'tam yansıma':'ışık kaçıyor'];},
  grafik:{y:'Sınır açısı (°)',x:'kılıf indisi n₂',x0:1.3,x1:1.44,f:p=>u=>Math.asin(u/p.n1)*180/Math.PI,isaret:p=>p.n2,not:'İndisler birbirine yaklaştıkça sınır açısı 90°’ye yaklaşır.'},
- deney:{baslik:'Sınır açısı kaç derece?',soru:'Tam yansıma için sınır açısı kaç derecedir?',birim:'°',hane:1,gizli:'sınır açısı = ?',sonuc:p=>Math.asin(p.n2/p.n1)*180/Math.PI,sorular:['Kılıf indisi artınca sınır açısı nasıl değişti?','Kılıfın indisi neden çekirdekten küçük olmalı?','Fiber internet neden ışığı kaybetmeden taşır?']},
+ deney:{baslik:'Sınır açısı kaç derece?',soru:'Tam yansıma için sınır açısı kaç derecedir?',birim:'°',hane:1,gizli:'sınır açısı = ?',sonuc:p=>Math.asin(p.n2/p.n1)*180/Math.PI,sorular:['Kılıf indisi artınca sınır açısı nasıl değişti?','Kılıfın indisi neden çekirdekten küçük olmalı?','Fiber internet neden ışığı çok az kayıpla taşır?']},
  formul:['sin θ_s = n₂ / n₁','Tam yansıma: θ ≥ θ_s ve n₁ > n₂'],hata:[['Fiberin içi ayna kaplıdır.','Ayna yoktur; ışığı tam yansıma içeride tutar.']],not:'Açı, duvarın normaline göre ölçülür.'},
-{id:'goz',ad:'Göz Kusurları',ipucu:'Gözlük numarasını ayarla: görüntüyü retinaya düşür.',
+{id:'goz',ad:'Göz Kusurları',durgun:true,ipucu:'Gözlük numarasını ayarla: görüntüyü retinaya düşür.',
  sec:['tip','Kusur',[['miyop','Miyop'],['hiper','Hipermetrop']],'miyop'],
  ayar:[['D','Kusurun derecesi',0.5,6,0.25,'D',2,3],['G','Gözlük merceği',-6,6,0.25,'D',2,0]],
  kalan:p=>(p.tip==='miyop'?p.D:-p.D)+p.G,
@@ -433,7 +451,7 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
  grafik:{y:'Kalan kusur (D)',x:'gözlük merceği (D)',x0:-6,x1:6,f:p=>u=>Math.abs((p.tip==='miyop'?p.D:-p.D)+u),isaret:p=>p.G,not:'Kalan kusurun sıfır olduğu yer doğru gözlük numarasıdır.'},
  deney:{baslik:'Miyop göz en fazla nereyi net görür?',soru:'Gözlüksüz en uzak net nokta kaç cm’dir?',birim:'cm',hane:0,gizli:'uzak nokta = ?',uyari:p=>p.tip==='miyop'?'':'Bu deney miyop göz için; kusuru Miyop seç.',sonuc:p=>100/p.D,sorular:['Derece 2 katına çıkınca uzak nokta ne oldu?','Miyopta neden kalın kenarlı mercek gerekir?','Hipermetrop göz yakını neden zor görür?']},
  formul:['Miyop: uzak nokta d = 1 / D (metre)','Miyop → kalın kenarlı (−), hipermetrop → ince kenarlı (+)'],hata:[['Gözlük gözü iyileştirir.','Gözlük kusuru gidermez; ışığı odak retinaya düşecek şekilde kırar.']],not:'Odak kayması görünsün diye abartılmıştır. Basitleştirilmiş modeldir; gözlük numarasını göz doktoru belirler.'},
-{id:'golge',ad:'Gölge',ipucu:'Kaynağı büyüt: yarı gölge nasıl oluşuyor?',
+{id:'golge',ad:'Gölge',durgun:true,ipucu:'Kaynağı büyüt: yarı gölge nasıl oluşuyor?',
  ayar:[['a','Kaynak–cisim uzaklığı',20,50,1,'cm',0,30],['L','Kaynak–perde uzaklığı',60,150,5,'cm',0,90],['h','Cismin boyu',5,15,1,'cm',0,10],['s','Kaynağın boyu (0: noktasal)',0,10,1,'cm',0,0]],
  boy:p=>{const d=p.h*p.L/p.a,e=p.s*(p.L-p.a)/p.a;return{tam:Math.max(0,d-e),dis:d+e};},
  ciz(z,p,t,gizli){const{x,W,H}=z,o=H*.47,sol=34,sx=(W-80)/150,cx=sol+p.a*sx,px=sol+p.L*sx,b=this.boy(p),k=Math.min(H*.8/60,H*.78/b.dis),su=p.s*k/2,cu=p.h*k/2;
@@ -442,10 +460,10 @@ const EKCFG={ad:'Optik Laboratuvarı',anahtar:'ps-optik-ek-deney',anaGrup:'Gör�
    for(const[y1,y2]of[[-su,-cu],[su,cu],[su,-cu],[-su,cu]]){const m=(y2-y1)/(cx-sol);z.cizgi([sol,o+y1],[px,o+y1+m*(px-sol)],'rgba(224,138,0,.75)',1.5);if(!p.s&&y1!==0){}}}
   if(p.s){z.kutu(sol-6,o-su,12,2*su,'#ffc107',5,'#e08a00');}else z.daire(sol,o,9,'#ffc107','#e08a00');
   z.kutu(cx-4,o-cu,8,2*cu,'#4a525c',2);z.yazi('cisim',cx,o+cu+15,'#4a525c',11);z.yazi('kaynak',sol,o+Math.max(su,9)+15,'#4a525c',11);
-  if(!gizli)z.etiket('tam gölge '+z.tr(b.tam,1)+' cm'+(p.s?'  ·  yarı gölgeyle '+z.tr(b.dis,1)+' cm':''),W/2,H-10);},
- oku(p,t,tr){const b=this.boy(p);return['tam gölge = '+tr(b.tam,1)+' cm',p.s?'yarı gölge kuşağı = '+tr((b.dis-b.tam)/2,1)+' cm':'yarı gölge yok'];},
+  if(!gizli)z.etiket(b.tam<=0&&p.s?'tam gölge yok  ·  perdedeki yarı gölge boyu '+z.tr(b.dis,1)+' cm':'tam gölge '+z.tr(b.tam,1)+' cm'+(p.s?'  ·  yarı gölgeyle '+z.tr(b.dis,1)+' cm':''),W/2,H-10);},
+ oku(p,t,tr){const b=this.boy(p);if(!p.s)return['tam gölge = '+tr(b.tam,1)+' cm','yarı gölge yok'];if(b.tam<=0)return['tam gölge yok','perdedeki yarı gölge boyu = '+tr(b.dis,1)+' cm'];return['tam gölge = '+tr(b.tam,1)+' cm','yarı gölge kuşağı (her yanda) = '+tr((b.dis-b.tam)/2,1)+' cm'];},
  grafik:{y:'Tam gölge boyu (cm)',x:'kaynak–cisim uzaklığı (cm)',x0:20,x1:50,f:p=>u=>Math.max(0,p.h*p.L/u-p.s*(p.L-u)/u),isaret:p=>p.a,not:'Noktasal kaynakta cisim kaynaktan uzaklaştıkça gölge küçülür. Kaynak cisimden büyükse tam gölge tersine büyür.'},
- deney:{baslik:'Tam gölge kaç cm?',soru:'Perdedeki tam gölgenin boyu kaç cm’dir?',birim:'cm',hane:1,gizli:'gölge = ?',sonuc:p=>Math.max(0,p.h*p.L/p.a-p.s*(p.L-p.a)/p.a),sorular:['Perdeyi uzaklaştırınca gölge ne oldu?','Yarı gölge hangi kaynakta oluşur?','Cismi kaynağa yaklaştırınca gölge neden büyür?']},
+ deney:{baslik:'Tam gölge kaç cm?',soru:'Perdedeki tam gölgenin boyu kaç cm’dir?',birim:'cm',hane:1,gizli:'gölge = ?',sonuc:p=>Math.max(0,p.h*p.L/p.a-p.s*(p.L-p.a)/p.a),sorular:['Perdeyi uzaklaştırınca gölge ne oldu?','Yarı gölge hangi kaynakta oluşur?','Noktasal kaynakta cismi kaynağa yaklaştırınca gölge neden büyür?']},
  formul:['Noktasal kaynak: gölge = h·L / a','Geniş kaynak: tam gölge = h·L/a − s·(L−a)/a'],hata:[['Gölge cisimden çıkan bir şeydir.','Gölge, ışığın ulaşamadığı bölgedir.']],not:'Boylar sığmadığında dikey ölçek küçültülür; sayılara bak.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
@@ -480,13 +498,13 @@ function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1
  const tt=basladi&&!gizli()?t:0;M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
  const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(P(),tt,tr);
  const h=o.map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==h)E('okuma').innerHTML=h;
- const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
+ const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':M().durgun?'↻ Tekrar':calisiyor?'⏸ Durdur':t>=sureMi()?'↻ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  if(aktif&&calisiyor&&!document.hidden){t=Math.min(sureMi(),t+dt);if(t>=sureMi())calisiyor=false;sahne();if(panel==='grafikler'&&M().grafik.nokta&&++kare%8===0)grafikCiz();}
  requestAnimationFrame(dongu);}
-function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
+function oynat(){t=0;basladi=true;calisiyor=!M().durgun;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
 const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
@@ -498,34 +516,38 @@ function formulYaz(){E('formuller').innerHTML=M().formul.map(f=>`<div class="ek-
 function grafikCiz(){const g=M().grafik,k=E('grafikler');if(gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';return;}
  if(!k.querySelector('canvas'))k.innerHTML=`<canvas role="img" aria-label="${g.y} grafiği"></canvas><p class="ek-not"></p>`;
  const cv=k.querySelector('canvas'),[w,h,q]=boyut(cv),p=P(),f=g.f(p),a=g.x0,b=typeof g.x1==='function'?g.x1(p):g.x1;
- const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(...v);if(!(hi-lo>1e-9))hi=lo+1;
+ const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));const sv=v.filter(u=>u!==null&&Number.isFinite(u));
+ if(!sv.length){const[w0,h0,q0]=boyut(k.querySelector('canvas'));q0.clearRect(0,0,w0,h0);q0.fillStyle='#17150f';q0.font='bold 12px system-ui';q0.textAlign='left';q0.fillText(g.y,8,16);q0.font='12px system-ui';q0.fillStyle='#c62828';q0.fillText('Bu ayarda ışın ikinci yüzde tam yansıyor; çizilecek sapma yok.',8,h0/2);k.querySelector('p').textContent=g.not;return;}
+ let lo=g.ysifir===false?Math.min(...sv):Math.min(0,...sv),hi=Math.max(...sv);const smin=Math.min(...sv);if(!(hi-lo>1e-9))hi=lo+1;if(g.ysifir===false){const r0=hi-lo;lo-=r0*.3;hi+=r0*.08;}
  const L=50,R=12,T=26,B=34,X=u=>L+(u-a)/(b-a)*(w-L-R),Y=u=>T+(hi-u)/(hi-lo)*(h-T-B),yaz=u=>tr(u,Math.abs(hi)>=100?0:Math.abs(hi)>=10?1:2);
  q.clearRect(0,0,w,h);q.fillStyle='#17150f';q.font='bold 12px system-ui';q.textAlign='left';q.fillText(g.y,8,16);q.font='11px system-ui';q.fillStyle='#6b6557';
- q.strokeStyle='#e3ddcc';for(const u of[lo,0,hi]){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
+ q.strokeStyle='#e3ddcc';for(const u of(g.ysifir===false?[smin,hi]:[lo,0,hi])){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
  q.textAlign='left';q.fillText(tr(a,a%1?1:0),L,h-18);q.textAlign='right';q.fillText(tr(b,b%1?1:0),w-R,h-18);q.textAlign='center';q.fillText(g.x,(L+w-R)/2,h-5);
- q.strokeStyle='#1d5fd0';q.lineWidth=2.5;q.beginPath();v.forEach((u,n)=>{const px=X(a+(b-a)*n/120);n?q.lineTo(px,Y(u)):q.moveTo(px,Y(u));});q.stroke();
+ q.strokeStyle='#1d5fd0';q.lineWidth=2.5;q.beginPath();let acik=false;v.forEach((u,n)=>{if(u===null){acik=false;return;}const px=X(a+(b-a)*n/120);acik?q.lineTo(px,Y(u)):q.moveTo(px,Y(u));acik=true;});q.stroke();
+ if(g.enkucuk){const ni=v.indexOf(smin),ux=a+(b-a)*ni/120;q.setLineDash([4,4]);q.strokeStyle='#1f7a3a';q.lineWidth=1.2;q.beginPath();q.moveTo(L,Y(smin));q.lineTo(w-R,Y(smin));q.stroke();q.setLineDash([]);q.fillStyle='#1f7a3a';q.beginPath();q.arc(X(ux),Y(smin),4,0,7);q.fill();q.font='bold 11px system-ui';q.textAlign='center';q.fillText(g.enkucuk+': '+tr(smin,1)+'° (i ≈ '+tr(ux,0)+'°)',Math.max(L+70,Math.min(w-R-70,X(ux))),Y(smin)+17);}
  const u=g.nokta?(basladi?g.nokta(p,t):null):g.isaret?g.isaret(p):null;
- if(u!==null&&u>=a&&u<=b){q.fillStyle='#a8430f';q.beginPath();q.arc(X(u),Y(f(u)),5,0,7);q.fill();}
+ if(u!==null&&u>=a&&u<=b&&f(u)!==null&&Number.isFinite(f(u))){q.fillStyle='#a8430f';q.beginPath();q.arc(X(u),Y(f(u)),5,0,7);q.fill();}
  k.querySelector('p').textContent=g.not;}
 const gecmis=()=>kayit.filter(k=>k.mod===M().id);
 function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:'');let h='';
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
  else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p>${deney.kosul!==kosul()?'<p class="ek-not">Ayarlar sonuçtan sonra değişti; yukarıdaki sonuç önceki ayarlara aittir.</p><button data-e="yeni">Yeni deneme</button>':''}<p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');if(E('cikarim'))E('cikarim').addEventListener('input',e=>{deney.cikarim=e.target.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
  if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
+ else if(n==='yeni'){deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
   if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
-  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
+  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:'',cikarim:''};deneyYaz();oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
  else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad.replace(' Laboratuvarı','')+' Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
  deneyYaz();sahne();});
@@ -538,14 +560,15 @@ function tuslar(id){E(id).addEventListener('keydown',e=>{const a=[...E(id).query
 tuslar('konular');tuslar('paneller');
 document.querySelectorAll('#ek_konular button').forEach(b=>b.onclick=()=>modSec(+b.dataset.n));
 document.querySelectorAll('#ek_paneller button').forEach(b=>b.onclick=()=>panelSec(b.dataset.ep));
-E('baslat').onclick=()=>{if(gizli())return;if(!basladi||t>=sureMi())oynat();else{calisiyor=!calisiyor;sahne();}};
+E('baslat').onclick=()=>{if(gizli())return;if(!basladi||t>=sureMi()||M().durgun)oynat();else{calisiyor=!calisiyor;sahne();}};
 E('sifirla').onclick=()=>{PAR[i]=varsayilan(M());modSec(i);};
 new ResizeObserver(()=>{sahne();if(aktif&&panel==='grafikler')grafikCiz();}).observe(E('kutu'));
 const main=document.querySelector('main');
 function goster(ek){aktif=ek;main.classList.toggle('ek-acik',ek);calisiyor=false;if(ek)modSec(i);else window.dispatchEvent(new Event('resize'));}
 document.querySelectorAll('#ek_gruplar button').forEach(b=>b.onclick=()=>{const ek=b.dataset.g==='1';document.querySelectorAll('#ek_gruplar button').forEach(q=>q.setAttribute('aria-selected',q===b));goster(ek);});
+const hashEk=()=>{try{const h=(location.hash||'').slice(1),n=MODS.findIndex(m=>m.id===h);if(n<0)return;const g1=document.querySelector('#ek_gruplar [data-g="1"]');if(g1&&!aktif)g1.click();deney={adim:'bos',uyari:''};modSec(n);}catch(e){}};
 window.EK={modSec,oynat,sahne,panelSec,git:n=>{t=n;basladi=true;calisiyor=false;sahne();},durum:()=>({i,t,deney:deney.adim,sonuc:deney.sonuc,uyari:deney.uyari})};
-requestAnimationFrame(dongu);if(!cfg.anaGrup)goster(true);
+requestAnimationFrame(dongu);if(!cfg.anaGrup)goster(true);hashEk();addEventListener('hashchange',hashEk);
 })(EKCFG);
 </script>
 </body>
