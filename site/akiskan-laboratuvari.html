@@ -93,7 +93,7 @@
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
 @media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
-@media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}</style>
+@media (max-width:480px){#atisLab #okuma{gap:3px;flex-wrap:wrap}#atisLab #okuma span{flex:0 0 auto;font-size:11px;padding:1px 5px}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -224,7 +224,7 @@ function cizBasinc(){const p=P(),x1=W*.13,gen=W*.6,alt=H*.9,s=H*.68/2;olc={s,x:x
  // cetvel ve su yüksekliği tutamacı
  const rx=x1-14;cizgi([rx,V(2)],[rx,alt],'#6b6557',1.4);for(let i=0;i<=20;i++){const v=V(i/10);cizgi([rx-(i%5?4:8),v],[rx,v],'#6b6557',1.2);if(i%5===0)yazi(tr(i/10,1),rx-10,v+4,'#6b6557','right');}
  x.fillStyle='#1d5fd0';x.beginPath();x.moveTo(rx+2,V(p.Hb));x.lineTo(rx+14,V(p.Hb)-8);x.lineTo(rx+14,V(p.Hb)+8);x.fill();
- etiket('su yüksekliği H = '+tr(p.Hb,2)+' m',x1,Math.max(16,V(2)-10),'#1d5fd0');
+ etiket('su yüksekliği H = '+tr(p.Hb,2)+' m',x1,Math.max(16,V(2)-10,$('okuma').offsetHeight+22),'#1d5fd0');
  const sec_=p.nk[p.s];cizgi([x1,V(sec_.y)],[x1+gen,V(sec_.y)],'#a8430f',1.2,true);
  noktalar().forEach((n,j)=>{const i=deney.acik?p.s:j,bu_=i===p.s,u=U(n.u),v=V(n.y),h=Math.max(0,H_-n.y),P_=basinc({...p,h}),renk=DRENK[i%5];
   if(gor.kuvvet&&!gizli&&P_>0){const L=Math.min(30,4+Math.sqrt(P_/1000)*4.5);[[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>ok([u+a*(L+9),v+b*(L+9)],[u+a*9,v+b*9],renk,bu_?2.5:1.6));}

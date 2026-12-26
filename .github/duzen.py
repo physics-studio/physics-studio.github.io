@@ -91,7 +91,7 @@ def ana_sayfa(s):
 
 CDN, YEREL = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js', '/mathjax/tex-chtml.js'
 
-# marka: başlıktaki, ana sayfadaki ve alt bilgideki eski logo/ad yayında değiştirilir (title, meta, JSON-LD'ye dokunulmaz)
+# marka: başlıktaki, ana sayfadaki ve alt bilgideki eski logo/ad yayında değiştirilir (meta, JSON-LD'ye dokunulmaz; sekme başlığı sekme_basligi ile)
 AD = 'Physics Studio Interactive'
 YAZI = ('<span class="psm-y" aria-hidden="true"><span class="psm-a"><b>P</b>hysics <b>S</b>tudio</span>'
         '<span class="psm-i"><i>I</i>NTERACTIVE</span></span>')
@@ -114,8 +114,13 @@ def marka(yol, s):
         s = re.sub(r'<main\b.*?</main>', lambda m: m.group(0).replace('Physics.Studio', AD), s, flags=re.S)
     return s
 
+def sekme_basligi(s):
+    """Yalnız sekme başlığı: <title> ve izle.html'in kurduğu document.title (meta, og, canonical, JSON-LD değişmez)."""
+    s = re.sub(r'<title>[^<]*</title>', lambda m: m.group(0).replace('Physics.Studio', AD), s, count=1)
+    return re.sub(r"(document\.title=[^;\n]*?)Physics\.Studio", lambda m: m.group(1) + AD, s)
+
 def sayfa(yol, s):
-    s = s.replace(CDN, YEREL)
+    s = sekme_basligi(s.replace(CDN, YEREL))
     if yol == 'index.html':
         s = ana_sayfa(s)
     if yol == 'test.html':
