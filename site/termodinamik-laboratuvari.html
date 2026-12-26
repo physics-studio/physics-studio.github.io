@@ -472,7 +472,7 @@ const EKCFG={ad:'Termodinamik Laboratuvarı',anahtar:'ps-isi-ek-deney',anaGrup:'
   if(sivi){z.kutu(cx-w/2,y-26-yuk,w,yuk,p.madde==='su'?'#8fc3ee':'#d8c552',4);z.cizgi([cx-w/2,y-30-yuk-20],[cx-w/2,y-24],'#4a525c',3);z.cizgi([cx+w/2,y-30-yuk-20],[cx+w/2,y-24],'#4a525c',3);z.cizgi([cx-w/2,y-24],[cx+w/2,y-24],'#4a525c',3);}
   else z.kutu(cx-w*.35,y-24-yuk,w*.7,yuk,{al:'#c4c9cf',fe:'#7d8189',cu:'#c77b4a'}[p.madde],6,'#17150f');
   z.etiket(p.m+' kg',cx,y-30-yuk/2);
-  const tx=Math.min(W-40,cx+w/2+50),th=H*.55,ty=y-th,oran=g?0:Math.min(1,(T)/400);z.kutu(tx-7,ty,14,th,'#fffdf6',7,'#4a525c');z.kutu(tx-4,y-8-(th-14)*oran,8,(th-14)*oran+8,'#c62828',3);z.daire(tx,y+4,11,'#c62828');
+  const tx=Math.min(W-40,cx+w/2+50),ust=(document.getElementById('ek_okuma')?.offsetHeight||0)+32,ty=Math.max(y-H*.55,ust),th=y-ty,oran=g?0:Math.min(1,(T)/400);z.kutu(tx-7,ty,14,th,'#fffdf6',7,'#4a525c');z.kutu(tx-4,y-8-(th-14)*oran,8,(th-14)*oran+8,'#c62828',3);z.daire(tx,y+4,11,'#c62828');
   if(!g)z.etiket('T = '+z.tr(T,1)+' °C',tx,ty-10,'#c62828');
   function calis(u){return b&&u<1;}},
  oku(p,t,tr){const u=Math.min(1,t/6),dT=this.dT(p);return['verilen ısı Q = '+tr(p.G*p.sn*u/1000,1)+' kJ','ΔT = '+tr(dT*u,1)+' °C','c = '+this.c[p.madde]+' J/kg·°C',(p.madde==='su'&&20+dT>100)?'su 100 °C’ta kaynamaya başlar: bu model geçersiz':(p.madde==='yag'&&20+dT>200)?'dikkat: yağ bu sıcaklıkta duman çıkarır':(p.madde==='al'&&20+dT>660)?'alüminyum 660 °C’ta erir: bu model geçersiz':(p.madde==='cu'&&20+dT>1085)?'bakır 1085 °C’ta erir: bu model geçersiz':'ilk sıcaklık 20 °C'];},
