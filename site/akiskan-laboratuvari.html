@@ -8,7 +8,7 @@
 <meta name="description" content="Sıvı basıncı, kaldırma kuvveti ve delikten akış için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
 <link rel="canonical" href="https://physicsstudio.com.tr/akiskan-laboratuvari.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Akışkanlar Laboratuvarı · Physics.Studio">
+<meta property="og:title" content="Akışkanlar Laboratuvarı · Physics Studio Interactive">
 <meta property="og:description" content="Sıvı basıncı, kaldırma kuvveti ve delikten akış için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
 <meta property="og:url" content="https://physicsstudio.com.tr/akiskan-laboratuvari.html">
 <meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
@@ -89,10 +89,11 @@
 #atisLab #yan #degerler{margin:0 0 6px;font-size:13px}
 #atisLab #yan .alt{margin:6px 0;gap:4px}}
 #atisLab #okuma{right:8px}
-@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:nowrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px;white-space:nowrap}}
+@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:wrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px}}
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
 @media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:701px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) main.ek-acik{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}
 @media (max-width:480px){#atisLab #okuma{gap:3px;flex-wrap:wrap}#atisLab #okuma span{flex:0 0 auto;font-size:11px;padding:1px 5px}}</style>
 </head>
 <body class="page ed">
@@ -179,8 +180,9 @@ main.ek-var > h1{display:none}
 const $=id=>document.getElementById(id), RAD=Math.PI/180;
 const tr=(v,h=1)=>Number(v).toLocaleString('tr-TR',{minimumFractionDigits:h,maximumFractionDigits:h,useGrouping:false});
 const temiz=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const AYAR={Hb:['Su yüksekliği H',0,2,0.05,'m',2],yn:['Noktanın yerden yüksekliği y',0,2,0.05,'m',2],g:['Yer çekimi g',1.6,25,0.1,'m/s²',1],a:['Küpün kenarı a',5,20,1,'cm',0],rc:['Cismin yoğunluğu',200,3000,50,'kg/m³',0],
+const AYAR={Hb:['Sıvı yüksekliği H',0,2,0.05,'m',2],yn:['Noktanın yerden yüksekliği y',0,2,0.05,'m',2],g:['Yer çekimi g',1.6,25,0.1,'m/s²',1],a:['Küpün kenarı a',5,20,1,'cm',0],rc:['Cismin yoğunluğu',200,3000,50,'kg/m³',0],
  Hs:['Su yüzeyinin yüksekliği H',0,2,0.05,'m',2],y:['Seçili deliğin yüksekliği y',0.05,1.95,0.05,'m',2]};
+const OLCEK={su:60,yag:60,deniz:60,civa:700}; // manometre ibresi ve ok boyu için sabit üst sınır (kPa)
 const SIVI={su:['Su',1000,'29,95,208'],yag:['Zeytinyağı',920,'196,160,40'],deniz:['Deniz suyu',1030,'30,130,150'],civa:['Cıva',13600,'110,115,125']};
 const MOD={basinc:{ayar:['Hb','yn','g'],v:{sivi:'su',kap:'duz',Hb:1.5,yn:0.5,h:1,g:9.8,nk:[{u:0.5,y:0.5}],s:0}},kaldirma:{ayar:['a','rc','g'],v:{sivi:'su',a:10,rc:600,g:9.8}},akis:{ayar:['Hs','y','g'],v:{Hs:1.5,y:0.5,g:9.8,d:[0.5],s:0}}};
 const ILK=JSON.stringify(Object.fromEntries(Object.entries(MOD).map(([k,v])=>[k,v.v])));
@@ -224,30 +226,37 @@ function cizBasinc(){const p=P(),x1=W*.13,gen=W*.6,alt=H*.9,s=H*.68/2;olc={s,x:x
  // cetvel ve su yüksekliği tutamacı
  const rx=x1-14;cizgi([rx,V(2)],[rx,alt],'#6b6557',1.4);for(let i=0;i<=20;i++){const v=V(i/10);cizgi([rx-(i%5?4:8),v],[rx,v],'#6b6557',1.2);if(i%5===0)yazi(tr(i/10,1),rx-10,v+4,'#6b6557','right');}
  x.fillStyle='#1d5fd0';x.beginPath();x.moveTo(rx+2,V(p.Hb));x.lineTo(rx+14,V(p.Hb)-8);x.lineTo(rx+14,V(p.Hb)+8);x.fill();
- etiket('su yüksekliği H = '+tr(p.Hb,2)+' m',x1,Math.max(16,V(2)-10,$('okuma').offsetHeight+22),'#1d5fd0');
+ etiket('sıvı yüksekliği H = '+tr(p.Hb,2)+' m',x1,Math.max(16,V(2)-10,$('okuma').offsetHeight+22),'#1d5fd0');
  const sec_=p.nk[p.s];cizgi([x1,V(sec_.y)],[x1+gen,V(sec_.y)],'#a8430f',1.2,true);
  noktalar().forEach((n,j)=>{const i=deney.acik?p.s:j,bu_=i===p.s,u=U(n.u),v=V(n.y),h=Math.max(0,H_-n.y),P_=basinc({...p,h}),renk=DRENK[i%5];
-  if(gor.kuvvet&&!gizli&&P_>0){const L=Math.min(30,4+Math.sqrt(P_/1000)*4.5);[[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>ok([u+a*(L+9),v+b*(L+9)],[u+a*9,v+b*9],renk,bu_?2.5:1.6));}
+  if(gor.kuvvet&&!gizli&&P_>0){const L=6+30*Math.min(1,P_/1000/OLCEK[p.sivi]);[[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>ok([u+a*(L+9),v+b*(L+9)],[u+a*9,v+b*9],renk,bu_?2.5:1.6));}
   x.fillStyle='#fffdf6';x.strokeStyle=renk;x.lineWidth=bu_?4:2.5;x.beginPath();x.arc(u,v,8,0,7);x.fill();x.stroke();yazi(String(i+1),u,v+4,renk);
   etiket(gizli||!gor.deger?'? kPa':tr(P_/1000,1)+' kPa',u+11,v-11,renk);});
  // gösterge (seçili nokta)
- const gx=W*.87,gy=H*.3,R=Math.min(W*.1,52),P_=basinc({...p,h:Math.max(0,H_-sec_.y)}),oran=gizli?0:Math.min(1,P_/(SIVI[p.sivi][1]*25*2));x.fillStyle='#fffdf6';x.strokeStyle='#6b4d0e';x.lineWidth=4;x.beginPath();x.arc(gx,gy,R,0,7);x.fill();x.stroke();
+ const gx=W*.87,gy=H*.3,R=Math.min(W*.1,52),P_=basinc({...p,h:Math.max(0,H_-sec_.y)}),mx=OLCEK[p.sivi],oran=gizli?0:Math.min(1,P_/1000/mx);x.fillStyle='#fffdf6';x.strokeStyle='#6b4d0e';x.lineWidth=4;x.beginPath();x.arc(gx,gy,R,0,7);x.fill();x.stroke();
  for(let i=0;i<=10;i++){const a=Math.PI*(.75+1.5*i/10);cizgi([gx+Math.cos(a)*R*.72,gy+Math.sin(a)*R*.72],[gx+Math.cos(a)*R*.86,gy+Math.sin(a)*R*.86],'#4a525c',1.4);}
- const a=Math.PI*(.75+1.5*oran);ok([gx,gy],[gx+Math.cos(a)*R*.68,gy+Math.sin(a)*R*.68],'#c62828',3);yazi('nokta '+(p.s+1),gx,gy+R+18,'#6b4d0e');yazi(gizli||!gor.deger?'? kPa':tr(P_/1000,1),gx,gy+R*.55);
+ x.font='bold 10px system-ui';x.fillStyle='#4a525c';x.textAlign='center';[0,5,10].forEach(i=>{const q=Math.PI*(.75+1.5*i/10),rr=R+11;x.fillText(tr(mx*i/10,0),gx+Math.cos(q)*rr,gy+Math.sin(q)*rr+3);});
+ const a=Math.PI*(.75+1.5*oran);ok([gx,gy],[gx+Math.cos(a)*R*.68,gy+Math.sin(a)*R*.68],'#c62828',3);yazi('nokta '+(p.s+1)+' · kPa',gx,gy+R+22,'#6b4d0e');yazi(gizli||!gor.deger?'? kPa':tr(P_/1000,1),gx,gy+R*.55);
  etiket(SIVI[p.sivi][0]+' · ρ = '+SIVI[p.sivi][1]+' kg/m³',x1+gen/2,Math.min(H-6,alt+20),'#17150f','center');}
 function cizKaldirma(){const p=P(),d=kaldirma(),x1=W*.14,x2=W*.86,yuzey=H*.42,alt=H*.93,boy=28+p.a*4,cx=(x1+x2)/2,gizli=deney.gizli()||!basladi;
  olc={s:boy,x:cx,y:yuzey};
  sivi(x1,yuzey,x2-x1,alt-yuzey,SIVI[p.sivi][2]);kap(x1,H*.2,x2,alt);
  const tepe=gizli?yuzey-boy-40:yuzey+kup.y*boy-boy/2;
- const ton=Math.round(215-Math.min(1,(p.rc-200)/2800)*150);x.fillStyle=`rgb(${ton+20},${ton-20},${Math.max(20,ton-90)})`;x.fillRect(cx-boy/2,tepe,boy,boy);x.strokeStyle='#4a3418';x.lineWidth=2;x.strokeRect(cx-boy/2,tepe,boy,boy);
+ const ton=Math.round(215-Math.min(1,(p.rc-200)/2800)*150);
+ if(window.koyuKoru)koyuKoru(true);x.fillStyle=`rgb(${ton+20},${ton-20},${Math.max(20,ton-90)})`;x.fillRect(cx-boy/2,tepe,boy,boy);x.strokeStyle='#4a3418';x.lineWidth=2;x.strokeRect(cx-boy/2,tepe,boy,boy);if(window.koyuKoru)koyuKoru(false);
  if(!gizli){const alti=tepe+boy;if(alti>yuzey){x.fillStyle=`rgba(${SIVI[p.sivi][2]},.22)`;x.fillRect(cx-boy/2,Math.max(tepe,yuzey),boy,alti-Math.max(tepe,yuzey));}}
  else{cizgi([cx,H*.08],[cx,tepe],'#4a525c',1.5);}
- etiket('ρ cisim = '+p.rc,cx-boy/2-10,tepe+14,'#17150f','right');
- if(gor.kuvvet&&!gizli){const cy=tepe+boy/2,k=Math.max(24,Math.min(90,H*.2,H-cy-16))/Math.max(d.G,d.F);
-  ok([cx-12,cy],[cx-12,cy+d.G*k],'#1f7a3a');etiket('G',cx-22,cy+d.G*k,'#1f7a3a','right');
-  if(d.F*k>3){ok([cx+12,cy],[cx+12,cy-d.F*k],'#c62828');etiket('F_k',cx+22,cy-d.F*k+8,'#c62828');}
-  if(d.N>1e-6&&kup.otur){ok([cx+boy/2+8,tepe+boy],[cx+boy/2+8,tepe+boy-d.N*k],'#6b4d0e');etiket('N',cx+boy/2+18,tepe+boy-d.N*k+10,'#6b4d0e');}}
+ etiket('ρ cisim = '+p.rc+' kg/m³',cx-boy/2-10,tepe+14,'#17150f','right');
+ if(gor.kuvvet&&!gizli){const cy=tepe+boy/2,G=d.G,F=d.rs*d.V*batanAn()*p.g,bir=1000*d.V*p.g,asagi=Math.max(18,alt-cy-6),yukari=Math.max(18,cy-H*.2-6);
+  let k=40*boy/68/bir;if(G*k>asagi)k=asagi/G;if(F*k>yukari)k=yukari/F; // sabit ölçek: küp büyüyünce oklar da büyür; kaba sığmazsa hepsi birlikte küçülür
+  ok([cx-12,cy],[cx-12,cy+G*k],'#1f7a3a');etiket('G',cx-22,cy+G*k,'#1f7a3a','right');
+  if(F*k>3){ok([cx+12,cy],[cx+12,cy-F*k],'#c62828');etiket('Fₖ',cx+22,cy-F*k+8,'#c62828');}
+  if(d.N>1e-6&&kup.otur){const nk=Math.max(d.N*k,12);ok([cx+boy/2+8,tepe+boy],[cx+boy/2+8,tepe+boy-nk],'#6b4d0e');etiket('N',cx+boy/2+18,tepe+boy-nk+10,'#6b4d0e');}}
  etiket(SIVI[p.sivi][0]+' · ρ = '+d.rs+' kg/m³',x1+8,alt-8,'#17150f');}
+const batanAn=()=>Math.max(0,Math.min(1,kup.y+.5)); // küpün o anki konumuna göre batan oran
+let bildirM='',bildirZ=0;
+function bildirCiz(){if(bildirZ>performance.now())etiket(bildirM,W/2,H*.5,'#a8430f','center');}
+function bildir(m){bildirM=m;bildirZ=performance.now()+2600;ciz();setTimeout(ciz,2700);}
 const AGIR=0.4; // ağır çekim katsayısı: damlalar gerçek hızın 0,4 katıyla akar
 const DRENK=['#1d5fd0','#c62828','#1f7a3a','#7b3fb5','#c46a00'];
 const delikler=()=>deney.acik?[P().y]:P().d;
@@ -255,30 +264,32 @@ function cizAkis(){const p=P(),zemin=H*.88,s=Math.min((zemin-H*.14)/2.05,(W*.66)
  x.fillStyle='#8c5f36';x.fillRect(0,zemin,W,H-zemin);
  sivi(sol,Y(p.Hs),x0-sol,p.Hs*s,SIVI.su[2]);kap(sol,Y(2.05),x0,zemin);
  cizgi([sol,Y(p.Hs)],[x0+26,Y(p.Hs)],'#1d5fd0',1.2,true);etiket('H = '+tr(p.Hs,2)+' m',sol+4,Y(p.Hs)-6,'#1d5fd0');
- for(let m=0;X(m)<W-10;m+=.5){cizgi([X(m),zemin],[X(m),zemin+6],'#fff',1.2);yazi(tr(m,1),X(m),zemin+20,'#fff');}
+ for(let m=0;X(m)<W-10;m+=.5){cizgi([X(m),zemin],[X(m),zemin+6],'#fff',1.2);yazi(tr(m,1),X(m),zemin+20,'#fff');}yazi('x (m)',W-8,zemin+35,'#fff','right');
+ const sev=[];{const yer=[];delikler().map((y,i)=>({i,v:akis({...p,y}).v,px:X(akis({...p,y}).R)})).filter(o=>o.v>0).sort((a,b)=>a.px-b.px).forEach(o=>{let k=0;while(yer.some(q=>q.k===k&&Math.abs(q.px-o.px)<76))k++;yer.push({k,px:o.px});sev[o.i]=k;});}
  delikler().forEach((y,i)=>{const sec_=deney.acik||i===p.s,renk=DRENK[i%5],d=akis({...p,y}),q0=Y(y);
   x.fillStyle='#f6f1e4';x.fillRect(x0-3,q0-4,7,8);
   if(gizli){x.fillStyle='#8c5f36';x.fillRect(x0-4,q0-5,10,10);}
   x.strokeStyle=renk;x.lineWidth=sec_?3:1.6;x.beginPath();x.arc(x0,q0,sec_?9:7,0,7);x.stroke();
   etiket('y = '+tr(y,2),x0-13,q0+4,renk,'right');
-  if(gizli||d.v<=0){if(d.v<=0&&!gizli)etiket('su yüzeyinin üstünde',x0+14,q0+4,renk);return;}
+  if(gizli||d.v<=0){if(d.v<=0&&!gizli)etiket(Math.abs(y-p.Hs)<1e-6?'su yüzeyi hizasında':'su yüzeyinin üstünde',x0+14,q0+4,renk);return;}
   const gecen=azHareket?d.t:faz*AGIR,tSon=Math.min(d.t,gecen),yol=t=>[X(d.v*t),Y(y-.5*p.g*t*t)];
   x.strokeStyle=renk;x.globalAlpha=.75;x.lineWidth=sec_?6:4;x.lineCap='round';x.beginPath();for(let k=0;k<=40;k++){const q=yol(tSon*k/40);k?x.lineTo(...q):x.moveTo(...q);}x.stroke();x.lineCap='butt';x.globalAlpha=1;
   x.fillStyle='#e9f1ff';for(let t=(faz*AGIR)%.07;t<tSon;t+=.07){const q=yol(t);x.beginPath();x.arc(q[0],q[1],sec_?2.8:2,0,7);x.fill();}
   if(gor.kuvvet&&sec_){const L=Math.min(90,d.v*9);ok([x0+10,q0],[x0+10+L,q0],renk);etiket('v',x0+14+L,q0-5,renk);}
-  if(gor.cizgi&&gecen>=d.t){const n=delikler().length;cizgi([X(d.R),zemin-10],[X(d.R),zemin],renk,2);etiket(gor.deger?'x = '+tr(d.R,2)+' m':'x = ?',Math.min(W-40,X(d.R)),zemin-14-(n>1?i*18:0),renk,'center');}});
+  if(gor.cizgi&&gecen>=d.t){const n=delikler().length;cizgi([X(d.R),zemin-10],[X(d.R),zemin],renk,2);etiket(gor.deger?'x = '+tr(d.R,2)+' m':'x = ?',Math.min(W-40,X(d.R)),zemin-14-(n>1?(sev[i]||0)*18:0),renk,'center');}});
  if(!gizli)etiket('ağır çekim 0,4× · g hızı değiştirir, menzili değiştirmez',W-8,100,'#6b6557','right');
  if(!gizli&&!deney.acik&&delikler().length===1)etiket('Duvara dokunup yeni delik aç',W-8,82,'#6b4d0e','right');
- else if(gizli&&!deney.acik)etiket('Duvara dokun: delik aç',W-8,82,'#6b4d0e','right');}
+ else if(gizli&&!deney.acik)etiket('Duvara dokun: delik aç',W-8,82,'#6b4d0e','right');bildirCiz();}
 function okuma(){const p=P(),o=[];
- if(!deney.gizli()&&!basladi)o.push('▶ Başlat’a bas');
- else if(!deney.gizli()&&gor.deger){
-  if(mod==='basinc'){const b=basinc();o.push('nokta '+(P().s+1)+': derinlik h = '+tr(P().h,2)+' m','sıvı basıncı = '+tr(b/1000,1)+' kPa','toplam (hava dahil) = '+tr(101.3+b/1000,1)+' kPa');}
-  else if(mod==='kaldirma'){const d=kaldirma();o.push(d.batan<1?'Yüzüyor':d.N<1e-6?'Askıda kalır':'Batıyor','G = '+tr(d.G,2)+' N','F_k = '+tr(d.F,2)+' N','batan = %'+tr(d.batan*100,0));}
-  else{const d=akis();const n=delikler().length;if(n>1)o.push('seçili delik: '+(P().s+1)+' / '+n);o.push('v = '+tr(d.v,2)+' m/s','menzil x = '+tr(d.R,2)+' m','uçuş = '+tr(d.t,2)+' s');}}
- else o.push(mod==='basinc'?'Kap boş':mod==='kaldirma'?'Küp bırakılacak':'Delikler tıpalı');
+ if(deney.gizli())o.push('Önce tahminini yaz');
+ else if(!basladi)o.push('▶ Başlat’a bas');
+ else if(mod==='kaldirma'){const d=kaldirma(),b=batanAn();o.push(d.batan<1?'Yüzüyor':d.N<1e-6?'Askıda kalır':'Batıyor');
+  if(gor.deger)o.push('G = '+tr(d.G,2)+' N','Fₖ = '+tr(d.rs*d.V*b*p.g,2)+' N','batan = %'+tr(b*100,0));}
+ else if(gor.deger){
+  if(mod==='basinc'){const b=basinc();o.push('nokta '+(P().s+1)+': derinlik h = '+tr(P().h,2)+' m','sıvı basıncı = '+tr(b/1000,1)+' kPa','toplam (hava dahil) = '+tr(101.3+b/1000,1)+' kPa');if(Math.abs(p.g-9.8)>1e-9)o.push('hava basıncı: Dünya değeri 101,3 kPa alındı');}
+  else{const d=akis();const n=delikler().length;if(n>1)o.push('seçili delik: '+(P().s+1)+' / '+n);o.push('v = '+tr(d.v,2)+' m/s','menzil x = '+tr(d.R,2)+' m','uçuş = '+(d.v>0?tr(d.t,2)+' s':'-'));}}
  $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');}
-function ciz(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=basladi&&!deney.gizli()?'↻ Tekrar':'▶ Başlat';[W,H]=boyut(c);if(!W)return;duvar();({basinc:cizBasinc,kaldirma:cizKaldirma,akis:cizAkis})[mod]();okuma();if(panel==='grafikler')grafikCiz();}
+function ciz(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textContent=basladi&&!deney.gizli()?'↻ Tekrar':'▶ Başlat';[W,H]=boyut(c);if(!W)return;duvar();({basinc:cizBasinc,kaldirma:cizKaldirma,akis:cizAkis})[mod]();bildirCiz();okuma();if(panel==='grafikler')grafikCiz();}
 const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // küpün merkezi, yüzeye göre küp boyu cinsinden (aşağı artı)
 function hedef(){const d=kaldirma(),p=P(),boy=28+p.a*4,[,h]=boyut(c);const dip=(h*.93-h*.42-2)/boy-.5;return d.batan<1?{y:d.batan-.5,otur:false}:d.N<1e-6?{y:1,otur:false}:{y:dip,otur:true};}
@@ -286,23 +297,24 @@ let onceki=0;function dongu(z){const dt=Math.min(0.03,(z-onceki)/1000||0);onceki
  if(basladi&&ilerleme<1){ilerleme=azHareket?1:Math.min(1,ilerleme+dt/(mod==='basinc'?1.6:.6));if(mod!=='kaldirma')ciz();}
  if(!document.hidden&&!surukle&&!deney.gizli()&&basladi){
   if(mod==='kaldirma'){const h=hedef();const fark=h.y-kup.y;if(azHareket){kup={y:h.y,v:0,otur:h.otur};}else{kup.v+=(fark*30-kup.v*5)*dt;kup.y+=kup.v*dt;if(h.otur&&kup.y>h.y){kup.y=h.y;kup.v=0;}kup.otur=h.otur&&Math.abs(h.y-kup.y)<.02;}
-    if(Math.abs(kup.v)>.002||Math.abs(fark)>.002){[W,H]=boyut(c);duvar();cizKaldirma();}else if(!kup.son||kup.son!==String(kup.otur)){kup.son=String(kup.otur);[W,H]=boyut(c);duvar();cizKaldirma();}}
+    if(Math.abs(kup.v)>.002||Math.abs(fark)>.002){[W,H]=boyut(c);duvar();cizKaldirma();okuma();}else if(!kup.son||kup.son!==String(kup.otur)){kup.son=String(kup.otur);[W,H]=boyut(c);duvar();cizKaldirma();okuma();}}
   else if(mod==='akis'&&!azHareket){faz+=dt;[W,H]=boyut(c);duvar();cizAkis();}}
  requestAnimationFrame(dongu);}
 function oynat(){faz=0;basladi=true;ilerleme=azHareket?1:0;kup={y:-1.4,v:0};ciz();}
-function yeni(){if(deney.adim==='sonuc'){deney.adim='hazirla';deney.simdi=null;deneyYaz();}ciz();}
+function yeni(){ciz();}
 function grafikCiz(){const k=$('grafikler'),p=P();if(deney.gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';k.dataset.m='';return;}
  if(k.dataset.m!==mod){k.dataset.m=mod;k.innerHTML='<canvas role="img" aria-label="Akışkanlar grafiği"></canvas><p id="grafikNot"></p>';}
  let not;const tavan=v=>{const a=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-3))));return Math.ceil(v/a)*a;};
  if(mod==='basinc'){const f=h=>basinc({...p,h})/1000;egri(k.children[0],'Sıvı basıncı (kPa)','derinlik h (m)',0,2,0,tavan(f(2)),f,[p.h,f(p.h)],null);not='Basınç derinlikle doğru orantılıdır; kabın biçimine bağlı değildir.';}
- else if(mod==='kaldirma'){const d=kaldirma(),f=rc=>kaldirma({...p,rc}).F;egri(k.children[0],'Kaldırma kuvveti (N)','cismin yoğunluğu (kg/m³)',200,3000,0,tavan(d.rs*d.V*p.g),f,[p.rc,d.F],null);not='Cisim yüzerken F_k ağırlığa eşittir; tam batınca artık yoğunlukla değişmez.';}
+ else if(mod==='kaldirma'){const d=kaldirma(),f=rc=>kaldirma({...p,rc}).F;egri(k.children[0],'Kaldırma kuvveti (N)','cismin yoğunluğu (kg/m³)',200,3000,0,tavan(d.rs*d.V*p.g),f,[p.rc,d.F],null);not='Cisim yüzerken Fₖ ağırlığa eşittir; tam batınca artık yoğunlukla değişmez.';}
+ else if(p.Hs<=0){egri(k.children[0],'Menzil x (m)','delik yüksekliği y (m)',0,1,0,1,()=>0,null,null);not='Kapta su yok (H = 0): hiçbir delikten su akmaz, menzil her yerde 0.';}
  else{const f=y=>y<p.Hs?akis({...p,y}).R:0;egri(k.children[0],'Menzil x (m)','delik yüksekliği y (m)',0,Math.max(.05,p.Hs),0,tavan(p.Hs),f,[p.y,akis().R],null);not='Menzil en çok, delik su yüksekliğinin ortasındayken (y = H/2) olur.';}
  $('grafikNot').textContent=not;}
 const eks=u=>tr(u,Number.isInteger(+u.toFixed(6))?0:Number.isInteger(+(u*10).toFixed(6))?1:2);
 function egri(k,baslik,xad,xmin,xmax,ymin,ymax,f,pt,not){const[w,h,g]=boyut(k);g.clearRect(0,0,w,h);g.fillStyle='#17150f';g.font='bold 12px system-ui';g.textAlign='left';g.fillText(baslik,8,16);
  const L=38,R=10,T=28,B=30,Xg=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R),Yg=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
- g.font='11px system-ui';g.fillStyle='#6b6557';g.strokeStyle='#d9d2c0';g.lineWidth=1;g.textAlign='right';[ymin,0,ymax].filter((u,i,a)=>a.indexOf(u)===i).forEach(u=>{g.beginPath();g.moveTo(L,Yg(u));g.lineTo(w-R,Yg(u));g.stroke();g.fillText(eks(u),L-5,Yg(u)+4);});
- g.fillText(eks(xmax),w-R,h-16);g.textAlign='center';g.fillText(xad,w/2,h-4);g.textAlign='left';g.fillText(eks(xmin),L,h-16);
+ g.font='11px system-ui';g.fillStyle='#6b6557';g.strokeStyle='#d9d2c0';g.lineWidth=1;g.textAlign='right';[0,1,2,3,4].map(i=>ymin+(ymax-ymin)*i/4).forEach(u=>{g.beginPath();g.moveTo(L,Yg(u));g.lineTo(w-R,Yg(u));g.stroke();g.fillText(eks(u),L-5,Yg(u)+4);});
+ g.textAlign='right';g.fillText(eks(xmax),w-R,h-16);g.textAlign='center';[1,2,3].forEach(i=>g.fillText(eks(xmin+(xmax-xmin)*i/4),Xg(xmin+(xmax-xmin)*i/4),h-16));g.fillText(xad,w/2,h-4);g.textAlign='left';g.fillText(eks(xmin),L,h-16);
  g.save();g.beginPath();g.rect(L,T,w-L-R,h-T-B);g.clip();g.strokeStyle='#1d5fd0';g.lineWidth=2;g.beginPath();let once=null;
  for(let i=0;i<=600;i++){const v=xmin+(xmax-xmin)*i/600,u=f(v);if(u===null||(once!==null&&Math.abs(u-once)>(ymax-ymin)/2)){once=null;continue;}once===null?g.moveTo(Xg(v),Yg(u)):g.lineTo(Xg(v),Yg(u));once=u;}g.stroke();g.restore();
  if(pt&&pt[1]>=ymin&&pt[1]<=ymax){g.fillStyle='#a8430f';g.beginPath();g.arc(Xg(pt[0]),Yg(pt[1]),5,0,7);g.fill();}}
@@ -313,13 +325,13 @@ try{const k=JSON.parse(localStorage.getItem(DKEY));if(Array.isArray(k))deney.kay
 const sakla=()=>{try{localStorage.setItem(DKEY,JSON.stringify(deney.kayit));}catch(e){}};
 const DENEY={
  basinc:{ad:'Sıvı Basıncı',baslik:'Sıvı basıncı neye bağlı?',soru:'Seçili ölçüm noktasındaki sıvı basıncı kaç kPa olur? (hava basıncı hariç)',birim:'kPa',SORU:['Kabın şeklini değiştir: aynı derinlikteki basınç değişti mi? Neden?','İki noktayı aynı yükseklikte farklı yerlere koy: basınçlarını karşılaştır.','Noktanın derinliğini 2 katına çıkar: basınç kaç katına çıktı?']},
- kaldirma:{ad:'Kaldırma Kuvveti',baslik:'Cisme ne kadar kaldırma kuvveti etki eder?',soru:'Küpe etki eden kaldırma kuvveti kaç N olur?',birim:'N',SORU:['Yüzen cisimde F_k ile ağırlığı karşılaştır.','Sıvıyı değiştir: batan kısım nasıl değişti?','Batan cismin yoğunluğunu artır: F_k neden değişmiyor?']},
+ kaldirma:{ad:'Kaldırma Kuvveti',baslik:'Cisme ne kadar kaldırma kuvveti etki eder?',soru:'Küp dengeye geldiğinde (denge durumunda) ona etki eden kaldırma kuvveti kaç N olur?',birim:'N',SORU:['Yüzen cisimde Fₖ ile ağırlığı karşılaştır.','Sıvıyı değiştir: batan kısım nasıl değişti?','Batan cismin yoğunluğunu artır: Fₖ neden değişmiyor?']},
  akis:{ad:'Delikten Akış',baslik:'Fışkıran su ne kadar uzağa düşer?',soru:'Su, kabın dibinden kaç m uzağa düşer?',birim:'m',SORU:['Deliği hangi yüksekliğe açarsan su en uzağa gider?','y = 0,25 H ile y = 0,75 H için menzilleri karşılaştır.','g’yi değiştir: hız değişti, menzil değişti mi? Neden?']}};
 const deger=(k,v)=>{const a=AYAR[k];return tr(v,a[5])+(a[4]==='°'?'°':a[4]?' '+a[4]:'');};
 const olcu=(k,v)=>tr(v,2)+' '+DENEY[k.mod].birim;
 const bu=()=>deney.kayit.filter(k=>k.mod===mod);
 const kosul=()=>(mod!=='akis'?SIVI[P().sivi][0]+', ':'')+(mod==='basinc'?KAP[P().kap][0]+' kap, ':'')+MOD[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,P()[k])).join(', ');
-const rapor=()=>'PHYSICS.STUDIO LAB · Akışkanlar Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+const rapor=()=>'PHYSICS STUDIO INTERACTIVE · Akışkanlar Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
 const kaydirici=(on,k)=>{const a=AYAR[k];return`<div class="ayar"><label for="${on}_${k}">${a[0]}</label><output id="${on}o_${k}">${deger(k,P()[k])}</output><input type="range" id="${on}_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${P()[k]}"></div>`;};
 const sec=(oz,liste,secili,ad)=>`<div class="hazir" role="group" aria-label="${ad}" style="margin:0 0 8px">${liste.map(([k,a])=>`<button data-sec="${oz}" data-deger="${k}" aria-pressed="${secili===k}">${a}</button>`).join('')}</div>`;
 const tipSec=()=>mod==='akis'?'':(mod==='basinc'?sec('kap',Object.entries(KAP).map(([k,v])=>[k,v[0]]),P().kap,'Kap şekli'):'')+sec('sivi',Object.entries(SIVI).map(([k,v])=>[k,v[0]]),P().sivi,'Sıvı');
@@ -341,7 +353,7 @@ $('deney').addEventListener('click',e=>{if(secim(e)){deneyYaz();ciz();return;}
  if(n==='basla'){deney.acik=true;deney.adim='hazirla';deney.uyari='';}
  else if(n==='cik'){deney.acik=false;}
  else if(n==='at'){const v=parseFloat(String($('d_tahmin').value).replace(',','.'));
-  if(!(v>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else if(mod==='basinc'&&!P().h)deney.uyari='Nokta suyun dışında: H’yi artır ya da noktayı aşağı al.';else if(mod==='akis'&&P().y>=P().Hs)deney.uyari='Delik su yüzeyinin üstünde: y’yi azalt.';else return tahminEt(v);}
+  if(v<0)deney.uyari='Tahmin negatif olamaz.';else if(!(v>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else if(mod==='basinc'&&!P().h)deney.uyari='Nokta suyun dışında: H’yi artır ya da noktayı aşağı al.';else if(mod==='akis'&&P().y>=P().Hs)deney.uyari='Delik su yüzeyinin üstünde: y’yi azalt.';else return tahminEt(v);}
  else if(n==='grafik'){panelSec('grafikler');return;}
  else if(n==='kaydet'){deney.kayit.push(deney.simdi);if(deney.kayit.length>40)deney.kayit.shift();sakla();deney.adim='hazirla';deney.simdi=null;}
  else if(n==='sil'){deney.kayit=deney.kayit.filter(k=>k.mod!==mod);sakla();}
@@ -355,16 +367,16 @@ function ayarYaz(){const p=P();if(mod==='akis')p.d[p.s]=p.y;
  $('degerler').innerHTML='<b>'+(mod==='akis'?'Su dolu kap':SIVI[p.sivi][0])+'</b>'+MOD[mod].ayar.map(k=>`${({Hb:'H',yn:'y',g:'g',a:'a',rc:'ρ cisim',Hs:'H',y:'y'})[k]} = ${deger(k,p[k])}`).join(' · ');}
 $('ayarlar').addEventListener('click',e=>{if(secim(e))yeni();});
 function aracKur(){const l={basinc:[['kuvvet','Basınç okları'],['deger','Sayıları göster']],kaldirma:[['kuvvet','Kuvvetler'],['deger','Sayıları göster']],akis:[['kuvvet','Hız oku'],['cizgi','Menzil işareti'],['deger','Sayıları göster']]}[mod];
- $('araclar').innerHTML='<div class="komut">'+l.map(([a,ad])=>`<button data-a="${a}" aria-pressed="${gor[a]}">${ad}</button>`).join('')+'</div><p style="font-size:13px;color:var(--soluk)">'+({basinc:'Kabın içinde istediğin yere dokunup ölçüm noktası ekle (en çok 5). Noktayı sürükle; seçili noktaya tekrar dokunursan silinir. Su yüksekliğini soldaki mavi okla değiştir.',kaldirma:'Küpü tutup kaldır ya da bastır, bırakınca dengeye döner.',akis:'Duvarda istediğin yere dokunup delik aç (en çok 5). Deliği sürükleyerek taşı, deliğe dokunarak kapat.'})[mod]+'</p>';}
+ $('araclar').innerHTML='<div class="komut">'+l.map(([a,ad])=>`<button data-a="${a}" aria-pressed="${gor[a]}">${ad}</button>`).join('')+'</div><p style="font-size:13px;color:var(--soluk)">'+({basinc:'Kabın içinde istediğin yere dokunup ölçüm noktası ekle (en çok 5). Noktayı sürükle; seçili noktaya tekrar dokunursan silinir. Sıvı yüksekliğini soldaki mavi okla değiştir.',kaldirma:'Küpü tutup kaldır ya da bastır, bırakınca dengeye döner.',akis:'Duvarda istediğin yere dokunup delik aç (en çok 5). Deliği sürükleyerek taşı, deliğe dokunarak kapat.'})[mod]+'</p>';}
 $('araclar').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;gor[a]=!gor[a];b.setAttribute('aria-pressed',gor[a]);ciz();});
 const FORMUL={basinc:[['P = ρ·g·h','P toplam = P₀ + ρ·g·h','1 kPa = 1000 Pa'],[['Geniş kapta basınç daha büyüktür.','Basınç yalnız derinliğe, yoğunluğa ve g’ye bağlıdır.'],['Sıvı basıncı yalnız aşağı doğru etki eder.','Her yönde etki eder.']]],
- kaldirma:[['F_k = ρ sıvı · V batan · g','Yüzen cisim: F_k = G','V batan / V = ρ cisim / ρ sıvı'],[['Ağır cisim batar.','Yoğunluğu sıvınınkinden büyük olan cisim batar.'],['Derine indikçe kaldırma kuvveti artar.','Tam batmış cisimde derinlikle değişmez.']]],
+ kaldirma:[['Fₖ = ρ sıvı · V batan · g','Yüzen cisim: Fₖ = G','V batan / V = ρ cisim / ρ sıvı (yüzen veya askıda cisim)'],[['Ağır cisim batar.','Yoğunluğu sıvınınkinden büyük olan cisim batar.'],['Derine indikçe kaldırma kuvveti artar.','Tam batmış cisimde derinlikle değişmez.']]],
  akis:[['v = √(2·g·h)','t = √(2·y / g)','x = v·t = 2·√(h·y)'],[['En alttaki delik en uzağa fışkırtır.','En hızlı odur; menzil ise ortadaki delikte en büyüktür.'],['Kabın genişliği fışkırma hızını belirler.','Hız, delikten su yüzeyine olan derinliğe bağlıdır.']]]};
-function formulYaz(){const[f,h]=FORMUL[mod];$('formuller').innerHTML=f.map(a=>`<div class="f">${a}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+h.map(([y,d])=>`<li><s>${y}</s><br>${d}</li>`).join('')+'</ul><p style="font-size:13px">'+({basinc:'Model: durgun, sıkıştırılamayan sıvı. Hava basıncı 101,3 kPa alınır.',kaldirma:'Model: düşey kalan düzgün küp; sıvı seviyesinin yükselmesi ve dalgalar ihmal edilir. Küpün çizim boyu ölçekli değildir.',akis:'Model: viskozitesiz su, çok küçük delik, su seviyesi sabit, hava direnci yok.'})[mod]+'</p>';}
+function formulYaz(){const[f,h]=FORMUL[mod];$('formuller').innerHTML=f.map(a=>`<div class="f">${a}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+h.map(([y,d])=>`<li><s>${y}</s><br>${d}</li>`).join('')+'</ul><p style="font-size:13px">'+({basinc:'Model: durgun, sıkıştırılamayan sıvı. Hava basıncı, g ne olursa olsun Dünya değeri olan 101,3 kPa alınır.',kaldirma:'Model: düşey kalan düzgün küp; sıvı seviyesinin yükselmesi ve dalgalar ihmal edilir. Küpün çizim boyu ölçekli değildir.',akis:'Model: viskozitesiz su, çok küçük delik, su seviyesi sabit, hava direnci yok.'})[mod]+'</p>';}
 function sekmeKur(kutu,sec){const b=[...$(kutu).querySelectorAll('[role=tab]')];b.forEach((t,i)=>{t.onclick=()=>sec(t.dataset.m||t.dataset.p);t.onkeydown=e=>{const j={ArrowRight:(i+1)%b.length,ArrowLeft:(i+b.length-1)%b.length,Home:0,End:b.length-1}[e.key];if(j===undefined)return;e.preventDefault();b[j].focus();b[j].click();};});}
 const isaretle=(kutu,anahtar,v)=>$(kutu).querySelectorAll('[role=tab]').forEach(t=>{const s=t.dataset[anahtar]===v;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;});
 function panelSec(p){panel=p;isaretle('paneller','p',p);['ayarlar','deney','araclar','grafikler','formuller'].forEach(i=>$(i).hidden=i!==p);if(p==='deney')deneyYaz();if(p==='ayarlar')ayarYaz();if(p==='grafikler')grafikCiz();}
-function modSec(m){mod=m;faz=0;basladi=false;ilerleme=0;kup={y:-1.4,v:0};deney.adim='hazirla';deney.simdi=null;deney.uyari='';isaretle('konular','m',m);ayarKur();aracKur();formulYaz();deneyYaz();guncelle();panelSec(panel);}
+function modSec(m){mod=m;deney.acik=false;faz=0;basladi=false;ilerleme=0;kup={y:-1.4,v:0};deney.adim='hazirla';deney.simdi=null;deney.uyari='';isaretle('konular','m',m);ayarKur();aracKur();formulYaz();deneyYaz();guncelle();panelSec(panel);}
 function guncelle(){ciz();}
 /* ---------- sürükleme ---------- */
 const konum=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
@@ -376,13 +388,13 @@ c.addEventListener('pointerdown',e=>{const[a,b]=konum(e),p=P();tasindi=false;yen
   if(a<olc.x&&mm>-.1&&mm<2.1&&!kilit()&&!(deney.acik&&deney.adim==='sonuc'))surukle='yuzey';
   else{let i=-1,en=22;p.nk.forEach((n,k)=>{if(deney.acik&&k!==p.s)return;const d=Math.hypot(a-(olc.x+n.u*olc.gen),b-(olc.y-n.y*olc.s));if(d<en){en=d;i=k;}});
    if(i>=0){yeniDelik=i!==p.s;p.s=i;p.yn=p.nk[i].y;surukle='nokta';}
-   else if(!kilit()&&mm>=-.03&&mm<=2&&icinde(p.kap,uu,Math.max(.001,Math.min(1.999,mm)))){const y=sinirla('yn',mm);
+   else if(!kilit()&&mm>=-.03&&mm<=2&&icinde(p.kap,uu,Math.max(.001,Math.min(1.999,mm)))){if(!deney.acik&&p.nk.length>=5){bildir('En çok 5 ölçüm noktası konabilir. Birine dokunup seç.');return;}const y=sinirla('yn',mm);
     if(!deney.acik&&p.nk.length<5){p.nk.push({u:uu,y});p.s=p.nk.length-1;}p.nk[p.s].u=uu;p.yn=y;yeniDelik=true;surukle='nokta';}
    if(surukle)ayarYaz();}}
  else if(mod==='kaldirma'){const boy=olc.s,cy=olc.y+kup.y*boy;if(!deney.gizli()&&Math.abs(a-olc.x)<boy/2+12&&Math.abs(b-cy)<boy/2+12)surukle='kup';}
  else if(!kilit()&&Math.abs(a-olc.x)<34&&b>Y(2.05)-6&&b<olc.y+4){const liste=delikler();let i=-1,en=17;liste.forEach((y,k)=>{const u=Math.abs(b-Y(y));if(u<en){en=u;i=k;}});
   if(deney.acik){p.y=sinirla('y',(olc.y-b)/olc.s);}
-  else{if(i<0){if(p.d.length<5){p.d.push(0);i=p.d.length-1;}else i=p.s;yeniDelik=true;p.s=i;p.d[i]=p.y=sinirla('y',(olc.y-b)/olc.s);}else{p.s=i;p.y=p.d[i];}}
+  else{if(i<0){if(p.d.length>=5){bildir('En çok 5 delik açılabilir. Birine dokunup seç ya da kapat.');return;}p.d.push(0);i=p.d.length-1;yeniDelik=true;p.s=i;p.d[i]=p.y=sinirla('y',(olc.y-b)/olc.s);}else{yeniDelik=i!==p.s;p.s=i;p.y=p.d[i];}}
   surukle='delik';ayarYaz();}
  if(surukle){if(surukle==='kup'){basladi=true;ilerleme=1;}else if(basladi&&mod==='basinc')ilerleme=1;c.setPointerCapture(e.pointerId);ciz();}});
 c.addEventListener('pointermove',e=>{if(!surukle)return;const[a,b]=konum(e),p=P();if(Math.hypot(a-basNokta[0],b-basNokta[1])>6)tasindi=true;
@@ -433,8 +445,9 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
   x.beginPath();for(let u=x0;u<=x1;u+=3)x.lineTo(u,o-yari(u));for(let u=x1;u>=x0;u-=3)x.lineTo(u,o+yari(u));x.closePath();x.fillStyle='#dcecfb';x.fill();x.strokeStyle='#1d5fd0';x.lineWidth=2.5;x.stroke();
   const tau=[0],N=120;for(let n=1;n<=N;n++){const u=x0+L*(n-.5)/N;tau[n]=tau[n-1]+(L/N)/(p.v*40*R/yari(u));}const T=tau[N];
   for(const s of[-.6,0,.6])for(let j=0;j<9;j++){let q=(t+(j+(s?.5:0))*T/9)%T,n=1;while(n<N&&tau[n]<q)n++;const u=x0+L*(n-1+(q-tau[n-1])/(tau[n]-tau[n-1]))/N;z.daire(u,o+s*yari(u),3.5,'#1d5fd0');}
-  const taban=H*.5,dP=500*((p.k*p.v)**2-p.v**2),h1=H*.4,h2=h1*(1-dP/75000);
-  [[x0+L*.15,h1,R,'1'],[x0+L*.52,h2,r,'2']].forEach(([u,h,y,ad])=>{const ust=o-y;z.kutu(u-9,H*.22,18,ust-H*.22,'#fffdf6',0,'#4a525c');if(!gizli){x.fillStyle='rgba(29,95,208,.55)';x.fillRect(u-7,ust-(ust-H*.22)*Math.max(.04,h/h1)*.95,14,(ust-H*.22)*Math.max(.04,h/h1)*.95);}z.yazi('P'+(ad==='1'?'₁':'₂'),u,H*.22-7,'#17150f',13);});
+  const dP=500*((p.k*p.v)**2-p.v**2),lev1=H*.27,hd1=o-lev1,hd2=Math.max(r+4,hd1*(1-dP/75000)),lev2=o-hd2; // iki sütun da boru eksenine göre ölçülür
+  [[x0+L*.15,lev1,R,'1'],[x0+L*.52,lev2,r,'2']].forEach(([u,lev,y,ad])=>{const ust=o-y;z.kutu(u-9,H*.22,18,ust-H*.22,'#fffdf6',0,'#4a525c');if(!gizli&&ust>lev){x.fillStyle='rgba(29,95,208,.55)';x.fillRect(u-7,lev,14,ust-lev);}z.yazi('P'+(ad==='1'?'₁':'₂'),u,H*.22-7,'#17150f',13);});
+  if(!gizli){z.cizgi([x0+L*.15+9,lev1],[x0+L*.52+20,lev1],'#1d5fd0',1.2,[5,4]);z.yazi('P₁ düzeyi',x0+L*.52+24,lev1+4,'#1d5fd0',11,'left');}
   z.etiket('v₁ = '+z.tr(p.v,1)+' m/s',x0+L*.15,o+R+22);if(!gizli)z.etiket('v₂ = '+z.tr(p.v*p.k,1)+' m/s',x0+L*.52,o+R+22,'#c62828');},
  oku:(p,t,tr)=>['v₂ = '+tr(p.v*p.k,1)+' m/s','P₁ − P₂ = '+tr(.5*((p.k*p.v)**2-p.v**2),2)+' kPa'],
  grafik:{y:'Basınç farkı (kPa)',x:'daralma oranı A₁/A₂',x0:1,x1:4,f:p=>u=>.5*((u*p.v)**2-p.v**2),isaret:p=>p.k,not:'Boru daraldıkça sürat artar, basınç azalır.'},
@@ -442,7 +455,7 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
  formul:['A₁v₁ = A₂v₂','P + ½ρv² = sabit (yatay boru)'],hata:[['Dar yerde sıvı sıkışır, basınç artar.','Dar yerde sürat artar ve basınç azalır.']],not:'İdeal akışkan, yatay boru. Parçacık hızları yavaşlatılmıştır.'},
 {id:'manometre',ad:'Manometre',ipucu:'Kollardaki seviye farkı gazın basıncını söyler.',
  sec:['sivi','Manometre sıvısı',[['civa','Cıva'],['su','Su']],'civa'],
- ayar:[['h','Seviye farkı h (açık kol − gaz kolu)',-30,30,1,'cm',0,12],['P0','Açık hava basıncı',70,101,1,'kPa',0,101]],
+ ayar:[['h','Seviye farkı h (açık kol − gaz kolu)',-30,30,1,'cm',0,12],['P0','Açık hava basıncı',70,101.3,0.1,'kPa',1,101.3]],
  gaz:p=>p.P0+(p.sivi==='civa'?13600:1000)*9.8*p.h/100/1000,
  ciz(z,p,t,gizli){const{x,W,H}=z,sx=W*.46,ax=W*.72,ust=H*.14,alt=H*.8,orta=H*.52,k=H*.46/60,y1=orta+p.h*k/2,y2=orta-p.h*k/2,renk=p.sivi==='civa'?'#8b929b':'#4f9be8';
   const yol=()=>{x.beginPath();x.moveTo(sx,H*.3);x.lineTo(sx,alt-20);x.quadraticCurveTo(sx,alt,sx+20,alt);x.lineTo(ax-20,alt);x.quadraticCurveTo(ax,alt,ax,alt-20);x.lineTo(ax,ust);};
@@ -454,7 +467,7 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
   z.cizgi([sx-24,y1],[ax+36,y1],'#17150f',1,[4,4]);z.cizgi([sx-24,y2],[ax+36,y2],'#17150f',1,[4,4]);z.etiket('h = '+z.tr(Math.abs(p.h),0)+' cm',ax+44,(y1+y2)/2+4);
   if(!gizli)z.etiket('P gaz = '+z.tr(this.gaz(p),1)+' kPa',W/2,H-14,'#a8430f');},
  oku(p,t,tr){const g=this.gaz(p);return['P gaz = '+tr(g,1)+' kPa',p.h>0?'gaz basıncı açık havadan büyük':p.h<0?'gaz basıncı açık havadan küçük':'gaz basıncı açık havaya eşit'];},
- grafik:{y:'Gaz basıncı (kPa)',x:'seviye farkı h (cm)',x0:-30,x1:30,f:p=>u=>p.P0+(p.sivi==='civa'?13600:1000)*9.8*u/100/1000,isaret:p=>p.h,not:'Suda aynı seviye farkı çok daha küçük basınç farkı demektir.'},
+ grafik:{ysifir:false,y:'Gaz basıncı (kPa)',x:'seviye farkı h (cm)',x0:-30,x1:30,f:p=>u=>p.P0+(p.sivi==='civa'?13600:1000)*9.8*u/100/1000,isaret:p=>p.h,not:'Suda aynı seviye farkı çok daha küçük basınç farkı demektir.'},
  deney:{baslik:'Gazın basıncı kaç kPa?',soru:'Gazın basıncı kaç kPa’dır? (cıva 13600, su 1000 kg/m³, g = 9,8)',birim:'kPa',hane:1,gizli:'P gaz = ?',sonuc:p=>p.P0+(p.sivi==='civa'?13600:1000)*9.8*p.h/100/1000,sorular:['h negatifken gazın basıncı için ne söylenir?','Neden hassas ölçümde su, büyük basınçta cıva kullanılır?','Açık hava basıncı azalırsa aynı h neyi gösterir?']},
  formul:['P gaz = P₀ + ρ·g·h'],hata:[['Borunun kalınlığı seviye farkını değiştirir.','Seviye farkı basınç farkı ve sıvının yoğunluğuna bağlıdır.']],not:'Açık uçlu manometre.'},
 {id:'acikhava',ad:'Açık Hava Basıncı',ipucu:'Yükseğe çık: cıva sütunu nasıl kısalıyor?',
@@ -462,21 +475,21 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
  P:y=>101.3*Math.exp(-y/8400),
  ciz(z,p,t,gizli){const{x,W,H}=z,taban=H*.86,P=this.P(p.y),cm=P*1000/(13600*9.8)*100,mx=W*.27,mh=H*.66,mw=W*.24;
   x.beginPath();x.moveTo(mx-mw,taban);x.lineTo(mx,taban-mh);x.lineTo(mx+mw,taban);x.closePath();x.fillStyle='#c9a678';x.fill();
-  x.beginPath();x.moveTo(mx-mw*.2,taban-mh*.8);x.lineTo(mx,taban-mh);x.lineTo(mx+mw*.2,taban-mh*.8);x.closePath();x.fillStyle='#fff';x.fill();z.cizgi([0,taban],[W,taban],'#8c5f36',3);
+  x.beginPath();x.moveTo(mx-mw*.2,taban-mh*.8);x.lineTo(mx,taban-mh);x.lineTo(mx+mw*.2,taban-mh*.8);x.closePath();if(window.koyuKoru)koyuKoru(true);x.fillStyle='#fff';x.fill();if(window.koyuKoru)koyuKoru(false);z.cizgi([0,taban],[W,taban],'#8c5f36',3);
   const f=p.y/9000,ux=mx-mw*(1-f),uy=taban-mh*f;z.daire(ux,uy,8,'#c62828','#fff');z.etiket(z.tr(p.y,0)+' m',ux+30,uy-10);
   const bx=W*.72,havuz=taban-22,k=(havuz-H*.08)/85,w=8+p.d*6,ust=havuz-80*k,y=havuz-cm*k;
   z.kutu(bx-60,havuz,120,22,'#8b929b',4,'#4a525c');z.kutu(bx-w/2,ust,w,havuz-ust+8,'#fffdf6',w/2,'#4a525c');if(!gizli){x.fillStyle='#8b929b';x.fillRect(bx-w/2+2,y,w-4,havuz-y+8);z.cizgi([bx-w,y],[bx+w/2+14,y],'#17150f',1,[4,4]);z.etiket(z.tr(cm,1)+' cm',bx+w/2+44,y+4);}
   z.yazi('boşluk',bx,ust-6,'#4a525c',11);z.yazi('cıva',bx,taban+15,'#4a525c',11);for(const s of[-42,42])z.ok([bx+s,havuz-34],[bx+s,havuz-2],'#1d5fd0',2.5);z.yazi('P₀',bx-42,havuz-40,'#1d5fd0',12);},
  oku(p,t,tr){const P=this.P(p.y);return['P₀ = '+tr(P,1)+' kPa','cıva sütunu = '+tr(P*1000/(13600*9.8)*100,1)+' cm'];},
  grafik:{y:'Açık hava basıncı (kPa)',x:'yükseklik (m)',x0:0,x1:9000,f:p=>u=>101.3*Math.exp(-u/8400),isaret:p=>p.y,not:'Yükseldikçe üstteki hava azalır, basınç düşer.'},
- deney:{baslik:'Torricelli borusunda cıva kaç cm?',soru:'Cıva sütununun yüksekliği kaç cm’dir?',birim:'cm',hane:0,gizli:'h = ?',sonuc:p=>101.3*Math.exp(-p.y/8400)*1000/(13600*9.8)*100,sorular:['Boru çapını değiştirince sütun değişti mi? Neden?','Dağın tepesinde sütun neden kısaldı?','Cıva yerine su kullanılsaydı boru kaç metre olmalıydı?']},
+ deney:{baslik:'Torricelli borusunda cıva kaç cm?',soru:'Cıva sütununun yüksekliği kaç cm’dir? Bağıntılar: P = 101,3·e^(−y/8400) kPa (y metre), h = P / (13600·9,8) (P paskal, h metre; cm için ×100).',birim:'cm',hane:0,gizli:'h = ?',sonuc:p=>101.3*Math.exp(-p.y/8400)*1000/(13600*9.8)*100,sorular:['Boru çapını değiştirince sütun değişti mi? Neden?','Dağın tepesinde sütun neden kısaldı?','Cıva yerine su kullanılsaydı boru kaç metre olmalıydı?']},
  formul:['P₀ = ρ_cıva · g · h','Deniz seviyesi: h ≈ 76 cm, P₀ ≈ 101,3 kPa'],hata:[['Kalın boruda cıva daha az yükselir.','Sütun yüksekliği boru çapına bağlı değildir.']],not:'Basınç–yükseklik bağıntısı sıcaklığı sabit varsayan yaklaşık modeldir.'},
 {id:'kati',ad:'Katı Basıncı',ipucu:'Ağırlığı ve taban alanını değiştir; zemine ne kadar battığını izle.',
  ayar:[['F','Cismin ağırlığı F',50,500,10,'N',0,200],['A','Taban alanı A',50,500,10,'cm²',0,100]],
  sure(){return 1.5;},
  ciz(z,p,t,g,b){const{W,H,x}=z,y=H*.6,P=p.F/(p.A/1e4)/1000,gen=Math.min(W*.6,30+p.A*.45),yuk=40+p.F*.14,u=b?Math.min(1,t/1.5):0,bat=Math.min(H*.25,P*1.1)*u;
   z.yer(y);x.fillStyle='#f7f1e4';x.fillRect(W/2-gen/2,y-1,gen,bat+2);z.kutu(W/2-gen/2,y-yuk+bat,gen,yuk,'#b8481a',4,'#17150f');
-  z.ok([W/2,y-yuk+bat-60],[W/2,y-yuk+bat-6],'#c62828',5);z.etiket('F = '+p.F+' N',W/2+54,y-yuk+bat-34,'#c62828');z.etiket('A = '+p.A+' cm²',W/2,y+bat+24,'#1d5fd0');},
+  z.ok([W/2,y-yuk+bat-60],[W/2,y-yuk+bat-6],'#c62828',5);z.etiket('G (ağırlık) = '+p.F+' N',W/2+64,y-yuk+bat-34,'#c62828');z.etiket('A = '+p.A+' cm²',W/2,y+bat+24,'#1d5fd0');},
  oku(p,t,tr){return['basınç P = '+tr(p.F/(p.A/1e4)/1000,1)+' kPa','A = '+tr(p.A/1e4,3)+' m²'];},
  grafik:{y:'Basınç (kPa)',x:'taban alanı (cm²)',x0:50,x1:500,f:p=>u=>p.F/(u/1e4)/1000,isaret:p=>p.A,not:'Ağırlık sabitken alan büyüdükçe basınç azalır.'},
  deney:{baslik:'Zemine etki eden basınç',soru:'Basınç kaç kPa olur?',birim:'kPa',hane:1,gizli:'P = ?',sonuc(p){return p.F/(p.A/1e4)/1000;},sorular:['Alanı iki katına çıkar: basınç ne oldu?','Ağırlığı iki katına çıkar: basınç ne oldu?','Kar ayakkabısı neden geniştir?']},
@@ -484,17 +497,18 @@ const EKCFG={ad:'Akışkanlar Laboratuvarı',anahtar:'ps-akiskan-ek-deney',anaGr
 {id:'hidrolik',ad:'Hidrolik Sistem',ipucu:'Küçük pistonu it; büyük pistonun kaldırdığı kuvveti gör.',
  ayar:[['F1','Uygulanan kuvvet F₁',10,200,10,'N',0,50],['A1','Küçük piston alanı A₁',5,50,5,'cm²',0,10],['A2','Büyük piston alanı A₂',50,500,10,'cm²',0,200]],
  sure(){return 2;},
- ciz(z,p,t,g,b){const{W,H}=z,u=b?Math.min(1,t/2):0,w1=26+p.A1*.8,w2=Math.min(W*.45,60+p.A2*.28),cx1=W*.22,cx2=W*.68,alt=H*.82,sev=H*.52,d1=u*H*.18,d2=d1*p.A1/p.A2,s='#8fc3ee';
+ ciz(z,p,t,g,b){const{W,H}=z,u=b?Math.min(1,t/2):0,gen=A=>Math.min(W*.4,18+Math.sqrt(A)*7.5),w1=gen(p.A1),w2=gen(p.A2),cx1=W*.22,cx2=W*.68,alt=H*.82,d0=H*.12,sev=Math.min(Math.max(H*.52,z.ust+127+d0),alt-d0-50),d1=u*d0,d2=d1*p.A1/p.A2,s='#8fc3ee';
   z.kutu(cx1-w1/2,sev+d1,w1,alt-sev-d1,s,0);z.kutu(cx2-w2/2,sev-d2,w2,alt-sev+d2,s,0);z.kutu(cx1,alt-30,cx2-cx1,30,s,0);
   for(const[cx,w]of[[cx1,w1],[cx2,w2]]){z.cizgi([cx-w/2,H*.3],[cx-w/2,alt],'#4a525c',3);z.cizgi([cx+w/2,H*.3],[cx+w/2,alt-30],'#4a525c',3);}
   z.cizgi([cx1-w1/2,alt],[cx2+w2/2,alt],'#4a525c',3);z.cizgi([cx1+w1/2,alt-30],[cx2-w2/2,alt-30],'#4a525c',3);z.cizgi([cx2+w2/2,alt-30],[cx2+w2/2,alt],'#4a525c',3);
   z.kutu(cx1-w1/2+2,sev+d1-12,w1-4,14,'#6b645a',2);z.kutu(cx2-w2/2+2,sev-d2-12,w2-4,14,'#6b645a',2);z.kutu(cx2-w2*.35,sev-d2-60,w2*.7,46,'#b8481a',5,'#17150f');
-  z.ok([cx1,sev+d1-80],[cx1,sev+d1-16],'#c62828',5);z.etiket('F₁ = '+p.F1+' N',cx1,sev+d1-90,'#c62828');if(!g){z.ok([cx2,sev-d2-64],[cx2,sev-d2-124],'#1a8a4a',6);z.etiket('F₂ = '+z.tr(p.F1*p.A2/p.A1,0)+' N',cx2,sev-d2-134,'#1a8a4a');}
-  z.etiket('A₁ = '+p.A1+' cm²',cx1,alt+22);z.etiket('A₂ = '+p.A2+' cm²',cx2,alt+22);},
+  z.ok([cx1,sev+d1-80],[cx1,sev+d1-16],'#c62828',5);z.etiket('F₁ = '+p.F1+' N',cx1,sev+d1-90,'#c62828');if(!g){z.ok([cx2,sev-d2-64],[cx2,sev-d2-106],'#1a8a4a',6);z.etiket('F₂ = '+z.tr(p.F1*p.A2/p.A1,0)+' N',cx2,sev-d2-114,'#1a8a4a');}
+  z.etiket('A₁ = '+p.A1+' cm²',cx1,alt+22);z.etiket('A₂ = '+p.A2+' cm²',cx2,alt+22);
+  if(b){z.etiket('d₁ = '+z.tr(u*10,1)+' cm',cx1,alt+42);z.etiket('d₂ = '+z.tr(u*10*p.A1/p.A2,1)+' cm',cx2,alt+42);}},
  oku(p,t,tr){return['sıvıdaki basınç artışı = '+tr(p.F1/p.A1*10,0)+' kPa','F₂ = '+tr(p.F1*p.A2/p.A1,0)+' N','kazanç = '+tr(p.A2/p.A1,1)+' kat'];},
  grafik:{y:'Büyük pistondaki kuvvet (N)',x:'büyük piston alanı (cm²)',x0:50,x1:500,f:p=>u=>p.F1*u/p.A1,isaret:p=>p.A2,not:'F₂, A₂ ile doğru orantılıdır.'},
  deney:{baslik:'Kaç newton kaldırır?',soru:'Büyük pistondaki F₂ kuvveti kaç N olur?',birim:'N',hane:0,gizli:'F₂ = ?',sonuc(p){return p.F1*p.A2/p.A1;},sorular:['Küçük pistonun aldığı yol neden daha uzun?','Kuvvet kazanırken enerjiden kazanılır mı?']},
- formul:['F₁ / A₁ = F₂ / A₂','A₁·d₁ = A₂·d₂'],hata:[['Hidrolik sistem enerji kazandırır.','Kuvvet artar, yol aynı oranda kısalır.']],not:'Sürtünme ve piston ağırlığı yok sayıldı.'}]};
+ formul:['F₁ / A₁ = F₂ / A₂','A₁·d₁ = A₂·d₂'],hata:[['Hidrolik sistem enerji kazandırır.','Kuvvet artar, yol aynı oranda kısalır.']],not:'Sürtünme ve piston ağırlığı yok sayıldı. Animasyonda küçük piston 10 cm itilir.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
 const tr=(n,d=1)=>(Math.abs(n)<0.5*Math.pow(10,-d)?0:n).toFixed(d).replace('.',',');
@@ -511,7 +525,7 @@ const deger=(a,v)=>tr(v,a[6])+(a[5]==='°'?'°':a[5]?' '+a[5]:'');
 const sureMi=()=>M().sure?M().sure(P()):Infinity;
 /* ---------- çizim araçları ---------- */
 const c=E('sahne'),x=c.getContext('2d');let W=0,H=0;
-const Z={x,get W(){return W},get H(){return H},tr,
+const Z={x,get W(){return W},get H(){return H},get ust(){return E('okuma').offsetHeight+10},tr,
  cizgi(a,b,r,k=2,kesik){x.strokeStyle=r;x.lineWidth=k;x.setLineDash(kesik||[]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.setLineDash([]);},
  daire(a,b,R,d,k,en=2){x.beginPath();x.arc(a,b,Math.max(0,R),0,7);if(d){x.fillStyle=d;x.fill();}if(k){x.strokeStyle=k;x.lineWidth=en;x.stroke();}},
  kutu(a,b,w,h,d,r=6,k){x.beginPath();x.roundRect(a,b,w,h,r);if(d){x.fillStyle=d;x.fill();}if(k){x.strokeStyle=k;x.lineWidth=2;x.stroke();}},
@@ -525,16 +539,17 @@ function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio|
  const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
 function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1e4';x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let a=20;a<W;a+=30){x.beginPath();x.moveTo(a,0);x.lineTo(a,H);x.stroke();}for(let b=20;b<H;b+=30){x.beginPath();x.moveTo(0,b);x.lineTo(W,b);x.stroke();}
- const tt=basladi&&!gizli()?t:0;M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
+ const tt=basladi&&!gizli()?t:0;
  const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(P(),tt,tr);
  const h=o.map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==h)E('okuma').innerHTML=h;
+ M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
  const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  if(aktif&&calisiyor&&!document.hidden){t=Math.min(sureMi(),t+dt);if(t>=sureMi())calisiyor=false;sahne();if(panel==='grafikler'&&M().grafik.nokta&&++kare%8===0)grafikCiz();}
  requestAnimationFrame(dongu);}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
 const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
@@ -546,11 +561,13 @@ function formulYaz(){E('formuller').innerHTML=M().formul.map(f=>`<div class="ek-
 function grafikCiz(){const g=M().grafik,k=E('grafikler');if(gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';return;}
  if(!k.querySelector('canvas'))k.innerHTML=`<canvas role="img" aria-label="${g.y} grafiği"></canvas><p class="ek-not"></p>`;
  const cv=k.querySelector('canvas'),[w,h,q]=boyut(cv),p=P(),f=g.f(p),a=g.x0,b=typeof g.x1==='function'?g.x1(p):g.x1;
- const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(...v);if(!(hi-lo>1e-9))hi=lo+1;
- const L=50,R=12,T=26,B=34,X=u=>L+(u-a)/(b-a)*(w-L-R),Y=u=>T+(hi-u)/(hi-lo)*(h-T-B),yaz=u=>tr(u,Math.abs(hi)>=100?0:Math.abs(hi)>=10?1:2);
+ const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=g.ysifir===false?Math.min(...v):Math.min(0,...v),hi=Math.max(...v);if(!(hi-lo>1e-9))hi=lo+1;
+ {const adim0=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(adim0))),ad=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=adim0-1e-12);lo=Math.floor(lo/ad+1e-9)*ad;hi=Math.ceil(hi/ad-1e-9)*ad;if(!(hi-lo>1e-9))hi=lo+ad;}
+ const L=50,R=12,T=26,B=34,X=u=>L+(u-a)/(b-a)*(w-L-R),Y=u=>T+(hi-u)/(hi-lo)*(h-T-B),yd=(hi-lo)/4,yaz=u=>tr(u,yd%1<1e-9?0:(yd*10)%1<1e-9?1:2),xd=(b-a)/4,xz=u=>tr(u,xd%1<1e-9?0:(xd*10)%1<1e-9?1:2);
  q.clearRect(0,0,w,h);q.fillStyle='#17150f';q.font='bold 12px system-ui';q.textAlign='left';q.fillText(g.y,8,16);q.font='11px system-ui';q.fillStyle='#6b6557';
- q.strokeStyle='#e3ddcc';for(const u of[lo,0,hi]){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
- q.textAlign='left';q.fillText(tr(a,a%1?1:0),L,h-18);q.textAlign='right';q.fillText(tr(b,b%1?1:0),w-R,h-18);q.textAlign='center';q.fillText(g.x,(L+w-R)/2,h-5);
+ q.strokeStyle='#e3ddcc';for(let n=0;n<=4;n++){const u=lo+yd*n;q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
+ for(let n=0;n<=4;n++){const u=a+xd*n;q.textAlign=n===0?'left':n===4?'right':'center';q.fillText(xz(u),n===0?L:n===4?w-R:X(u),h-18);}
+ q.textAlign='center';q.fillText(g.x,(L+w-R)/2,h-5);
  q.strokeStyle='#1d5fd0';q.lineWidth=2.5;q.beginPath();v.forEach((u,n)=>{const px=X(a+(b-a)*n/120);n?q.lineTo(px,Y(u)):q.moveTo(px,Y(u));});q.stroke();
  const u=g.nokta?(basladi?g.nokta(p,t):null):g.isaret?g.isaret(p):null;
  if(u!==null&&u>=a&&u<=b){q.fillStyle='#a8430f';q.beginPath();q.arc(X(u),Y(f(u)),5,0,7);q.fill();}
@@ -560,20 +577,20 @@ function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
  else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br><small>Koşullar: ${temiz(deney.kosul)}</small><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');if(E('cikarim'))E('cikarim').addEventListener('input',e=>{deney.cikarim=e.target.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
  if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
-  if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
+  if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(v<0)deney.uyari='Tahmin negatif olamaz.';else if(u)deney.uyari=u;
   else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
  else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
  deneyYaz();sahne();});
