@@ -85,7 +85,8 @@
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
-@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}</style>
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:700px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) #atisLab.ek-acik,body:has(.ed-bn) #atisLab.ek-tek{height:auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}body:has(.ed-bn) #atisLab .ek-komut{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:7;background:var(--arka,#faf7ef);padding-top:6px}}</style>
 <style>#atisLab #ek_siniflar{display:flex;gap:6px;margin-bottom:8px}#atisLab #ek_siniflar button{flex:1;font:700 13px system-ui,sans-serif;cursor:pointer;border:1px solid var(--cizgi);border-radius:999px;background:#fbf8f0;color:#17150f;min-height:40px}#atisLab #ek_siniflar button[aria-selected=true]{background:#a8430f;border-color:#a8430f;color:#fff}#atisLab #ek_konular{flex-wrap:wrap}#atisLab #ek_konular button[hidden]{display:none}#atisLab .ek-sec{flex-wrap:wrap}@media(max-width:899px){#atisLab #ek_sahne{height:520px}}#atisLab #ek_kutu{min-height:520px}#ek_gorunus{display:flex;gap:6px;margin:6px 0}#ek_gorunus[hidden]{display:none}#ek_gorunus button{flex:1;min-height:36px;border:1px solid var(--cizgi);border-radius:10px;background:#fbf8f0;color:#17150f;font:600 13px system-ui,sans-serif;cursor:pointer}#ek_gorunus button[aria-pressed=true]{background:#17150f;color:#fff}#ek_sema{position:absolute;inset:0;background:#fffdf6;z-index:5;display:flex;align-items:center;padding:8px}#ek_sema[hidden]{display:none}</style></head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -115,7 +116,7 @@ const EKCFG={ad:'Modern Fizik Laboratuvarı',anahtar:'ps-modern-deney',modlar:[
  deney:{baslik:'Kopan elektron ne kadar enerjiyle çıkar?',soru:'En büyük kinetik enerji kaç eV olur? (kopmazsa 0)',birim:'eV',hane:2,gizli:'K = ?',sonuc:p=>Math.max(0,1240/p.l-{cs:2.1,na:2.3,zn:4.3,cu:4.7}[p.m]),sorular:['Işık şiddetini artır: enerji mi arttı, elektron sayısı mı?','Kırmızı ışık şiddetli olsa da neden elektron koparamayabilir?','Metali değiştir: eşik nasıl değişti?']},
  formul:['E = h·f = 1240 / λ(nm)  eV','K = h·f − Φ','Eşik: λ₀ = 1240 / Φ'],hata:[['Şiddet artınca elektronların enerjisi artar.','Şiddet yalnız saniyedeki foton (ve elektron) sayısını artırır.'],['Yeterince beklersek zayıf frekans da elektron koparır.','Her elektron tek bir fotonun enerjisini alır.']],not:'İş fonksiyonları yaklaşık değerlerdir.'},
 {id:'bohr',ad:'Hidrojen Atomu',ipucu:'Elektron üst düzeyden alt düzeye iner, foton yayar.',
- ayar:[['ni','Üst düzey n',2,6,1,'',0,3],['nf','Alt düzey n',1,5,1,'',0,2]],
+ ayar:[['ni','Üst düzey n',2,6,1,'',0,3],['nf','Alt düzey n',1,5,1,'',0,2]],duzelt(p,k){if(p.ni<=p.nf){if(k==='ni')p.nf=p.ni-1;else p.ni=p.nf+1;}},
  E:n=>-13.6/(n*n),sure:()=>6,
  ciz(z,p,t){const{x,W,H}=z,cx=W*.38,cy=H*.56,R=Math.min(W*.34,H*.34),rn=n=>16+(R-16)*(n-1)/5,ni=Math.max(p.ni,p.nf+1),nf=p.nf,gec=t>2,l=1240/(this.E(ni)-this.E(nf));
   for(let n=1;n<=6;n++){z.daire(cx,cy,rn(n),null,n===ni||n===nf?'#4a525c':'rgba(23,21,15,.18)',n===ni||n===nf?2:1);}z.daire(cx,cy,9,'#c62828');z.yazi('+',cx,cy+4,'#fff',12);
@@ -125,12 +126,12 @@ const EKCFG={ad:'Modern Fizik Laboratuvarı',anahtar:'ps-modern-deney',modlar:[
   const gx=W*.8,gw=W*.16,ey_=n=>H*.82-(this.E(n)+13.6)/13.6*H*.58;for(let n=1;n<=6;n++){z.cizgi([gx,ey_(n)],[gx+gw,ey_(n)],'#4a525c',1.5);if(n<4||n===ni)z.yazi('n='+n,gx-4,ey_(n)+4,'#4a525c',10,'right');}
   z.ok([gx+gw/2,ey_(ni)],[gx+gw/2,ey_(nf)],renk);},
  oku(p,t,tr){const ni=Math.max(p.ni,p.nf+1),dE=this.E(ni)-this.E(p.nf),l=1240/dE;return[ni+' → '+p.nf+' geçişi','ΔE = '+tr(dE,2)+' eV','λ = '+tr(l,0)+' nm ('+(l<380?'mor ötesi':l>750?'kızıl ötesi':'görünür')+')'];},
- grafik:{y:'Enerji düzeyi (eV)',x:'baş kuantum sayısı n',x0:1,x1:6,f:()=>u=>-13.6/(u*u),isaret:p=>Math.max(p.ni,p.nf+1),not:'Düzeyler yukarıda sıklaşır; yalnız tam sayı n değerleri gerçektir.'},
+ grafik:{y:'Enerji düzeyi (eV)',x:'baş kuantum sayısı n',x0:1,x1:6,f:()=>u=>-13.6/(u*u),isaret:p=>Math.max(p.ni,p.nf+1),noktalar:[1,2,3,4,5,6],not:'Düzeyler yukarıda sıklaşır. Yalnız tam sayı n değerleri gerçektir (noktalar); aradaki soluk çizgi yalnız yol gösterir.'},
  deney:{baslik:'Yayılan ışığın dalga boyu kaç nm?',soru:'Geçişte yayılan fotonun dalga boyu kaç nm?',birim:'nm',hane:0,gizli:'λ = ?',sonuc:p=>{const ni=Math.max(p.ni,p.nf+1);return 1240/(13.6/(p.nf*p.nf)-13.6/(ni*ni));},sorular:['n = 2’ye inen geçişlerde ışık hangi bölgede?','n = 1’e inen geçişler neden mor ötesinde?','Atom neden yalnız belli renkleri yayar?']},
- formul:['Eₙ = −13,6 / n²  eV','ΔE = Eüst − Ealt','λ = 1240 / ΔE  nm'],hata:[['Elektron düzeyler arasında herhangi bir yerde durabilir.','Yalnız belirli enerji düzeyleri vardır.'],['Üst düzeye çıkarken foton yayılır.','Çıkarken soğurulur, inerken yayılır.']],not:'Bohr modeli basitleştirilmiş bir modeldir. Alt düzey üstten büyük seçilirse üst düzey bir artırılır.'},
+ formul:['Eₙ = −13,6 / n²  eV','ΔE = Eüst − Ealt','λ = 1240 / ΔE  nm'],hata:[['Elektron düzeyler arasında herhangi bir yerde durabilir.','Yalnız belirli enerji düzeyleri vardır.'],['Üst düzeye çıkarken foton yayılır.','Çıkarken soğurulur, inerken yayılır.']],not:'Bohr modeli basitleştirilmiş bir modeldir. Üst düzey her zaman alt düzeyin üstündedir: alt düzey yükselince üst düzey, alt düzeyin bir üstüne çekilir; üst düzey düşürülürse alt düzey de bir altına iner.'},
 {id:'bozunma',ad:'Radyoaktif Bozunma',ipucu:'Her kare bir çekirdek. Zamanla bozunurlar.',
  ayar:[['N','Başlangıç çekirdek sayısı',100,400,100,'',0,400],['T','Yarı ömür',1,10,0.5,'s',1,3],['s','Geçen süre',1,30,1,'s',0,9]],sure:p=>p.s,
- ciz(z,p,t,gizli){const{W,H}=z,s=Math.sqrt(p.N),sut=Math.round(s),b=Math.min((W-24)/sut,(H-130)/sut),x0=(W-b*sut)/2,y0=92;let kalan=0;
+ ciz(z,p,t,gizli){const{W,H}=z,s=Math.sqrt(p.N),sut=Math.round(s),rows=Math.ceil(p.N/sut),b=Math.min((W-24)/sut,(H-130)/rows),x0=(W-b*sut)/2,y0=92;let kalan=0;
   for(let j=0;j<p.N;j++){const r=((Math.sin((j+1)*78.233)*43758.5453)%1+1)%1,om=-p.T*Math.log2(Math.max(1e-6,r)),saglam=om>t;if(saglam)kalan++;z.kutu(x0+(j%sut)*b+1,y0+Math.floor(j/sut)*b+1,b-2,b-2,saglam?'#e8780f':'#d5d2c8',3);}
   z.etiket('süre: '+z.tr(t,1)+' s   sağlam: '+kalan,W/2,H-12);},
  oku:(p,t,tr)=>['beklenen: N = '+tr(p.N*Math.pow(2,-t/p.T),0),'geçen yarı ömür: '+tr(t/p.T,2)],
@@ -190,7 +191,7 @@ EKCFG.modlar.push(
   if(th){const gr=x.createRadialGradient(ox,oy,10,ox,oy,200);gr.addColorStop(0,'rgba(214,80,60,.20)');gr.addColorStop(1,'rgba(214,80,60,.08)');x.fillStyle=gr;x.fillRect(0,ust,W,H);for(let i=0;i<22;i++)kure(x,20+rast(i)*(W-40),ust+22+rast(i+40)*(H-ust-40),4,'#9cc0ff','#1d4fb0');}
   for(const b of[-60,-32,-14,-3,14,32,60]){const n=th?[[-420,b],[430,b]]:this.yol(b,d),P=v=>[ox+v[0]*s,oy-v[1]*s];x.strokeStyle='rgba(194,65,12,.55)';x.lineWidth=1.6;x.beginPath();n.forEach((v,i)=>{const q=P(v);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.stroke();
    let yol=((t*130+rast(b+200)*420)%560),px=P(n[0]);const bas=ox-10;yol-=Math.max(0,0);let kalan=yol+Math.max(0,(-420*s)-(-bas));for(let i=1;i<n.length;i++){const u=P(n[i-1]),v=P(n[i]);if(u[0]<10&&v[0]<10)continue;const m=Math.hypot(v[0]-u[0],v[1]-u[1]);if(yol<=m){kure(x,u[0]+(v[0]-u[0])*yol/m,u[1]+(v[1]-u[1])*yol/m,4.2,'#ffd2a8','#c2410c');break;}yol-=m;}}
-  if(!th){x.shadowColor='#d93025';x.shadowBlur=14;kure(x,ox,oy,1.2*Math.cbrt(2.45*p.Z)*s,'#ff9a8a','#9c1c10');x.shadowBlur=0;z.yazi('çekirdek +'+p.Z,ox+62,oy+4,'#9c1c10',12);z.yazi('50 fm',42,H-18,'#4a525c',10);z.cizgi([42-25*s,H-28],[42+25*s,H-28],'#4a525c',2);}
+  if(!th){x.shadowColor='#d93025';x.shadowBlur=14;kure(x,ox,oy,1.2*Math.cbrt(2.45*p.Z)*s,'#ff9a8a','#9c1c10');x.shadowBlur=0;z.yazi('çekirdek +'+p.Z,ox+62,oy+4,'#9c1c10',12);x.fillStyle='rgba(255,253,246,.94)';x.fillRect(10,H-42,Math.max(92,50*s+26),32);z.yazi('50 fm',10+Math.max(92,50*s+26)/2,H-16,'#4a525c',10);z.cizgi([10+Math.max(92,50*s+26)/2-25*s,H-30],[10+Math.max(92,50*s+26)/2+25*s,H-30],'#4a525c',2);}
   x.restore();},
  oku(p,t,tr){return p.m==='t'?['sapma çok küçük','geri dönen yok']:['en yakın mesafe d = '+tr(this.d(p),1)+' fm'];},
  grafik:{y:'En yakın yaklaşma d (fm)',x:'alfa enerjisi (MeV)',x0:4,x1:8,f(p){return u=>2*p.Z*1.44/u;},isaret:p=>p.E,not:'Hızlı parçacık çekirdeğe daha çok yaklaşır.'},
@@ -211,19 +212,19 @@ EKCFG.modlar.push(
  ayar:[['V','Plakalar arası gerilim',0,2000,1,'V',0,100],['n','Damladaki fazla elektron sayısı',1,8,1,'',0,3],['r','Damlanın yarıçapı',0.6,1.2,0.05,'µm',2,0.8]],
  m(p){return 4/3*Math.PI*Math.pow(p.r*1e-6,3)*860;}, Vd(p){return this.m(p)*9.81*0.005/(p.n*1.602177e-19);},
  v(p){return (p.n*1.602177e-19*p.V/0.005-this.m(p)*9.81)/(6*Math.PI*1.81e-5*p.r*1e-6);},
- ciz(z,p,t){const{x,W,H}=z,cx=W/2,y1=128,y2=250,v=this.v(p);
+ ciz(z,p,t,g){const{x,W,H}=z,cx=W/2,y1=128,y2=250,v=this.v(p);
   metal(x,cx-22,86,44,26,6,...pirinc);z.yazi('yağ püskürtücü',cx+80,102,'#17150f',12);for(let i=0;i<7;i++){const f=(t*.5+i/7)%1;kure(x,cx+(rast(i)-.5)*24*f,112+f*14,2,'#ffe9a0','#b98a10');}
   metal(x,40,y1,W-80,12,3,...gri);metal(x,40,y2,W-80,12,3,...gri);z.yazi('+',26,y1+11,'#d93025',20);z.yazi('−',26,y2+11,'#1d5fd0',20);
   for(let k=0;k<6;k++){const a=62+k*(W-124)/5;if(p.V)z.ok([a,y1+18],[a,y1+18+14+Math.min(60,p.V/12)],'rgba(168,67,15,.30)',1.5);}
   z.cizgi([22,y1+22],[22,y2-6],'#4a525c',2);metal(x,8,176,30,30,6,'#fff6e6','#f0e2c0','#cdbb8a');z.yazi('V',23,196,'#17150f',14);
-  const bos=y2-y1-40,cy=y1+28+(((bos/2-v*1e3*10*t*22)%bos)+bos)%bos;kure(x,cx,cy,7*p.r/.8,'#ffe9a0','#b98a10');z.ok([cx+22,cy],[cx+22,cy+36],'#1d5fd0',2.5);z.yazi('mg',cx+38,cy+32,'#1d5fd0',12);const fe=36*Math.min(2.2,p.V/this.Vd(p));if(fe>3){z.ok([cx-22,cy],[cx-22,cy-fe],'#d93025',2.5);z.yazi('qE',cx-38,cy-8,'#d93025',12);}
+  const bos=y2-y1-40,cy=y1+28+(((bos/2-v*1e3*10*t*22)%bos)+bos)%bos;kure(x,cx,cy,7*p.r/.8,'#ffe9a0','#b98a10');const lm=Math.max(10,Math.min(36,y2-8-cy));z.ok([cx+22,cy],[cx+22,cy+lm],'#1d5fd0',2.5);z.yazi('mg',cx+40,Math.min(cy+32,y2-10),'#1d5fd0',12);const fe=36*Math.min(2.2,p.V/this.Vd(p));if(!g&&fe>3){z.ok([cx-22,cy],[cx-22,cy-fe],'#d93025',2.5);z.yazi('qE',cx-38,cy-8,'#d93025',12);}
   panel(z,276,'Mikroskoptan görünen (10 kat hızlı)');const oy=(276+H)/2+4,R=Math.max(20,Math.min((H-340)/2,W*.27));
   window.koyuKoru&&koyuKoru(true);x.save();x.beginPath();x.arc(cx,oy,R,0,7);x.clip();x.fillStyle='#20281f';x.fillRect(cx-R,oy-R,2*R,2*R);for(let i=-3;i<=3;i++)z.cizgi([cx-R,oy+i*R/3.5],[cx+R,oy+i*R/3.5],'rgba(200,255,200,.25)',1);
   const yol=-v*1e3*10*t*R/.6,dy=((yol+R)%(2*R)+2*R)%(2*R)-R;x.shadowColor='#fff2a8';x.shadowBlur=12;kure(x,cx,oy+dy,5,'#fffbe0','#ffd21f');x.shadowBlur=0;x.restore();z.daire(cx,oy,R,null,'#8c5f36',5);window.koyuKoru&&koyuKoru(false);
-  const asili=Math.abs(p.V-this.Vd(p))<1;z.yazi('daire çapı 1,2 mm',62,H-18,'#4a525c',10);z.yazi(asili?'ASILI':v>0?'↑ yükseliyor':'↓ düşüyor',W-52,H-18,asili?'#2f8f4e':'#a8430f',13);},
+  const asili=Math.abs(p.V-this.Vd(p))<1;z.yazi('daire çapı 1,2 mm',62,H-18,'#4a525c',10);z.yazi(g?'':asili?'ASILI':v>0?'↑ yükseliyor':'↓ düşüyor',W-52,H-18,asili?'#2f8f4e':'#a8430f',13);},
  oku(p,t,tr){const v=this.v(p);return['hız = '+tr(Math.abs(v)*1000,3)+' mm/s',Math.abs(p.V-this.Vd(p))<1?'damla dengede':v>0?'yukarı':'aşağı'];},
  grafik:{y:'Denge gerilimi (V)',x:'elektron sayısı',x0:1,x1:8,f(p){return u=>EKCFG.modlar.find(m=>m.id==='millikan').Vd({r:p.r,n:u});},isaret:p=>p.n,not:'Yük hep e’nin tam katı olduğundan yalnız tam sayılarda damla vardır.'},
- deney:{baslik:'Damlayı askıda tut',soru:'Damla kaç voltta havada asılı kalır?',birim:'V',hane:0,gizli:'V = ?',sonuc:p=>EKCFG.modlar.find(m=>m.id==='millikan').Vd(p),sorular:['Elektron sayısı 2 katına çıkınca denge gerilimi ne olur?','Millikan yükün kesikli olduğunu nasıl anladı?','Plakalar kapalıyken damla neden sabit hızla düşer?']},
+ deney:{baslik:'Damlayı askıda tut',soru:'Damla kaç voltta havada asılı kalır?',birim:'V',hane:0,gizli:'V = ?',gizliAyar:'V',sahneAyar:(p,g)=>({V:g?0:EKCFG.modlar.find(m=>m.id==='millikan').Vd(p)}),sonuc:p=>EKCFG.modlar.find(m=>m.id==='millikan').Vd(p),sorular:['Elektron sayısı 2 katına çıkınca denge gerilimi ne olur?','Millikan yükün kesikli olduğunu nasıl anladı?','Plakalar kapalıyken damla neden sabit hızla düşer?']},
  formul:['Dengede: qV/d = mg','q = n e','Sürtünme: F = 6πηrv','d = 5 mm, yağ: 860 kg/m³','Havanın kaldırma kuvveti ihmal edildi.'],
  hata:[['Millikan her yük değerini ölçebildi.','Ölçtüğü yükler hep e’nin tam katıydı.'],['Asılı damlaya kuvvet etki etmez.','Elektrik kuvveti ağırlığı dengeler.']]},
 {id:'thomson',ad:'Thomson e/m',ipucu:'Önce gerilimle demeti saptır, sonra B ile ekranda ortaya getir.',
@@ -248,35 +249,35 @@ EKCFG.modlar.push(
 {id:'franck',ad:'Franck–Hertz',ipucu:'Gerilimi yavaşça artır: akım ne zaman düşüyor, tüpte ne parlıyor?',
  ayar:[['V','Hızlandırma gerilimi',0,30,0.1,'V',1,12]],
  I:V=>{const x=V/4.9,k=Math.floor(x),f=x-k;const dip=k<1?(f>.95?0:0):Math.exp(-Math.pow((f-.22)/.17,2))*.72;const onc=k>=0&&f>.78?Math.exp(-Math.pow((f-1.22)/.17,2))*.72:0;return Math.pow(V/30,1.35)*(1-Math.max(dip,onc));},
- ciz(z,p,t){const{x,W,H}=z,y1=110,y2=226,xk=44,xg=W-78,xa=W-42,n=Math.floor(p.V/4.9);
+ ciz(z,p,t,g){const{x,W,H}=z,y1=110,y2=226,xk=44,xg=W-78,xa=W-42,n=Math.floor(p.V/4.9);
   x.fillStyle='rgba(120,160,200,.10)';x.strokeStyle='#8aa0b8';x.lineWidth=2.5;x.beginPath();x.roundRect(16,y1,W-32,y2-y1,30);x.fill();x.stroke();
-  for(let k=1;k<=n;k++){const a=xk+(xg-xk)*4.9*k/p.V;const g=x.createLinearGradient(a-12,0,a+12,0);g.addColorStop(0,'rgba(90,110,255,0)');g.addColorStop(.5,'rgba(90,110,255,.65)');g.addColorStop(1,'rgba(90,110,255,0)');x.fillStyle=g;x.fillRect(a-12,y1+12,24,y2-y1-24);}
+  for(let k=1;k<=(g?0:n);k++){const a=xk+(xg-xk)*4.9*k/p.V;const g=x.createLinearGradient(a-12,0,a+12,0);g.addColorStop(0,'rgba(90,110,255,0)');g.addColorStop(.5,'rgba(90,110,255,.65)');g.addColorStop(1,'rgba(90,110,255,0)');x.fillStyle=g;x.fillRect(a-12,y1+12,24,y2-y1-24);}
   for(let i=0;i<26;i++)kure(x,40+rast(i)*(W-100),y1+16+rast(i+60)*(y2-y1-32),3,'#e8edf3','#8b95a3');
   metal(x,xk-8,y1+22,9,y2-y1-44,3,'#e3803a','#b4541c','#7a3410');x.setLineDash([5,5]);z.cizgi([xg,y1+16],[xg,y2-16],'#3b414a',3);x.setLineDash([]);metal(x,xa,y1+22,8,y2-y1-44,3,...gri);
   for(let i=0;i<10;i++){const u=(t*.45+i/10)%1,px=xk+(xg-xk)*u,E=(p.V*u)%4.9;elek(x,px,y1+30+rast(i+7)*(y2-y1-60),2.5+Math.sqrt(E));}
-  z.yazi('katot',xk+4,y2+18,'#17150f',11);z.yazi('ızgara',xg-6,y2+18,'#17150f',11);z.yazi('anot',xa+8,y2+18,'#17150f',11);z.yazi('cıva buharı',W/2,y1-8,'#4a525c',12);
+  z.yazi('katot',xk+4,y2+18,'#17150f',11);z.yazi('ızgara',xg-6,y2+18,'#17150f',11);z.yazi('anot',xa+8,y2+18,'#17150f',11);z.yazi('cıva buharı',W/2,y1-8,'#4a525c',12);z.yazi('renk temsili: 253 nm mor ötesi',W/2,y2+34,'#6b6557',10);
   panel(z,262,'Anot akımı – gerilim (temsili)');const L=36,R=W-20,alt=H-32,ust=296,X=v=>L+v/30*(R-L),Y=i=>alt-i*(alt-ust);
   z.cizgi([L,alt],[R,alt],'#4a525c',1.5);z.cizgi([L,ust],[L,alt],'#4a525c',1.5);for(let k=1;k<=6;k++){z.cizgi([X(4.9*k),alt],[X(4.9*k),alt+4],'#4a525c',1);z.yazi(z.tr(4.9*k,1),X(4.9*k),alt+16,'#6b6557',9);}
-  x.strokeStyle='#a8430f';x.lineWidth=2.5;x.beginPath();for(let v=0;v<=p.V+.001;v+=.15){v?x.lineTo(X(v),Y(this.I(v))):x.moveTo(X(v),Y(this.I(v)));}x.stroke();z.daire(X(p.V),Y(this.I(p.V)),6,'#a8430f','#fff',2);z.yazi('I',L-10,ust+10,'#6b6557',12);},
- oku(p,t,tr){return['parlayan bölge: '+Math.floor(p.V/4.9),'cıva: 4,9 eV'];},
+  x.strokeStyle='#a8430f';x.lineWidth=2.5;x.beginPath();for(let v=0;v<=(g?0:p.V+.001);v+=.15){v?x.lineTo(X(v),Y(this.I(v))):x.moveTo(X(v),Y(this.I(v)));}x.stroke();if(!g)z.daire(X(p.V),Y(this.I(p.V)),6,'#a8430f','#fff',2);z.yazi('I',L-10,ust+10,'#6b6557',12);},
+ oku(p,t,tr){return['uyarılma bölgesi: '+Math.floor(p.V/4.9),'cıva: 4,9 eV'];},
  grafik:{y:'Anot akımı (bağıl)',x:'gerilim (V)',x0:0,x1:30,f:p=>u=>EKCFG.modlar.find(m=>m.id==='franck').I(u),isaret:p=>p.V,not:'Ardışık çukurlar arası yaklaşık 4,9 V.'},
- deney:{baslik:'Kaç parlak şerit?',soru:'Bu gerilimde tüpte kaç parlayan bölge olur?',birim:'',hane:0,gizli:'şerit sayısı = ?',sonuc:p=>Math.floor(p.V/4.9),sorular:['Akım neden her 4,9 V’ta düşüyor?','Cıva atomu 3 eV’luk elektrondan enerji alır mı?','Bu deney Bohr modelini nasıl destekler?']},
+ deney:{baslik:'Kaç uyarılma bölgesi?',soru:'Bu gerilimde tüpte kaç uyarılma bölgesi oluşur?',birim:'',hane:0,gizli:'bölge sayısı = ?',sonuc:p=>Math.floor(p.V/4.9),sorular:['Akım neden her 4,9 V’ta düşüyor?','Cıva atomu 3 eV’luk elektrondan enerji alır mı?','Bu deney Bohr modelini nasıl destekler?']},
  formul:['ΔE = 4,9 eV','λ = hc/ΔE ≈ 253 nm (mor ötesi)'],
  hata:[['Atom her enerjiyi soğurabilir.','Yalnız belirli enerjileri alır.'],['Parlama görünür ışıktır.','Cıvada 253 nm mor ötesidir; sahnede renkle gösterildi.']]},
 {id:'davisson',ad:'Davisson–Germer',ipucu:'Dedektörü döndür: elektronlar en çok hangi açıda yansıyor?',
  ayar:[['V','Hızlandırma gerilimi',40,70,1,'V',0,54],['a','Dedektör açısı φ',20,80,1,'°',0,30]],
  pik(V){return Math.asin(1.22643/Math.sqrt(V)/0.215)*180/Math.PI;},
  I(V,a){const g=Math.exp(-Math.pow((V-54)/11,2));return .25+.1*Math.cos(a*Math.PI/180)+.75*g*Math.exp(-Math.pow((a-this.pik(V))/8,2));},
- ciz(z,p,t){const{x,W,H}=z,cx=W/2,cy=250,a=p.a*Math.PI/180,R=Math.min(W*.36,124),I=this.I(p.V,p.a);
+ ciz(z,p,t,g){const{x,W,H}=z,cx=W/2,cy=250,a=p.a*Math.PI/180,R=Math.min(W*.36,124),I=this.I(p.V,p.a);
   metal(x,cx-17,84,34,54,6,...gri);z.yazi('elektron tabancası',cx-80,104,'#17150f',11);x.fillStyle='rgba(29,95,208,.14)';x.fillRect(cx-3,138,6,cy-138);
   for(let i=0;i<6;i++){const u=(t*.9+i/6)%1;elek(x,cx,138+(cy-142)*u,3.5);}
   x.setLineDash([4,5]);x.strokeStyle='#b9b2a0';x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,0);x.stroke();x.setLineDash([]);
-  x.strokeStyle='#a8430f';x.lineWidth=2;x.fillStyle='rgba(168,67,15,.12)';x.beginPath();x.moveTo(cx,cy);for(let d=0;d<=90;d+=2){const r=this.I(p.V,d)*R*.82,q=d*Math.PI/180;x.lineTo(cx+Math.sin(q)*r,cy-Math.cos(q)*r);}x.closePath();x.fill();x.stroke();
+  x.strokeStyle='#a8430f';x.lineWidth=2;x.fillStyle='rgba(168,67,15,.12)';x.beginPath();x.moveTo(cx,cy);for(let d=0;d<=(g?0:90);d+=2){const r=this.I(p.V,d)*R*.82,q=d*Math.PI/180;x.lineTo(cx+Math.sin(q)*r,cy-Math.cos(q)*r);}x.closePath();x.fill();x.stroke();
   const dx=cx+Math.sin(a)*R,dy=cy-Math.cos(a)*R;z.cizgi([cx,cy],[dx,dy],'#17150f',1,[3,4]);x.save();x.translate(dx,dy);x.rotate(a);metal(x,-15,-15,30,30,6,...pirinc);x.restore();
   for(let i=0;i<Math.round(I*7);i++){const u=(t*.9+i/Math.max(1,Math.round(I*7)))%1;elek(x,cx+Math.sin(a)*(R-18)*u,cy-Math.cos(a)*(R-18)*u,3);}
   z.yazi('φ = '+p.a+'°',W-48,110,'#17150f',13);for(let r=0;r<3;r++)for(let c=-7;c<=7;c++)kure(x,cx+c*15+(r%2)*7,cy+8+r*14,7,'#e6e9ee','#7d8794');z.yazi('nikel kristali',cx,cy+56,'#17150f',12);
   panel(z,324,'Dedektör akımı');const by=324+34,bw=W-70;z.kutu(35,by,bw,24,'#eee9da',12);z.kutu(35,by,Math.max(8,bw*Math.min(1,I/1.1)),24,'#a8430f',12);z.yazi('%'+Math.round(Math.min(100,I/1.1*100)),W/2,by+17,'#17150f',13);
-  const L=36,Rg=W-20,alt=H-30,ust=by+46,X=d=>L+(d-20)/60*(Rg-L);if(alt-ust>40){z.cizgi([L,alt],[Rg,alt],'#4a525c',1.5);for(const d of[20,35,50,65,80])z.yazi(d+'°',X(d),alt+15,'#6b6557',10);for(let d=20;d<=p.a;d+=1)z.daire(X(d),alt-this.I(p.V,d)/1.15*(alt-ust),1.8,'#a8430f');z.daire(X(p.a),alt-I/1.15*(alt-ust),5,'#a8430f','#fff',2);}},
+  const L=36,Rg=W-20,alt=H-30,ust=by+46,X=d=>L+(d-20)/60*(Rg-L);if(!g&&alt-ust>40){z.cizgi([L,alt],[Rg,alt],'#4a525c',1.5);for(const d of[20,35,50,65,80])z.yazi(d+'°',X(d),alt+15,'#6b6557',10);for(let d=20;d<=p.a;d+=1)z.daire(X(d),alt-this.I(p.V,d)/1.15*(alt-ust),1.8,'#a8430f');z.daire(X(p.a),alt-I/1.15*(alt-ust),5,'#a8430f','#fff',2);}},
  oku(p,t,tr){return['λ = '+tr(1.226/Math.sqrt(p.V),3)+' nm'];},
  grafik:{y:'Saçılan elektron akımı (bağıl)',x:'dedektör açısı (°)',x0:20,x1:80,f(p){return u=>EKCFG.modlar.find(m=>m.id==='davisson').I(p.V,u);},isaret:p=>p.a,not:'54 V’ta tepe yaklaşık 51° de: X ışını kırınımı gibi.'},
  deney:{baslik:'Kırınım tepesi nerede?',soru:'En güçlü yansıma kaç derecede olur?',birim:'°',hane:0,gizli:'φ = ?',sonuc:p=>Math.asin(1.22643/Math.sqrt(p.V)/0.215)*180/Math.PI,sorular:['Gerilim artınca tepe açısı neden küçülüyor?','Tanecikler rastgele saçılsaydı ne görürdük?','Bu deney de Broglie’yi nasıl doğruladı?']},
@@ -284,7 +285,7 @@ EKCFG.modlar.push(
  hata:[['Elektron yalnız tanecik gibi davranır.','Kristalden dalga gibi kırınıma uğrar.'],['Tepe her gerilimde aynı açıdadır.','λ ile birlikte açı değişir.']]},
 {id:'yarik',ad:'Elektronla Çift Yarık',ipucu:'Elektronlar tek tek gelir. Yarıklara dedektör koyunca ne oluyor?',
  ayar:[['V','Hızlandırma gerilimi',10,50,1,'kV',0,20],['d','Yarıklar arası uzaklık',0.6,2,0.1,'µm',1,1]],
- sec:['g','Yarıkta dedektör',[['k','Dedektör kapalı'],['a','Dedektör açık']],'k'],
+ sec:['g','Yarıkta dedektör',[['k','Dedektör kapalı'],['a','Dedektör açık']],'k'],yasak:'a',deneySec:'k',
  lam(p){const V=p.V*1000;return 1226.43/Math.sqrt(V*(1+9.7848e-7*V));},
  nokta(p){const key=[p.V,p.d,p.g].join();if(this.k===key)return this.n;const dx=this.lam(p)*1e-12*1/(p.d*1e-6)*1e6,o=[];for(let i=1;o.length<2600&&i<60000;i++){const u=(rast(i)-.5)*60,z2=Math.exp(-u*u/(2*13*13)),I=p.g==='a'?z2:z2*Math.pow(Math.cos(Math.PI*u/dx),2);if(rast(i+31337)<I)o.push([u,rast(i+777)]);}this.k=key;return this.n=o;},
  ciz(z,p,t){const{x,W,H}=z,cy=150,xs=W*.45,xe=W-40;
@@ -318,13 +319,13 @@ EKCFG.modlar.push(
   const gl=34,gr=W-16,alt=H-30,ust=oy+R+40,maks=this.N({a:90,L:11}),X=a=>gl+a/180*(gr-gl),Y=v=>alt-v/maks*(alt-ust);
   if(alt-ust>24&&!gizli){z.cizgi([gl,alt],[gr,alt],'#2f7d46',2.5);z.cizgi([gl,ust],[gl,alt],'#4a525c',1.5);x.strokeStyle='#1d5fd0';x.lineWidth=2;x.beginPath();for(let a=0;a<=180;a+=3){const v=Y(this.N({a,L:p.L}));a?x.lineTo(X(a),v):x.moveTo(X(a),v);}x.stroke();z.daire(X(p.a),Y(N),5,'#1d5fd0','#fff',2);z.daire(X(p.a),alt,5,'#2f7d46','#fff',2);for(const a of[0,90,180])z.yazi(a+'°',X(a),alt+15,'#6b6557',10);}},
  oku(p,t,tr){return['beklenen kayma = '+tr(this.N(p),2)+' saçak','gözlenen ≈ 0'];},
- grafik:{y:'Saçak kayması (0° ye göre)',x:'açı (°)',x0:0,x1:180,f(p){return u=>EKCFG.modlar.find(m=>m.id==='michelson').N({a:u,L:p.L});},isaret:p=>p.a,not:'Eğri beklenendir. Ölçülen kayma bunun çok altında kaldı.'},
- deney:{baslik:'Esir olsaydı ne görülürdü?',soru:'Bu açıya döndürünce (0° ye göre) kaç saçaklık kayma beklenirdi?',birim:'saçak',hane:2,gizli:'ΔN = ?',sonuc:p=>EKCFG.modlar.find(m=>m.id==='michelson').N(p),sorular:['Deneyde neden kayma görülmedi?','Kol uzunluğunu neden aynalarla büyüttüler?','Bu sonuç özel göreliliğe nasıl yol açtı?']},
+ grafik:{y:'Saçak kayması (0°\'ye göre)',x:'açı (°)',x0:0,x1:180,f(p){return u=>EKCFG.modlar.find(m=>m.id==='michelson').N({a:u,L:p.L});},isaret:p=>p.a,not:'Eğri beklenendir. Ölçülen kayma bunun çok altında kaldı.'},
+ deney:{baslik:'Esir olsaydı ne görülürdü?',soru:'Bu açıya döndürünce (0°\'ye göre) kaç saçaklık kayma beklenirdi?',birim:'saçak',hane:2,gizli:'ΔN = ?',sonuc:p=>EKCFG.modlar.find(m=>m.id==='michelson').N(p),sorular:['Deneyde neden kayma görülmedi?','Kol uzunluğunu neden aynalarla büyüttüler?','Bu sonuç özel göreliliğe nasıl yol açtı?']},
  formul:['ΔN(90°) = 2 L v² / (λ c²)','ΔN(θ) = (L v² / λ c²)(1 − cos 2θ)','v ≈ 30 km/s, λ = 589 nm'],
  hata:[['Ayarlar saçakları kaydırmıyorsa deney bozuktur.','Sonuç budur: beklenen kayma gözlenmedi.'],['Işık hızı gözlemcinin hızıyla toplanır.','Boşlukta her gözlemci için c’dir.']]},
 {id:'stern',ad:'Stern–Gerlach',ipucu:'Alanı aç: atomlar sürekli bir çizgi mi, iki ayrı iz mi bırakıyor?',
  ayar:[['G','Alanın değişimi dB/dz',0,1500,50,'T/m',0,1000],['v','Atomların hızı',400,800,10,'m/s',0,500]],
- sec:['g','Ne gösterilsin?',[['q','Deney sonucu'],['k','Klasik beklenti']],'q'],
+ sec:['g','Ne gösterilsin?',[['q','Deney sonucu'],['k','Klasik beklenti']],'q'],yasak:'k',deneySec:'q',
  s(p){return 9.27e-24/1.79e-25*p.G*Math.pow(0.035/p.v,2)*1000;},
  ciz(z,p,t){const{x,W,H}=z,cy=196,xm=W*.34,xm2=W*.68,xe=W-32,ay=this.s(p)*130,klas=p.g==='k';
   metal(x,8,cy-28,48,56,9,'#e3803a','#b4541c','#7a3410');z.yazi('gümüş fırını',44,cy+48,'#17150f',11);z.cizgi([W*.23,cy-30],[W*.23,cy-3],'#3b414a',6);z.cizgi([W*.23,cy+3],[W*.23,cy+30],'#3b414a',6);
@@ -378,9 +379,9 @@ Object.assign(f,{ipucu:'Her ışık elektron koparır mı? Rengi ve şiddeti ayr
   z.kutu(W*.55,62,44,26,'#4a525c',6);z.yazi('ışık',W*.55+66,80,'#4a525c',11);
   for(let j=0;j<p.I;j++){const hy=y1+20+(j+.5)*(y2-y1-40)/p.I,u=(t*.8+j*.37)%1,sx=W*.55+10,sy=90,px=sx+(kx+6-sx)*u,py=sy+(hy-sy)*u,a=Math.atan2(hy-sy,kx+6-sx);
    x.save();x.translate(px,py);x.rotate(a);x.strokeStyle=r;x.lineWidth=2.5;x.beginPath();const per=p.l/28;for(let s=-26;s<=0;s+=1){const y=Math.sin(s/per*2*Math.PI)*5;s>-26?x.lineTo(s,y):x.moveTo(s,y);}x.stroke();x.restore();
-   if(kopar&&t>1){const Ki=K*(.25+.75*rast(j+3)),g=(t*(.18+.22*Math.sqrt(Ki))+j*.21)%1,ex=kx+8+(ax-kx-16)*g,ey=hy+(rast(j+9)-.5)*22*g;kure(x,ex,ey,5.5,'#9cc0ff','#1d4fb0');z.yazi('−',ex,ey+3,'#fff',10);}}
+   if(kopar&&t>1&&!gizli){const Ki=K*(.25+.75*rast(j+3)),g=(t*(.18+.22*Math.sqrt(Ki))+j*.21)%1,ex=kx+8+(ax-kx-16)*g,ey=hy+(rast(j+9)-.5)*22*g;kure(x,ex,ey,5.5,'#9cc0ff','#1d4fb0');z.yazi('−',ex,ey+3,'#fff',10);}}
   const mx=W*.5,my=y2+52,akim=kopar?p.I/10:0;z.cizgi([kx-3,y2+14],[kx-3,my],'#4a525c',1.5);z.cizgi([kx-3,my],[mx-20,my],'#4a525c',1.5);z.cizgi([mx+20,my],[ax,my],'#4a525c',1.5);z.cizgi([ax,my],[ax,y2+38],'#4a525c',1.5);
-  z.daire(mx,my,20,'#fffdf6','#4a525c',2);const ig=-2.2+akim*1.3;z.cizgi([mx,my+6],[mx+Math.cos(ig)*17,my+6+Math.sin(ig)*17],'#d93025',2);z.yazi(kopar?'akım var':'akım yok',mx+56,my+18,kopar?'#2f7d46':'#c62828',12);
+  z.daire(mx,my,20,'#fffdf6','#4a525c',2);const ig=-2.2+akim*1.3;if(gizli){z.yazi('?',mx,my+6,'#4a525c',16);z.yazi('ampermetre gizli',mx+66,my+18,'#4a525c',11);}else{z.cizgi([mx,my+6],[mx+Math.cos(ig)*17,my+6+Math.sin(ig)*17],'#d93025',2);z.yazi(kopar?'akım var':'akım yok',mx+56,my+18,kopar?'#2f7d46':'#c62828',12);}
   const bt=my+30;z.kutu(8,bt,W-16,H-bt-8,'#fffdf6',12,'#d8d2c0');
   if(!gizli)z.yazi(kopar?'✓ Elektron KOPARIR':'✗ Elektron KOPARMAZ',W/2,bt+20,kopar?'#2f7d46':'#c62828',15);else z.yazi('Koparır mı? Tahmin et.',W/2,bt+20,'#17150f',14);
   const ol=(W-150)/9,bar=(y,ad,v,renk)=>{z.yazi(ad,18,y+11,'#17150f',11,'left');z.kutu(84,y,Math.max(3,Math.min(9,v)*ol),14,renk,4);z.yazi(z.tr(v,2)+' eV',90+Math.min(9,v)*ol,y+11,'#17150f',11,'left');};
@@ -414,7 +415,7 @@ const MODS=cfg.modlar,AZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const varsayilan=m=>{const p={};m.ayar.forEach(a=>p[a[0]]=a[7]);if(m.sec)p[m.sec[0]]=m.sec[3];return p;};
 const PAR=MODS.map(varsayilan);
 let i=0,t=0,basladi=false,calisiyor=false,panel='ayarlar',aktif=false,onceki=0,kare=0;
-let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:''},kayit=[];
+let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:'',cikarim:''},kayit=[];
 try{const k=JSON.parse(localStorage.getItem(cfg.anahtar));if(Array.isArray(k))kayit=k;}catch(e){}
 const sakla=()=>{try{localStorage.setItem(cfg.anahtar,JSON.stringify(kayit));}catch(e){}};
 const M=()=>MODS[i],P=()=>PAR[i],gizli=()=>deney.adim==='hazirla';
@@ -436,8 +437,9 @@ function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio|
  const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
 function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1e4';x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let a=20;a<W;a+=30){x.beginPath();x.moveTo(a,0);x.lineTo(a,H);x.stroke();}for(let b=20;b<H;b+=30){x.beginPath();x.moveTo(0,b);x.lineTo(W,b);x.stroke();}
- const tt=basladi&&!gizli()?t:0;M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
- const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(P(),tt,tr);
+ const tt=basladi&&!gizli()?t:0,dn=M().deney;let pp=P();if(dn.sahneAyar&&gizli())pp={...pp,...dn.sahneAyar(pp,true)};else if(dn.sahneAyar&&deney.adim==='sonuc'&&deney.kosul===kosul())pp={...pp,...dn.sahneAyar(pp,false)};
+ M().ciz(Z,pp,tt,gizli(),basladi&&!gizli());
+ const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(deney.adim==='sonuc'&&M().deney.sahneAyar&&deney.kosul===kosul()?{...P(),...M().deney.sahneAyar(P(),false)}:P(),tt,tr);
  const h=o.map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==h)E('okuma').innerHTML=h;
  const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
@@ -445,49 +447,52 @@ function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  requestAnimationFrame(dongu);}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
-const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
+const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].filter(o=>!(deney.adim!=='bos'&&M().yasak===o[0])).map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
+const AL=()=>{const m=M();return m.ayar.filter(a=>!(m.deney.gizliAyar===a[0]&&deney.adim!=='bos'));};
+const esle=()=>AL().forEach(a=>['a','d'].forEach(on=>{const e=E(on+'_'+a[0]);if(e){e.value=P()[a[0]];E(on+'o_'+a[0]).textContent=deger(a,P()[a[0]]);}}));
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
-function bagla(on){M().ayar.forEach(a=>{const e=E(on+'_'+a[0]);if(e)e.addEventListener('input',()=>{P()[a[0]]=+e.value;E(on+'o_'+a[0]).textContent=deger(a,P()[a[0]]);if(on==='d'){t=0;basladi=false;calisiyor=false;degerYaz();sahne();}else degisti();});});}
-function ayarKur(){E('ayarlar').innerHTML=secHtml()+M().ayar.map(a=>kaydir('a',a)).join('')+(M().not?`<p class="ek-not">${M().not}</p>`:'');bagla('a');}
-const kosul=()=>M().ayar.map(a=>a[1]+': '+deger(a,P()[a[0]])).concat(M().sec?[M().sec[2].find(o=>o[0]===P()[M().sec[0]])[1]]:[]).join(', ');
+function bagla(on){AL().forEach(a=>{const e=E(on+'_'+a[0]);if(e)e.addEventListener('input',()=>{P()[a[0]]=+e.value;if(M().duzelt){M().duzelt(P(),a[0]);esle();}E(on+'o_'+a[0]).textContent=deger(a,P()[a[0]]);if(on==='d'){t=0;basladi=false;calisiyor=false;degerYaz();sahne();}else degisti();});});}
+function ayarKur(){E('ayarlar').innerHTML=secHtml()+AL().map(a=>kaydir('a',a)).join('')+(M().not?`<p class="ek-not">${M().not}</p>`:'');bagla('a');}
+const kosul=()=>AL().map(a=>a[1]+': '+deger(a,P()[a[0]])).concat(M().sec?[M().sec[2].find(o=>o[0]===P()[M().sec[0]])[1]]:[]).join(', ');
 function degerYaz(){E('degerler').innerHTML='<b>'+M().ad+'</b>'+kosul();}
 function formulYaz(){E('formuller').innerHTML=M().formul.map(f=>`<div class="ek-f">${f}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+M().hata.map(h=>`<li><s>${h[0]}</s> ${h[1]}</li>`).join('')+'</ul>';}
 function grafikCiz(){const g=M().grafik,k=E('grafikler');if(gizli()){k.innerHTML='<p>Grafik, tahminini kaydettikten sonra açılır.</p>';return;}
  if(!k.querySelector('canvas'))k.innerHTML=`<canvas role="img" aria-label="${g.y} grafiği"></canvas><p class="ek-not"></p>`;
  const cv=k.querySelector('canvas'),[w,h,q]=boyut(cv),p=P(),f=g.f(p),a=g.x0,b=typeof g.x1==='function'?g.x1(p):g.x1;
- const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(...v);if(!(hi-lo>1e-9))hi=lo+1;
+ const v=[];for(let n=0;n<=120;n++)v.push(f(a+(b-a)*n/120));let lo=Math.min(0,...v),hi=Math.max(0,...v);if(!(hi-lo>1e-9))hi=lo+1;
  const L=50,R=12,T=26,B=34,X=u=>L+(u-a)/(b-a)*(w-L-R),Y=u=>T+(hi-u)/(hi-lo)*(h-T-B),yaz=u=>tr(u,Math.abs(hi)>=100?0:Math.abs(hi)>=10?1:2);
  q.clearRect(0,0,w,h);q.fillStyle='#17150f';q.font='bold 12px system-ui';q.textAlign='left';q.fillText(g.y,8,16);q.font='11px system-ui';q.fillStyle='#6b6557';
- q.strokeStyle='#e3ddcc';for(const u of[lo,0,hi]){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
+ q.strokeStyle='#e3ddcc';for(const u of[lo,0,hi].filter((e,i,r)=>r.indexOf(e)===i)){q.beginPath();q.moveTo(L,Y(u));q.lineTo(w-R,Y(u));q.stroke();q.textAlign='right';q.fillText(yaz(u),L-5,Y(u)+4);}
  q.textAlign='left';q.fillText(tr(a,a%1?1:0),L,h-18);q.textAlign='right';q.fillText(tr(b,b%1?1:0),w-R,h-18);q.textAlign='center';q.fillText(g.x,(L+w-R)/2,h-5);
- q.strokeStyle='#1d5fd0';q.lineWidth=2.5;q.beginPath();v.forEach((u,n)=>{const px=X(a+(b-a)*n/120);n?q.lineTo(px,Y(u)):q.moveTo(px,Y(u));});q.stroke();
+ q.strokeStyle=g.noktalar?'rgba(29,95,208,.35)':'#1d5fd0';q.lineWidth=g.noktalar?1.5:2.5;if(g.noktalar)q.setLineDash([5,4]);q.beginPath();v.forEach((u,n)=>{const px=X(a+(b-a)*n/120);n?q.lineTo(px,Y(u)):q.moveTo(px,Y(u));});q.stroke();q.setLineDash([]);if(g.noktalar){q.fillStyle='#1d5fd0';for(const nn of g.noktalar){q.beginPath();q.arc(X(nn),Y(f(nn)),3.5,0,7);q.fill();}}
  const u=g.nokta?(basladi?g.nokta(p,t):null):g.isaret?g.isaret(p):null;
  if(u!==null&&u>=a&&u<=b){q.fillStyle='#a8430f';q.beginPath();q.arc(X(u),Y(f(u)),5,0,7);q.fill();}
  k.querySelector('p').textContent=g.not;}
 const gecmis=()=>kayit.filter(k=>k.mod===M().id);
 function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:'');let h='';
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
- else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
+ else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+AL().map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p>${deney.kosul!==kosul()?`<p style="color:var(--vurgu,#a8430f)">Ayar değişti: yukarıdaki sonuç önceki ayarlara aittir. Yeni deneme başlat.</p><button data-e="yeni">Yeni deneme</button>`:''}<p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');const ck=E('cikarim');if(ck)ck.addEventListener('input',()=>{deney.cikarim=ck.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
- if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
+ if(n==='basla'){if(M().deneySec)P()[M().sec[0]]=M().deneySec;deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
+ else if(n==='yeni'){deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
   if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
-  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
+  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:'',cikarim:''};deneyYaz();oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
- else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
+ else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:deney.cikarim||''});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad.replace(' Laboratuvarı','')+' Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
- deneyYaz();sahne();});
+ if(n==='basla'||n==='cik')ayarKur();deneyYaz();sahne();});
 E('ayarlar').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(!s)return;P()[M().sec[0]]=s.dataset.es;ayarKur();degisti();});
 function panelSec(p){panel=p;document.querySelectorAll('#ek_paneller button').forEach(b=>{const s=b.dataset.ep===p;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;E(b.dataset.ep).hidden=!s;});
  if(p==='grafikler')grafikCiz();if(p==='deney')deneyYaz();if(p==='ayarlar')ayarKur();}
