@@ -86,7 +86,8 @@
 @media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}
 @media (min-width:701px){#atisLab #ek_gorunum .ek-komut{padding-left:56px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
-@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}</style>
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:700px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) #atisLab.ek-acik,body:has(.ed-bn) #atisLab.ek-tek{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -103,12 +104,12 @@ const EKCFG={ad:'Uzay ve Astronomi Laboratuvarı',anahtar:'ps-uzay-deney',modlar
 {id:'kepler',ad:'Kepler Yasaları',ipucu:'Yörüngenin büyüklüğünü ve basıklığını değiştir.',
  ayar:[['a','Yarı büyük eksen a',0.5,3,0.1,'AB',1,1.5],['e','Basıklık (dış merkezlik) e',0,0.8,0.05,'',2,0.5],['M','Yıldız kütlesi',0.5,3,0.5,'M☉',1,1]],
  yer(a,e,f){const M=2*Math.PI*f;let E=M;for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return[a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E),a*(1-e*Math.cos(E))];},
- ciz(z,p,t){const{x,W,H}=z,b=Math.sqrt(1-p.e*p.e),s=Math.min((W-44)/6,(H-110)/(6*Math.max(b,.6))),cx=W/2,cy=H*.53,fx=cx+p.a*p.e*s,T=Math.sqrt(p.a**3/p.M),q=f=>{const k=this.yer(p.a,p.e,f);return[fx+k[0]*s,cy-k[1]*s,k[2]];};
+ ciz(z,p,t){const{x,W,H}=z,b=Math.sqrt(1-p.e*p.e),s=Math.min((W-44)/6.4,(H-98)/6),cx=W/2-.2*s,cy=34+(H-98)/2,fx=cx+p.a*p.e*s,T=Math.sqrt(p.a**3/p.M),q=f=>{const k=this.yer(p.a,p.e,f);return[fx+k[0]*s,cy-k[1]*s,k[2]];};
   for(const[bas,renk]of[[-.06,'rgba(168,67,15,.22)'],[.44,'rgba(29,95,208,.22)']]){x.beginPath();x.moveTo(fx,cy);for(let i=0;i<=30;i++){const k=q(bas+.12*i/30);x.lineTo(k[0],k[1]);}x.closePath();x.fillStyle=renk;x.fill();}
   x.beginPath();for(let i=0;i<=180;i++){const k=q(i/180);i?x.lineTo(k[0],k[1]):x.moveTo(k[0],k[1]);}x.strokeStyle='#4a525c';x.lineWidth=1.5;x.stroke();
-  x.setLineDash([5,5]);z.daire(fx,cy,s,null,'rgba(31,122,58,.7)',1.5);x.setLineDash([]);z.yazi('1 AB (Dünya–Güneş)',fx,cy-s-6,'#1f7a3a',11);const R=Math.max(5,Math.min(15*Math.cbrt(p.M),p.a*(1-p.e)*s*.7));z.daire(fx,cy,R,'#f2b21b','#a8430f',2);const k=q(t/(2.5*T));z.cizgi([fx,cy],[k[0],k[1]],'rgba(23,21,15,.35)',1,[4,4]);
-  const u=Math.hypot(fx-k[0],cy-k[1]),F=Math.min(u-R-5,46*p.M**.5/Math.max(.55,k[2]*k[2]));if(F>6)z.ok([k[0],k[1]],[k[0]+(fx-k[0])/u*F,k[1]+(cy-k[1])/u*F],'#c62828');z.daire(k[0],k[1],9,'#1d5fd0','#17150f',1.5);
-  z.etiket('yıldız (odakta)',fx,cy+R+19);z.etiket('taralı iki alan eşit sürede süpürülür',W/2,H-14);},
+  x.setLineDash([5,5]);z.daire(fx,cy,s,null,'rgba(31,122,58,.7)',1.5);x.setLineDash([]);z.cizgi([12,H-50],[36,H-50],'rgba(31,122,58,.9)',2,[5,4]);z.yazi('1 AB (Dünya–Güneş uzaklığı)',42,H-46,'#1f7a3a',11,'left');z.daire(24,H-34,5,'#f2b21b','#a8430f',1.5);z.yazi('yıldız (odakta)',42,H-30,'#17150f',11,'left');const R=Math.max(5,Math.min(15*Math.cbrt(p.M),p.a*(1-p.e)*s*.7));z.daire(fx,cy,R,'#f2b21b','#a8430f',2);const k=q(t/(2.5*T));z.cizgi([fx,cy],[k[0],k[1]],'rgba(23,21,15,.35)',1,[4,4]);
+  const u=Math.max(1e-6,Math.hypot(fx-k[0],cy-k[1])),F=Math.min(60,Math.max(16,46*p.M**.5/Math.max(.55,k[2]*k[2]))),dx=(fx-k[0])/u,dy=(cy-k[1])/u;z.daire(k[0],k[1],9,'#1d5fd0','#17150f',1.5);z.ok([k[0]+dx*9,k[1]+dy*9],[k[0]+dx*(9+F),k[1]+dy*(9+F)],'#c62828');
+  z.etiket('taralı iki alan eşit sürede süpürülür',W/2,H-14);},
  oku(p,t,tr){const r=this.yer(p.a,p.e,t/(2.5*Math.sqrt(p.a**3/p.M)))[2];return['uzaklık = '+tr(r,2)+' AB','hız = '+tr(29.78*Math.sqrt(p.M*(2/r-1/p.a)),1)+' km/s','periyot = '+tr(Math.sqrt(p.a**3/p.M),2)+' yıl'];},
  grafik:{y:'Periyot (yıl)',x:'yarı büyük eksen (AB)',x0:.5,x1:3,f:p=>u=>Math.sqrt(u**3/p.M),isaret:p=>p.a,not:'T² ∝ a³ / M. Basıklık periyodu değiştirmez.'},
  deney:{baslik:'Gezegen bir turu kaç yılda atar?',soru:'Periyot kaç yıldır? (1 AB, 1 M☉ için 1 yıl)',birim:'yıl',hane:2,gizli:'Periyot = ?',sonuc:p=>Math.sqrt(p.a**3/p.M),sorular:['Basıklığı değiştir: periyot değişti mi?','Gezegen nerede en hızlı? Neden?','a’yı 2 katına çıkarınca periyot kaç katına çıktı?']},
@@ -117,16 +118,16 @@ const EKCFG={ad:'Uzay ve Astronomi Laboratuvarı',anahtar:'ps-uzay-deney',modlar
  ayar:[['g','Yeni aydan sonra geçen gün',0,29,1,'gün',0,4]],sure:()=>29.53/3,
  isik:d=>(1-Math.cos(2*Math.PI*d/29.53))/2*100,
  ad_(d){const g=((d%29.53)+29.53)%29.53,A=['Yeni ay','Hilal (büyüyen)','İlk dördün','Şişkin ay (büyüyen)','Dolunay','Şişkin ay (küçülen)','Son dördün','Hilal (küçülen)'];return A[Math.floor((g/29.53*8)+.5)%8];},
- ciz(z,p,t,gizli){const{x,W,H}=z,d=(p.g+3*t)%29.53,th=2*Math.PI*d/29.53,cx=W*.56,cy=H*.36,R=Math.min(W*.3,H*.22),f=Math.PI+th,mx=cx+R*Math.cos(f),my=cy-R*Math.sin(f);
-  for(let i=-2;i<=2;i++)z.ok([8,cy+i*34],[W*.14,cy+i*34],'#e0a100',2);z.yazi('Güneş ışığı',10,cy-82,'#8a6400',11,'left');
-  z.daire(cx,cy,R,null,'rgba(23,21,15,.25)',1.5);z.daire(cx,cy,22,'#3b7fc4','#17150f',1.5);z.yazi('Dünya',cx,cy+38,'#17150f',11);
+ ciz(z,p,t,gizli){const{x,W,H}=z,d=(p.g+3*t)%29.53,th=2*Math.PI*d/29.53,iy=H*.8,r=Math.min(H*.13,70),bt=iy-r-28,R=Math.max(30,Math.min(W*.3,(bt-92)/2)),cx=W*.56,cy=60+R,f=Math.PI+th,mx=cx+R*Math.cos(f),my=cy-R*Math.sin(f);
+  const na=Math.max(1,Math.min(2,Math.floor((cy-50)/34)));for(let i=-na;i<=na;i++)z.ok([8,cy+i*34],[W*.14,cy+i*34],'#e0a100',2);z.yazi('Güneş ışığı',10,cy-na*34-14,'#8a6400',11,'left');
+  z.daire(cx,cy,R,null,'rgba(23,21,15,.25)',1.5);z.daire(cx,cy,22,'#3b7fc4','#17150f',1.5);z.yazi('Dünya',cx,cy+4,'#fff',10);
   window.koyuKoru&&koyuKoru(true);z.daire(mx,my,13,'#55585f','#17150f',1);x.beginPath();x.arc(mx,my,13,Math.PI/2,Math.PI*1.5);x.fillStyle='#f4efdc';x.fill();window.koyuKoru&&koyuKoru(false);z.yazi('Ay',mx,my-19,'#17150f',11);
-  const ix=W/2,iy=H*.78,r=Math.min(H*.14,70),c=Math.cos(th);window.koyuKoru&&koyuKoru(true);z.kutu(ix-r-28,iy-r-28,2*r+56,2*r+44,'#1c2740',12);z.yazi('Dünya’dan görünüş',ix,iy-r-12,'#fff',11);
+  const ix=W/2,c=Math.cos(th);window.koyuKoru&&koyuKoru(true);z.kutu(ix-r-28,iy-r-28,2*r+56,2*r+44,'#1c2740',12);z.yazi('Dünya’dan görünüş',ix,iy-r-12,'#fff',11);
   window.koyuKoru&&koyuKoru(false);if(gizli){window.koyuKoru&&koyuKoru(true);z.yazi('?',ix,iy+14,'#fff',40);window.koyuKoru&&koyuKoru(false);return;}window.koyuKoru&&koyuKoru(true);
   z.daire(ix,iy,r,'#3a4256');x.save();x.translate(ix,iy);if(th>Math.PI)x.scale(-1,1);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2);x.ellipse(0,0,r*Math.abs(c),r,0,Math.PI/2,-Math.PI/2,c>0);x.fillStyle='#f4efdc';x.fill();x.restore();window.koyuKoru&&koyuKoru(false);},
  oku(p,t,tr){const d=(p.g+3*t)%29.53;return[this.ad_(d),'gün '+tr(d,0),'aydınlık görünen: %'+tr(this.isik(d),0)];},
  grafik:{y:'Aydınlık görünen kısım (%)',x:'gün',x0:0,x1:29.53,f:()=>u=>(1-Math.cos(2*Math.PI*u/29.53))/2*100,isaret:p=>p.g,not:'Dolunaya kadar büyür, sonra küçülür.'},
- deney:{baslik:'Ay’ın yüzde kaçı aydınlık görünür?',soru:'Bu günde Ay’ın aydınlık görünen kısmı yüzde kaç?',birim:'%',hane:0,gizli:'Evre = ?',sonuc:p=>(1-Math.cos(2*Math.PI*p.g/29.53))/2*100,sorular:['Dolunayda Güneş, Dünya ve Ay nasıl dizildi?','Ay’ın yarısı hep aydınlıkken neden farklı evreler görüyoruz?','İlk dördün ile son dördün arasındaki fark ne?']},
+ deney:{baslik:'Ay’ın yüzde kaçı aydınlık görünür?',soru:'Bu günde Ay’ın aydınlık görünen kısmı yüzde kaç?',birim:'%',hane:0,gizli:'Aydınlık = ?',sabit:true,sonuc:p=>(1-Math.cos(2*Math.PI*p.g/29.53))/2*100,sorular:['Dolunayda Güneş, Dünya ve Ay nasıl dizildi?','Ay’ın yarısı hep aydınlıkken neden farklı evreler görüyoruz?','İlk dördün ile son dördün arasındaki fark ne?']},
  formul:['Bir evre döngüsü ≈ 29,5 gün','Aydınlık oran = (1 − cos θ) / 2','θ: Güneş–Dünya doğrultusuna göre Ay’ın açısı'],hata:[['Evreler Dünya’nın gölgesinden oluşur.','Aydınlık yarıyı farklı açıdan görürüz; gölge yalnız Ay tutulmasında düşer.'],['Ay kendi ışığını yayar.','Güneş ışığını yansıtır.']],not:'Üstten görünüş, ölçeksiz; görünüş kuzey yarım küre içindir. Ay yörüngesinin 5° eğikliği ve tutulmalar modellenmedi.'},
 {id:'kacis',ad:'Kaçış Hızı',ipucu:'Uyduyu yatay fırlat: düşecek mi, dönecek mi, kaçacak mı?',
  ayar:[['v','Fırlatma hızı',5,12,0.1,'km/s',1,8.5],['h','Yükseklik',200,3000,100,'km',0,600]],
@@ -138,10 +139,11 @@ const EKCFG={ad:'Uzay ve Astronomi Laboratuvarı',anahtar:'ps-uzay-deney',modlar
   z.daire(cx,cy,Rg,'#3b7fc4','#17150f',2);z.daire(cx-Rg*.3,cy-Rg*.2,Rg*.28,'#4f9d5b');z.daire(cx+Rg*.35,cy+Rg*.3,Rg*.2,'#4f9d5b');z.yazi('Dünya',cx,cy+5,'#fff',Math.max(9,Math.min(13,Rg*.5)));
   x.beginPath();for(let i=0;i<=son;i++){const a=q(y[i]);i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]);}x.strokeStyle='#a8430f';x.lineWidth=2.5;x.stroke();
   const a=q(y[son]),b=q(y[0]);if(!son){z.ok(b,[b[0]+p.v*7,b[1]],'#1f7a3a');z.etiket(z.tr(p.v,1)+' km/s',b[0]+p.v*7+30,b[1]-10,'#1f7a3a');}
-  z.daire(b[0],b[1],3,'#17150f');z.daire(a[0],a[1],7,'#f2b21b','#17150f',1.5);if(!gizli&&t>0&&son===y.length-1&&Math.hypot(...y[son])<=6371){z.etiket('yere çarptı',a[0],a[1]-16,'#c62828');}},
+  z.daire(b[0],b[1],3,'#17150f');z.daire(a[0],a[1],7,'#f2b21b','#17150f',1.5);if(!gizli&&t>0&&son===y.length-1&&Math.hypot(...y[son])<=6371){z.etiket('yere çarptı',a[0],a[1]-16,'#c62828');}
+  const dm=this.durum(p);if(!gizli&&(dm==='eliptik yörünge'||dm==='dairesel yörünge'))z.etiket('Yörüngenin ilk 6 saati gösteriliyor',W/2,H-14,'#4a525c');},
  oku(p,t,tr){return['dairesel hız = '+tr(this.vc(p),2)+' km/s','kaçış hızı = '+tr(this.ve(p),2)+' km/s',this.durum(p)];},
  grafik:{y:'Kaçış hızı (km/s)',x:'yükseklik (km)',x0:200,x1:3000,f:()=>u=>Math.sqrt(2*398600/(6371+u)),isaret:p=>p.h,not:'Yükseklik arttıkça kaçmak için gereken hız azalır.'},
- deney:{baslik:'Bu yükseklikten kaçmak için kaç km/s gerekir?',soru:'Kaçış hızı kaç km/s?',birim:'km/s',hane:2,gizli:'Kaçış hızı = ?',sonuc:p=>Math.sqrt(2*398600/(6371+p.h)),sorular:['Hızı tam kaçış hızına getir: uydu ne yaptı?','Kaçış hızı dairesel hızın kaç katı?','Uydunun kütlesi kaçış hızını neden etkilemez?']},
+ deney:{baslik:'Bu yükseklikten kaçmak için kaç km/s gerekir?',soru:'Kaçış hızı kaç km/s?',birim:'km/s',hane:2,gizli:'Kaçış hızı = ?',once(p){p.v=Math.sqrt(2*398600/(6371+p.h));},sonuc:p=>Math.sqrt(2*398600/(6371+p.h)),sorular:['Ayarlar’dan hızı kaçış hızının biraz altına ve biraz üstüne getir: uydu ne yaptı?','Kaçış hızı dairesel hızın kaç katı?','Uydunun kütlesi kaçış hızını neden etkilemez?']},
  formul:['Dairesel hız: v = √(G·M / r)','Kaçış hızı: vₖ = √(2·G·M / r)','r = R⊕ + h  (R⊕ = 6371 km)'],hata:[['Kaçış hızına ulaşan cisim için çekim biter.','Çekim sürer; cisim yine de geri dönmeyecek kadar hızlıdır.'],['Roket kaçmak için mutlaka bu hızla fırlatılmalı.','Motor çalıştıkça daha yavaş da uzaklaşabilir; değer motorsuz hareket içindir.']],not:'Hava direnci ve Dünya’nın dönüşü yok sayıldı. İzlenen süre en çok 6 saat.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
@@ -151,7 +153,7 @@ const MODS=cfg.modlar,AZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const varsayilan=m=>{const p={};m.ayar.forEach(a=>p[a[0]]=a[7]);if(m.sec)p[m.sec[0]]=m.sec[3];return p;};
 const PAR=MODS.map(varsayilan);
 let i=0,t=0,basladi=false,calisiyor=false,panel='ayarlar',aktif=false,onceki=0,kare=0;
-let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:''},kayit=[];
+let deney={adim:'bos',tahmin:0,sonuc:0,kosul:'',uyari:'',cikarim:''},kayit=[];
 try{const k=JSON.parse(localStorage.getItem(cfg.anahtar));if(Array.isArray(k))kayit=k;}catch(e){}
 const sakla=()=>{try{localStorage.setItem(cfg.anahtar,JSON.stringify(kayit));}catch(e){}};
 const M=()=>MODS[i],P=()=>PAR[i],gizli=()=>deney.adim==='hazirla';
@@ -176,13 +178,13 @@ function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1
  const tt=basladi&&!gizli()?t:0;M().ciz(Z,P(),tt,gizli(),basladi&&!gizli());
  const o=gizli()?[M().deney.gizli||'Sonuç = ?']:!basladi?['▶ Başlat’a bas']:M().oku(P(),tt,tr);
  const h=o.map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==h)E('okuma').innerHTML=h;
- const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
+ const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()||(M().deney.sabit&&t===0&&!calisiyor)?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  if(aktif&&calisiyor&&!document.hidden){t=Math.min(sureMi(),t+dt);if(t>=sureMi())calisiyor=false;sahne();if(panel==='grafikler'&&M().grafik.nokta&&++kare%8===0)grafikCiz();}
  requestAnimationFrame(dongu);}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
 const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
@@ -208,20 +210,21 @@ function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
  else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p>${deney.kosul!==kosul()?`<p style="color:var(--vurgu,#a8430f)">Ayar değişti: yukarıdaki sonuç önceki ayarlara aittir. Yeni deneme başlat.</p><button data-e="yeni">Yeni deneme</button>`:''}<p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');const ck=E('cikarim');if(ck)ck.addEventListener('input',()=>{deney.cikarim=ck.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
- if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
+ if(n==='basla'){deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
+ else if(n==='yeni'){deney={adim:'hazirla',uyari:'',cikarim:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
   if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
-  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
+  else{if(d.once)d.once(P());deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:'',cikarim:''};ayarKur();deneyYaz();if(d.sabit){t=0;basladi=true;calisiyor=false;sahne();}else oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
- else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
+ else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:deney.cikarim||''});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad.replace(' Laboratuvarı','')+' Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
  deneyYaz();sahne();});
