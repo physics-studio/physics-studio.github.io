@@ -8,7 +8,7 @@
 <meta name="description" content="Serbest düşme, yatay ve eğik atış, limit hız, sabit ivmeli hareket ve bağıl hareket için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
 <link rel="canonical" href="https://physicsstudio.com.tr/atis-laboratuvari.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hareket Laboratuvarı · Physics.Studio">
+<meta property="og:title" content="Hareket Laboratuvarı · Physics Studio Interactive">
 <meta property="og:description" content="Serbest düşme, yatay ve eğik atış, limit hız, sabit ivmeli hareket ve bağıl hareket için etkileşimli laboratuvar: değerleri değiştir, tahmin yap, deney kur, grafikleri ve formülleri incele.">
 <meta property="og:url" content="https://physicsstudio.com.tr/atis-laboratuvari.html">
 <meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
@@ -91,11 +91,12 @@
 #atisLab #ayarlar,#atisLab #grafikler{grid-template-columns:1fr;align-content:start}
 #atisLab #yan #degerler{margin:0 0 6px;font-size:13px}
 #atisLab #yan .alt{margin:6px 0;gap:4px}}
-@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:nowrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px;white-space:nowrap}}
+@media (max-width:820px){#atisLab #okuma{gap:4px;left:6px;right:6px;top:6px;flex-wrap:wrap}#atisLab #okuma span{font-size:11.5px;padding:1px 5px}}
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
-@media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}
+@media (max-width:480px){#atisLab #okuma{gap:3px;flex-wrap:wrap}#atisLab #okuma span{flex:0 1 auto;min-width:0;font-size:10.5px;padding:1px 4px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
-@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}</style>
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:701px) and (max-width:1024px){body:has(.ed-bn) #atisLab{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -181,7 +182,7 @@ const MOD={
  serbest:{ad:'Serbest Düşme',ayar:['h','vd','g','m','cap'],v:{h:45,vd:0,g:10,m:1,cap:0.2},ipucu:'Topu yukarı aşağı sürükleyip yüksekliği seç, sonra At.'},
  yatay:{ad:'Yatay Atış',ayar:['h','v0','g','m','cap'],v:{h:45,v0:15,g:10,m:1,cap:0.2},ipucu:'Parmağını toptan sağa sürükle: ok uzadıkça ilk hız artar. Yukarı aşağı sürükleyince yükseklik değişir.'},
  egik:{ad:'Eğik Atış',ayar:['v0','aci','h','g','m','cap'],v:{v0:20,aci:45,h:0,g:10,m:1,cap:0.2},ipucu:'Sahnede sürükleyip nişan al: okun yönü açıyı, boyu hızı belirler.'},
- limit:{ad:'Limit Hız',ayar:['H','M','P','g'],v:{H:1000,M:80,P:25,g:9.8},ipucu:'At, hız sabitlenince “Paraşütü aç” düğmesine bas.'}
+ limit:{ad:'Limit Hız',ayar:['H','M','P'],v:{H:1000,M:80,P:25,g:9.8},ipucu:'At, hız sabitlenince “Paraşütü aç” düğmesine bas.'}
 };
 const CISIM={gulle:['Gülle',5,0.18,0.47],top:['Top (küre)',1,0.2,0.47],futbol:['Futbol topu',0.43,0.22,0.25],tenis:['Tenis topu',0.06,0.07,0.55],golf:['Golf topu',0.05,0.04,0.25]};
 const ILK=JSON.stringify(Object.fromEntries(Object.entries(MOD).map(([a,b])=>[a,b.v])));
@@ -190,6 +191,11 @@ let rho=RHO,zoom=1,olcer=null,cisim='top',
 let ucus=null, izler=[], hedef=null, denem=0, isabet=0, mezura=null, gorus=null, surukle=null, mesaj='';
 
 const P=()=>MOD[mod].v;
+let gez=''; // seçili gezegen: '' = Dünya havası ve manzarası
+const ortamRho=()=>({'1.6':0,'3.7':0.02,'24.8':0.16})[gez]??RHO;
+const gUygula=v=>['serbest','yatay','egik'].forEach(a=>MOD[a].v.g=v);
+const mcUygula=(k,v)=>['serbest','yatay','egik'].forEach(a=>MOD[a].v[k]=v);
+const havaNotu=()=>gez==='1.6'?'Ay’da atmosfer yok: hava direnci etki etmez.':gez==='3.7'?'Mars havası çok seyrek: direnç çok küçük.':gez==='24.8'?'Jüpiter için yaklaşık hava yoğunluğu kullanılır. Katı yüzeyi yoktur; zemin temsilidir.':'';
 function ilk(){const p=P();
  if(mod==='serbest')return{x:0,y:p.h,vx:0,vy:p.vd};
  if(mod==='yatay')return{x:0,y:p.h,vx:p.v0,vy:0};
@@ -212,7 +218,7 @@ function yol(){let s=ilk(),t=0,n=[s],hm=s.y;const dt=0.005,k=kSabit(0);
 
 function yeni(){parca=[];ucus=null;parasut=false;mesaj='';gorus=null;ciz();guncelle();}
 function baslat(){const s=ilk();if(deney.acik&&deney.adim==='hazirla'){mesaj='Deney modu: önce Deney sekmesinde tahminini yaz.';panelSec('deney');ciz();return;}if(s.y<=0&&s.vy<=0){mesaj='Cisim zaten yerde: hız, açı ya da yükseklik ver.';ciz();return;}
- parasut=false;gorus=olcek(true);ucus={s,t:0,ac:0,hm:s.y,n:[{...s,t:0}],kayit:[],bitti:false,durdu:false,sonK:0};mesaj='';kaydet();guncelle();dongu();
+ parasut=false;gorus=olcek(true);ucus={s,t:0,ac:0,hm:s.y,n:[{...s,t:0}],kayit:[],bitti:false,durdu:false,sonK:0,carpan:(mod!=='limit'&&yol().t>10)?4:1};mesaj='';kaydet();guncelle();dongu();
  if(mod==='egik'||mod==='yatay'){const a=mod==='egik'?P().aci*Math.PI/180:0;puskur(X(0)+34*Math.cos(a),Y(P().h)-34*Math.sin(a),'duman',a);}}
 function kaydet(){const s=ucus.s,m=kutle();
  ucus.kayit.push({t:ucus.t,x:s.x,y:s.y,vx:s.vx,vy:s.vy,ke:0.5*m*(s.vx*s.vx+s.vy*s.vy),pe:m*P().g*Math.max(s.y,0)});}
@@ -220,7 +226,7 @@ let son=0, calisiyor=false;
 function dongu(){if(calisiyor)return;calisiyor=true;son=performance.now();requestAnimationFrame(kare);}
 function kare(z){
  if(!ucus||ucus.bitti||ucus.durdu){calisiyor=false;return;}
- let dt=Math.min(Math.max((z-son)/1000,0),0.05)*(yavas?0.25:1)*(mod==='limit'?(gecis()?1:5):1);son=z;
+ let dt=Math.min(Math.max((z-son)/1000,0),0.05)*(yavas?0.25:1)*(mod==='limit'?(gecis()?1:5):1)*(ucus.carpan||1);son=z;
  ilerlet(dt);
  ciz();if(panel==='grafikler')grafikCiz();
  requestAnimationFrame(kare);
@@ -230,7 +236,7 @@ function ilerlet(dt){
  const h=0.002;
  while(dt>0&&!ucus.bitti){const a=Math.min(h,dt);dt-=a;
   if(mod==='limit'&&!parasut&&deney.acik&&deney.adim==='ucus'&&ucus.s.y<=P().H/2){parasut=true;$('bParasut').setAttribute('aria-pressed','true');}
-  if(mod==='limit')ucus.ac=Math.max(0,Math.min(1,ucus.ac+(parasut?a/2.5:-a/2.5)));
+  if(mod==='limit'){ucus.ac=Math.max(0,Math.min(1,ucus.ac+(parasut?a/2.5:-a/2.5)));if(ucus.ac>0)ucus.acti=true;}
   const s=ucus.s,y=adim(s,a,kSabit(ucus.ac));
   if(y.y<=0){const o=s.y/(s.y-y.y||1);ucus.s={x:s.x+(y.x-s.x)*o,y:0,vx:s.vx+(y.vx-s.vx)*o,vy:s.vy+(y.vy-s.vy)*o};ucus.t+=a*o;bitir();break;}
   ucus.s=y;ucus.t+=a;ucus.hm=Math.max(ucus.hm,y.y);
@@ -248,7 +254,7 @@ function bitir(){deneyBitir();puskur(X(ucus.s.x),gorus.y0,'toz');ucus.bitti=true
   if(hedef!==null&&mod!=='serbest'){const fark=s.x-hedef, pay=Math.max(1,hedef*0.04);
    if(Math.abs(fark)<=pay){isabet++;mesaj=`Tam isabet! (${isabet}. isabet)`;hedefYeni();}
    else mesaj=`${tr(Math.abs(fark))} m ${fark<0?'kısa':'uzun'} düştü, tekrar dene.`;}
- } else mesaj=`Yere çarpma hızı ${tr(v)} m/s (${tr(v*3.6,0)} km/sa). ${v<8?'Güvenli iniş sayılır.':'Bu hızla iniş tehlikeli: paraşüt açılmalıydı.'}`;
+ } else mesaj=`Yere çarpma hızı ${tr(v)} m/s (${tr(v*3.6,0)} km/sa). ${v<8?'Güvenli iniş sayılır.':ucus.acti?'Paraşüt açık ama iniş hızlı: daha erken aç, alanı büyüt ya da kütleyi azalt.':'Bu hızla iniş tehlikeli: paraşüt açılmalıydı.'}`;
  guncelle();}
 function erisim(){const p=P(),v0=p.v0,aci=p.aci;let m=0;p.v0=AYAR.v0[2];
  if(mod==='egik')for(let a=10;a<=70;a+=5){p.aci=a;m=Math.max(m,yol().x);}else m=yol().x;
@@ -269,7 +275,7 @@ let kademe=1;
 function olcek(atis){
  let xm,ym;const sol=64,alt=52,ust=58,sag=18;
  if(mod==='limit'){ym=P().H*1.08;xm=ym*0.5;}
- else{const taban={serbest:[30,60],yatay:[60,60],egik:[55,30]}[mod];
+ else{const taban={serbest:[30,60],yatay:[60,60],egik:[55,30]}[mod];if(!izler.length&&!ucus)kademe=1;
   let gx=Math.max(hedef||0,...izler.map(i=>i.x),0),gy=Math.max(P().h,...izler.map(i=>i.hm),0);
   if(atis||tahmin){const o=yol();gx=Math.max(gx,o.x);gy=Math.max(gy,o.hm);}
   while(kademe<256&&(gx>taban[0]*kademe||gy>taban[1]*kademe))kademe*=2;
@@ -286,7 +292,7 @@ function cizgi(n,renk,kal,kesik){x.strokeStyle=renk;x.lineWidth=kal;x.setLineDas
 /* ---------- gerçekçi görseller ---------- */
 const arka=document.createElement('canvas');let arkaAnahtar='',parca=[],efektte=false;
 function rastgele(t){return()=>(t=(t*16807)%2147483647)/2147483647;}
-function yer(){const g=P().g;return g===1.6?'ay':g===3.7?'mars':g===24.8?'jupiter':'dunya';}
+function yer(){return mod==='limit'||lin()?'dunya':({'1.6':'ay','3.7':'mars','24.8':'jupiter'})[gez]||'dunya';}
 /* Ay, Mars ve Jüpiter için temsili manzara */
 function gezegenCiz(k,R,y0,ne){
  const gecis=(a,b,renkler)=>{const g=k.createLinearGradient(0,a,0,b);renkler.forEach((r,i)=>g.addColorStop(i/(renkler.length-1),r));return g;};
@@ -397,7 +403,7 @@ function ciz(){
  for(let m=0;Y(m)>44;m+=ar){x.beginPath();x.moveTo(0,Y(m));x.lineTo(W,Y(m));x.stroke();if(m){x.textAlign='right';x.fillText(tr(m,ar<1?1:0)+' m',W-4,Y(m)-3);}}
  for(let m=Math.ceil((0-gorus.x0)/gorus.s/ar)*ar;X(m)<W;m+=ar){x.beginPath();x.moveTo(X(m),gorus.y0);x.lineTo(X(m),44);x.stroke();if(mod!=='limit'&&mod!=='serbest'&&m>=0){x.textAlign='center';x.fillStyle='#fff';x.fillText(tr(m,ar<1?1:0),X(m),gorus.y0+18);x.fillStyle=murekkep;}}
  const p=P(),s0=ilk();
- if(mod!=='limit'&&p.h>0){const ac=(mod==='egik'?p.aci:0)*Math.PI/180;kule(mod==='serbest'?X(0)-10:X(0)-NAMLU*Math.cos(ac)+10,mod==='serbest'?Y(p.h):Y(p.h)+NAMLU*Math.sin(ac)+11,gorus.y0);x.fillStyle='#17150f';x.textAlign='left';x.font='bold 12px system-ui';x.fillText('h = '+tr(p.h,0)+' m',X(0)+14,(Y(p.h)+gorus.y0)/2);}
+ if(mod!=='limit'&&p.h>0){const ac=(mod==='egik'?p.aci:0)*Math.PI/180;kule(mod==='serbest'?X(0)-10:X(0)-NAMLU*Math.cos(ac)+10,mod==='serbest'?Y(p.h):Y(p.h)+NAMLU*Math.sin(ac)+11,gorus.y0);x.fillStyle='#17150f';x.textAlign='left';x.font='bold 12px system-ui';const hy=(Y(p.h)+gorus.y0)/2;x.fillText('h = '+tr(p.h,0)+' m',X(0)+14,mod==='serbest'?hy:Math.min(gorus.y0-6,Math.max(hy,Y(p.h)+46)));}
  if(hedef!==null&&(mod==='egik'||mod==='yatay')){const r=Math.max(6,Math.max(1,hedef*0.04)*gorus.s);
   [['#c62828',1],['#fff',.66],['#c62828',.33]].forEach(([f,k])=>{x.fillStyle=f;x.beginPath();x.ellipse(X(hedef),gorus.y0+1,r*k,6*k,0,0,7);x.fill();});
   x.strokeStyle='#4a3a28';x.lineWidth=2;x.beginPath();x.moveTo(X(hedef),gorus.y0);x.lineTo(X(hedef),gorus.y0-34);x.stroke();x.fillStyle='#d32f2f';x.beginPath();x.moveTo(X(hedef),gorus.y0-34);x.lineTo(X(hedef)+17,gorus.y0-29);x.lineTo(X(hedef),gorus.y0-23);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='bold 12px system-ui';x.fillText('Hedef '+tr(hedef,0)+' m',X(hedef),gorus.y0+31);}
@@ -425,14 +431,15 @@ function ciz(){
  if(mezura){const[a,b]=mezura;x.strokeStyle='#8d6e00';x.lineWidth=2.5;x.beginPath();x.moveTo(X(a.x),Y(a.y));x.lineTo(X(b.x),Y(b.y));x.stroke();
   [a,b].forEach(q=>{x.fillStyle='#ffd54f';x.beginPath();x.arc(X(q.x),Y(q.y),9,0,7);x.fill();x.stroke();});
   const d=Math.hypot(b.x-a.x,b.y-a.y),mx=(X(a.x)+X(b.x))/2,my=(Y(a.y)+Y(b.y))/2;x.font='bold 13px system-ui';x.textAlign='center';x.fillStyle='#fff';x.fillRect(mx-32,my-24,64,18);x.fillStyle='#17150f';x.fillText(tr(d)+' m',mx,my-11);}
- if(mesaj){x.font='bold 13px system-ui';x.textAlign='center';const kel=mesaj.split(' '),sat=[''];kel.forEach(k=>{const d=(sat[sat.length-1]+' '+k).trim();if(x.measureText(d).width>W-30&&sat[sat.length-1])sat.push(k);else sat[sat.length-1]=d;});
-  sat.forEach((t,i)=>{const w=x.measureText(t).width+16;x.fillStyle='#17150f';x.fillRect(W/2-w/2,62+i*22,w,22);x.fillStyle='#fff';x.fillText(t,W/2,78+i*22);});}
+ if(mesaj){x.font='bold 13px system-ui';x.textAlign='center';const sl=lin()?8:58,mcx=(sl+W-8)/2,mw=W-sl-24,my0=Math.max(62,$('okuma').offsetHeight+16),kel=mesaj.split(' '),sat=[''];kel.forEach(k=>{const d=(sat[sat.length-1]+' '+k).trim();if(x.measureText(d).width>mw&&sat[sat.length-1])sat.push(k);else sat[sat.length-1]=d;});
+  sat.forEach((t,i)=>{const w=x.measureText(t).width+16;x.fillStyle='#17150f';x.fillRect(mcx-w/2,my0+i*22,w,22);x.fillStyle='#fff';x.fillText(t,mcx,my0+16+i*22);});}
  if(olcer)olcerCiz();
  const t=ucus?ucus.t:0,v=Math.hypot(s.vx,s.vy);
  const o=[`t = ${tr(t,2)} s`,`y = ${tr(s.y)} m`,`v = ${tr(v)} m/s`];
  if(mod==='egik'||mod==='yatay')o.splice(1,0,`x = ${tr(s.x)} m`);
  if(mod==='limit'&&!(deney.acik&&deney.adim!=='sonuc'))o.push(`limit hız = ${tr(Math.sqrt(kutle()*p.g/kSabit(ucus?ucus.ac:0)))} m/s`);
- $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');durumYaz();
+ if(ucus&&ucus.carpan>1&&!ucus.bitti)o.push('×'+ucus.carpan+' hızlı');
+ $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');$('zoom').style.top=($('okuma').offsetHeight+14)+'px';durumYaz();
 }
 
 /* ---------- sürükleme ---------- */
@@ -464,25 +471,26 @@ function ayarKur(){const p=P();
  const kaydirici=k=>{const a=AYAR[k];return`<div class="ayar"><label for="a_${k}">${a[0]}</label><output id="o_${k}"></output><input type="range" id="a_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${p[k]}"></div>`;};
  $('ayarlar').innerHTML=(mod!=='limit'&&hava?'<select id="cisim" aria-label="Cisim">'+Object.entries(CISIM).map(([k,v])=>`<option value="${k}"${k===cisim?' selected':''}>${v[0]}</option>`).join('')+'</select>':'')
   +gorunen.map(kaydirici).join('')
-  +(mod==='limit'?'':'<select id="gezegen" aria-label="Gezegen"><option value="">Gezegen seç</option><option value="10">g = 10 (sınav)</option><option value="9.8">Dünya 9,8</option><option value="1.6">Ay 1,6</option><option value="3.7">Mars 3,7</option><option value="24.8">Jüpiter 24,8</option></select><p id="havaNot" style="margin:0 0 6px;font-size:13px;color:var(--vurgu)"></p>')
+  +(mod==='limit'?'<p style="margin:0;font-size:13px;color:var(--soluk)">Limit Hız deneyi Dünya’da (g = 9,8 m/s², Dünya havası) yapılır.</p>':'<select id="gezegen" aria-label="Gezegen">'+[['','Gezegen seç'],['10','g = 10 (sınav)'],['9.8','Dünya 9,8'],['1.6','Ay 1,6'],['3.7','Mars 3,7'],['24.8','Jüpiter 24,8']].map(([v,a])=>`<option value="${v}"${v===gez?' selected':''}>${a}</option>`).join('')+'</select><p id="havaNot" style="margin:0 0 6px;font-size:13px;color:var(--vurgu)"></p>')
   +(mod!=='limit'&&!hava?'<p style="margin:0;font-size:13px;color:var(--soluk)">Cisim, kütle ve çap için Araçlar’dan hava direncini aç.</p>':'');
- gorunen.forEach(k=>$('a_'+k).addEventListener('input',e=>{p[k]=+e.target.value;if(k==='g'){rho=RHO;if($('havaNot'))$('havaNot').textContent='';}ayarYaz();yeni();hedefKontrol();}));
- if($('gezegen')&&[1.6,3.7,24.8].includes(p.g))$('gezegen').value=String(p.g);
- if($('gezegen'))$('gezegen').onchange=e=>{if(!e.target.value)return;p.g=+e.target.value;rho={'1.6':0,'3.7':0.02,'24.8':0.16}[e.target.value]??RHO;
-  $('havaNot').textContent=rho===0?'Ay’da atmosfer yok: hava direnci etki etmez.':e.target.value==='3.7'?'Mars havası çok seyrek: direnç çok küçük.':e.target.value==='24.8'?'Jüpiter için yaklaşık hava yoğunluğu kullanılır. Katı yüzeyi yoktur; zemin temsilidir.':'';
-  ayarYaz();yeni();hedefKontrol();};
- if($('cisim'))$('cisim').onchange=e=>{cisim=e.target.value;p.m=CISIM[cisim][1];p.cap=CISIM[cisim][2];ayarYaz();yeni();hedefKontrol();};
+ gorunen.forEach(k=>$('a_'+k).addEventListener('input',e=>{p[k]=+e.target.value;if(k==='g'){const onc=gez;gUygula(p.g);gez='';rho=RHO;if($('gezegen'))$('gezegen').value='';if($('havaNot'))$('havaNot').textContent=onc?'g elle değiştirildi: manzara ve hava yoğunluğu Dünya’daki değerlere döndü.':'';}if(k==='m'||k==='cap')mcUygula(k,p[k]);ayarYaz();yeni();hedefKontrol();}));
+ if($('havaNot'))$('havaNot').textContent=havaNotu();
+ if($('gezegen'))$('gezegen').onchange=e=>{gez=e.target.value;if(gez)gUygula(+gez);rho=ortamRho();$('havaNot').textContent=havaNotu();ayarYaz();yeni();hedefKontrol();};
+ if($('cisim'))$('cisim').onchange=e=>{cisim=e.target.value;mcUygula('m',CISIM[cisim][1]);mcUygula('cap',CISIM[cisim][2]);ayarYaz();yeni();hedefKontrol();};
  ayarYaz();}
 function ayarYaz(){const p=P();
- $('degerler').innerHTML='<b>Başlangıç değerleri</b>'+(mod==='limit'?`Yükseklik: ${p.H} m · Kütle: ${p.M} kg`:`Yükseklik: ${tr(p.h,0)} m`+(mod==='egik'?` · Açı: ${tr(p.aci,0)}°`:'')+(mod==='serbest'?` · Hız: ${tr(p.vd,0)} m/s`:` · Hız: ${tr(p.v0)} m/s`));MOD[mod].ayar.forEach(k=>{const a=AYAR[k];if(!$('a_'+k))return;$('a_'+k).value=p[k];$('o_'+k).textContent=tr(p[k],a[5])+(a[4]==='°'?'°':' '+a[4]);});}
+ $('degerler').innerHTML='<b>Başlangıç değerleri</b>'+(mod==='limit'?`Yükseklik: ${p.H} m · Kütle: ${p.M} kg`:`Yükseklik: ${tr(p.h,0)} m`+(mod==='egik'?` · Açı: ${tr(p.aci,0)}°`:'')+(mod==='serbest'?` · Hız: ${tr(p.vd,0)} m/s`:` · Hız: ${tr(p.v0)} m/s`));MOD[mod].ayar.forEach(k=>{const a=AYAR[k];if(!$('a_'+k))return;$('a_'+k).value=p[k];$('o_'+k).textContent=tr(p[k],a[5])+(a[4]==='°'?'°':' '+a[4]);});
+ DENEY[mod].ayar.forEach(k=>{const e=$('d_'+k);if(e){e.value=p[k];$('do_'+k).textContent=deger(k,p[k]);}});}
 function seri(k,baslik,veri,etiket){const[w,h,g]=boyut(k);g.clearRect(0,0,w,h);
+ const d=ucus?ucus.kayit:[];let lo=0,hi=1e-6;d.forEach(q=>veri.forEach(f=>{lo=Math.min(lo,f(q));hi=Math.max(hi,f(q));}));
+ const bol=baslik.indexOf('Enerji')===0&&Math.max(hi,-lo)>=1e4?1000:1;if(bol>1)baslik=baslik.replace('(J)','(kJ)');
  g.fillStyle='#17150f';g.font='bold 12px system-ui';g.textAlign='left';g.fillText(baslik,8,16);
  let sx=8;etiket.forEach(([ad,r])=>{g.fillStyle=r;g.fillText(ad,sx,32);sx+=g.measureText(ad).width+12;});
- const d=ucus?ucus.kayit:[];if(d.length<2){g.fillStyle='#6b6557';g.font='12px system-ui';g.fillText('Grafik için At’a bas.',8,h/2+14);return;}
- let tm=d[d.length-1].t,lo=0,hi=1e-6;d.forEach(q=>veri.forEach(f=>{lo=Math.min(lo,f(q));hi=Math.max(hi,f(q));}));
+ if(d.length<2){g.fillStyle='#6b6557';g.font='12px system-ui';g.fillText('Grafik için At’a bas.',8,h/2+14);return;}
+ let tm=d[d.length-1].t;
  const L=44,R=10,T=40,B=22,px=t=>L+t/tm*(w-L-R),py=v=>T+(hi-v)/(hi-lo)*(h-T-B);
  g.font='11px system-ui';g.fillStyle='#6b6557';g.strokeStyle='#d9d2c0';g.lineWidth=1;g.textAlign='right';
- [hi,0,lo].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{g.beginPath();g.moveTo(L,py(v));g.lineTo(w-R,py(v));g.stroke();g.fillText(tr(v,Math.abs(v)<10&&v?1:0),L-5,py(v)+4);});
+ [hi,0,lo].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{g.beginPath();g.moveTo(L,py(v));g.lineTo(w-R,py(v));g.stroke();const u=v/bol;g.fillText(tr(u,Math.abs(u)<10&&u?1:0),L-5,py(v)+4);});
  g.fillText(tr(tm,1)+' s',w-R,h-6);
  veri.forEach((f,i)=>{g.strokeStyle=etiket[i][1];g.lineWidth=2.5;g.beginPath();d.forEach((q,j)=>j?g.lineTo(px(q.t),py(f(q))):g.moveTo(px(q.t),py(f(q))));g.stroke();});}
 function grafikCiz(){const yatayVar=mod==='egik'||mod==='yatay';
@@ -504,7 +512,7 @@ const FORMUL={
  egik:['x = v₀·cosα·t','y = h + v₀·sinα·t − ½·g·t²','h = 0 için: R = v₀²·sin2α / g',['Tepe noktasında hız sıfırdır.','Yalnız düşey hız sıfırdır; yatay hız sürer.'],['Açı büyüdükçe menzil artar.','h = 0 ve havasız ortamda en büyük menzil 45°’dedir.']],
  limit:['F_direnç = ½·ρ·C·A·v²','Limit hızda: F_direnç = m·g','v_limit = √( 2mg / (ρ·C·A) )',['Paraşüt açılınca paraşütçü yukarı çıkar.','Yukarı çıkmaz; yalnız aşağı yönlü hızı azalır.'],['Limit hızda cisme kuvvet etki etmez.','Kuvvetler vardır ama bileşkeleri sıfırdır.']]};
 function formulYaz(){const f=FORMUL[mod];$('formuller').innerHTML=f.slice(0,3).map(a=>`<div class="f">${a}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+f.slice(3).map(([y,d])=>`<li><s>${y}</s><br>${d}</li>`).join('')+'</ul>'
- +(mod==='limit'?'<p>Modelde ρ = 1,2 kg/m³ sabit; serbest düşüşte C = 1,0, A = 0,7 m²; paraşütle C = 1,3. Benzetim 5 kat hızlı oynar.</p>':'<p>Hava direnci açıkken cisim küre kabul edilir (C seçilen cisme göre yaklaşık değerdir, ρ = 1,2 kg/m³) ve bu formüller yerine sayısal hesap kullanılır.</p>');}
+ +(lin()?'':mod==='limit'?'<p>Modelde ρ = 1,2 kg/m³ sabit (Dünya havası); serbest düşüşte C = 1,0, A = 0,7 m²; paraşütle C = 1,3. Benzetim 5 kat hızlı oynar.</p>':'<p>Hava direnci açıkken cisim küre kabul edilir (C seçilen cisme göre yaklaşık değerdir, ρ = 1,2 kg/m³) ve bu formüller yerine sayısal hesap kullanılır.</p>');}
 function sekmeKur(id){const l=$(id),b=()=>[...l.querySelectorAll('button')].filter(e=>!e.hidden);
  l.addEventListener('keydown',e=>{const a=b(),i=a.indexOf(document.activeElement);if(i<0)return;
   const j={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key];if(j===undefined)return;
@@ -531,7 +539,7 @@ const olcu=(k,v)=>tr(v,DENEY[k.mod||'egik'].hane)+' '+DENEY[k.mod||'egik'].birim
 const bu=()=>deney.kayit.filter(k=>(k.mod||'egik')===mod);
 const kosul=()=>{const p=P(),ay=DENEY[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,p[k])).join(', ');
  return lin()?ay:ay+`, g = ${tr(p.g)} m/s²`+(mod==='limit'?'':hava?`, hava direnci açık (${CISIM[cisim][0]})`:', hava direnci yok');};
-function raporMetni(){return'PHYSICS.STUDIO LAB · Hareket Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod||'egik'].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)} · Fark: ${olcu(k,Math.abs(k.sonuc-k.tahmin))}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');}
+function raporMetni(){return'PHYSICS STUDIO INTERACTIVE · Hareket Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod||'egik'].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)} · Fark: ${olcu(k,Math.abs(k.sonuc-k.tahmin))}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');}
 function deneyYaz(){const d=$('deney'),p=P(),D=DENEY[mod];
  let h='';
  if(!deney.acik)h=`<p><b>Deney: ${D.baslik}</b><br>Ayarla, tahmin et, at, karşılaştır ve sonucunu yaz.</p><button class="ana" data-d="basla">Deneyi başlat</button>`;
@@ -541,14 +549,14 @@ function deneyYaz(){const d=$('deney'),p=P(),D=DENEY[mod];
  else{const k=deney.simdi,f=k.sonuc-k.tahmin,y=k.sonuc?Math.abs(f/k.sonuc)*100:Math.abs(f)*100;
   h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(k,k.tahmin)}<br>Sonuç: <b>${olcu(k,k.sonuc)}</b><br>Fark: ${olcu(k,Math.abs(f))} (%${tr(y,0)}). ${y<=5?'Çok yakın tahmin!':f>0?'Tahminin düşük kaldı.':'Tahminin yüksek kaldı.'}</p>
   <p><b>5. Grafikleri incele</b></p><button data-d="grafik">Grafikleri aç</button>
-  <p><b>6. Çıkarım yap</b><br>${D.SORU[bu().length%D.SORU.length]}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button>`;}
+  <p><b>6. Çıkarım yap</b><br>${D.SORU[bu().length%D.SORU.length]}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button><button data-d="cik">Deneyden çık</button>`;}
  if(bu().length)h+=`<p style="margin-top:10px"><b>Bu deneyin geçmişi (${bu().length})</b></p>`+bu().map((k,i)=>`<div class="kayit"><b>${i+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k,k.tahmin)} · sonuç ${olcu(k,k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+`<button data-d="rapor">Raporu kopyala</button><button data-d="sil">Bu geçmişi sil</button><div id="d_rapor"></div>`;
  d.innerHTML=h;
  D.ayar.forEach(k=>{const e=$('d_'+k);if(e)e.addEventListener('input',()=>{P()[k]=+e.value;$('do_'+k).textContent=deger(k,P()[k]);ayarYaz();yeni();});});
  if($('d_cikarim'))$('d_cikarim').addEventListener('input',e=>{deney.simdi.cikarim=e.target.value;});}
 $('deney').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=b.dataset.d;
  if(n==='basla'){deney.acik=true;deney.mod=mod;deney.adim='hazirla';deney.uyari='';tahmin=false;hedef=null;yeni();}
- else if(n==='cik'){deney.acik=false;mesaj='';}
+ else if(n==='cik'){deney.acik=false;deney.adim='hazirla';deney.simdi=null;mesaj='';guncelle();}
  else if(n==='at'){const t=parseFloat(String($('d_tahmin').value).replace(',','.'));
   if(!(mod==='ivmeli'?isFinite(t):t>0)){deney.uyari=mod==='ivmeli'?'Önce bir tahmin yaz.':'Önce 0’dan büyük bir tahmin yaz.';}else if(mod==='bagil'&&!(bulusma()<=60)){deney.uyari='Bu hızlarla 60 saniyede yan yana gelmezler: A daha hızlı olmalı.';}else if(!lin()&&mod!=='limit'&&ilk().y<=0&&ilk().vy<=0){deney.uyari='Cisim yerde: hız, açı ya da yükseklik ver.';}
   else{deney.uyari='';tahmin=false;hedef=null;deney.simdi={mod,tahmin:t,kosul:kosul()};deney.adim='ucus';baslat();}}
@@ -569,7 +577,7 @@ function guncelle(){
  $('bParasut').setAttribute('aria-pressed',parasut);$('bParasut').disabled=!ucus||ucus.bitti||deney.acik;
  $('bParasut').hidden=mod!=='limit';$('bHava').hidden=mod==='limit';$('bHedef').hidden=!(mod==='egik'||mod==='yatay');$('bTahmin').hidden=mod==='limit';const dk=deney.acik;if(dk)tahmin=false;$('bTahmin').disabled=dk;$('bHedef').disabled=dk;if(dk)hedef=null;$('bMezura').hidden=mod==='limit';
  atisYaz();if(panel==='grafikler')grafikCiz();ciz();}
-function modSec(m){parca=[];zoom=1;kademe=1;rho=RHO;olcer=null;mod=m;ucus=null;izler=[];hedef=null;mezura=null;mesaj='';parasut=false;gorus=null;denem=0;isabet=0;
+function modSec(m){parca=[];zoom=1;kademe=1;olcer=null;mod=m;rho=(mod==='limit'||lin())?RHO:ortamRho();ucus=null;izler=[];hedef=null;mezura=null;mesaj='';parasut=false;gorus=null;denem=0;isabet=0;
  document.querySelectorAll('#konular button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
  if(deney.adim==='ucus'){deney.adim='hazirla';deney.simdi=null;}
  if(deney.mod!==m){deney.acik=false;deney.adim='hazirla';deney.simdi=null;}deneyYaz();
@@ -590,7 +598,7 @@ $('bMezura').onclick=()=>{if(mezura)mezura=null;else{gorus=gorus||olcek();const 
 $('adimla').onclick=()=>{if(!ucus||!ucus.durdu)return;ilerlet(mod==='limit'?0.5:0.1);guncelle();};
 $('yakin').onclick=()=>{zoom=Math.min(3,zoom*1.25);gorus=null;ciz();};
 $('uzak').onclick=()=>{zoom=Math.max(0.4,zoom/1.25);gorus=null;ciz();};
-$('sifirla').onclick=()=>{const v=JSON.parse(ILK);for(const k in MOD)MOD[k].v=v[k];cisim='top';hava=false;tahmin=false;yavas=false;vektor=true;modSec(mod);};
+$('sifirla').onclick=()=>{const v=JSON.parse(ILK);for(const k in MOD)MOD[k].v=v[k];cisim='top';gez='';rho=RHO;hava=false;tahmin=false;yavas=false;vektor=true;modSec(mod);};
 $('bOlcer').onclick=()=>{if(olcer)olcer=null;else{gorus=gorus||olcek();olcer={x:(W*0.5-gorus.x0)/gorus.s,y:(gorus.y0-H*0.45)/gorus.s};}guncelle();};
 new ResizeObserver(()=>{const b=c.getBoundingClientRect();if(Math.round(b.width)!==Math.round(W)||Math.round(b.height)!==Math.round(H)){gorus=null;ciz();}}).observe($('sahneKutu'));
 $('bParasut').onclick=()=>{parasut=!parasut;guncelle();};
@@ -610,14 +618,14 @@ Object.assign(DENEY,{
  bagil:{ad:'Bağıl Hareket',baslik:'Araçlar ne zaman yan yana gelir?',ayar:['vA','vB','ara'],soru:'Araçlar kaç saniye sonra yan yana gelir?',birim:'s',hane:2,olc:()=>bulusma(),
   SORU:['A’daki gözlemciye geç: B nasıl hareket ediyor?','vB’yi negatif yap: bağıl hız büyüdü mü küçüldü mü?','İki araç aynı hızla giderse A’dan bakan ne görür?']}});
 Object.assign(FORMUL,{
- ivmeli:['v = v₀ + a·t','Δx = v₀·t + ½·a·t²','v² = v₀² + 2·a·Δx','İvme negatifse araç hep yavaşlar sanmak: hız da negatifse araç hızlanır.','Hız sıfır olduğunda ivmeyi de sıfır sanmak.','Yer değiştirme ile alınan yolu karıştırmak: geri dönüş varsa farklıdır.'],
- bagil:['v(B’nin A’ya göre) = v_B − v_A','Yan yana gelme: t = d / (v_A − v_B)','x_B = d + v_B·t','Zıt yönlü hızları birbirinden çıkarırken işareti unutmak.','Bağıl hızın gözlemciden bağımsız olduğunu sanmak.','Gözlemcinin kendini hareket ediyor görmesi: kendine göre durur.']});
+ ivmeli:['v = v₀ + a·t','Δx = v₀·t + ½·a·t²','v² = v₀² + 2·a·Δx',['İvme negatifse araç hep yavaşlar.','Hız da negatifse araç hızlanır; hız ile ivme zıt işaretliyse yavaşlar.'],['Hız sıfırken ivme de sıfırdır.','Hızın sıfır olduğu anda ivme sıfır olmayabilir.'],['Yer değiştirme her zaman alınan yola eşittir.','Araç geri dönerse alınan yol, yer değiştirmenin büyüklüğünden fazladır.']],
+ bagil:['v(B’nin A’ya göre) = v_B − v_A','Yan yana gelme: t = d / (v_A − v_B)','x_B = d + v_B·t',['Zıt yönlü hızları çıkarırken işaret önemsizdir.','İşaret korunur: v_B − v_A. Zıt yönlerde büyüklükler toplanır.'],['Bir cismin hızı her gözlemciye göre aynıdır.','Ölçülen hız gözlemcinin hareketine bağlıdır.'],['Gözlemci kendini hareket ediyor görür.','Gözlemci kendine göre durur.']]});
 function araba(ax,ay,renk,ad,yon){x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(ax,ay+2,30,4,0,0,7);x.fill();x.save();x.translate(ax,ay);if(yon<0)x.scale(-1,1);
  x.fillStyle=renk;x.beginPath();x.roundRect(-28,-22,56,16,6);x.fill();x.beginPath();x.roundRect(-16,-34,30,16,[9,9,0,0]);x.fill();x.fillStyle='#cfe6ff';x.fillRect(-11,-30,10,9);x.fillRect(2,-30,9,9);
  x.fillStyle='#ffd966';x.fillRect(24,-19,4,6);for(const tx of[-16,16]){x.fillStyle='#17150f';x.beginPath();x.arc(tx,-6,7,0,7);x.fill();x.fillStyle='#c9ced6';x.beginPath();x.arc(tx,-6,3,0,7);x.fill();}x.restore();
  x.font='bold 13px system-ui';x.textAlign='center';x.fillStyle='#17150f';x.fillText(ad,ax,ay-40);}
 function duzOk(x1,y,x2,renk,yazi){if(Math.abs(x2-x1)<4)return;const y1=Math.sign(x2-x1);x.strokeStyle=x.fillStyle=renk;x.lineWidth=3;x.beginPath();x.moveTo(x1,y);x.lineTo(x2-y1*7,y);x.stroke();
- x.beginPath();x.moveTo(x2,y);x.lineTo(x2-y1*9,y-5);x.lineTo(x2-y1*9,y+5);x.fill();x.font='bold 12px system-ui';x.textAlign='center';x.fillText(yazi,(x1+x2)/2,y-7);}
+ x.beginPath();x.moveTo(x2,y);x.lineTo(x2-y1*9,y-5);x.lineTo(x2-y1*9,y+5);x.fill();x.font='bold 12px system-ui';x.textAlign='center';const yw=x.measureText(yazi).width/2+4;x.fillText(yazi,Math.max(yw,Math.min(W-yw,(x1+x2)/2)),y-7);}
 function linCiz(){[W,H]=boyut(c);if(!W)return;const p=P(),t=ucus?ucus.t:0,T=linT(),gizli=deney.acik&&deney.adim==='hazirla';
  const gok=x.createLinearGradient(0,0,0,H);gok.addColorStop(0,'#cfe4f5');gok.addColorStop(.6,'#f4efe0');gok.addColorStop(1,'#e8dcc0');x.fillStyle=gok;x.fillRect(0,0,W,H);
  let lo=0,hi=1;const kat=v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);};
@@ -636,13 +644,13 @@ function linCiz(){[W,H]=boyut(c);if(!W)return;const p=P(),t=ucus?ucus.t:0,T=linT
   araba(A,ya,'#1d5fd0','A',p.vA<0?-1:1);araba(B,yb,'#b8481a','B',p.vB<0?-1:1);
   const va=g?0:p.vA,vb=g?p.vB-p.vA:p.vB,sinir=n=>Math.max(-110,Math.min(110,n*3));
   duzOk(A,ya-58,A+sinir(va),'#1f7a3a',tr(va,0)+' m/s');duzOk(B,yb-58,B+sinir(vb),'#1f7a3a',tr(vb,0)+' m/s');
-  if(va===0){x.font='bold 12px system-ui';x.textAlign='center';x.fillStyle='#1d5fd0';x.fillText(g?'gözlemci (duruyor)':'duruyor',Math.max(60,A),ya-58);}}
+  if(va===0){x.font='bold 12px system-ui';x.textAlign='center';x.fillStyle='#1d5fd0';x.fillText(g?'gözlemci (duruyor)':'duruyor',Math.max(60,Math.min(W-60,A)),ya-58);}}
  const o=[`t = ${tr(t,2)} s`];
  if(mod==='ivmeli')o.push(`v = ${tr(p.u0+p.iv*t,1)} m/s`,gizli?'Δx = ?':`Δx = ${tr(linX(t),1)} m`);
- else{o.push(`aradaki uzaklık = ${tr(Math.abs(p.ara+(p.vB-p.vA)*t),1)} m`,`B’nin A’ya göre hızı = ${tr(p.vB-p.vA,0)} m/s`);if(ucus&&ucus.bitti&&bulusma()!==null&&bulusma()<=60)o.push('yan yana geldiler');else if(bulusma()===null)o.push('yetişemez');}
+ else{o.push(`aradaki uzaklık = ${tr(Math.abs(p.ara+(p.vB-p.vA)*t),1)} m`,`B’nin A’ya göre hızı = ${tr(p.vB-p.vA,0)} m/s`);if(ucus&&ucus.bitti&&bulusma()!==null&&bulusma()<=60)o.push('yan yana geldiler');else if(bulusma()===null)o.push('yetişemez');else if(bulusma()>60)o.push('60 saniyede yetişemez');}
  $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');$('durum').hidden=true;}
 const esas={ciz,baslat,ilerlet,ayarKur,ayarYaz,grafikCiz,atisYaz,guncelle,modSec};
-ciz=()=>lin()?linCiz():esas.ciz();
+ciz=()=>{if(lin())return linCiz();const kk=yer()!=='dunya'&&window.koyuKoru;if(kk)koyuKoru(true);try{esas.ciz();}finally{if(kk)koyuKoru(false);}};
 baslat=()=>{if(!lin())return esas.baslat();if(deney.acik&&deney.adim==='hazirla'){panelSec('deney');return;}
  ucus={t:0,kayit:[linKayit(0)],n:[],bitti:false,durdu:false,s:{}};guncelle();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ilerlet(linT()/linHiz()+1);guncelle();return;}dongu();};
