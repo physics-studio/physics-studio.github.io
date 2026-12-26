@@ -105,7 +105,7 @@
 <div id="yan"><div id="degerler" class="panel"></div>
 <div class="alt" role="tablist" id="paneller"><button role="tab" data-p="ayarlar">Ayarlar</button><button role="tab" data-p="deney">🧪 Deney</button><button role="tab" data-p="araclar">Araçlar</button><button role="tab" data-p="grafikler">Grafikler</button><button role="tab" data-p="kayit">Ölçümlerim</button><button role="tab" data-p="formuller">Formüller</button></div><section class="panel" id="ayarlar" hidden></section><section class="panel" id="deney" hidden></section><section class="panel" id="araclar" hidden></section><section class="panel" id="grafikler" hidden></section><section class="panel" id="kayit" hidden></section><section class="panel" id="formuller" hidden></section></div></main><script>
 const E=i=>document.getElementById(i),tr=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
-const V={q1:3,q2:-2,r:.3};let r=V.r,oynuyor=false,yavas=false,panel='ayarlar',izler=[],deney={adim:'sor'},G={alan:false,iz:true};
+const V={q1:3,q2:-2,r:.3};let r=V.r,oynuyor=false,yavas=false,panel='ayarlar',izler=[],deney={adim:'sor'},G={alan:false,iz:true,cizgi:false};
 const F=(x=r)=>9e-3*Math.abs(V.q1*V.q2)/(x*x),tur=()=>V.q1*V.q2>0?'itme':V.q1*V.q2<0?'çekme':'kuvvet yok',gizli=()=>deney.adim==='sor'&&panel==='deney';
 const cv=E('sahne'),c=cv.getContext('2d');let W=0,H=0,olcek=1,x1=0,y=0;
 function sahne(){const k=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=k.width;H=k.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
@@ -116,6 +116,7 @@ function sahne(){const k=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=k.wi
  for(let n=0;n<=10;n++){const x=x1+n/10*olcek;c.strokeStyle='rgba(23,21,15,.1)';c.beginPath();c.moveTo(x,60);c.lineTo(x,zemin);c.stroke();koru(1);c.fillStyle='#fff';c.fillRect(x-1,zemin+5,2,9);if(olcek>330||n%2===0)c.fillText(tr(n/10,1)+(n===10?' m':''),x,zemin+28);koru(0);}
  const x2=x1+r*olcek,s=V.q1*V.q2,u=Math.min(130,F()*110)*Math.min(1,W/800);
  if(G.iz)izler.forEach(a=>{c.fillStyle='rgba(168,67,15,.35)';c.beginPath();c.arc(x1+a*olcek,y,5,0,7);c.fill();});
+ if(G.cizgi)alanCiz();
  if(G.alan&&V.q1){c.strokeStyle='rgba(23,21,15,.18)';c.setLineDash([4,6]);[r/2,r,r*1.5].forEach(a=>{c.beginPath();c.arc(x1,y,a*olcek,0,7);c.stroke();});c.setLineDash([]);}
  c.strokeStyle='#17150f';c.lineWidth=1.5;const st=s<0&&2*u>r*olcek-6,by=y+(st?Math.min(94,zemin-y-22):Math.min(90,H*.2));c.beginPath();c.moveTo(x1,by);c.lineTo(x2,by);c.moveTo(x1,by-8);c.lineTo(x1,by+8);c.moveTo(x2,by-8);c.lineTo(x2,by+8);c.stroke();c.lineWidth=1;
  etiket('r = '+tr(r,2)+' m',(x1+x2)/2,by+20);
@@ -125,6 +126,14 @@ function sahne(){const k=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=k.wi
  if(s&&!gizli()){const yon=s>0?-1:1;ok(x1,y+40,x1+yon*u,'F');ok(x2,y+40+(st?34:0),x2-yon*u,st?'':'F');}
  const o=['q₁ = '+tr(V.q1,1)+' μC','q₂ = '+tr(V.q2,1)+' μC','r = '+tr(r,2)+' m',gizli()?'F = ?':'F = '+tr(F(),3)+' N',tur()].map(a=>'<span>'+a+'</span>').join('');if(E('okuma').innerHTML!==o)E('okuma').innerHTML=o;
  E('degerler').innerHTML='<b>Değerler</b>q₁: '+tr(V.q1,1)+' μC · q₂: '+tr(V.q2,1)+' μC · r: '+tr(r,2)+' m';}
+function alanCiz(){const Q=[[x1,y,V.q1],[x1+r*olcek,y,V.q2]].filter(a=>a[2]),m=Math.max(1,...Q.map(a=>Math.abs(a[2])));if(!Q.length)return;
+ const E=(px,py,i)=>{let ex=0,ey=0;for(const[qx,qy,q]of Q){const dx=px-qx,dy=py-qy,d2=dx*dx+dy*dy+1,d=Math.sqrt(d2);ex+=q*dx/(d2*d);ey+=q*dy/(d2*d);}const n=Math.hypot(ex,ey)||1;return[ex/n,ey/n];};
+ c.save();c.strokeStyle='rgba(23,21,15,.5)';c.lineWidth=1.2;
+ Q.forEach(([qx,qy,q])=>{const sg=Math.sign(q),N=Math.max(4,Math.round(12*Math.abs(q)/m));
+  for(let k=0;k<N;k++){const a=2*Math.PI*(k+.5)/N;let px=qx+26*Math.cos(a),py=qy+26*Math.sin(a);c.beginPath();c.moveTo(px,py);let ok=true;
+   for(let i=0;i<500&&ok;i++){const[ex,ey]=E(px,py);px+=sg*ex*4;py+=sg*ey*4;c.lineTo(px,py);
+    if(px<0||px>W||py<0||py>H*.8)ok=false;for(const[ox,oy]of Q)if(ox!==qx&&Math.hypot(px-ox,py-oy)<22)ok=false;}
+   c.stroke();}});c.restore();}
 function koru(a){if(window.koyuKoru)koyuKoru(!!a)}
 function etiket(t,x,yy){c.font='bold 13px system-ui';c.textAlign='center';const w=c.measureText(t).width+10;x=Math.max(w/2+2,Math.min(W-w/2-2,x));c.fillStyle='rgba(251,248,240,.92)';c.fillRect(x-w/2,yy-12,w,18);c.fillStyle='#17150f';c.fillText(t,x,yy+2);}
 function ok(x,yy,xs,ad){if(Math.abs(xs-x)<1)return;const d=Math.sign(xs-x),b=Math.min(12,Math.abs(xs-x));c.strokeStyle=c.fillStyle='#a8430f';c.lineWidth=5;c.beginPath();c.moveTo(x,yy);c.lineTo(xs-d*b,yy);c.stroke();c.beginPath();c.moveTo(xs,yy);c.lineTo(xs-d*b,yy-8);c.lineTo(xs-d*b,yy+8);c.fill();c.lineWidth=1;c.font='bold 13px system-ui';c.textAlign='center';c.fillText(ad,(x+xs)/2,yy+22);}
@@ -132,7 +141,7 @@ const kay=(k,ad,a,b,s,d,br)=>`<label class="ayar"><span>${ad}</span><output id="
 function yaz(){const P=E(panel);
  if(panel==='ayarlar')P.innerHTML=kay('q1','1. yük q₁',-5,5,.5,1,'μC')+kay('q2','2. yük q₂',-5,5,.5,1,'μC')+kay('r','Uzaklık r',.1,1,.01,2,'m');
  if(panel==='deney')P.innerHTML=deney.adim==='sor'?`<p><b>Tahmin et:</b> Bu değerlerle kuvvet kaç N olur?</p><input type="number" id="tahmin" inputmode="decimal" step="any" aria-label="Tahminin (N)"><button class="ana" id="bak">Tahminimi göster</button><p id="uyari"></p>`:`<p>Tahminin: <b>${tr(deney.t,3)} N</b><br>Sonuç: <b>${tr(deney.s,3)} N</b></p><p>Şimdi “Uzaklaştır”a bas: uzaklık iki katına çıkınca F kaç katına iniyor?</p><button id="yeni">Yeni deneme</button>`;
- if(panel==='araclar')P.innerHTML=`<p><label><input type="checkbox" data-g="iz" ${G.iz?'checked':''}> Ölçüm izlerini göster</label></p><p><label><input type="checkbox" data-g="alan" ${G.alan?'checked':''}> q₁ çevresinde eş uzaklık çemberleri</label></p><p class="not">Not: Kuvvet büyüdükçe ok boyu bir üst sınırda sabit kalır; gerçek büyüklük için yukarıdaki F değerine bak.</p>`;
+ if(panel==='araclar')P.innerHTML=`<p><label><input type="checkbox" data-g="iz" ${G.iz?'checked':''}> Ölçüm izlerini göster</label></p><p><label><input type="checkbox" data-g="cizgi" ${G.cizgi?'checked':''}> Elektrik alan çizgileri</label></p><p><label><input type="checkbox" data-g="alan" ${G.alan?'checked':''}> q₁ çevresinde eş uzaklık çemberleri</label></p><p class="not">Not: Kuvvet büyüdükçe ok boyu bir üst sınırda sabit kalır; gerçek büyüklük için yukarıdaki F değerine bak.</p>`;
  if(panel==='grafikler'){P.innerHTML='<canvas role="img" aria-label="Kuvvet uzaklık grafiği"></canvas>';grafik();}
  if(panel==='kayit')P.innerHTML=izler.length?'<table><tr><th>r (m)</th><th>F (N)</th><th>F·r²</th></tr>'+izler.map(a=>`<tr><td>${tr(a,2)}</td><td>${tr(F(a),3)}</td><td>${tr(F(a)*a*a,4)}</td></tr>`).join('')+'</table>':'<p>“Uzaklaştır”a ya da “Adım”a basınca ölçümler burada birikir.</p>';
  if(panel==='formuller')P.innerHTML='<p class="f">F = k·|q₁·q₂| / r²</p><p class="f">k ≈ 9·10⁹ N·m²/C²</p><p class="f">1 μC = 10⁻⁶ C</p><ul><li>İki yük birbirine eşit büyüklükte, zıt yönlü kuvvet uygular.</li><li>r iki katına çıkarsa F dörtte birine iner.</li><li>Çizimde kuvvet büyüdükçe ok boyu bir üst sınırda sabit kalır.</li></ul>';}
