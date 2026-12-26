@@ -146,7 +146,9 @@
 @media (max-width:340px){#atisLab #okuma{gap:3px}#atisLab #okuma span{font-size:10px;padding:1px 3px}}
 @media (max-width:480px){#atisLab #okuma{gap:3px}#atisLab #okuma span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:1px 4px}}
 @media (min-width:700px){#atisLab #sol .komut{padding-left:54px}}
-@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}</style>
+@media (min-width:700px) and (max-height:520px){#atisLab{height:auto}#atisLab #sahneKutu{flex:none;height:340px}#atisLab #yan{overflow:visible}}
+@media (min-width:700px) and (max-width:1024px){body:has(.ed-bn) #atisLab,body:has(.ed-bn) #atisLab.ek-acik,body:has(.ed-bn) #atisLab.ek-tek{height:calc(100vh - var(--hh,66px) - 62px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hh,66px) - 62px - env(safe-area-inset-bottom))}}
+@media (min-width:700px) and (orientation:portrait){#atisLab #sahneKutu,#atisLab #ek_kutu{flex:none;height:clamp(340px,40vh,460px)}}</style>
 </head>
 <body class="page ed">
 <header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics.Studio</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
@@ -247,7 +249,7 @@ function kare(z){if(!calisiyor)return;let dt=Math.min(Math.max((z-son)/1000,0),0
  dt*=yavas?0.25:1;ilerlet(dt);if(S.bitti){calisiyor=false;guncelle();return;}ciz();if(panel==='grafikler')grafikCiz();if(calisiyor)requestAnimationFrame(kare);}
 function yeni(){calisiyor=false;kur();if(deney.adim==='ucus'){deney.adim='hazirla';deney.simdi=null;deneyYaz();}guncelle();}
 /* ---------- çizim ---------- */
-const c=$('sahne'),x=c.getContext('2d');let W=0,H=0,olc={s:1,x:0,y:0};
+const c=$('sahne'),x=c.getContext('2d');let W=0,H=0,FW=0,olc={s:1,x:0,y:0};
 function boyut(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
  const k=cv.getContext('2d');k.setTransform(d,0,0,d,0,0);return[r.width,r.height,k];}
@@ -268,43 +270,54 @@ function manzara(){const g=P().g,k=g===1.6?'ay':g===3.7?'mars':g===24.8?'jupiter
  return true;}
 function duvar(){if(!manzara()){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f3ede0');g.addColorStop(1,'#e3d9c4');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(23,21,15,.05)';x.lineWidth=1;for(let i=0;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=32){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}}}
-function zemin(y,puruz){const g=x.createLinearGradient(0,y,0,H);g.addColorStop(0,'#a9794a');g.addColorStop(.12,'#8c5f36');g.addColorStop(1,'#5f3f22');x.fillStyle=g;x.fillRect(0,y,W,H-y);
+function zemin(y,puruz){const g=x.createLinearGradient(0,y,0,H);g.addColorStop(0,'#a9794a');g.addColorStop(.12,'#8c5f36');g.addColorStop(1,'#5f3f22');x.fillStyle=g;x.fillRect(0,y,FW||W,H-y);
  x.strokeStyle='rgba(255,235,200,.55)';x.lineWidth=1;const n=Math.round(puruz*200);for(let i=0;i<n;i++){const px=(i+.5)*W/n;x.beginPath();x.moveTo(px-2,y+6);x.lineTo(px+2,y+1);x.stroke();}}
 function ok(x1,y1,x2,y2,renk,yazi){const a=Math.atan2(y2-y1,x2-x1);if(Math.hypot(x2-x1,y2-y1)<5)return;x.strokeStyle=x.fillStyle=renk;x.lineWidth=2.5;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
  x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-9*Math.cos(a-.45),y2-9*Math.sin(a-.45));x.lineTo(x2-9*Math.cos(a+.45),y2-9*Math.sin(a+.45));x.fill();x.font='bold 12px system-ui';x.textAlign='center';x.fillText(yazi,x2+Math.cos(a)*12,y2+Math.sin(a)*12+4);}
 function kutu(cx,alt,en,boy){x.fillStyle='rgba(0,0,0,.16)';x.fillRect(cx-en/2+5,alt-boy+5,en,boy-5);const g=x.createLinearGradient(0,alt-boy,0,alt);g.addColorStop(0,'#d9a15f');g.addColorStop(1,'#9c6a33');x.fillStyle=g;x.fillRect(cx-en/2,alt-boy,en,boy);
  x.strokeStyle='#6b4520';x.lineWidth=1.5;x.strokeRect(cx-en/2,alt-boy,en,boy);x.beginPath();x.moveTo(cx-en/2,alt-boy);x.lineTo(cx+en/2,alt);x.stroke();}
 function cetvel(y,x_,a,b,ad){x.strokeStyle='#6b6557';x.fillStyle='#fff';x.lineWidth=1;x.font='11px system-ui';x.textAlign='center';for(let m=a;m<=b+1e-9;m+=ad){x.beginPath();x.moveTo(x_(m),y+12);x.lineTo(x_(m),y+18);x.stroke();x.fillText(tr(m,ad<.5?2:ad<1?1:0),x_(m),y+30);}}
-function cizIs(){const p=P(),yz=H-90,boy=30+Math.sqrt(p.m)*14,sol=46,menzil=Math.max(p.d*1.8,S.x*1.1,8),s=(W-sol-40)/menzil,X=m=>sol+m*s;olc={s,x:sol,y:yz};
+function cizIs(){const p=P(),yz=H-90,boy=30+Math.sqrt(p.m)*14,okMax=Math.min(110,W*.24),sol=Math.max(46,boy/2+okMax+22),menzil=Math.max(p.d*1.8,S.x*1.1,8),s=(W-sol-40)/menzil,X=m=>sol+m*s;olc={s,x:sol,y:yz};
  zemin(yz,p.mu);cetvel(yz,X,0,Math.floor(menzil),menzil>30?10:menzil>14?2:1);
  x.fillStyle='rgba(168,67,15,.14)';x.fillRect(X(0),yz-7,p.d*s,7);x.strokeStyle='#a8430f';x.setLineDash([5,4]);x.beginPath();x.moveTo(X(p.d),yz);x.lineTo(X(p.d),yz-(W<500?70:120));x.stroke();x.setLineDash([]);x.fillStyle='#a8430f';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('d = '+tr(p.d)+' m',X(p.d),yz-(W<500?76:126));
  const cx=X(S.x);kutu(cx,yz,boy,boy);
- if(gor.kuvvet){const k=1.1,y=yz-boy/2;if(S.x<p.d-1e-9&&p.F)ok(cx-boy/2-p.F*k-4,y,cx-boy/2-4,y,'#a8430f','F');
-  const fs=p.mu*p.m*p.g;if(fs&&(S.v>0))ok(cx,yz-4,cx-Math.min(110,fs*k),yz-4,'#c62828','fₛ');}
- if(gor.hiz&&S.v>0.05)ok(cx,yz-boy-12,cx+Math.min(120,S.v*14),yz-boy-12,'#1f7a3a','v');}
+ if(gor.kuvvet){const k=1.1,y=yz-boy/2;if(S.x<p.d-1e-9&&p.F){const x2=cx-boy/2-4,L=Math.max(6,p.F/100*okMax);ok(x2-L,y,x2,y,'#a8430f','');x.fillStyle='#a8430f';x.font='bold 12px system-ui';x.textAlign='right';x.fillText('F = '+tr(p.F,0)+' N',x2,y-12);}
+  const fs=p.mu*p.m*p.g;if(fs&&(S.v>0))ok(cx,yz-4,cx-Math.min(okMax,fs*k),yz-4,'#c62828','fₛ');}
+ if(gor.hiz&&S.v>0.05)ok(cx,yz-boy-12,cx+Math.max(6,Math.min(120,S.v*14,W-24-cx)),yz-boy-12,'#1f7a3a','v');}
 function yayCiz(a,b,y,n){x.strokeStyle='#4a525c';x.lineWidth=2.5;x.beginPath();x.moveTo(a,y);const L=b-a-16;x.lineTo(a+8,y);for(let i=0;i<n;i++){const u=a+8+L*(i+.5)/n;x.lineTo(u,y+(i%2?12:-12));}x.lineTo(b-8,y);x.lineTo(b,y);x.stroke();}
 function cizYay(){const p=P(),yz=H-110,boy=30+Math.sqrt(p.m)*14,orta=W*0.56,s=Math.min((orta-70)/0.75,(W-orta-40)/0.55),X=m=>orta+m*s;olc={s,x:orta,y:yz};
  zemin(yz,0);cetvel(yz,X,-0.5,0.5,0.25);
  x.fillStyle='#7a5130';x.fillRect(16,yz-110,18,110);const cx=X(S.y[0]);yayCiz(34,cx-boy/2,yz-boy/2,14);
- x.setLineDash([5,4]);x.strokeStyle='rgba(23,21,15,.45)';x.lineWidth=1.2;x.beginPath();x.moveTo(orta,yz);x.lineTo(orta,yz-130);x.stroke();x.setLineDash([]);x.fillStyle='#4b463a';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('denge (x = 0)',orta,yz-136);
+ x.setLineDash([5,4]);x.strokeStyle='rgba(23,21,15,.45)';x.lineWidth=1.2;x.beginPath();const hl=Math.max(40,Math.min(130,yz-34));x.moveTo(orta,yz);x.lineTo(orta,yz-hl);x.stroke();x.setLineDash([]);x.fillStyle='#4b463a';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('denge (x = 0)',orta,yz-hl-6);
  kutu(cx,yz,boy,boy);
- if(gor.kuvvet)ok(cx,yz-boy-10,cx-Math.max(-130,Math.min(130,p.k*S.y[0]*2.2)),yz-boy-10,'#c62828','F');
- if(gor.hiz)ok(cx,yz-boy-32,cx+Math.max(-130,Math.min(130,S.y[1]*40)),yz-boy-32,'#1f7a3a','v');}
+ const kp=u=>Math.max(22,Math.min(W-22,u));
+ if(gor.kuvvet)ok(cx,yz-boy-10,kp(cx-Math.max(-130,Math.min(130,p.k*S.y[0]*2.2))),yz-boy-10,'#c62828','F');
+ if(gor.hiz)ok(cx,yz-boy-32,kp(cx+Math.max(-130,Math.min(130,S.y[1]*40))),yz-boy-32,'#1f7a3a','v');}
 function cizPist(){const p=P(),uc=DUZ+Math.sqrt(8/KP),yz=H-56,s=Math.min((W-50)/(2*uc),(H-150)/8.8),X=m=>W/2+m*s,Y=m=>yz-m*s;olc={s,x:W/2,y:yz};
  zemin(yz+10,p.mu);
  x.fillStyle='rgba(122,81,48,.28)';x.beginPath();x.moveTo(X(-uc),yz+10);for(let m=-uc;m<=uc+.01;m+=.1)x.lineTo(X(m),Y(py_(m)));x.lineTo(X(uc),yz+10);x.fill();
  x.strokeStyle='#4a525c';x.lineWidth=5;x.beginPath();for(let m=-uc;m<=uc+.01;m+=.1)m<=-uc?x.moveTo(X(m),Y(py_(m))):x.lineTo(X(m),Y(py_(m)));x.stroke();
  x.setLineDash([5,5]);x.strokeStyle='rgba(168,67,15,.7)';x.lineWidth=1.5;x.beginPath();x.moveTo(X(-uc),Y(p.h));x.lineTo(X(uc),Y(p.h));x.stroke();x.setLineDash([]);x.fillStyle='#a8430f';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('h = '+tr(p.h)+' m',W/2,Y(p.h)-6);
- x.fillStyle='#fff';x.fillText('en alt nokta',W/2,yz+28);
+ x.fillStyle='#fff';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('en alt düz bölüm',W/2,yz+28);
+ x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(X(0),yz-7);x.lineTo(X(0),yz+14);x.stroke();x.fillText('x = 0',X(0),yz+44);
  const r=9+Math.sqrt(p.m)*3,m=egim(S.x),c_=1/Math.hypot(1,m),bx=X(S.x)-m*c_*r,by=Y(py_(S.x))-c_*r;
  const g=x.createRadialGradient(bx-r*.4,by-r*.45,r*.1,bx,by,r);g.addColorStop(0,'#fff2b8');g.addColorStop(.5,'#c79a2e');g.addColorStop(1,'#6b4d0e');x.fillStyle=g;x.beginPath();x.arc(bx,by,r,0,7);x.fill();
  if(gor.hiz){const u=Math.max(-110,Math.min(110,S.v*9));ok(bx,by,bx+u*c_,by-u*m*c_,'#1f7a3a','v');}
  if(gor.kuvvet)ok(bx,by,bx,by+44,'#c62828','mg');}
 const CUBUK={is:[['giren','İş (F·x)','#a8430f'],['kin','Kinetik','#1f7a3a'],['isi','Isı','#c62828']],yay:[['yay','Yay','#1d5fd0'],['kin','Kinetik','#1f7a3a'],['isi','Isı','#c62828']],pist:[['pot','Potansiyel','#1d5fd0'],['kin','Kinetik','#1f7a3a'],['isi','Isı','#c62828']]};
-function cubuklar(){if(!gor.cubuk)return;const p=P(),e=enerji(),en=mod==='is'?Math.max(p.F*p.d,1):mod==='yay'?.5*p.k*p.A*p.A:p.m*p.g*p.h,l=CUBUK[mod],gen=W<500?48:62,bx=W-l.length*gen-12,by=44,bh=Math.min(110,H*.24);
- x.fillStyle='rgba(251,248,240,.93)';x.strokeStyle='#d9d2c0';x.lineWidth=1;x.fillRect(bx,by,l.length*gen+4,bh+40);x.strokeRect(bx,by,l.length*gen+4,bh+40);
- l.forEach(([k,ad,renk],i)=>{const h=Math.min(1,e[k]/en)*bh,cx=bx+2+i*gen+gen/2;x.fillStyle=renk;x.fillRect(cx-14,by+6+bh-h,28,h);x.fillStyle='#17150f';x.font='11px system-ui';x.textAlign='center';x.fillText(ad,cx,by+bh+19);x.fillText(tr(e[k],e[k]<10?1:0)+' J',cx,by+bh+33);});}
-function ciz(){[W,H]=boyut(c);if(!W||!S)return;duvar();({is:cizIs,yay:cizYay,pist:cizPist})[mod]();cubuklar();
+const BANT=84;
+const gezegenMi=()=>{const g=P().g;return mod!=='yay'&&(g===1.6||g===3.7||g===24.8);};
+function alan(){if(!gor.cubuk)return{ox:0,oy:0,w:W,h:H,tur:0};const n=CUBUK[mod].length;
+ if(W>=560){const gen=62,kw=n*gen+4;return{ox:0,oy:0,w:W-kw-22,h:H,tur:1,gen,kw};}
+ return{ox:0,oy:BANT,w:W,h:H-BANT,tur:2};}
+function cubuklar(A){if(!gor.cubuk)return;const p=P(),e=enerji(),en=mod==='is'?Math.max(p.F*p.d,1):mod==='yay'?.5*p.k*p.A*p.A:p.m*p.g*p.h,l=CUBUK[mod];
+ if(A.tur===1){const gen=A.gen,bx=W-A.kw-10,by=36,bh=Math.min(110,H*.24);
+  x.fillStyle='rgba(251,248,240,.93)';x.strokeStyle='#d9d2c0';x.lineWidth=1;x.fillRect(bx,by,A.kw,bh+40);x.strokeRect(bx,by,A.kw,bh+40);
+  l.forEach(([k,ad,renk],i)=>{const h=Math.min(1,e[k]/en)*bh,cx=bx+2+i*gen+gen/2;x.fillStyle=renk;x.fillRect(cx-14,by+6+bh-h,28,h);x.fillStyle='#17150f';x.font='11px system-ui';x.textAlign='center';x.fillText(ad,cx,by+bh+19);x.fillText(tr(e[k],e[k]<10?1:0)+' J',cx,by+bh+33);});return;}
+ const rh=15,bx=8,by=34,bw=W-16,bh=l.length*rh+8,ls=84,vs=58;
+ x.fillStyle='rgba(251,248,240,.93)';x.strokeStyle='#d9d2c0';x.lineWidth=1;x.fillRect(bx,by,bw,bh);x.strokeRect(bx,by,bw,bh);
+ l.forEach(([k,ad,renk],i)=>{const y=by+4+i*rh,uz=Math.max(10,bw-ls-vs-8),h=Math.min(1,e[k]/en)*uz;x.fillStyle='#17150f';x.font='11px system-ui';x.textAlign='left';x.fillText(ad,bx+6,y+11);x.fillStyle=renk;x.fillRect(bx+ls,y+2,h,rh-5);x.fillStyle='#17150f';x.textAlign='right';x.fillText(tr(e[k],e[k]<10?1:0)+' J',bx+bw-6,y+11);});}
+function ciz(){[W,H]=boyut(c);if(!W||!S)return;const gk=gezegenMi()&&window.koyuKoru;if(gk)koyuKoru(true);try{duvar();const A=alan(),W0=W,H0=H;FW=W0;W=A.w;H=A.h;x.save();x.translate(A.ox,A.oy);({is:cizIs,yay:cizYay,pist:cizPist})[mod]();x.restore();W=W0;H=H0;olc.x+=A.ox;olc.y+=A.oy;cubuklar(A);}finally{if(gk)koyuKoru(false);}
  const o=[`t = ${tr(S.t,2)} s`,`v = ${tr(Math.abs(hiz()),2)} m/s`];
  if(mod==='is')o.push(`x = ${tr(S.x,2)} m`);if(mod==='yay')o.push(`x = ${tr(S.y[0],2)} m`);if(mod==='pist')o.push(`yükseklik = ${tr(py_(S.x),2)} m`);
  if(mod==='is'&&!S.basladi&&P().F<=P().mu*P().m*P().g)o.push('Kuvvet sürtünmeyi yenemiyor');
@@ -334,19 +347,22 @@ const DENEY={
   SORU:['Sonucun tahmininden neden farklı (ya da aynı) çıktı?','Yolu 4 katına çıkar: hız kaç katına çıktı? Neden?','Sürtünmesiz ve sürtünmeli dene: kuvvetin işi nereye gitti?']},
  yay:{ad:'Yay',baslik:'Yayda depolanan enerji hızı nasıl belirler?',ayar:['k','A','m'],soru:'Bırakılan cisim en fazla kaç m/s hıza ulaşır?',birim:'m/s',
   SORU:['Cisim en hızlı hangi konumda? O anda yayda ne kadar enerji var?','Sıkıştırmayı 2 katına çıkar: enerji ve hız kaç katına çıktı?','Kütleyi 4 katına çıkarırsan en büyük hız nasıl değişir?']},
- pist:{ad:'Mekanik Enerji',baslik:'En alt noktadaki hız neye bağlı?',ayar:['h','m','mu'],soru:'En alt noktada hız kaç m/s olur?',birim:'m/s',
+ pist:{ad:'Mekanik Enerji',baslik:'En alt düz bölümdeki hız neye bağlı?',ayar:['h','m','mu'],soru:'Boncuk düz bölümün ortasından (x = 0) geçerken hızı kaç m/s olur?',birim:'m/s',
   SORU:['Yalnız kütleyi değiştir: hız değişti mi? Neden?','h’yi 4 katına çıkar: hız kaç katına çıktı?','Sürtünme açıkken cisim neden aynı yüksekliğe çıkamıyor?']}};
 const deger=(k,v)=>{const a=AYAR[k];return tr(v,a[5])+(a[4]==='°'?'°':a[4]?' '+a[4]:'');};
 const olcu=(k,v)=>tr(v,2)+' '+DENEY[k.mod].birim;
 const bu=()=>deney.kayit.filter(k=>k.mod===mod);
 const kosul=()=>DENEY[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,P()[k])).join(', ')+(mod==='yay'?(P().b?`, sönüm ${deger('b',P().b)}`:', sönümsüz'):`, g = ${tr(P().g)} m/s²`);
-const rapor=()=>'PHYSICS.STUDIO LAB · Enerji Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
-function deneyDenetle(){if(deney.adim!=='ucus'||!deney.acik||S.sonuc===null)return;deney.simdi.sonuc=S.sonuc;deney.adim='sonuc';deneyYaz();panelSec('deney');}
+const rapor=()=>'PHYSICS STUDIO INTERACTIVE · Enerji Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+function deneyDenetle(){if(deney.adim!=='ucus'||!deney.acik)return;
+ if(S.sonuc===null){if(S.bitti&&mod==='pist'){deney.simdi.durdu=true;deney.adim='sonuc';deneyYaz();panelSec('deney');}return;}
+ deney.simdi.sonuc=S.sonuc;deney.adim='sonuc';deneyYaz();panelSec('deney');}
 function deneyYaz(){const d=$('deney'),p=P(),D=DENEY[mod];let h='';
  if(!deney.acik)h=`<p><b>Deney: ${D.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ana" data-d="basla">Deneyi başlat</button>`;
  else if(deney.adim==='hazirla')h=`<p><b>1. Ayarla</b></p>`+D.ayar.map(k=>{const a=AYAR[k];return`<div class="ayar"><label for="d_${k}">${a[0]}</label><output id="do_${k}">${deger(k,p[k])}</output><input type="range" id="d_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${p[k]}"></div>`;}).join('')
   +`<p><b>2. Tahmin et</b></p><label for="d_tahmin">${D.soru}</label><input type="number" id="d_tahmin" inputmode="decimal" min="0" step="0.01">${D.not?`<p>${D.not}</p>`:''}<p style="color:var(--vurgu)">${deney.uyari}</p><button class="ana" data-d="at">3. Tahminimi kaydet ve başlat</button><button data-d="cik">Deneyden çık</button>`;
- else if(deney.adim==='ucus')h=`<p><b>Tahminin: ${olcu(deney.simdi,deney.simdi.tahmin)}</b><br>Deney sürüyor, izle…</p>`;
+ else if(deney.adim==='ucus')h=`<p><b>Tahminin: ${olcu(deney.simdi,deney.simdi.tahmin)}</b><br>Deney sürüyor, izle…</p><button data-d="vazgec">Vazgeç, ayarlara dön</button>`;
+ else if(deney.simdi.durdu)h=`<p><b>Sonuç</b><br>Boncuk düz bölümün ortasına ulaşamadan durdu.<br>Tahminin: ${olcu(deney.simdi,deney.simdi.tahmin)}. Boncuk x = 0’a varmadığı için ölçülecek bir hız yok; hata yüzdesi hesaplanmadı.</p><p>Sürtünme, başlangıç yüksekliğindeki enerjinin tamamını yol boyunca ısıya çevirdi. Yüksekliği artır ya da sürtünmeyi azalt.</p><button class="ana" data-d="yeni">Yeni deney</button>`;
  else{const k=deney.simdi,f=k.sonuc-k.tahmin,y=Math.abs(f)/k.sonuc*100;
   h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(k,k.tahmin)}<br>Sonuç: <b>${olcu(k,k.sonuc)}</b>${`<br>Fark: ${olcu(k,Math.abs(f))} (%${tr(y,0)}). ${y<=5?'Çok yakın tahmin!':f>0?'Tahminin düşük kaldı.':'Tahminin yüksek kaldı.'}`}</p><p><b>5. Grafikleri incele</b></p><button data-d="grafik">Grafikleri aç</button>
   <p><b>6. Çıkarım yap</b><br>${D.SORU[bu().length%D.SORU.length]}</p><textarea id="d_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(k.cikarim||'')}</textarea><button class="ana" data-d="kaydet">Kaydet, yeni deneme</button>`;}
@@ -357,6 +373,7 @@ function deneyYaz(){const d=$('deney'),p=P(),D=DENEY[mod];let h='';
 $('deney').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=b.dataset.d;
  if(n==='basla'){deney.acik=true;deney.adim='hazirla';deney.uyari='';deney.mod=mod;yeni();}
  else if(n==='cik')deney.acik=false;
+ else if(n==='vazgec'||n==='yeni'){deney.adim='hazirla';deney.simdi=null;deney.uyari='';yeni();}
  else if(n==='at'){const t=parseFloat(String($('d_tahmin').value).replace(',','.'));
   if(!(t>0))deney.uyari='Önce 0’dan büyük bir tahmin yaz.';else if(mod==='is'&&P().F<=P().mu*P().m*P().g)deney.uyari='Kuvvet sürtünmeyi yenemiyor: F’yi artır ya da μ’yü azalt.';
   else{deney.uyari='';yavas=false;kur();deney.simdi={mod,tahmin:t,kosul:kosul()};deney.adim='ucus';deneyYaz();oynat();return;}}
@@ -367,13 +384,14 @@ $('deney').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(
   const soyle=a=>{if($('d_durum'))$('d_durum').textContent=a;};(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>soyle('Kopyalandı.'),()=>soyle('Metni seçip elle kopyala.'));return;}
  deneyYaz();guncelle();});
 /* ---------- paneller ---------- */
-const GEZ='<select id="gezegen" aria-label="Gezegen"><option value="">Gezegen seç</option><option value="9.8">Dünya 9,8</option><option value="10">g = 10 (sınav)</option><option value="1.6">Ay 1,6</option><option value="3.7">Mars 3,7</option><option value="24.8">Jüpiter 24,8</option></select>';
+const GEZ='<select id="gezegen" aria-label="Gezegen"><option value="">Özel</option><option value="9.8">Dünya 9,8</option><option value="10">g = 10 (sınav)</option><option value="1.6">Ay 1,6</option><option value="3.7">Mars 3,7</option><option value="24.8">Jüpiter 24,8</option></select>';
 function ayarKur(){const p=P();$('ayarlar').innerHTML=MOD[mod].ayar.map(k=>{const a=AYAR[k];return`<div class="ayar"><label for="a_${k}">${a[0]}</label><output id="o_${k}"></output><input type="range" id="a_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${p[k]}"></div>`;}).join('')+GEZ;
  if(mod==='yay')$('gezegen').remove();
  MOD[mod].ayar.forEach(k=>$('a_'+k).addEventListener('input',e=>{p[k]=+e.target.value;ayarYaz();yeni();}));
  if($('gezegen'))$('gezegen').onchange=e=>{if(!e.target.value)return;p.g=+e.target.value;ayarYaz();yeni();};ayarYaz();}
+function gezSenk(){const s=$('gezegen');if(!s)return;const g=P().g;const o=[...s.options].find(q=>q.value&&Math.abs(+q.value-g)<1e-9);s.value=o?o.value:'';}
 function ayarYaz(){const p=P();MOD[mod].ayar.forEach(k=>{if($('a_'+k)){$('a_'+k).value=p[k];$('o_'+k).textContent=deger(k,p[k]);}});
- $('degerler').innerHTML='<b>Başlangıç değerleri</b>'+DENEY[mod].ayar.map(k=>`${AYAR[k][0].split(' ').pop()} = ${deger(k,p[k])}`).join(' · ');}
+ $('degerler').innerHTML='<b>Başlangıç değerleri</b>'+DENEY[mod].ayar.map(k=>`${AYAR[k][0].split(' ').pop()} = ${deger(k,p[k])}`).join(' · ');gezSenk();}
 const ARAC=[['hiz','Hız oku'],['kuvvet','Kuvvetler'],['cubuk','Enerji çubukları'],['krono','⏱ Kronometre']];
 function aracKur(){$('araclar').innerHTML='<div class="komut">'+ARAC.map(([a,ad])=>`<button data-a="${a}" aria-pressed="${a==='krono'?krono.acik:gor[a]}">${ad}</button>`).join('')+'</div><p style="font-size:13px;color:var(--soluk)">Kronometre: bir kez basınca başlar, bir daha basınca durur.</p>';}
 $('araclar').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -394,7 +412,7 @@ function modSec(m){calisiyor=false;mod=m;krono={acik:false,bas:0,sure:0};if(dene
 const nokta=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
 c.addEventListener('pointerdown',e=>{if(mod==='is'||deney.acik&&deney.adim==='ucus')return;const[a,b]=nokta(e),p=P();
  const cx=mod==='yay'?olc.x+S.y[0]*olc.s:olc.x+S.x*olc.s,cy=mod==='yay'?olc.y-25:olc.y-py_(S.x)*olc.s;
- if(Math.hypot(a-cx,b-cy)<45){surukle=mod==='yay'?'A':'h';calisiyor=false;c.setPointerCapture(e.pointerId);}});
+ if(Math.hypot(a-cx,b-cy)<45){surukle=mod==='yay'?'A':'h';calisiyor=false;guncelle();c.setPointerCapture(e.pointerId);}});
 c.addEventListener('pointermove',e=>{if(!surukle)return;const[a]=nokta(e),p=P(),m=(a-olc.x)/olc.s,[,lo,hi,ad]=AYAR[surukle];
  let v=surukle==='A'?-m:py_(Math.min(m,-DUZ));v=Math.round(v/ad)*ad;p[surukle]=+Math.max(lo,Math.min(hi,v)).toFixed(2);ayarYaz();kur();guncelle();});
 ['pointerup','pointercancel'].forEach(o=>c.addEventListener(o,()=>{if(surukle){surukle=null;deneyYaz();}}));
@@ -416,11 +434,16 @@ const EKCFG={ad:'Enerji ve Momentum Laboratuvarı',anahtar:'ps-enerji-ek-deney',
  ayar:[['m1','1. arabanın kütlesi',0.5,5,0.5,'kg',1,2],['v1','1. arabanın hızı',1,6,0.5,'m/s',1,4],['m2','2. arabanın kütlesi',0.5,5,0.5,'kg',1,1],['v2','2. arabanın hızı (− sola)',-4,0.5,0.5,'m/s',1,0]],
  sec:['tip','Çarpışma türü',[['esnek','Esnek'],['yapisik','Yapışarak']],'esnek'],
  son(p){if(p.tip==='yapisik'){const v=(p.m1*p.v1+p.m2*p.v2)/(p.m1+p.m2);return[v,v];}const M=p.m1+p.m2;return[((p.m1-p.m2)*p.v1+2*p.m2*p.v2)/M,((p.m2-p.m1)*p.v2+2*p.m1*p.v1)/M];},
- sure:()=>4,
- ciz(z,p,t){const{W,H}=z,y=H*.7,s=W/14,w1=30+p.m1*9,w2=30+p.m2*9,a0=W*.14,b0=W*.62,tc=(b0-a0-(w1+w2)/2)/(s*(p.v1-p.v2)),[u1,u2]=this.son(p);
-  T=1.8,k=tc/T,k2=Math.min(k,.28*W/(2.2*s*Math.max(.5,Math.abs(u1),Math.abs(u2)))),once=t<T,dt=once?t*k:tc,sonra=once?0:(t-T)*k2,a=a0+p.v1*s*dt+u1*s*sonra,b=b0+p.v2*s*dt+u2*s*sonra,va=once?p.v1:u1,vb=once?p.v2:u2;
+sure:p=>1.8+(p._tau==null?2.2:p._tau),
+ ciz(z,p,t){const{W,H}=z,y=H*.7,s=W/14,w1=30+p.m1*9,w2=30+p.m2*9,a0=W*.14,b0=W*.62,tc=(b0-a0-(w1+w2)/2)/(s*(p.v1-p.v2)),[u1,u2]=this.son(p),T=1.8,k=tc/T;
+  /* çarpışmadan sonra da aynı zaman ölçeği (k); yalnız araba ya da oku kenara varmadan animasyon biter */
+  /* kamera: çarpışma noktası sahnede kalsın diye gerekirse sabit bir kamera hızı (vc) çıkarılır; oklar gerçek hızı gösterir */
+  const ac0=a0+p.v1*s*tc,hed=Math.max(W*.3,Math.min(W*.5,ac0)),vc=Math.abs(tc)>1e-9?(ac0-hed)/(s*tc):0,V1=p.v1-vc,V2=p.v2-vc,U1=u1-vc,U2=u2-vc,
+  ac=a0+V1*s*tc,bc=b0+V2*s*tc,yer=(m,u,uu,w)=>{if(Math.abs(uu)<1e-6)return 9;const L=Math.min(90,Math.abs(u)*14),pay=Math.max(L,w/2)+10,sinir=uu>0?W-pay:pay,d=(sinir-m)*Math.sign(uu);return Math.max(0,d)/(Math.abs(uu)*s*k);};
+  const tau=Math.max(.3,Math.min(2.2,yer(ac,u1,U1,w1),yer(bc,u2,U2,w2)));p._tau=tau;
+  const once=t<T,dt=once?t*k:tc,sonra=once?0:Math.min(t-T,tau)*k,a=a0+V1*s*dt+U1*s*sonra,b=b0+V2*s*dt+U2*s*sonra,va=once?p.v1:u1,vb=once?p.v2:u2;
   z.yer(y+10);const car=(m,w,renk,ad,v,kg,yuk)=>{z.kutu(m-w/2,y-34,w,34,renk,6,'#17150f');z.daire(m-w/2+9,y+3,8,'#17150f','#c9ced6');z.daire(m+w/2-9,y+3,8,'#17150f','#c9ced6');z.yazi(ad,m,y-12,'#fff',14);z.yazi(z.tr(kg,1)+' kg',m,y+32,'#17150f');
-    if(v){z.ok([m,y-yuk],[m+Math.max(-90,Math.min(90,v*14)),y-yuk],'#1f7a3a');}z.etiket(z.tr(v,2)+' m/s',m,y-yuk-10,'#1f7a3a');};
+    if(v){z.ok([m,y-yuk],[Math.max(16,Math.min(W-16,m+Math.max(-90,Math.min(90,v*14)))),y-yuk],'#1f7a3a');}z.etiket(z.tr(v,2)+' m/s',m,y-yuk-10,'#1f7a3a');};
   car(a,w1,'#1d5fd0','1',va,p.m1,54);car(b,w2,'#b8481a','2',vb,p.m2,90);
   if(t>T&&t<T+.25){const m=(a+w1/2+b-w2/2)/2;for(let j=0;j<8;j++){const g=j*Math.PI/4;z.cizgi([m+Math.cos(g)*8,y-17+Math.sin(g)*8],[m+Math.cos(g)*22,y-17+Math.sin(g)*22],'#e0a100',3);}}},
  oku(p,t,tr){const[u1,u2]=this.son(p),ke=(a,b)=>.5*p.m1*a*a+.5*p.m2*b*b;return['toplam p = '+tr(p.m1*p.v1+p.m2*p.v2,1)+' kg·m/s','kinetik enerji: '+tr(ke(p.v1,p.v2),1)+' → '+tr(ke(u1,u2),1)+' J'];},
@@ -429,15 +452,15 @@ const EKCFG={ad:'Enerji ve Momentum Laboratuvarı',anahtar:'ps-enerji-ek-deney',
  formul:['m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′','Yapışarak: v′ = (m₁v₁ + m₂v₂) / (m₁ + m₂)','Esnek: kinetik enerji de korunur'],hata:[['Her çarpışmada kinetik enerji korunur.','Yalnız esnek çarpışmada korunur; momentum her ikisinde korunur.'],['Ağır cisim hafife daha büyük kuvvet uygular.','Kuvvetler eşit ve zıttır (etki-tepki).']],not:'Sürtünme yok sayılır.'},
 {id:'itme',ad:'İtme',ipucu:'Duran kutuya belli bir süre sabit kuvvet uygulanır.',
  ayar:[['F','Kuvvet F',5,50,5,'N',0,20],['dt','Etki süresi Δt',0.2,3,0.2,'s',1,1],['m','Kütle m',1,10,0.5,'kg',1,4]],sure:p=>p.dt+2.5,
- ciz(z,p,t){const{W,H}=z,y=H*.72,v=p.F*p.dt/p.m,vx=p.F*Math.min(t,p.dt)/p.m,yol=t<p.dt?.5*p.F/p.m*t*t:.5*v*p.dt+v*(t-p.dt),maks=.5*v*p.dt+v*2.5,w=36+p.m*5,a=30+w/2+yol/maks*(W-w-60);
+ ciz(z,p,t){const{W,H}=z,y=H*.72,v=p.F*p.dt/p.m,vx=p.F*Math.min(t,p.dt)/p.m,yol=t<p.dt?.5*p.F/p.m*t*t:.5*v*p.dt+v*(t-p.dt),maks=.5*v*p.dt+v*2.5,w=36+p.m*5,La=10+p.F,vl=Math.min(100,v*8),ml=Math.max(La+16,84),a0=ml+w/2,a1=Math.max(a0+30,W-10-Math.max(w/2+6,vl+14)),a=a0+yol/maks*(a1-a0);
   z.yer(y);z.kutu(a-w/2,y-w,w,w,'#b8481a',6,'#17150f');z.yazi(z.tr(p.m,1)+' kg',a,y-w/2+5,'#fff',13);
-  if(t>0&&t<p.dt){z.ok([a-w/2-20-p.F,y-w/2],[a-w/2-2,y-w/2],'#c62828',5);z.etiket('F = '+p.F+' N',a-w/2-30,y-w/2-14,'#c62828');}
+  if(t>0&&t<p.dt){z.ok([a-w/2-2-La,y-w/2],[a-w/2-2,y-w/2],'#c62828',5);z.etiket('F = '+p.F+' N',a-w/2-44,y-w/2-14,'#c62828');}
   if(vx>0){z.ok([a,y-w-24],[a+Math.min(100,vx*8),y-w-24],'#1f7a3a');z.etiket(z.tr(vx,2)+' m/s',a,y-w-34,'#1f7a3a');}
   const L=30,R=W-30,T=H*.18,B=H*.34;z.cizgi([L,B],[R,B],'#4a525c',1.5);z.cizgi([L,B],[L,T],'#4a525c',1.5);const gx=u=>L+u/3.5*(R-L),yy=B-(B-T)*p.F/50,x=z.x;
   x.fillStyle='rgba(198,40,40,.22)';x.fillRect(gx(0),yy,gx(Math.min(t,p.dt))-gx(0),B-yy);x.strokeStyle='#c62828';x.lineWidth=2;x.strokeRect(gx(0),yy,gx(p.dt)-gx(0),B-yy);z.yazi('F – t grafiği (alan = itme)',L+4,T-6,'#4a525c',11,'left');},
  oku:(p,t,tr)=>['itme J = F·Δt = '+tr(p.F*Math.min(t,p.dt),1)+' N·s','hız = '+tr(p.F*Math.min(t,p.dt)/p.m,2)+' m/s'],
  grafik:{y:'Hız (m/s)',x:'zaman (s)',x0:0,x1:p=>p.dt+2.5,f:p=>u=>p.F*Math.min(u,p.dt)/p.m,nokta:(p,t)=>t,not:'Kuvvet etki ederken hız artar, kuvvet kalkınca sabit kalır.'},
- deney:{baslik:'Kutu hangi hıza ulaşır?',soru:'Kuvvet kalktığında kutunun hızı kaç m/s olur?',birim:'m/s',hane:2,gizli:'Hız = ?',sonuc:p=>p.F*p.dt/p.m,sorular:['Kuvveti yarıya indirip süreyi 2 katına çıkar: ne oldu?','Hava yastığı süreyi uzatır. Kuvvet neden azalır?','Aynı itme daha ağır kutuda neden daha küçük hız verir?']},
+ deney:{negYok:true,baslik:'Kutu hangi hıza ulaşır?',soru:'Kuvvet kalktığında kutunun hızı kaç m/s olur?',birim:'m/s',hane:2,gizli:'Hız = ?',sonuc:p=>p.F*p.dt/p.m,sorular:['Kuvveti yarıya indirip süreyi 2 katına çıkar: ne oldu?','Hava yastığı süreyi uzatır. Kuvvet neden azalır?','Aynı itme daha ağır kutuda neden daha küçük hız verir?']},
  formul:['J = F·Δt','J = Δp = m·v − m·v₀','1 N·s = 1 kg·m/s'],hata:[['Kuvvet kalkınca cisim hemen durur.','Sürtünme yoksa sabit hızla devam eder.'],['İtme ile iş aynı şeydir.','İtme kuvvet·süre, iş kuvvet·yol.']],not:'Sürtünme yok sayılır.'}]};
 (function(cfg){'use strict';
 const E=id=>document.getElementById('ek_'+id);
@@ -478,7 +501,7 @@ function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  requestAnimationFrame(dongu);}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
-function degisti(){if(deney.adim==='sonuc')deney.adim='hazirla';if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
+function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
 /* ---------- paneller ---------- */
 const secHtml=()=>{const s=M().sec;return s?`<div class="ek-sec" role="group" aria-label="${s[1]}">`+s[2].map(o=>`<button data-es="${o[0]}" aria-pressed="${P()[s[0]]===o[0]}">${o[1]}</button>`).join('')+'</div>':'';};
 const kaydir=(on,a)=>`<div class="ek-ayar"><label for="ek_${on}_${a[0]}">${a[1]}</label><output id="ek_${on}o_${a[0]}">${deger(a,P()[a[0]])}</output><input type="range" id="ek_${on}_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${P()[a[0]]}"></div>`;
@@ -504,20 +527,22 @@ function deneyYaz(){const d=M().deney,olcu=v=>tr(v,d.hane)+(d.birim?' '+d.birim:
  if(deney.adim==='bos')h=`<p><b>Deney: ${d.baslik}</b><br>Ayarla, tahmin et, dene, karşılaştır ve sonucunu yaz.</p><button class="ek-ana" data-e="basla">Deneyi başlat</button>`;
  else if(gizli())h='<p><b>1. Ayarla</b></p>'+secHtml()+M().ayar.map(a=>kaydir('d',a)).join('')+`<p><b>2. Tahmin et</b></p><label for="ek_tahmin">${d.soru}</label><input type="number" id="ek_tahmin" inputmode="decimal" step="any"><p style="color:var(--vurgu,#a8430f)">${deney.uyari}</p><button class="ek-ana" data-e="at">3. Tahminimi kaydet ve göster</button><button data-e="cik">Deneyden çık</button>`;
  else{const f=Math.abs(deney.tahmin-deney.sonuc),yakin=f<=Math.max(Math.abs(deney.sonuc)*.05,Math.pow(10,-d.hane));
-  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın"></textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;}
+  h=`<p><b>4. Karşılaştır</b><br>Tahmin: ${olcu(deney.tahmin)}<br>Sonuç: <b>${olcu(deney.sonuc)}</b><br>Fark: ${olcu(f)}. ${yakin?'Çok yakın tahmin!':deney.tahmin<deney.sonuc?'Tahminin küçük kaldı.':'Tahminin büyük kaldı.'}</p><p><b>5. Grafiği incele</b></p><button data-e="grafik">Grafiği aç</button><p><b>6. Çıkarım yap</b><br>${d.sorular[gecmis().length%d.sorular.length]}</p><textarea id="ek_cikarim" rows="3" maxlength="400" aria-label="Çıkarımın">${temiz(deney.cikarim||'')}</textarea><button class="ek-ana" data-e="kaydet">Kaydet, yeni deneme</button>`;
+  if(deney.kosul!==kosul())h+=`<p class="ek-not">Ayarlar sonuçtan sonra değişti. Bu sonuç eski ayarlara aittir.</p><button data-e="yeni">Yeni tahmin yap</button>`;}
  const g=gecmis();if(g.length)h+=`<p><b>Bu deneyin geçmişi (${g.length})</b></p>`+g.map((k,n)=>`<div class="ek-kayit"><b>${n+1}.</b> ${temiz(k.kosul)}<br>tahmin ${olcu(k.tahmin)} · sonuç ${olcu(k.sonuc)}${k.cikarim?'<br><i>'+temiz(k.cikarim)+'</i>':''}</div>`).join('')+'<button data-e="rapor">Raporu kopyala</button><button data-e="sil">Bu geçmişi sil</button><div id="ek_rapor"></div>';
- E('deney').innerHTML=h;bagla('d');}
+ E('deney').innerHTML=h;bagla('d');const ta=E('cikarim');if(ta)ta.addEventListener('input',()=>{deney.cikarim=ta.value;});}
 E('deney').addEventListener('click',e=>{const s=e.target.closest('[data-es]');if(s){P()[M().sec[0]]=s.dataset.es;t=0;basladi=false;calisiyor=false;deneyYaz();degerYaz();sahne();return;}
  const b=e.target.closest('[data-e]');if(!b)return;const n=b.dataset.e,d=M().deney;
  if(n==='basla'){deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='cik'){deney={adim:'bos',uyari:''};}
+ else if(n==='yeni'){deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='at'){const v=parseFloat(String(E('tahmin').value).replace(',','.')),u=d.uyari&&d.uyari(P());
-  if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(u)deney.uyari=u;
-  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:''};deneyYaz();oynat();return;}}
+  if(!Number.isFinite(v))deney.uyari='Önce bir sayı yaz.';else if(v<0&&d.negYok)deney.uyari='Tahmin negatif olamaz.';else if(u)deney.uyari=u;
+  else{deney={adim:'sonuc',tahmin:v,sonuc:d.sonuc(P()),kosul:kosul(),uyari:'',cikarim:''};deneyYaz();oynat();return;}}
  else if(n==='grafik'){panelSec('grafikler');return;}
  else if(n==='kaydet'){kayit.push({mod:M().id,kosul:deney.kosul,tahmin:deney.tahmin,sonuc:deney.sonuc,cikarim:E('cikarim').value});if(kayit.length>60)kayit.shift();sakla();deney={adim:'hazirla',uyari:''};dur();}
  else if(n==='sil'){kayit=kayit.filter(k=>k.mod!==M().id);sakla();}
- else if(n==='rapor'){const m=cfg.ad+' · Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
+ else if(n==='rapor'){const m='PHYSICS STUDIO INTERACTIVE · '+cfg.ad+' Deney Raporu\n\n'+gecmis().map((k,n)=>`Deneme ${n+1} · ${M().ad}\n  ${k.kosul}\n  Tahmin: ${tr(k.tahmin,d.hane)} ${d.birim} · Sonuç: ${tr(k.sonuc,d.hane)} ${d.birim}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');
   const k=E('rapor');k.innerHTML='<p></p><textarea rows="8" readonly aria-label="Rapor metni"></textarea>';const a=k.querySelector('textarea');a.value=m;a.select();const y=s=>k.querySelector('p').textContent=s;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>y('Kopyalandı.'),()=>y('Metni seçip elle kopyala.'));return;}
  deneyYaz();sahne();});
