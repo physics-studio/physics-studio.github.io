@@ -53,6 +53,7 @@
 #atisLab .ayar{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-bottom:6px}
 #atisLab .ayar input{grid-column:1/3;width:100%;accent-color:var(--yazi);height:28px}
 #atisLab .ayar output{font-weight:700;font-variant-numeric:tabular-nums}
+#atisLab .skala{grid-column:1/3;position:relative;height:16px;margin:-2px 10px 4px;font-size:11px;color:var(--soluk)}#atisLab .skala span{position:absolute;transform:translateX(-50%);top:0}#atisLab .skala span::before{content:"";position:absolute;left:50%;top:-4px;width:1px;height:4px;background:var(--cizgi)}
 #atisLab #ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px}
 #atisLab .hazir{display:flex;gap:6px;flex-wrap:wrap}
 #atisLab #grafikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
@@ -182,7 +183,7 @@ const MOD={
  serbest:{ad:'Serbest Düşme',ayar:['h','vd','g','m','cap'],v:{h:45,vd:0,g:10,m:1,cap:0.2},ipucu:'Topu yukarı aşağı sürükleyip yüksekliği seç, sonra At.'},
  yatay:{ad:'Yatay Atış',ayar:['h','v0','g','m','cap'],v:{h:45,v0:15,g:10,m:1,cap:0.2},ipucu:'Parmağını toptan sağa sürükle: ok uzadıkça ilk hız artar. Yukarı aşağı sürükleyince yükseklik değişir.'},
  egik:{ad:'Eğik Atış',ayar:['v0','aci','h','g','m','cap'],v:{v0:20,aci:45,h:0,g:10,m:1,cap:0.2},ipucu:'Sahnede sürükleyip nişan al: okun yönü açıyı, boyu hızı belirler.'},
- limit:{ad:'Limit Hız',ayar:['H','M','P'],v:{H:1000,M:80,P:25,g:9.8},ipucu:'At, hız sabitlenince “Paraşütü aç” düğmesine bas.'}
+ limit:{ad:'Limit Hız',ayar:['H','M','P','g'],v:{H:1000,M:80,P:25,g:9.8},ipucu:'At, hız sabitlenince “Paraşütü aç” düğmesine bas. Gezegeni Ayarlar’dan seç.'}
 };
 const CISIM={gulle:['Gülle',5,0.18,0.47],top:['Top (küre)',1,0.2,0.47],futbol:['Futbol topu',0.43,0.22,0.25],tenis:['Tenis topu',0.06,0.07,0.55],golf:['Golf topu',0.05,0.04,0.25]};
 const ILK=JSON.stringify(Object.fromEntries(Object.entries(MOD).map(([a,b])=>[a,b.v])));
@@ -193,7 +194,7 @@ let ucus=null, izler=[], hedef=null, denem=0, isabet=0, mezura=null, gorus=null,
 const P=()=>MOD[mod].v;
 let gez=''; // seçili gezegen: '' = Dünya havası ve manzarası
 const ortamRho=()=>({'1.6':0,'3.7':0.02,'24.8':0.16})[gez]??RHO;
-const gUygula=v=>['serbest','yatay','egik'].forEach(a=>MOD[a].v.g=v);
+const gUygula=v=>['serbest','yatay','egik','limit'].forEach(a=>MOD[a].v.g=v);
 const mcUygula=(k,v)=>['serbest','yatay','egik'].forEach(a=>MOD[a].v[k]=v);
 const havaNotu=()=>gez==='1.6'?'Ay’da atmosfer yok: hava direnci etki etmez.':gez==='3.7'?'Mars havası çok seyrek: direnç çok küçük.':gez==='24.8'?'Jüpiter için yaklaşık hava yoğunluğu kullanılır. Katı yüzeyi yoktur; zemin temsilidir.':'';
 function ilk(){const p=P();
@@ -204,7 +205,7 @@ function ilk(){const p=P();
 const kutle=()=>mod==='limit'?P().M:P().m;
 // sürtünme sabiti k: F = k·v²
 function kSabit(ac){const p=P();
- if(mod==='limit'){const serbestK=0.5*RHO*1.0*0.7, acikK=0.5*RHO*1.3*p.P;return serbestK+(acikK-serbestK)*ac;}
+ if(mod==='limit'){const serbestK=0.5*rho*1.0*0.7, acikK=0.5*rho*1.3*p.P;return serbestK+(acikK-serbestK)*ac;}
  return hava?0.5*rho*CISIM[cisim][3]*Math.PI*p.cap*p.cap/4:0;}
 function adim(s,dt,k){const g=P().g,m=kutle();
  const f=(vx,vy)=>{const v=Math.hypot(vx,vy);return[-k*v*vx/m,-g-k*v*vy/m];};
@@ -235,7 +236,7 @@ function gecis(){const s=ucus.s,F=kSabit(ucus.ac)*s.vy*s.vy;return parasut&&F>ku
 function ilerlet(dt){
  const h=0.002;
  while(dt>0&&!ucus.bitti){const a=Math.min(h,dt);dt-=a;
-  if(mod==='limit'&&!parasut&&deney.acik&&deney.adim==='ucus'&&ucus.s.y<=P().H/2){parasut=true;$('bParasut').setAttribute('aria-pressed','true');}
+  if(mod==='limit'&&rho>0&&!parasut&&deney.acik&&deney.adim==='ucus'&&ucus.s.y<=P().H/2){parasut=true;$('bParasut').setAttribute('aria-pressed','true');}
   if(mod==='limit'){ucus.ac=Math.max(0,Math.min(1,ucus.ac+(parasut?a/2.5:-a/2.5)));if(ucus.ac>0)ucus.acti=true;}
   const s=ucus.s,y=adim(s,a,kSabit(ucus.ac));
   if(y.y<=0){const o=s.y/(s.y-y.y||1);ucus.s={x:s.x+(y.x-s.x)*o,y:0,vx:s.vx+(y.vx-s.vx)*o,vy:s.vy+(y.vy-s.vy)*o};ucus.t+=a*o;bitir();break;}
@@ -254,7 +255,7 @@ function bitir(){deneyBitir();puskur(X(ucus.s.x),gorus.y0,'toz');ucus.bitti=true
   if(hedef!==null&&mod!=='serbest'){const fark=s.x-hedef, pay=Math.max(1,hedef*0.04);
    if(Math.abs(fark)<=pay){isabet++;mesaj=`Tam isabet! (${isabet}. isabet)`;hedefYeni();}
    else mesaj=`${tr(Math.abs(fark))} m ${fark<0?'kısa':'uzun'} düştü, tekrar dene.`;}
- } else mesaj=`Yere çarpma hızı ${tr(v)} m/s (${tr(v*3.6,0)} km/sa). ${v<8?'Güvenli iniş sayılır.':ucus.acti?'Paraşüt açık ama iniş hızlı: daha erken aç, alanı büyüt ya da kütleyi azalt.':'Bu hızla iniş tehlikeli: paraşüt açılmalıydı.'}`;
+ } else mesaj=`Yere çarpma hızı ${tr(v)} m/s (${tr(v*3.6,0)} km/sa). ${mod==='limit'&&rho===0?'Ay’da atmosfer yok: paraşüt işe yaramaz, hız yere kadar arttı.':v<8?'Güvenli iniş sayılır.':ucus.acti?'Paraşüt açık ama iniş hızlı: daha erken aç, alanı büyüt ya da kütleyi azalt.':'Bu hızla iniş tehlikeli: paraşüt açılmalıydı.'}${mod==='limit'&&rho>0&&v<0.95*Math.sqrt(kutle()*P().g/kSabit(ucus.ac))?' Yere varana kadar limit hıza ulaşılamadı.':''}`;
  guncelle();}
 function erisim(){const p=P(),v0=p.v0,aci=p.aci;let m=0;p.v0=AYAR.v0[2];
  if(mod==='egik')for(let a=10;a<=70;a+=5){p.aci=a;m=Math.max(m,yol().x);}else m=yol().x;
@@ -292,7 +293,7 @@ function cizgi(n,renk,kal,kesik){x.strokeStyle=renk;x.lineWidth=kal;x.setLineDas
 /* ---------- gerçekçi görseller ---------- */
 const arka=document.createElement('canvas');let arkaAnahtar='',parca=[],efektte=false;
 function rastgele(t){return()=>(t=(t*16807)%2147483647)/2147483647;}
-function yer(){return mod==='limit'||lin()?'dunya':({'1.6':'ay','3.7':'mars','24.8':'jupiter'})[gez]||'dunya';}
+function yer(){return lin()?'dunya':({'1.6':'ay','3.7':'mars','24.8':'jupiter'})[gez]||'dunya';}
 /* Ay, Mars ve Jüpiter için temsili manzara */
 function gezegenCiz(k,R,y0,ne){
  const gecis=(a,b,renkler)=>{const g=k.createLinearGradient(0,a,0,b);renkler.forEach((r,i)=>g.addColorStop(i/(renkler.length-1),r));return g;};
@@ -391,7 +392,7 @@ function parcaCiz(){parca.forEach(q=>{x.fillStyle=`rgba(${q.renk},${q.o*.8})`;x.
 function durumYaz(){const d=$('durum');let h='';
  if(mod==='limit'&&!(deney.acik&&deney.adim!=='sonuc')){const ac=ucus?ucus.ac:0,k=kSabit(ac),m=kutle(),g=P().g,v=ucus?Math.abs(ucus.s.vy):0,F=k*v*v,A=ac>.5?P().P:0.7,C=ac>.5?1.3:1.0;
   const ne=!ucus?'At’a bas, sonra paraşütü aç.':ucus.bitti?'Yere ulaştı.':ac>0&&ac<1&&parasut?'Paraşüt açılıyor: alan ve direnç büyüyor.':F<m*g*0.95?'Direnç < ağırlık: hızlanıyor.':F>m*g*1.05?'Direnç > ağırlık: net kuvvet yukarı, yavaşlıyor (hâlâ aşağı gidiyor).':parasut?'Yeni limit hız: direnç bir süre ağırlığı aştı, paraşütçü yavaşladı; hız azaldıkça direnç de azalıp yine ağırlığa eşitlendi.':'Direnç ≈ ağırlık: limit hızda, ivme ≈ 0.';
-  h=`<b>${ne}</b><br>mg = ${tr(m*g,0)} N · direnç = ${tr(F,0)} N<br>Model: m = ${tr(m,0)} kg, ${ac>0&&ac<1?'C·A = '+tr(2*k/RHO,1)+' m²':'C = '+tr(C,1)+', A = '+tr(A,1)+' m²'}, ρ = ${tr(RHO,1)} kg/m³ (sabit, yaklaşık)`;}
+  h=rho>0?`<b>${ne}</b><br>mg = ${tr(m*g,0)} N · direnç = ${tr(F,0)} N<br>Model: m = ${tr(m,0)} kg, ${ac>0&&ac<1?'C·A = '+tr(2*k/rho,1)+' m²':'C = '+tr(C,1)+', A = '+tr(A,1)+' m²'}, ρ = ${tr(rho,gez?2:1)} kg/m³ (yaklaşık)`:`<b>Ay’da atmosfer yok: paraşüt işe yaramaz, hız yere kadar artar.</b><br>mg = ${tr(m*g,0)} N · direnç = 0 N · limit hız yok`;}
  else if(hava){const c=CISIM[cisim];h=rho?`Yaklaşık model: ρ = ${tr(rho,2)} kg/m³ (sabit), C = ${tr(c[3],2)}, A = ${tr(Math.PI*P().cap*P().cap/4,3)} m². ρ yüksekliğe göre değişmiyor sayıldı.`:'Ay’da atmosfer yok: ρ = 0, hava direnci etki etmez.';}
  if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h;d.hidden=!h;}}
 function ciz(){
@@ -403,7 +404,7 @@ function ciz(){
  for(let m=0;Y(m)>44;m+=ar){x.beginPath();x.moveTo(0,Y(m));x.lineTo(W,Y(m));x.stroke();if(m){x.textAlign='right';x.fillText(tr(m,ar<1?1:0)+' m',W-4,Y(m)-3);}}
  for(let m=Math.ceil((0-gorus.x0)/gorus.s/ar)*ar;X(m)<W;m+=ar){x.beginPath();x.moveTo(X(m),gorus.y0);x.lineTo(X(m),44);x.stroke();if(mod!=='limit'&&mod!=='serbest'&&m>=0){x.textAlign='center';x.fillStyle='#fff';x.fillText(tr(m,ar<1?1:0),X(m),gorus.y0+18);x.fillStyle=murekkep;}}
  const p=P(),s0=ilk();
- if(mod!=='limit'&&p.h>0){const ac=(mod==='egik'?p.aci:0)*Math.PI/180;kule(mod==='serbest'?X(0)-10:X(0)-NAMLU*Math.cos(ac)+10,mod==='serbest'?Y(p.h):Y(p.h)+NAMLU*Math.sin(ac)+11,gorus.y0);x.fillStyle='#17150f';x.textAlign='left';x.font='bold 12px system-ui';const hy=(Y(p.h)+gorus.y0)/2;x.fillText('h = '+tr(p.h,0)+' m',X(0)+14,mod==='serbest'?hy:Math.min(gorus.y0-6,Math.max(hy,Y(p.h)+46)));}
+ if(mod!=='limit'&&p.h>0){const ac=(mod==='egik'?p.aci:0)*Math.PI/180;kule(mod==='serbest'?X(0)-10:X(0)-NAMLU*Math.cos(ac)+10,mod==='serbest'?Y(p.h):Y(p.h)+NAMLU*Math.sin(ac)+11,gorus.y0);x.fillStyle='#17150f';x.textAlign='left';x.font='bold 12px system-ui';const hy=(Y(p.h)+gorus.y0)/2;const ht='h = '+tr(p.h,0)+' m';if(mod!=='serbest'&&gorus.y0-Y(p.h)<90){const w=x.measureText(ht).width+10;x.fillStyle='rgba(251,248,240,.94)';const yy=Math.min(H-22,gorus.y0+26);x.fillRect(X(0)+12,yy,w,18);x.fillStyle='#17150f';x.fillText(ht,X(0)+17,yy+13);}else x.fillText(ht,X(0)+14,mod==='serbest'?hy:Math.min(gorus.y0-6,Math.max(hy,Y(p.h)+46)));}
  if(hedef!==null&&(mod==='egik'||mod==='yatay')){const r=Math.max(6,Math.max(1,hedef*0.04)*gorus.s);
   [['#c62828',1],['#fff',.66],['#c62828',.33]].forEach(([f,k])=>{x.fillStyle=f;x.beginPath();x.ellipse(X(hedef),gorus.y0+1,r*k,6*k,0,0,7);x.fill();});
   x.strokeStyle='#4a3a28';x.lineWidth=2;x.beginPath();x.moveTo(X(hedef),gorus.y0);x.lineTo(X(hedef),gorus.y0-34);x.stroke();x.fillStyle='#d32f2f';x.beginPath();x.moveTo(X(hedef),gorus.y0-34);x.lineTo(X(hedef)+17,gorus.y0-29);x.lineTo(X(hedef),gorus.y0-23);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='bold 12px system-ui';x.fillText('Hedef '+tr(hedef,0)+' m',X(hedef),gorus.y0+31);}
@@ -437,7 +438,7 @@ function ciz(){
  const t=ucus?ucus.t:0,v=Math.hypot(s.vx,s.vy);
  const o=[`t = ${tr(t,2)} s`,`y = ${tr(s.y)} m`,`v = ${tr(v)} m/s`];
  if(mod==='egik'||mod==='yatay')o.splice(1,0,`x = ${tr(s.x)} m`);
- if(mod==='limit'&&!(deney.acik&&deney.adim!=='sonuc'))o.push(`limit hız = ${tr(Math.sqrt(kutle()*p.g/kSabit(ucus?ucus.ac:0)))} m/s`);
+ if(mod==='limit'&&!(deney.acik&&deney.adim!=='sonuc'))o.push(rho>0?`limit hız = ${tr(Math.sqrt(kutle()*p.g/kSabit(ucus?ucus.ac:0)))} m/s`:'limit hız = yok');
  if(ucus&&ucus.carpan>1&&!ucus.bitti)o.push('×'+ucus.carpan+' hızlı');
  $('okuma').innerHTML=o.map(a=>'<span>'+a+'</span>').join('');$('zoom').style.top=($('okuma').offsetHeight+14)+'px';durumYaz();
 }
@@ -468,10 +469,10 @@ c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefau
 /* ---------- paneller ---------- */
 function ayarKur(){const p=P();
  const gorunen=MOD[mod].ayar.filter(k=>hava||(k!=='m'&&k!=='cap'));
- const kaydirici=k=>{const a=AYAR[k];return`<div class="ayar"><label for="a_${k}">${a[0]}</label><output id="o_${k}"></output><input type="range" id="a_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${p[k]}"></div>`;};
+ const kaydirici=k=>{const a=AYAR[k];return`<div class="ayar"><label for="a_${k}">${a[0]}</label><output id="o_${k}"></output><input type="range" id="a_${k}" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${p[k]}">${k==='g'?'<div class="skala" aria-hidden="true">'+[1,5,10,15,20,25].map(v=>`<span style="left:${(v-1)/24*100}%">${v}</span>`).join('')+'</div>':''}</div>`;};
  $('ayarlar').innerHTML=(mod!=='limit'&&hava?'<select id="cisim" aria-label="Cisim">'+Object.entries(CISIM).map(([k,v])=>`<option value="${k}"${k===cisim?' selected':''}>${v[0]}</option>`).join('')+'</select>':'')
   +gorunen.map(kaydirici).join('')
-  +(mod==='limit'?'<p style="margin:0;font-size:13px;color:var(--soluk)">Limit Hız deneyi Dünya’da (g = 9,8 m/s², Dünya havası) yapılır.</p>':'<select id="gezegen" aria-label="Gezegen">'+[['','Gezegen seç'],['10','g = 10 (sınav)'],['9.8','Dünya 9,8'],['1.6','Ay 1,6'],['3.7','Mars 3,7'],['24.8','Jüpiter 24,8']].map(([v,a])=>`<option value="${v}"${v===gez?' selected':''}>${a}</option>`).join('')+'</select><p id="havaNot" style="margin:0 0 6px;font-size:13px;color:var(--vurgu)"></p>')
+  +('<select id="gezegen" aria-label="Gezegen">'+[['','Gezegen seç'],['10','g = 10 (sınav)'],['9.8','Dünya 9,8'],['1.6','Ay 1,6'],['3.7','Mars 3,7'],['24.8','Jüpiter 24,8']].map(([v,a])=>`<option value="${v}"${v===gez?' selected':''}>${a}</option>`).join('')+'</select><p id="havaNot" style="margin:0 0 6px;font-size:13px;color:var(--vurgu)"></p>')
   +(mod!=='limit'&&!hava?'<p style="margin:0;font-size:13px;color:var(--soluk)">Cisim, kütle ve çap için Araçlar’dan hava direncini aç.</p>':'');
  gorunen.forEach(k=>$('a_'+k).addEventListener('input',e=>{p[k]=+e.target.value;if(k==='g'){const onc=gez;gUygula(p.g);gez='';rho=RHO;if($('gezegen'))$('gezegen').value='';if($('havaNot'))$('havaNot').textContent=onc?'g elle değiştirildi: manzara ve hava yoğunluğu Dünya’daki değerlere döndü.':'';}if(k==='m'||k==='cap')mcUygula(k,p[k]);ayarYaz();yeni();hedefKontrol();}));
  if($('havaNot'))$('havaNot').textContent=havaNotu();
@@ -512,7 +513,7 @@ const FORMUL={
  egik:['x = v₀·cosα·t','y = h + v₀·sinα·t − ½·g·t²','h = 0 için: R = v₀²·sin2α / g',['Tepe noktasında hız sıfırdır.','Yalnız düşey hız sıfırdır; yatay hız sürer.'],['Açı büyüdükçe menzil artar.','h = 0 ve havasız ortamda en büyük menzil 45°’dedir.']],
  limit:['F_direnç = ½·ρ·C·A·v²','Limit hızda: F_direnç = m·g','v_limit = √( 2mg / (ρ·C·A) )',['Paraşüt açılınca paraşütçü yukarı çıkar.','Yukarı çıkmaz; yalnız aşağı yönlü hızı azalır.'],['Limit hızda cisme kuvvet etki etmez.','Kuvvetler vardır ama bileşkeleri sıfırdır.']]};
 function formulYaz(){const f=FORMUL[mod];$('formuller').innerHTML=f.slice(0,3).map(a=>`<div class="f">${a}</div>`).join('')+'<h3>Sık yapılan hatalar</h3><ul>'+f.slice(3).map(([y,d])=>`<li><s>${y}</s><br>${d}</li>`).join('')+'</ul>'
- +(lin()?'':mod==='limit'?'<p>Modelde ρ = 1,2 kg/m³ sabit (Dünya havası); serbest düşüşte C = 1,0, A = 0,7 m²; paraşütle C = 1,3. Benzetim 5 kat hızlı oynar.</p>':'<p>Hava direnci açıkken cisim küre kabul edilir (C seçilen cisme göre yaklaşık değerdir, ρ = 1,2 kg/m³) ve bu formüller yerine sayısal hesap kullanılır.</p>');}
+ +(lin()?'':mod==='limit'?`<p>Modelde ρ = ${tr(rho,gez?2:1)} kg/m³ (seçilen gezegene göre yaklaşık); serbest düşüşte C = 1,0, A = 0,7 m²; paraşütle C = 1,3. Benzetim 5 kat hızlı oynar.${rho===0?' Atmosfer yoksa direnç de yoktur: limit hız oluşmaz.':''}</p>`:'<p>Hava direnci açıkken cisim küre kabul edilir (C seçilen cisme göre yaklaşık değerdir, ρ = 1,2 kg/m³) ve bu formüller yerine sayısal hesap kullanılır.</p>');}
 function sekmeKur(id){const l=$(id),b=()=>[...l.querySelectorAll('button')].filter(e=>!e.hidden);
  l.addEventListener('keydown',e=>{const a=b(),i=a.indexOf(document.activeElement);if(i<0)return;
   const j={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key];if(j===undefined)return;
@@ -531,14 +532,14 @@ const DENEY={
   SORU:['Sonucun tahmininden neden farklı (ya da aynı) çıktı?','İlk hızı artırınca uçuş süresi değişti mi? Menzil nasıl değişti?','Yatay ve düşey hız grafiklerini karşılaştır: hangisi sabit, neden?']},
  egik:{ad:'Eğik Atış',baslik:'Menzil neye bağlı?',ayar:['v0','aci','h'],soru:'Cisim kaç metre uzağa düşer?',birim:'m',hane:1,olc:()=>ucus.s.x,
   SORU:['Sonucun tahmininden neden farklı (ya da aynı) çıktı?','Aynı hızda açıyı değiştirirsen menzil nasıl değişir? Bu denemede ne gördün?','Yatay hız ve düşey hız grafiklerine bak: hangisi değişiyor, neden?']},
- limit:{ad:'Limit Hız',baslik:'Paraşütle iniş hızı neye bağlı?',ayar:['H','M','P'],soru:'Paraşütle yere kaç m/s hızla iner?',birim:'m/s',hane:1,olc:()=>Math.abs(ucus.s.vy),
-  not:'Paraşüt, yüksekliğin yarısında kendiliğinden açılır.',
+ limit:{ad:'Limit Hız',baslik:'Paraşütle iniş hızı neye bağlı?',ayar:['H','M','P'],get soru(){return rho>0?'Paraşütle yere kaç m/s hızla iner?':'Yere kaç m/s hızla çarpar?';},birim:'m/s',hane:1,olc:()=>Math.abs(ucus.s.vy),
+  get not(){return rho>0?'Paraşüt, yüksekliğin yarısında kendiliğinden açılır.':'Bu ortamda atmosfer yok: paraşüt açılmaz.';},
   SORU:['Sonucun tahmininden neden farklı (ya da aynı) çıktı?','Kütleyi artırınca ya da paraşütü büyütünce iniş hızı nasıl değişti? Neden?','Hız grafiğinde hızın sabit kaldığı bölümlerde kuvvetler için ne söyleyebilirsin?']}};
 const deger=(k,v)=>{const a=AYAR[k];return tr(v,a[5])+(a[4]==='°'?'°':' '+a[4]);};
 const olcu=(k,v)=>tr(v,DENEY[k.mod||'egik'].hane)+' '+DENEY[k.mod||'egik'].birim;
 const bu=()=>deney.kayit.filter(k=>(k.mod||'egik')===mod);
 const kosul=()=>{const p=P(),ay=DENEY[mod].ayar.map(k=>AYAR[k][0]+': '+deger(k,p[k])).join(', ');
- return lin()?ay:ay+`, g = ${tr(p.g)} m/s²`+(mod==='limit'?'':hava?`, hava direnci açık (${CISIM[cisim][0]})`:', hava direnci yok');};
+ return lin()?ay:ay+`, g = ${tr(p.g)} m/s²`+(mod==='limit'?`, ρ = ${tr(rho,gez?2:1)} kg/m³`:hava?`, hava direnci açık (${CISIM[cisim][0]})`:', hava direnci yok');};
 function raporMetni(){return'PHYSICS STUDIO INTERACTIVE · Hareket Deney Raporu\n\n'+deney.kayit.map((k,i)=>`Deneme ${i+1} · ${DENEY[k.mod||'egik'].ad}\n  ${k.kosul}\n  Tahmin: ${olcu(k,k.tahmin)} · Sonuç: ${olcu(k,k.sonuc)} · Fark: ${olcu(k,Math.abs(k.sonuc-k.tahmin))}\n  Çıkarımım: ${k.cikarim||'(yazılmadı)'}`).join('\n\n');}
 function deneyYaz(){const d=$('deney'),p=P(),D=DENEY[mod];
  let h='';
@@ -574,10 +575,10 @@ function guncelle(){
  $('dur').textContent=ucus&&ucus.durdu?'▶ Sürdür':'⏸ Duraklat';$('dur').disabled=!ucus||ucus.bitti;
  $('bVektor').setAttribute('aria-pressed',vektor);$('bHava').setAttribute('aria-pressed',hava);$('bHedef').setAttribute('aria-pressed',hedef!==null);
  $('bMezura').setAttribute('aria-pressed',!!mezura);$('bTahmin').setAttribute('aria-pressed',tahmin);$('yavas').setAttribute('aria-pressed',yavas);
- $('bParasut').setAttribute('aria-pressed',parasut);$('bParasut').disabled=!ucus||ucus.bitti||deney.acik;
+ $('bParasut').setAttribute('aria-pressed',parasut);$('bParasut').disabled=!ucus||ucus.bitti||deney.acik||(mod==='limit'&&rho===0);
  $('bParasut').hidden=mod!=='limit';$('bHava').hidden=mod==='limit';$('bHedef').hidden=!(mod==='egik'||mod==='yatay');$('bTahmin').hidden=mod==='limit';const dk=deney.acik;if(dk)tahmin=false;$('bTahmin').disabled=dk;$('bHedef').disabled=dk;if(dk)hedef=null;$('bMezura').hidden=mod==='limit';
  atisYaz();if(panel==='grafikler')grafikCiz();ciz();}
-function modSec(m){parca=[];zoom=1;kademe=1;olcer=null;mod=m;rho=(mod==='limit'||lin())?RHO:ortamRho();ucus=null;izler=[];hedef=null;mezura=null;mesaj='';parasut=false;gorus=null;denem=0;isabet=0;
+function modSec(m){parca=[];zoom=1;kademe=1;olcer=null;mod=m;rho=lin()?RHO:ortamRho();ucus=null;izler=[];hedef=null;mezura=null;mesaj='';parasut=false;gorus=null;denem=0;isabet=0;
  document.querySelectorAll('#konular button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
  if(deney.adim==='ucus'){deney.adim='hazirla';deney.simdi=null;}
  if(deney.mod!==m){deney.acik=false;deney.adim='hazirla';deney.simdi=null;}deneyYaz();
