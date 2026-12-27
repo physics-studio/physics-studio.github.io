@@ -82,3 +82,9 @@ html body #ps-sl .controls :is(#resetBtn,#btnReset){min-height:44px;padding:8px 
 html body:not(.rec) #fn input[type=range]{accent-color:#a8430f}
 html[data-theme=dark] body:not(.rec) #fn input[type=range]{accent-color:#e0763a}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) body:not(.rec) #fn input[type=range]{accent-color:#e0763a}}
+/* izle ayar paneli düğmeleri: laboratuvar görünümü */
+body.ps-labdizen #fn button{background:var(--panel,#fbf8f0);color:var(--ink,#17150f);border:1px solid var(--panel-line,#d9d2c0);border-radius:10px;font-weight:600;letter-spacing:0;text-transform:none;min-height:44px}
+body.ps-labdizen #fn button:hover{background:rgba(168,67,15,.08)}
+body.ps-labdizen #fn button[aria-selected=true],body.ps-labdizen #fn button[aria-pressed=true],body.ps-labdizen #fn button.on,body.ps-labdizen #fn button.act{background:#a8430f;border-color:#a8430f;color:#fff}
+html body .fncontrols .dtabs button:not(#_x){background:var(--panel,#fbf8f0);color:var(--ink,#17150f);border:1px solid var(--panel-line,#d9d2c0);border-radius:10px}
+html body .fncontrols .dtabs button[aria-selected=true]:not(#_x){background:#a8430f;border-color:#a8430f;color:#fff}
