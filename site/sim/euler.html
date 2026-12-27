@@ -159,7 +159,7 @@ window.TOPIC = function (ctx, W, H, css, f) {
     });
     ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted');
     ctx.fillText('Mavi A: e^(iωt) · Kırmızı B: e^(i·' + f(r, r % 1 ? 1 : 0) + 'ωt)', 14, 24);
-    ctx.fillText('gerçel eksen (cos)', cx + R - 40, cy - 8); ctx.fillText('sanal eksen (sin)', cx + 6, cy - R - 24);
+    ctx.fillText('gerçel eksen (cos)', cx + 8, cy + 36); ctx.fillText('sanal eksen (sin)', cx + 6, cy - R - 4);
     // alt panel: sarmallar
     ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + 560, OY); ctx.stroke();
     ctx.fillText('zaman t →', OX + 480, OY + 30);

@@ -20,6 +20,7 @@
   })();
   /* sahne yazı büyütme: sığdırılmış telefon görünümünde sahne bölgesindeki (y 64-304) rich() yazıları TSF katı büyük çizilir, sahne dışına taşmaz */
   var TSF = 1;
+  function redr() { if (window.SIM && typeof window.SIM.draw === 'function') { try { window.SIM.draw(); } catch (e) { } } }
   (function () {
     if (!KEY || window.SIM) return;
     function sar() { var f = window.rich; if (typeof f !== 'function' || f._ts) return;
@@ -37,6 +38,21 @@
         return f.apply(this, arguments); };
       g._ts = 1; window.rich = g; }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sar); else sar();
+  })();
+  /* yeni şablonlu sayfalar: sığdırılmış telefon görünümünde tuval yazı boyutları TSF katı çizilir */
+  (function () {
+    if (!window.SIM && !KEY) return; if (!window.SIM) return;
+    var d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font'); if (!d || !d.set) return;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { configurable: true, enumerable: true, get: d.get,
+      set: function (v) { if (TSF !== 1 && typeof v === 'string') v = v.replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return (n * TSF).toFixed(1) + 'px'; }); d.set.call(this, v); } });
+    var ft = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, x, y, mw) {
+      if (TSF !== 1 && typeof t === 'string' && this.canvas && this.canvas.id === 'cv') {
+        var w = this.measureText(t).width, al = this.textAlign, W = this.canvas.width, l = al === 'center' ? x - w / 2 : (al === 'right' || al === 'end') ? x - w : x;
+        if (w > W - 10) { mw = W - 10; w = mw; l = al === 'center' ? x - w / 2 : (al === 'right' || al === 'end') ? x - w : x; }
+        if (l + w > W - 6) x -= l + w - (W - 6); l = al === 'center' ? x - w / 2 : (al === 'right' || al === 'end') ? x - w : x; if (l < 4) x += 4 - l;
+      }
+      return ft.call(this, t, x, y, mw); };
   })();
   /* karanlık sahne (açık temada): sahne alanı parlaklığı tersine çevrilir, renk tonları korunur; koyu tema seçiliyse dokunulmaz */
   (function () {
@@ -95,7 +111,7 @@
   /* yeni şablon (cv + window.SIM): tüm sahne varsayılan olarak sığdırılır, "Okunur boyut" ile tam ölçekte kaydırılır */
   if (!CFG[KEY] && KEY && window.SIM && document.getElementById('cv')) {
     var cE = document.getElementById('cv'), cW = cE.width, cH = cE.height;
-    CFG[KEY] = { W: cW, cv: 'cv', tel: [{ t: 'h', x: 0, y: 0, w: cW, h: cH, sigD: 1, sc: 1 }, { t: 'c' }],
+    CFG[KEY] = { W: cW, cv: 'cv', tel: [{ t: 'h', x: 0, y: 0, w: cW, h: cH, sigD: 1, sc: 1, ts: 1 }, { t: 'c' }],
       tab: [{ t: 'b', x: 0, y: 0, w: cW, h: cH }, { t: 'c' }] };
   }
   var C = CFG[KEY]; if (!C) return;
@@ -216,9 +232,9 @@
         if (ctlN) { ctlC = document.createComment('ps'); ctlN.parentNode.insertBefore(ctlC, ctlN); ctlN.classList.add('ps-keep'); d = ctlN; hizSatir(ctlN); }
       } else if (p.t === 'h') {
         var hc = document.createElement('canvas'); hc.setAttribute('aria-hidden', 'true'); o.g = hc.getContext('2d'); o.c = hc;
-        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = p.sc || 1.1; o.sig = !!p.sigD; if (o.sig) d.classList.add('sig'); if (p.ts) TSF = o.sig ? 1.5 : 1;
+        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = p.sc || 1.1; o.sig = !!p.sigD; if (o.sig) d.classList.add('sig'); if (p.ts) { TSF = o.sig ? (window.SIM ? 1.45 : 1.5) : 1; redr(); }
         var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ps-sg'; bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false');
-        bt.addEventListener('click', function () { o.sig = !o.sig; d.classList.toggle('sig', o.sig); if (p.ts) TSF = o.sig ? 1.5 : 1; bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false'); boyut(); });
+        bt.addEventListener('click', function () { o.sig = !o.sig; d.classList.toggle('sig', o.sig); if (p.ts) { TSF = o.sig ? (window.SIM ? 1.45 : 1.5) : 1; redr(); } bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false'); boyut(); });
         o.bt = bt; o.wrap = d;
       } else { d = document.createElement('canvas'); d.className = p.t === 'k' || p.t === 'g' ? 'k' : 'b'; d.setAttribute('aria-hidden', 'true'); o.g = d.getContext('2d'); if (p.p) ilet(d, p); if (p.mw) d.style.margin = '0 auto'; }
       if (o.bt) box.appendChild(o.bt);
