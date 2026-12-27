@@ -72,6 +72,12 @@
         { t: 'g', side: 0, x: 0, y: 462, w: 290, h: 178 }, { t: 'g', side: 1, x: 290, y: 462, w: 290, h: 178 }],
       tab: [{ t: 'b', x: 0, y: 0, w: 580, h: 306 }, { t: 'c' }, G(0, 308, 580, 332)] };
   }
+  /* yeni şablon (cv + window.SIM): tüm sahne varsayılan olarak sığdırılır, "Okunur boyut" ile tam ölçekte kaydırılır */
+  if (!CFG[KEY] && KEY && window.SIM && document.getElementById('cv')) {
+    var cE = document.getElementById('cv'), cW = cE.width, cH = cE.height;
+    CFG[KEY] = { W: cW, cv: 'cv', tel: [{ t: 'h', x: 0, y: 0, w: cW, h: cH, sigD: 1, sc: 1 }, { t: 'c' }],
+      tab: [{ t: 'b', x: 0, y: 0, w: cW, h: cH }, { t: 'c' }] };
+  }
   var C = CFG[KEY]; if (!C) return;
   var R = document.documentElement;
   var vw = function () { try { return window.top.innerWidth; } catch (e) { return innerWidth; } };
@@ -190,8 +196,8 @@
         if (ctlN) { ctlC = document.createComment('ps'); ctlN.parentNode.insertBefore(ctlC, ctlN); ctlN.classList.add('ps-keep'); d = ctlN; hizSatir(ctlN); }
       } else if (p.t === 'h') {
         var hc = document.createElement('canvas'); hc.setAttribute('aria-hidden', 'true'); o.g = hc.getContext('2d'); o.c = hc;
-        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = 1.1; o.sig = false;
-        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ps-sg'; bt.textContent = 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', 'false');
+        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = p.sc || 1.1; o.sig = !!p.sigD; if (o.sig) d.classList.add('sig');
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ps-sg'; bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false');
         bt.addEventListener('click', function () { o.sig = !o.sig; d.classList.toggle('sig', o.sig); bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false'); boyut(); });
         o.bt = bt; o.wrap = d;
       } else { d = document.createElement('canvas'); d.className = p.t === 'k' || p.t === 'g' ? 'k' : 'b'; d.setAttribute('aria-hidden', 'true'); o.g = d.getContext('2d'); if (p.p) ilet(d, p); if (p.mw) d.style.margin = '0 auto'; }
