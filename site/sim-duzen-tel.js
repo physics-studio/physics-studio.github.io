@@ -20,7 +20,7 @@
   })();
   /* karanlık sahne (açık temada): sahne alanı parlaklığı tersine çevrilir, renk tonları korunur; koyu tema seçiliyse dokunulmaz */
   (function () {
-    if (!KEY || window.SIM || KEY === 'isikrenk') return;   /* ışık karışımı koyu zeminde anlamlı: bu sahne koyu kalır */
+    if (!KEY || window.SIM || KEY !== 'basitmakine') return;   /* yalnız rengin anlam taşımadığı sahnede (kaldıraç): diğer koyu sahneler özgün renkleriyle kalır */
     function koyuTema() { var m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g); return !!m && (m[0] * .3 + m[1] * .6 + m[2] * .1) < 110; }
     function sar() {
       var f = window.clipScene; if (typeof f !== 'function' || f._ps) return;
@@ -37,7 +37,7 @@
             d[i + 1] = Math.max(0, Math.min(255, .426 * r + .43 * gg + .144 * b));
             d[i + 2] = Math.max(0, Math.min(255, .426 * r + 1.43 * gg - .856 * b));
           }
-          x.putImageData(im, X, Y);
+          x.putImageData(im, X, Y); window.__psInv = 1;
         } catch (e) { }
       };
       g._ps = 1; window.clipScene = g;
