@@ -29,10 +29,21 @@
     function streakNow(p) { var y = new Date(now.getTime() - 864e5); return (p.daily.last === today || p.daily.last === ymd(y)) ? p.daily.streak : 0; }
     var mjTok = 0;
     function mjLoad(el) {
-      var my = ++mjTok; if (el.innerHTML.indexOf('$') < 0 && el.innerHTML.indexOf('\\(') < 0) { el.style.visibility = ''; return; } el.style.visibility = 'hidden'; var done = false; function show() { if (!done && my === mjTok) { done = true; el.style.visibility = ''; } } setTimeout(show, 1500);
+      var my = ++mjTok; if (el.innerHTML.indexOf('$') < 0 && el.innerHTML.indexOf('\\(') < 0) { el.style.visibility = ''; return; } el.style.visibility = 'hidden'; var done = false; function show() { if (!done && my === mjTok) { done = true; el.style.visibility = ''; } }
       function run() { MathJax.startup.promise.then(function () { return MathJax.typesetPromise([el]); }).then(show, show); }
       if (window.MathJax && MathJax.typesetPromise) return run();
+      /* MathJax açılışta yüklenmez: sayfa tamamen yüklendikten ~2 sn sonra, tarayıcı boştayken yüklenir (kutu o zamana dek gizli kalır, ham LaTeX görünmez) */
+      var basladi = false, io = null;
+      function basla() {
+        if (basladi) return; basladi = true; if (io) io.disconnect(); setTimeout(show, 6000);
+        if (window.MathJax && MathJax.typesetPromise) return run();
+        yukle();
+      }
+      function planla() { setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(basla, { timeout: 2000 }); }, 2000); }
+      if (document.readyState === 'complete') planla(); else window.addEventListener('load', planla);
+      function yukle() {
       if (!document.getElementById('mj-s')) { window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] } }; var s = document.createElement('script'); s.id = 'mj-s'; s.async = true; s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js'; s.onload = run; s.onerror = function () { /* 5 sn sonra show() devreye girer */ }; document.head.appendChild(s); } else setTimeout(function () { mjLoad(el); }, 400);
+      }
     }
     get('sb/gunluk.json', function (list) {
       var pair = list[dayNo % list.length];

@@ -151,6 +151,8 @@ def sayfa(yol, s):
     # koyu tema: kendi koyu görünümü olan simülasyonlar (HTML analiz bölümlü olanlar) dışındakiler
     if (yol.startswith('sim/') and 'class="analysis"' not in s) or yol.endswith('-laboratuvari.html'):
         s = s.replace('</head>', '<script src="/koyu-sim.js"></script></head>', 1)
+    if yol.startswith('sim/'):
+        s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + '<script src="/sim-bosta.js"></script>', s, count=1)
     if yol.startswith('konu/'):
         s = re.sub(r'<h1>([^<(]+?) \(([^<]+)\)(\s*)(?=<)', r'<h1>\1 <small class="alt-baslik">\2</small>\3', s, count=1)
     if yol.startswith('unite/'):
