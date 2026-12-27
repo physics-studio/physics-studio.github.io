@@ -20,7 +20,7 @@
   })();
   /* karanlık sahne (açık temada): sahne alanı parlaklığı tersine çevrilir, renk tonları korunur; koyu tema seçiliyse dokunulmaz */
   (function () {
-    if (!KEY || window.SIM) return;
+    if (!KEY || window.SIM || KEY === 'isikrenk') return;   /* ışık karışımı koyu zeminde anlamlı: bu sahne koyu kalır */
     function koyuTema() { var m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g); return !!m && (m[0] * .3 + m[1] * .6 + m[2] * .1) < 110; }
     function sar() {
       var f = window.clipScene; if (typeof f !== 'function' || f._ps) return;
