@@ -887,12 +887,12 @@ function drawTopic(P, tm) {
   const E = Ep(P.r, P.m), E0 = Ep(1, P.m), dE = E - E0, mgh = P.m * 9.8 * (P.r - 1) * RE;
   clipScene(() => {
     ctx.fillStyle = '#050b1a'; ctx.fillRect(16, 64, 548, 238);
-    const cx = 120, cy = 183, R = 52; let g = ctx.createRadialGradient(cx - 10, cy - 10, 8, cx, cy, R); g.addColorStop(0, '#64b5f6'); g.addColorStop(1, '#1565c0'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); rich('Dünya', cx, cy + 4, { size: 11.5, weight: 'bold', color: '#fff', align: 'center', style: 'normal' });
+    const cx = 120, cy = 183, R = 52; let g = ctx.createRadialGradient(cx - 10, cy - 10, 8, cx, cy, R); g.addColorStop(0, '#64b5f6'); g.addColorStop(1, '#1565c0'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); rich('Dünya', cx, cy + 30, { size: 11.5, weight: 'bold', color: '#fff', align: 'center', style: 'normal' });
     const sx = cx + R * P.r, sy = cy - 30 * Math.sin(P.r * 0.5); ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(cx, cy, R * P.r, -0.9, 0.9); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = '#cfd8dc'; ctx.fillRect(sx - 9, 183 - 5, 18, 10); ctx.fillStyle = '#ffd54f'; ctx.fillRect(sx - 20, 183 - 3, 11, 6); ctx.fillRect(sx + 9, 183 - 3, 11, 6);
-    arrowC(sx - 12, 183, sx - 52, 183, '#ef5350', 3); rich('çekim', sx - 32, 172, { size: 11, color: '#ef9a9a', align: 'center', style: 'normal' });
+    arrowC(sx - 12, 183, sx - 52, 183, '#ef5350', 3); rich('çekim', sx - 32, 166, { size: 11, color: '#ffe0e0', align: 'center', style: 'normal' });
     ctx.strokeStyle = '#90a4ae'; ctx.beginPath(); ctx.moveTo(cx + R, 235); ctx.lineTo(sx, 235); ctx.stroke(); rich('r = ' + fmt1(P.r) + ' R', (cx + R + sx) / 2, 252, { size: 12, color: '#cfd8dc', align: 'center', style: 'normal' });
-    const bx = 440, bh = 150 * Math.min(1, Math.abs(E) / Math.abs(Ep(1, 2000))); ctx.fillStyle = '#263238'; ctx.fillRect(bx, 100, 40, 150); ctx.fillStyle = '#ab47bc'; ctx.fillRect(bx, 100, 40, 150 * Math.abs(E) / Math.abs(Ep(1, 2000))); rich('|Eₚ|', bx + 20, 92, { size: 11.5, color: '#e1bee7', align: 'center', style: 'normal' });
+    const bx = 440, bh = 150 * Math.min(1, Math.abs(E) / Math.abs(Ep(1, 2000))); ctx.fillStyle = '#263238'; ctx.fillRect(bx, 100, 40, 150); ctx.fillStyle = '#ab47bc'; ctx.fillRect(bx, 100, 40, 150 * Math.abs(E) / Math.abs(Ep(1, 2000))); rich('|Eₚ|', bx + 20, 266, { size: 11.5, color: '#e1bee7', align: 'center', style: 'normal' });
   });
   rich('Uzaklaştıkça çekim potansiyel enerjisi artar (negatif, sıfıra yaklaşır)', 28, 86, { size: 13, style: 'normal', weight: 'bold', color: ORANGE, align: 'left' });
   analysisBox('Anlık Çekim Potansiyel Enerjisi Analizi:', ['r = ' + fmt1(P.r) + ' R  ,  m = ' + fmt0(P.m) + ' kg', { t: 'Eₚ = −GMm/r = ' + fmt2(E / 1e9) + ' GJ', color: PURPLE, bold: true }, { t: 'Yüzeye göre değişim ΔEₚ = ' + fmt2(dE / 1e9) + ' GJ', color: BLUE, bold: true }, { t: 'mgh yaklaşımı: ' + fmt2(mgh / 1e9) + ' GJ (' + (P.r < 1.15 ? 'iyi' : 'yetersiz') + ' yaklaşım)', color: GREEN, bold: true }, 'Kural: Sonsuzda Eₚ = 0; uzaklaştıkça Eₚ artar.']);

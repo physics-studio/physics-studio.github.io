@@ -18,6 +18,26 @@
     }
     setInterval(y, 250); document.addEventListener('DOMContentLoaded', y);
   })();
+  /* sahne yazı büyütme: sığdırılmış telefon görünümünde sahne bölgesindeki (y 64-304) rich() yazıları TSF katı büyük çizilir, sahne dışına taşmaz */
+  var TSF = 1;
+  (function () {
+    if (!KEY || window.SIM) return;
+    function sar() { var f = window.rich; if (typeof f !== 'function' || f._ts) return;
+      var g = function (str, x, y, o) {
+        if (TSF !== 1 && y >= 64 && y <= 304 && typeof str === 'string') {
+          o = Object.assign({}, o || {}); var sz = (o.size || 14) * TSF, al = o.align || 'left';
+          o.size = sz;
+          try { var c = document.getElementById('simCanvas').getContext('2d'); c.save(); c.font = (o.weight === 'bold' ? 'bold ' : '') + sz * .95 + 'px sans-serif';
+            var w = c.measureText(str.replace(/[{}]/g, '')).width; c.restore();
+            if (w > 528) { sz = sz * 528 / w; o.size = sz; w = 528; }
+            var l = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+            if (l < 20) x += 20 - l; else if (l + w > 560) x -= l + w - 560; } catch (e) { }
+          return f.call(this, str, x, y, o);
+        }
+        return f.apply(this, arguments); };
+      g._ts = 1; window.rich = g; }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sar); else sar();
+  })();
   /* karanlık sahne (açık temada): sahne alanı parlaklığı tersine çevrilir, renk tonları korunur; koyu tema seçiliyse dokunulmaz */
   (function () {
     if (!KEY || window.SIM || KEY !== 'basitmakine') return;   /* yalnız rengin anlam taşımadığı sahnede (kaldıraç): diğer koyu sahneler özgün renkleriyle kalır */
@@ -68,7 +88,7 @@
   var D3 = { giris3d: 1, alan3d: 1, jiroskop3d: 1, manyetik3d: 1 };
   if (!CFG[KEY] && KEY && !window.SIM) {
     CFG[KEY] = { W: 580,
-      tel: [G(0, 0, 462, 58), D3[KEY] ? { t: 'k', x: 14, y: 60, w: 552, h: 246, p: 1 } : { t: 'h', x: 14, y: 60, w: 552, h: 246 }, { t: 'c' }, { t: 'a' },
+      tel: [G(0, 0, 462, 58), D3[KEY] ? { t: 'k', x: 14, y: 60, w: 552, h: 246, p: 1 } : { t: 'h', x: 14, y: 60, w: 552, h: 246, sigD: 1, ts: 1 }, { t: 'c' }, { t: 'a' },
         { t: 'g', side: 0, x: 0, y: 462, w: 290, h: 178 }, { t: 'g', side: 1, x: 290, y: 462, w: 290, h: 178 }],
       tab: [{ t: 'b', x: 0, y: 0, w: 580, h: 306 }, { t: 'c' }, G(0, 308, 580, 332)] };
   }
@@ -196,9 +216,9 @@
         if (ctlN) { ctlC = document.createComment('ps'); ctlN.parentNode.insertBefore(ctlC, ctlN); ctlN.classList.add('ps-keep'); d = ctlN; hizSatir(ctlN); }
       } else if (p.t === 'h') {
         var hc = document.createElement('canvas'); hc.setAttribute('aria-hidden', 'true'); o.g = hc.getContext('2d'); o.c = hc;
-        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = p.sc || 1.1; o.sig = !!p.sigD; if (o.sig) d.classList.add('sig');
+        d = document.createElement('div'); d.className = 'ps-hs'; d.appendChild(hc); o.sc = p.sc || 1.1; o.sig = !!p.sigD; if (o.sig) d.classList.add('sig'); if (p.ts) TSF = o.sig ? 1.5 : 1;
         var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ps-sg'; bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false');
-        bt.addEventListener('click', function () { o.sig = !o.sig; d.classList.toggle('sig', o.sig); bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false'); boyut(); });
+        bt.addEventListener('click', function () { o.sig = !o.sig; d.classList.toggle('sig', o.sig); if (p.ts) TSF = o.sig ? 1.5 : 1; bt.textContent = o.sig ? 'Okunur boyut' : 'Tüm sahneyi göster'; bt.setAttribute('aria-pressed', o.sig ? 'true' : 'false'); boyut(); });
         o.bt = bt; o.wrap = d;
       } else { d = document.createElement('canvas'); d.className = p.t === 'k' || p.t === 'g' ? 'k' : 'b'; d.setAttribute('aria-hidden', 'true'); o.g = d.getContext('2d'); if (p.p) ilet(d, p); if (p.mw) d.style.margin = '0 auto'; }
       if (o.bt) box.appendChild(o.bt);
@@ -214,7 +234,7 @@
     var w = document.createElement('div'); w.className = 'ps-hiz'; r.parentNode.insertBefore(w, l); w.appendChild(l); w.appendChild(r); if (o) w.appendChild(o);
   }
   function kapat() {
-    if (!kip) return; cancelAnimationFrame(raf);
+    if (!kip) return; cancelAnimationFrame(raf); TSF = 1;
     R.removeAttribute('data-ps-tel'); R.removeAttribute('data-ps-tab');
     [].forEach.call(document.querySelectorAll('.ps-hiz'), function (w) { while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); });
     if (ctlN && ctlC && ctlC.parentNode) { ctlC.parentNode.insertBefore(ctlN, ctlC); ctlC.remove(); ctlN.classList.remove('ps-keep'); }
