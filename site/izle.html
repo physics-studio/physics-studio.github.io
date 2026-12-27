@@ -467,7 +467,10 @@ loadTopic(settings.topic);
   const DATA = JSON.parse(document.getElementById('summaryData').textContent);
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const host = document.createElement('section'); host.id = 'ozet2'; host.setAttribute('aria-label', 'Konu özeti'); stage.insertAdjacentElement('afterend', host);
-  function typeset(el, n) { n = n || 0; if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([el]).catch(function () {}); } else if (n < 40) setTimeout(function () { typeset(el, n + 1); }, 300); }
+  function typeset(el, n) { n = n || 0; var P = window.__psMJ; if (n === 0 && P) { P.sar(el, 1); P.iste(); }
+    if (window.MathJax && MathJax.typesetPromise && MathJax.startup && MathJax.startup.promise) { MathJax.startup.promise.then(function () { return MathJax.typesetPromise([el]); }).catch(function () {}).then(function () { if (P) P.ac(el); }); }
+    else if (n < 60) setTimeout(function () { typeset(el, n + 1); }, 300);
+    else if (P) P.ac(el); }
   function render() {
     const k = settings.topic, d = DATA[k]; if (!d) { host.innerHTML = ''; return; }
     const vars = (d.v || []).map(function (r) { return '<div class="oz-row"><span>' + r[0] + '</span><span>' + esc(r[1]) + '</span><span class="u' + (r[2] === '—' ? ' none' : '') + '">' + (r[2] === '—' ? 'birimsiz' : esc(r[2])) + '</span></div>'; }).join('');

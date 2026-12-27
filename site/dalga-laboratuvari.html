@@ -295,9 +295,9 @@ function dugmeler(){const bs=$('baslat');bs.disabled=deney.gizli();bs.textConten
 function sahne(){[W,H]=boyut(c);if(!W)return;duvar();({ip:cizIp,girisim:cizGirisim,doppler:cizDoppler})[mod]();okuma();}
 function ciz(){if(!sim)yeniSim();dugmeler();sahne();if(panel==='grafikler')grafikCiz();}
 const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let onceki=0;function dongu(z){const dt=Math.min(0.03,(z-onceki)/1000||0);onceki=z;
+let onceki=0;var __r=0;function __ba(){if(!__r){__r=1;requestAnimationFrame(dongu)}}function __is(){try{return !!calisiyor}catch(e){return true}}function __uy(){setTimeout(function(){if(!__r&&__is())__ba()},0)}['pointerdown','pointerup','click','keydown','input','change'].forEach(function(e){document.addEventListener(e,__uy,true)});document.addEventListener('visibilitychange',__uy);setInterval(function(){if(!__r&&__is())__ba()},400);function dongu(z){const dt=Math.min(0.03,(z-onceki)/1000||0);onceki=z;
  if(!document.hidden&&calisiyor&&!deney.gizli()){adim(dt);sahne();}
- requestAnimationFrame(dongu);}
+ if(__is())requestAnimationFrame(dongu);else __r=0;}
 function oynat(){yeniSim();basladi=true;calisiyor=true;if(azHareket){for(let i=0;i<150;i++)adim(.02);calisiyor=false;}ciz();}
 function dur(){basladi=false;calisiyor=false;yeniSim();}
 function yeni(){if(deney.acik&&deney.adim==='sonuc')deneyYaz();if(mod!=='girisim')yeniSim();if(!calisiyor&&mod!=='girisim')basladi=false;ciz();}
@@ -391,7 +391,7 @@ $('baslat').onclick=()=>{if(deney.gizli())return;if(!basladi||(mod==='ip'&&sim.a
 $('atma').onclick=()=>{if(deney.gizli())return;yeniSim();sim.atma=true;basladi=true;calisiyor=true;ciz();};
 $('sifirla').onclick=()=>{Object.entries(JSON.parse(ILK)).forEach(([k,v])=>Object.assign(MOD[k].v,v));Object.assign(gor,{kuvvet:true,cizgi:true,deger:true});deney.acik=false;modSec(mod);};
 sekmeKur('konular',modSec);sekmeKur('paneller',panelSec);new ResizeObserver(()=>ciz()).observe($('sahneKutu'));
-modSec('ip');panelSec('ayarlar');requestAnimationFrame(dongu);
+modSec('ip');panelSec('ayarlar');__ba();
 (function(){const hd=document.querySelector('.phead'),m=document.getElementById('atisLab');if(!hd||!m)return;const f=()=>m.style.setProperty('--hh',hd.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);})();
 const hashSec=()=>{try{const h=(location.hash||'').slice(1),b=document.querySelector('#konular [data-m="'+h+'"]');if(b&&["ip", "girisim", "doppler"].includes(h))b.click();}catch(e){}};hashSec();addEventListener('hashchange',hashSec);
 </script>
@@ -490,7 +490,7 @@ function sahne(){if(!aktif)return;[W,H]=boyut(c);if(!W)return;x.fillStyle='#f7f1
  const b=E('baslat');b.disabled=gizli();b.textContent=!basladi||gizli()?'▶ Başlat':calisiyor?'⏸ Durdur':t>=sureMi()?'▶ Tekrar':'▶ Devam';}
 function dongu(z){const dt=Math.min(.03,(z-onceki)/1000||0);onceki=z;
  if(aktif&&calisiyor&&!document.hidden){t=Math.min(sureMi(),t+dt);if(t>=sureMi())calisiyor=false;sahne();if(panel==='grafikler'&&M().grafik.nokta&&++kare%8===0)grafikCiz();}
- requestAnimationFrame(dongu);}
+ if(__is())requestAnimationFrame(dongu);else __r=0;}
 function oynat(){t=0;basladi=true;calisiyor=true;if(AZ){t=Number.isFinite(sureMi())?sureMi():0;calisiyor=false;}sahne();}
 function dur(){t=0;basladi=false;calisiyor=false;sahne();}
 function degisti(){if(sureMi()!==Infinity){basladi=false;calisiyor=false;t=0;}degerYaz();sahne();if(panel==='grafikler')grafikCiz();}
@@ -553,7 +553,7 @@ const main=document.querySelector('main');
 function goster(ek){aktif=ek;main.classList.toggle('ek-acik',ek);calisiyor=false;if(ek)modSec(i);else window.dispatchEvent(new Event('resize'));}
 document.querySelectorAll('#ek_gruplar button').forEach(b=>b.onclick=()=>{const ek=b.dataset.g==='1';document.querySelectorAll('#ek_gruplar button').forEach(q=>q.setAttribute('aria-selected',q===b));goster(ek);});
 window.EK={modSec,oynat,sahne,panelSec,git:n=>{t=n;basladi=true;calisiyor=false;sahne();},durum:()=>({i,t,deney:deney.adim,sonuc:deney.sonuc,uyari:deney.uyari})};
-requestAnimationFrame(dongu);if(!cfg.anaGrup)goster(true);
+__ba();if(!cfg.anaGrup)goster(true);
 })(EKCFG);
 </script>
 </body>
