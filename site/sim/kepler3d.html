@@ -11,14 +11,14 @@
   P.fillRect = function (x, y, w, h) {
     if (x === 14 && Math.abs(w - 552) < 0.6 && h > 50 && h < 240) {                 // analiz kutusu: yuvarlak köşeli modern kart
       window.__psBox = (window.__psBox || 0) + 1;
-      if (!document.body.classList.contains('rec')) { this.save(); this.fillStyle = '#faf7ef'; fr.call(this, x, y, w, h); this.restore(); return; }
+      if (!document.body.classList.contains('rec')) { this.save(); this.fillStyle = '#fbf8f0'; this.beginPath(); this.roundRect(x, y, w, h, 10); this.fill(); this.restore(); return; }
       this.save(); this.shadowColor = 'rgba(30,50,90,0.12)'; this.shadowBlur = 12; this.shadowOffsetY = 3; this.fillStyle = '#f5f8fd'; this.beginPath(); this.roundRect(x, y, w, h, 14); this.fill(); this.restore(); return;
     }
     return fr.apply(this, arguments);
   };
   P.strokeRect = function (x, y, w, h) {
     if (x === 14.5 && Math.abs(w - 551) < 0.6 && h > 50 && h < 240) {
-      if (!document.body.classList.contains('rec')) { this.save(); this.strokeStyle = '#16140f'; this.lineWidth = 1; sr.call(this, x, y, w, h); this.fillStyle = '#16140f'; fr.call(this, x - 0.5, y - 0.5, 4, h + 1); this.restore(); return; }
+      if (!document.body.classList.contains('rec')) { this.save(); this.strokeStyle = '#d9d2c0'; this.lineWidth = 1; this.beginPath(); this.roundRect(x, y, w, h, 10); this.stroke(); this.restore(); return; }
       this.save(); this.strokeStyle = '#cdd8ee'; this.lineWidth = 1.3; this.beginPath(); this.roundRect(x, y, w, h, 14); this.stroke();
       this.fillStyle = '#1f3a68'; this.beginPath(); this.roundRect(x + 1, y + 12, 4.5, h - 24, 2.2); this.fill(); this.restore(); return;
     }
@@ -212,6 +212,7 @@ html:not(.emb) body:not(.rec){background:#f4f0e6}
 .formulas .grid>div:not(.indent){padding-left:10px}
 .formulas .grid>div mjx-container{font-family:inherit}
 </style>
+<link rel="stylesheet" href="/sim-duzen.css"><script src="/sim-duzen-tel.js" defer></script>
 </head>
 <body>
 
@@ -899,9 +900,10 @@ function drawTopic(P, tm) {
     for (let k = 1; k <= 28; k++) { const t = tm - k * 0.13; if (t < 0) break; const mm = M0(t), EE = solveE(mm % (2 * Math.PI), e), p = orb(EE), q = pr(p[0], p[1], p[2]); ctx.fillStyle = 'rgba(46,125,50,' + (0.5 * (1 - k / 28)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, 7); ctx.fill(); }
     const s0 = pr(0, 0, 0), gl = ctx.createRadialGradient(s0[0], s0[1], 2, s0[0], s0[1], 30); gl.addColorStop(0, 'rgba(255,200,40,0.9)'); gl.addColorStop(1, 'rgba(255,200,40,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(s0[0], s0[1], 30, 0, 7); ctx.fill(); sphere3(s0, 11, '#fff3a0', '#f2a900');
     const pp = pr(pl[0], pl[1], pl[2]); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]); sphere3(pp, 8, '#cfe8ff', '#1565c0');
-    const pe = pr(...orb(0)), pa = pr(...orb(Math.PI)); rich('günberi', pe[0] + 6, pe[1] - 6, { size: 12, style: 'normal', color: RED, weight: 'bold' }); rich('günöte', pa[0] - 6, pa[1] - 6, { size: 12, style: 'normal', color: BLUE, weight: 'bold', align: 'right' });
+    const LBL = document.documentElement.hasAttribute('data-ps-tel') ? 15 : 12;
+    const pe = pr(...orb(0)), pa = pr(...orb(Math.PI)); rich('günberi', pe[0] + 6, pe[1] - 6, { size: LBL, style: 'normal', color: RED, weight: 'bold' }); rich('günöte', pa[0] - 6, pa[1] - 6, { size: LBL, style: 'normal', color: BLUE, weight: 'bold', align: 'right' });
   });
-  rich('Dünya (mavi gezegen) · Güneş odakta', 28, 86, { size: 13, style: 'normal', weight: 'bold', color: '#444' });
+  if (!document.documentElement.hasAttribute('data-ps-tel')) rich('Dünya (mavi gezegen) · Güneş odakta', 28, 86, { size: 13, style: 'normal', weight: 'bold', color: '#444' });   // telefonda aynı yazı sayfada başlık olarak durur
   analysisBox('Anlık Yörünge Analizi:', [
     'a = ' + fmt2(a) + ' AB  ,  e = ' + fmt2(e) + '  ,  eğim = ' + fmt0(P.inc) + '°   →   günberi = a(1−e) = ' + fmt2(a * (1 - e)) + ' AB  ,  günöte = a(1+e) = ' + fmt2(a * (1 + e)) + ' AB',
     { t: 'Kepler III: T² = a³  →  T = ' + fmt2(Tyr) + ' yıl  (a³ = ' + fmt2(a * a * a) + ' ,  T² = ' + fmt2(Tyr * Tyr) + ')', bold: true, color: PURPLE },

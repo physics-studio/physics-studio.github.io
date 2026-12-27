@@ -1,0 +1,84 @@
+/* Physics Studio simülasyon sayfaları: laboratuvar sayfalarıyla aynı görünüm dili.
+   Yalnız kabuk (renk, yazı tipi, düğme, sürgü, kutu). Çizim, fizik ve metinler değişmez. */
+@font-face{font-family:"Public Sans";src:url(/fonts/PublicSans-Regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/PublicSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/PublicSans-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg:#f7f1e4;--ink:#17150f;--muted:#625d52;--navy:#17150f;--panel:#fbf8f0;--panel-line:#d9d2c0;--box:#fbf8f0;--box-line:#d9d2c0;--card-bg:#fffdf6;--card-line:#d9d2c0;--accent:#a8430f;--grid:rgba(23,21,15,.06);--ps-r:10px;--ps-line:#d9d2c0;--ps-card:#fbf8f0;--ps-ink:#17150f;--ps-acc:#a8430f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8eaf0;--muted:#a9b0bf;--navy:#e8eaf0;--panel:#1d2128;--panel-line:#333a46;--box:#1d2128;--box-line:#333a46;--card-bg:#101420;--card-line:#333a46;--accent:#e0763a;--grid:rgba(232,234,240,.08);--ps-line:#333a46;--ps-card:#1d2128;--ps-ink:#e8eaf0;--ps-acc:#e0763a}}
+:root[data-theme="dark"]{--bg:#14171c;--ink:#e8eaf0;--muted:#a9b0bf;--navy:#e8eaf0;--panel:#1d2128;--panel-line:#333a46;--box:#1d2128;--box-line:#333a46;--card-bg:#101420;--card-line:#333a46;--accent:#e0763a;--grid:rgba(232,234,240,.08);--ps-line:#333a46;--ps-card:#1d2128;--ps-ink:#e8eaf0;--ps-acc:#e0763a}
+html body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* kontrol çubuğu */
+html body .controls,html body .fncontrols,html body .settings{font-family:"Public Sans",system-ui,sans-serif;background:var(--ps-card);border:1px solid var(--ps-line);border-left:1px solid var(--ps-line);border-radius:var(--ps-r);color:var(--ps-ink)}
+html body .controls button,html body .controls .file-label,html body .fncontrols button,html body .settings button{font-family:inherit;font-weight:600;letter-spacing:0;text-transform:none;min-height:40px;padding:0 16px;border-radius:var(--ps-r);background:transparent;color:var(--ps-ink);border:1px solid var(--ps-line);font-size:14px}
+html body .controls button:hover,html body .fncontrols button:hover{background:rgba(168,67,15,.08)}
+html body .controls #startBtn,html body .controls button.primary,html body .controls #startBtn:hover,html body .controls button.primary:hover{background:var(--ps-acc);border-color:var(--ps-acc);color:#fff;font-weight:700}
+html body .controls input[type=range],html body .fncontrols input[type=range],html body .settings input[type=range]{accent-color:var(--ps-acc)}
+html body .controls input[type=text],html body .controls select{border:1px solid var(--ps-line);border-radius:8px;background:var(--ps-card);color:var(--ps-ink);font-family:inherit}
+html body .seg button[aria-pressed=true]{background:var(--ps-ink);color:var(--bg);border-color:var(--ps-ink)}
+html body .fncontrols .fn-title,html body .settings h2{font-family:inherit;color:var(--muted);letter-spacing:.06em}
+/* başlık */
+html body .head{border-bottom:1px solid var(--ps-line)}
+html body .head h1{color:var(--ps-ink);font-weight:800;letter-spacing:0}
+html body .head p{font-family:inherit;font-style:normal;color:var(--muted)}
+html body .head .site{color:var(--muted);font-weight:600}
+/* sahne kutusu */
+html body .stage{border:1px solid var(--ps-line);border-radius:var(--ps-r);background:var(--card-bg)}
+/* analiz ve formül kutuları */
+html body .analysis,html body .summary-box,html body .formulas .grid>div{background:var(--ps-card);border:1px solid var(--ps-line);border-left:1px solid var(--ps-line);border-radius:var(--ps-r);font-family:"Public Sans",system-ui,sans-serif;color:var(--ps-ink)}
+html body .formulas{border-top:1px solid var(--ps-line)}
+html body .formula{font-family:inherit}
+html body .chip{font-family:inherit;border:1px solid var(--ps-line);border-radius:999px;background:var(--ps-card);box-shadow:none;color:var(--ps-ink)}
+html body .chip img{border-radius:8px}
+html body :focus-visible{outline:3px solid var(--ps-acc);outline-offset:2px}
+@media (max-width:480px){html body .controls,html body .fncontrols{gap:8px}html body .controls button{flex:1 1 auto}}
+
+/* ===== izle.html: lab dışı simülasyonlar, lab düzeni ===== */
+html body.ps-labdizen .bar input[type=range]{accent-color:#a8430f}
+html[data-theme=dark] body.ps-labdizen .bar input[type=range]{accent-color:#e0763a}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) body.ps-labdizen .bar input[type=range]{accent-color:#e0763a}}
+body.ps-labdizen #ps-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:1180px;margin:10px auto;padding:10px 12px;background:var(--ps-card,#fbf8f0);border:1px solid var(--ps-line,#d9d2c0);border-radius:10px}
+body.ps-labdizen #ps-ctl label{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+body.ps-labdizen #ps-ctl input[type=range]{width:110px;accent-color:#a8430f}
+html body.ps-labdizen #ps-ctl #startBtn{background:#a8430f;color:#fff;border:1px solid #a8430f;border-radius:10px;min-height:42px;padding:8px 20px;font:700 14px "Public Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+html body.ps-labdizen #ps-ctl #resetBtn{background:transparent;color:inherit;border:1px solid var(--ps-line,#d9d2c0);border-radius:10px;min-height:42px;padding:8px 16px;font:600 14px "Public Sans",system-ui,sans-serif;white-space:nowrap}
+html[data-theme=dark] body.ps-labdizen #ps-ctl #startBtn{background:#e0763a;border-color:#e0763a;color:#1a1208}
+@media (max-width:720px){
+ body.ps-labdizen #ps-ctl{margin:8px 0;gap:8px}
+ html body.ps-labdizen #ps-ctl #startBtn,html body.ps-labdizen #ps-ctl #resetBtn{flex:1 1 40%;font-size:14px}
+ body.ps-labdizen #ps-ctl label{flex:1 1 40%}
+ body.ps-labdizen #ps-ctl input[type=range]{width:100%;min-width:60px}
+}
+/* tablet/masaüstü: Tam ekran ve favori düğmeleri aynı satırda; sahne üstündeki boşluk azalır */
+@media (min-width:721px){
+ body.ps-labdizen #fsRow{margin:0 auto;justify-content:flex-start;padding-top:0}
+ body.ps-labdizen .eylem{margin:-40px auto 8px;pointer-events:none;padding:0}
+ body.ps-labdizen .eylem button{pointer-events:auto}
+ body.ps-labdizen .bar{margin-bottom:8px}
+}
+
+/* kendi oynatma düğmeleri olan sayfalar (yeni şablon): sahne önce, sonra Başlat/Sıfırla, sonra ayarlar */
+html body:has(> :is(.container,.card)):has(> :is(.controls,.fncontrols,.settings)){display:flex;flex-direction:column}
+html body:has(> :is(.container,.card)):has(> :is(.controls,.fncontrols,.settings))>:is(.container,.card){order:1}
+html body:has(> :is(.container,.card)):has(> :is(.controls,.fncontrols,.settings))>.controls{order:2}
+html body:has(> :is(.container,.card)):has(> :is(.controls,.fncontrols,.settings))>:is(.fncontrols,.settings){order:3}
+html body:has(> :is(.container,.card)):has(> :is(.controls,.fncontrols,.settings))>:not(.container):not(.card):not(.controls):not(.fncontrols):not(.settings){order:4}
+body.ps-nosound #ps-ctl label:has(#soundOn){display:none}
+body.ps-labdizen .bar{width:100%;box-sizing:border-box}
+body.ps-labdizen .bar .group{justify-content:flex-start}
+@media (min-width:721px){body.ps-labdizen .bar .group{flex-wrap:nowrap}body.ps-labdizen .bar select,body.ps-labdizen .bar .tsel{min-width:0}}
+body.ps-labdizen .bar :is(a.home,#sumLink){white-space:nowrap;flex:none}
+
+/* tüm ayar sürgüleri turuncu (sim sayfaları ve izle) */
+html body input[type=range]:not(#_x){accent-color:#a8430f}
+html[data-theme=dark] body input[type=range]:not(#_x){accent-color:#e0763a}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) body input[type=range]:not(#_x){accent-color:#e0763a}}
+/* telefon ve tablette Başlat/Sıfırla sahnenin hemen altındaki satırda (sayfanın kendi satırı); kabuğunki gizli */
+body.ps-inctl #ps-ctl{display:none!important}
+html body #ps-sl .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;box-sizing:border-box;width:100%}
+html body #ps-sl .controls :is(#startBtn,#btnGo){background:#a8430f;color:#fff;border:1px solid #a8430f;font-weight:700;min-height:44px;padding:8px 20px;border-radius:10px;white-space:nowrap}
+html body #ps-sl .controls :is(#resetBtn,#btnReset){min-height:44px;padding:8px 16px;border-radius:10px;white-space:nowrap}
+/* tablet: Tam ekran / Favori düğmeleri üstteki çubuğa yapışmasın */
+@media (min-width:721px){body.ps-labdizen #fsRow{margin-top:14px}body.ps-labdizen .eylem{margin-top:-40px}body.ps-labdizen .bar{margin-bottom:12px}}
+html body:not(.rec) #fn input[type=range]{accent-color:#a8430f}
+html[data-theme=dark] body:not(.rec) #fn input[type=range]{accent-color:#e0763a}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) body:not(.rec) #fn input[type=range]{accent-color:#e0763a}}

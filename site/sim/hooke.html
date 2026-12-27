@@ -11,14 +11,14 @@
   P.fillRect = function (x, y, w, h) {
     if (x === 14 && Math.abs(w - 552) < 0.6 && h > 50 && h < 240) {                 // analiz kutusu: yuvarlak köşeli modern kart
       window.__psBox = (window.__psBox || 0) + 1;
-      if (!document.body.classList.contains('rec')) { this.save(); this.fillStyle = '#faf7ef'; fr.call(this, x, y, w, h); this.restore(); return; }
+      if (!document.body.classList.contains('rec')) { this.save(); this.fillStyle = '#fbf8f0'; this.beginPath(); this.roundRect(x, y, w, h, 10); this.fill(); this.restore(); return; }
       this.save(); this.shadowColor = 'rgba(30,50,90,0.12)'; this.shadowBlur = 12; this.shadowOffsetY = 3; this.fillStyle = '#f5f8fd'; this.beginPath(); this.roundRect(x, y, w, h, 14); this.fill(); this.restore(); return;
     }
     return fr.apply(this, arguments);
   };
   P.strokeRect = function (x, y, w, h) {
     if (x === 14.5 && Math.abs(w - 551) < 0.6 && h > 50 && h < 240) {
-      if (!document.body.classList.contains('rec')) { this.save(); this.strokeStyle = '#16140f'; this.lineWidth = 1; sr.call(this, x, y, w, h); this.fillStyle = '#16140f'; fr.call(this, x - 0.5, y - 0.5, 4, h + 1); this.restore(); return; }
+      if (!document.body.classList.contains('rec')) { this.save(); this.strokeStyle = '#d9d2c0'; this.lineWidth = 1; this.beginPath(); this.roundRect(x, y, w, h, 10); this.stroke(); this.restore(); return; }
       this.save(); this.strokeStyle = '#cdd8ee'; this.lineWidth = 1.3; this.beginPath(); this.roundRect(x, y, w, h, 14); this.stroke();
       this.fillStyle = '#1f3a68'; this.beginPath(); this.roundRect(x + 1, y + 12, 4.5, h - 24, 2.2); this.fill(); this.restore(); return;
     }
@@ -212,6 +212,7 @@ html:not(.emb) body:not(.rec){background:#f4f0e6}
 .formulas .grid>div:not(.indent){padding-left:10px}
 .formulas .grid>div mjx-container{font-family:inherit}
 </style>
+<link rel="stylesheet" href="/sim-duzen.css"><script src="/sim-duzen-tel.js" defer></script>
 </head>
 <body>
 
@@ -890,7 +891,7 @@ function drawTopic(P, tm) {
     const len = L0 + x0 * sc; ctx.strokeStyle = '#455a64'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(170, top); for (let i = 0; i < 14; i++) { ctx.lineTo(170 + (i % 2 ? 16 : -16), top + (i + 0.5) * len / 14); } ctx.lineTo(170, top + len); ctx.stroke();
     const bw = 28 + m * 6; ctx.fillStyle = '#1e88e5'; ctx.fillRect(170 - bw / 2, top + len, bw, 26 + m * 4); rich(fmt1(m) + ' kg', 170, top + len + 18 + m * 2, { size: 11.5, color: '#fff', weight: 'bold', align: 'center', style: 'normal' });
     ctx.setLineDash([3, 3]); ctx.strokeStyle = '#999'; ctx.beginPath(); ctx.moveTo(110, top + L0); ctx.lineTo(240, top + L0); ctx.stroke(); ctx.setLineDash([]); arrowC(250, top + L0, 250, top + L0 + x0 * sc, ORANGE, 2.4); rich('x = ' + fmt1(x * 100) + ' cm', 262, top + L0 + x0 * sc / 2 + 4, { size: 12.5, weight: 'bold', color: ORANGE, align: 'left' });
-    rich('doğal boy', 80, top + L0 + 4, { size: 11, color: '#777', style: 'normal' });
+    rich('doğal boy', 104, top + L0 + 4, { size: 11, color: '#777', style: 'normal', align: 'right' });
     // ölçüm tablosu
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(340, 96, 200, 190); ctx.strokeStyle = '#90a4ae'; ctx.strokeRect(340, 96, 200, 190); rich('m (kg)   F (N)   x (cm)', 350, 114, { size: 11.5, weight: 'bold', color: '#37474f', style: 'normal', align: 'left' });
     for (let i = 1; i <= cur; i++) { const mi = i * 0.5; rich(fmt1(mi) + '          ' + fmt0(mi * GH) + '          ' + fmt1(mi * GH / P.k * 100), 350, 114 + i * 16, { size: 11, color: i === cur ? '#c62828' : '#37474f', style: 'normal', align: 'left' }); }
