@@ -891,7 +891,7 @@ function drawTopic(P, tm) {
     if (P.typ === 1) {
       const px = 330, py = 240, ang = -0.18 * q; ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.moveTo(px - 18, py + 40); ctx.lineTo(px + 18, py + 40); ctx.lineTo(px, py); ctx.fill();
       ctx.save(); ctx.translate(px, py); ctx.rotate(ang); const Lf = Math.min(230, 40 + 32 * n); ctx.fillStyle = '#c8a46a'; ctx.fillRect(-Lf, -6, Lf + 100, 12); ctx.fillStyle = '#4a7bd0'; ctx.fillRect(58, -34, 34, 28); rich('W', 75, -14, { size: 11, color: '#fff', align: 'center', style: 'normal', weight: 'bold' }); arrowC(-Lf + 14, -50, -Lf + 14, -8, '#ffd54f', 3); rich('F', -Lf + 28, -34, { size: 12, color: '#ffd54f', align: 'left', style: 'normal', weight: 'bold' }); ctx.restore();
-      rich('kuvvet kolu : yük kolu = ' + n + ' : 1', 300, 100, { size: 12, color: '#cfd8dc', align: 'center', style: 'normal' });
+      rich('kuvvet kolu : yük kolu = ' + n + ' : 1', 300, 110, { size: 12, color: '#cfd8dc', align: 'center', style: 'normal' });
     } else if (P.typ === 2) {
       const cx = 300, cy = 170; ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 20 * n * 0.9 + 18, 0, 7); ctx.stroke(); ctx.fillStyle = '#795548'; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.fill(); ctx.strokeStyle = '#ffcc80'; ctx.lineWidth = 2; for (let a = 0; a < 6; a++) { const t = a * 1.047 + q * 6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (20 * n * 0.9 + 18) * Math.cos(t), cy + (20 * n * 0.9 + 18) * Math.sin(t)); ctx.stroke(); }
       const Rr = 20 * n * 0.9 + 18; arrowC(cx - Rr, cy + 6, cx - Rr, cy + 60, '#ffd54f', 3); rich('F', cx - Rr - 14, cy + 40, { size: 12, color: '#ffd54f', align: 'center', style: 'normal', weight: 'bold' });
