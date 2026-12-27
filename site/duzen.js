@@ -583,6 +583,7 @@
     + 'html.ps-tel #ps-metin:not(:empty){display:block}#ps-metin summary::after{content:"▾"}#ps-metin[open] summary::after{content:"▴"}#ps-metin summary{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:32px;cursor:pointer}#ps-metin summary b{font-size:15px}#ps-metin summary span{font-size:13px;text-decoration:underline;white-space:nowrap}#ps-metin[open] summary span{visibility:hidden}#ps-metin ul{margin-top:6px}#ps-metin ul{margin:0;padding-left:18px}#ps-metin li{margin:3px 0;list-style:disc}#ps-metin sub{font-size:11px}';
   function kur() {
     var d = belge(); if (!d || !d.body || !mq.matches) { uygula(); return; }
+    if (d.documentElement.hasAttribute('data-ps-tel')) { uygula(); return; } /* parçalı telefon düzeni (sim-duzen-tel.js) kendi okunur çizimini kurar */
     var W = sahne.contentWindow, cv = d.getElementById('simCanvas') || d.querySelector('canvas');
     if (!cv || d.getElementById('ps-kaydir')) { uygula(); return; }
     var st = d.createElement('style'); st.textContent = STIL; d.head.appendChild(st);
