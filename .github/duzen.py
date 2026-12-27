@@ -91,6 +91,26 @@ def ana_sayfa(s):
 
 CDN, YEREL = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js', '/mathjax/tex-chtml.js'
 
+# MathJax tembel yükleme: formül metni önce gizlenir, MathJax açılışta değil; formül görünür olunca ya da sahne çizildikten sonra boşta yüklenir
+MJ_ETIKET = re.compile(r'<script id="MathJax-script"[^>]*src="/mathjax/tex-chtml\.js"[^>]*></script>')
+MJ_YUKLE = ("<script>(function(){var Y=0,T=0,IO=null,RE=/\\$[^$\\n]+\\$|\\\\\\([\\s\\S]+?\\\\\\)|\\\\\\[[\\s\\S]+?\\\\\\]/,"
+ "ST=document.createElement('style');ST.textContent='.ps-mj-b{visibility:hidden}html.ps-mj-h .ps-mj-b:not(.ps-mj-d){visibility:visible}';document.head.appendChild(ST);"
+ "function hazir(){document.documentElement.classList.add('ps-mj-h')}"
+ "function bos(f,t){if(window.requestIdleCallback)requestIdleCallback(f,{timeout:t||2500});else setTimeout(f,300)}"
+ "function yukle(){if(Y)return;Y=1;var s=document.createElement('script');s.id='MathJax-script';s.async=true;s.src='/mathjax/tex-chtml.js';"
+ "s.onload=function(){var M=window.MathJax;(M&&M.startup&&M.startup.promise?M.startup.promise:Promise.resolve()).then(hazir,hazir)};"
+ "s.onerror=hazir;document.head.appendChild(s);setTimeout(hazir,12000)}"
+ "function iste(){if(!Y&&!T){T=setTimeout(function(){bos(yukle)},1500)}}"
+ "function sar(k,d){var w=document.createTreeWalker(k||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA|PRE|NOSCRIPT)$/.test(p.nodeName)||!RE.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),a=[],n;"
+ "while(n=w.nextNode())a.push(n);a.forEach(function(t){var s=t.nodeValue,re=new RegExp(RE.source,'g'),f=document.createDocumentFragment(),i=0,m;"
+ "while(m=re.exec(s)){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var sp=document.createElement('span');sp.className='ps-mj-b'+(d?' ps-mj-d':'');sp.textContent=m[0];f.appendChild(sp);if(IO)IO.observe(sp);i=m.index+m[0].length}"
+ "if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)});return a.length}"
+ "function ac(k){(k||document).querySelectorAll('.ps-mj-d').forEach(function(x){x.classList.remove('ps-mj-d')})}"
+ "if(window.IntersectionObserver)IO=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){yukle();IO.disconnect();break}});"
+ "window.__psMJ={sar:sar,iste:iste,yukle:yukle,ac:ac};"
+ "function basla(){if(sar(document.body)){iste()}}"
+ "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',basla);else basla()})();</script>")
+
 # marka: başlıktaki, ana sayfadaki ve alt bilgideki eski logo/ad yayında değiştirilir (meta, JSON-LD'ye dokunulmaz; sekme başlığı sekme_basligi ile)
 AD = 'Physics Studio Interactive'
 YAZI = ('<span class="psm-y" aria-hidden="true"><span class="psm-a"><b>P</b>hysics <b>S</b>tudio</span>'
@@ -121,6 +141,7 @@ def sekme_basligi(s):
 
 def sayfa(yol, s):
     s = sekme_basligi(s.replace(CDN, YEREL))
+    s = MJ_ETIKET.sub(lambda m: MJ_YUKLE, s, count=1)
     if yol == 'index.html':
         s = ana_sayfa(s)
     if yol == 'test.html':
