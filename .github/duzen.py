@@ -52,7 +52,7 @@ TEST_METIN = [('Ünitelere göre', 'Dallara göre'), ('En az bir ünite seç.', 
               ('ünite seçerek', 'fizik dalı seçerek'), ('istediğin ünitelerle', 'istediğin fizik dallarıyla')]
 BULUNAMADI = '<h2>Fizik dalları</h2><div class="chips4">%s</div>' % ''.join(
     '<a href="unite/%s.html">%s</a>' % (dosya, ad) for dosya, ad in [
-        ('mekanik', 'Mekanik'), ('elektrik-manyetizma', 'Elektrik ve Manyetizma'), ('dalga-optik', 'Dalgalar ve Optik'),
+        ('fizik-bilimi', 'Fizik Bilimi ve Ölçme'), ('mekanik', 'Mekanik'), ('elektrik-manyetizma', 'Elektrik ve Manyetizma'), ('dalga-optik', 'Dalgalar ve Optik'),
         ('isi-madde', 'Isı ve Maddenin Halleri'), ('modern-kuantum', 'Modern Fizik ve Kuantum'),
         ('astrofizik', 'Astrofizik'), ('kaos-matematik', 'Kaos, Olasılık ve Matematik')])
 
