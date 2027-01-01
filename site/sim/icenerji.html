@@ -268,7 +268,7 @@ html:not(.emb) body:not(.rec){background:#f4f0e6}
   <div class="formulas">
 <div class="grid">
       <div>Sıcaklık: ortalama kinetik enerjinin ölçüsü</div>
-      <div>İç enerji: $U \sim m\,T\ ($aynı madde için$)$</div>
+      <div>İç enerji: madde miktarına ve sıcaklığa bağlı</div>
       <div>Isı: sıcaklık farkı nedeniyle aktarılan enerji</div>
       <div>$\text{Isı akışı: } T_{yüksek} \to T_{düşük}$</div>
     </div>
@@ -885,7 +885,16 @@ const GZ_HEAD = ["İÇ ENERJİ, ISI VE SICAKLIK", "Sıcaklık  ·  Isı  ·  İ�
 
 function autoParams(tm, P) { return { TA: Math.max(20, Math.round((60 + 38 * Math.sin(tm / 10 * Math.PI * 2 - 1.2)) / 5) * 5) }; }
 function drawTopic(P, tm) {
-  const UA = P.mA * (P.TA + 273), UB = P.mB * (P.TB + 273), dir = P.TA > P.TB ? 1 : P.TA < P.TB ? -1 : 0;
+  const dm = P.mA - P.mB, dT = P.TA - P.TB;
+  // Aynı madde: sayısal U hesaplanmaz, yalnız güvenle söylenebilen durumlar karşılaştırılır.
+  let cmp = 0; // 1: A, -1: B, 0: eşit, null: bu bilgilerle karşılaştırılmaz
+  if (dm === 0 && dT === 0) cmp = 0;
+  else if (dm >= 0 && dT >= 0) cmp = 1;
+  else if (dm <= 0 && dT <= 0) cmp = -1;
+  else if (P.mA >= 2 * P.mB) cmp = 1;
+  else if (P.mB >= 2 * P.mA) cmp = -1;
+  else cmp = null;
+  const dir = P.TA > P.TB ? 1 : P.TA < P.TB ? -1 : 0;
   function kap(x, w, h, T, m, name, col) {
     const y0 = 238; ctx.save(); GZ.shadow(x + w / 2, y0, w / 2, 0.18); ctx.restore();
     ctx.save(); ctx.fillStyle = 'rgba(200,225,245,0.5)'; ctx.strokeStyle = '#5b6b78'; ctx.lineWidth = 3; GZ.rr(x, y0 - h, w, h, 8); ctx.fill(); ctx.stroke();
@@ -904,11 +913,11 @@ function drawTopic(P, tm) {
   analysisBox('İç Enerji ve Isı Analizi:', [
     'Sıcaklıklar: T{A} = ' + fmt0(P.TA) + ' °C ,  T{B} = ' + fmt0(P.TB) + ' °C ;  ΔT = ' + fmt0(Math.abs(P.TA - P.TB)) + ' °C',
     { t: 'İç enerji (aynı madde): kütle arttıkça ve sıcaklık arttıkça artar.', color: PURPLE, bold: true },
-    { t: UA > UB ? 'A\'nın iç enerjisi daha büyük' : UA < UB ? 'B\'nin iç enerjisi daha büyük' : 'İç enerjiler eşit', color: PURPLE },
+    { t: cmp === 1 ? 'A\'nın iç enerjisi daha büyük' : cmp === -1 ? 'B\'nin iç enerjisi daha büyük' : cmp === 0 ? 'İç enerjiler eşit' : 'Kütleler yakın, sıcaklıklar ters yönde: yalnız bunlarla karşılaştırılmaz', color: PURPLE },
     { t: dir ? 'Isı, sıcaklığı yüksek olandan düşük olana akar: ' + (dir > 0 ? 'A → B' : 'B → A') : 'Sıcaklık farkı yok: ısı akışı olmaz', color: RED, bold: true },
     'Kural: ısı yönünü iç enerji değil, sıcaklık belirler.']);
-  const g1 = plot(64, 604, 205, 110, { xmax: 2, ymax: Math.max(UA, UB) * 1.25, xl: '', yl: 'U (göreli)', xt: [[0.5, 'A'], [1.5, 'B']], yt: [] });
-  ctx.save(); ctx.fillStyle = BLUE; ctx.fillRect(g1.X(0.3), g1.Y(UA), g1.X(0.7) - g1.X(0.3), g1.Y(0) - g1.Y(UA)); ctx.fillStyle = ORANGE; ctx.fillRect(g1.X(1.3), g1.Y(UB), g1.X(1.7) - g1.X(1.3), g1.Y(0) - g1.Y(UB)); ctx.restore(); rich('iç enerji', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
+  const g1 = plot(64, 604, 205, 110, { xmax: 2, ymax: 11, xl: '', yl: 'm (kg)', xt: [[0.5, 'A'], [1.5, 'B']], yt: [] });
+  ctx.save(); ctx.fillStyle = BLUE; ctx.fillRect(g1.X(0.3), g1.Y(P.mA), g1.X(0.7) - g1.X(0.3), g1.Y(0) - g1.Y(P.mA)); ctx.fillStyle = ORANGE; ctx.fillRect(g1.X(1.3), g1.Y(P.mB), g1.X(1.7) - g1.X(1.3), g1.Y(0) - g1.Y(P.mB)); ctx.restore(); rich('kütle', 150, 487, { size: 12.5, style: 'normal', color: '#444' });
   const g2 = plot(350, 604, 170, 110, { xmax: 2, ymax: 110, xl: '', yl: 'T (°C)', xt: [[0.5, 'A'], [1.5, 'B']], yt: [] });
   ctx.save(); ctx.fillStyle = BLUE; ctx.fillRect(g2.X(0.3), g2.Y(P.TA), g2.X(0.7) - g2.X(0.3), g2.Y(0) - g2.Y(P.TA)); ctx.fillStyle = ORANGE; ctx.fillRect(g2.X(1.3), g2.Y(P.TB), g2.X(1.7) - g2.X(1.3), g2.Y(0) - g2.Y(P.TB)); ctx.restore(); rich('sıcaklık', 420, 487, { size: 12.5, style: 'normal', color: '#444' });
 }
