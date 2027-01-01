@@ -322,11 +322,17 @@ body.tst-acik .qintro{display:none}
 .ilk60:not([open]) summary::after{content:"Göster"}
 .ilk60 ol{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
 .ilk60 li{margin:4px 0}
-.lab-daha{margin-top:6px}
-.lab-daha summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line,#d9d3c4);border-radius:999px;font-size:14px;font-weight:600;list-style:none}
-.lab-daha summary::-webkit-details-marker{display:none}
-.lab-daha[open] summary{margin-bottom:6px}
 /* dokunmatik ekranlarda (yatay telefon dahil) yıldız ve bağlantı düğmeleri en az 44 px */
 @media (pointer:coarse){html body:not(.tel) .fav-btn{min-width:44px;min-height:44px}}
 /* kısa yatay ekran (yatay telefon): komut çubuğu yapışkan olmasın, sekme ve tuvalin üstüne binmesin */
 @media (orientation:landscape) and (max-height:480px){body #atisLab #sol .komut,body #atisLab #ek_gorunum .ek-komut{position:static}}
+
+/* Daha fazla araç: aynı komut satırında tek sıra, düğme yerinde kalır */
+.lab-daha-dugme{flex:0 0 auto;white-space:nowrap}
+.lab-daha-dugme[aria-expanded=true]{background:var(--yazi,#17150f);color:#fff}
+#atisLab [data-daha][hidden]{display:none!important}
+/* geniş ama kısa ekran (tablet yatay): sahne ve komut çubuğu kaydırmadan aynı ekrana sığsın */
+@media (min-width:900px) and (max-height:900px){html body #atisLab #ek_kutu{min-height:0}}
+
+/* tablet yatay (geniş ama kısa): kutu biraz sıkı, sahneye yer kalsın */
+@media (min-width:900px) and (max-height:760px){.ilk60{margin:4px auto}.ilk60 summary{min-height:36px}}
