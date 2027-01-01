@@ -52,8 +52,9 @@
   }
   function puan(q, ad) {
     if (ad.indexOf(q) === 0) return 0;
-    if (ad.indexOf(q) > 0) return 1;
-    var sozler = ad.split(' '), top = 2;
+    if ((' ' + ad).indexOf(' ' + q) >= 0) return 1; /* kelime başı eşleşmesi önce */
+    if (ad.indexOf(q) > 0) return 2; /* kelime ortasında geçen sonra */
+    var sozler = ad.split(' '), top = 3;
     var tumu = q.split(' ').every(function (k) {
       var pay = k.length >= 7 ? 2 : k.length >= 4 ? 1 : 0, en = 99;
       sozler.forEach(function (s) {
@@ -82,7 +83,7 @@
     });
     liste.hidden = false; aktifGiris.setAttribute('aria-expanded', 'true'); konumla();
   }
-  [].forEach.call(document.querySelectorAll('.phead-q input, #q2, #q'), function (i) {
+  [].forEach.call(document.querySelectorAll('.phead-q input, #q2'), function (i) {
     i.setAttribute('role', 'combobox'); i.setAttribute('aria-autocomplete', 'list'); i.setAttribute('aria-haspopup', 'listbox');
     i.setAttribute('aria-controls', 'ara-liste'); i.setAttribute('aria-expanded', 'false');
     function hazirla() {
@@ -668,17 +669,24 @@
     var kayit = null; try { kayit = localStorage.getItem('ps-ilk60'); } catch (e) {}
     var telefon = window.matchMedia && matchMedia('(pointer:coarse), (max-width:700px)').matches;
     d.open = kayit === '1' || (kayit === null && !telefon);
-    d.addEventListener('toggle', function () { try { localStorage.setItem('ps-ilk60', d.open ? '1' : '0'); } catch (e) {} });
+    function olc() { var cs = getComputedStyle(d); document.documentElement.style.setProperty('--ilk60h', Math.round(d.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)) + 'px'); }
+    d.addEventListener('toggle', function () { try { localStorage.setItem('ps-ilk60', d.open ? '1' : '0'); } catch (e) {} olc(); });
     ana.parentNode.insertBefore(d, ana);
+    olc(); addEventListener('resize', olc); if (window.ResizeObserver) new ResizeObserver(olc).observe(d);
   }
   /* az kullanılan düğmeler isteğe bağlı açılır; düğmeler aynı kalır (kimlik ve işlev değişmez) */
   function daha() {
     var kimlik = ['adimla', 'yavas', 'temizle', 'basa'], bul = kimlik.map(function (i) { return document.getElementById(i); }).filter(Boolean);
-    if (bul.length < 2 || ana.querySelector('.lab-daha')) return;
-    var kutu = bul[0].parentNode, det = el('details', 'lab-daha'), sm = el('summary', null, 'Daha fazla araç');
-    det.appendChild(sm); var ic = el('div', 'komut'); det.appendChild(ic);
-    bul.forEach(function (b) { ic.appendChild(b); });
-    kutu.appendChild(det);
+    if (bul.length < 2 || ana.querySelector('.lab-daha-dugme')) return;
+    var satir = bul[0].parentNode, dg = el('button', 'lab-daha-dugme', 'Daha fazla araç');
+    dg.type = 'button'; dg.setAttribute('aria-expanded', 'false');
+    bul.forEach(function (b) { b.hidden = true; b.setAttribute('data-daha', ''); satir.appendChild(b); });
+    satir.appendChild(dg);
+    dg.addEventListener('click', function () {
+      var ac = dg.getAttribute('aria-expanded') !== 'true';
+      dg.setAttribute('aria-expanded', ac ? 'true' : 'false');
+      bul.forEach(function (b) { b.hidden = !ac; });
+    });
   }
   function basla() { kur(); daha(); }
   if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
