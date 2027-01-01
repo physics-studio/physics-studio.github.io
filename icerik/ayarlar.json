@@ -15,6 +15,7 @@
   },
   "unitNames": {},
   "unitOrder": [
+    "Fizik Bilimi ve Ölçme",
     "Mekanik",
     "Elektrik ve Manyetizma",
     "Dalgalar ve Optik",
@@ -30,56 +31,56 @@
       "desc": "Konum, hız, ivme grafikleri",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 0
+      "order": 3
     },
     "atis": {
       "title": "Eğik Atış",
       "desc": "Menzil, yükseklik ve uçuş süresi",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 1
+      "order": 6
     },
     "nehir": {
       "title": "Bağıl Hareket ve Nehir Problemleri",
       "desc": "Bileşke hız ve karşıya geçiş",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 2
+      "order": 8
     },
     "duzlem": {
       "title": "Eğik Düzlem ve Newton Yasaları",
       "desc": "Sürtünmeli eğik düzlemde hareket",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 3
+      "order": 9
     },
     "momentum": {
       "title": "İtme ve Momentum (Çarpışma)",
       "desc": "Esnek / esnek olmayan çarpışmalar",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 4
+      "order": 16
     },
     "makara": {
       "title": "Basit Makineler (Makaralar)",
       "desc": "Sabit ve hareketli makaralar",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 5
+      "order": 24
     },
     "cembersel": {
       "title": "Düşey Çembersel Hareket",
       "desc": "Çemberin üst ve alt noktalarında kuvvetler",
       "unit": "Dönme ve Kütle Çekim",
       "hidden": false,
-      "order": 6
+      "order": 18
     },
     "acisal": {
       "title": "Açısal Momentum",
       "desc": "Açısal momentumun korunumu",
       "unit": "Dönme ve Kütle Çekim",
       "hidden": false,
-      "order": 7
+      "order": 19
     },
     "kepler": {
       "title": "Kepler Yasaları ve Kütle Çekim",
@@ -176,148 +177,144 @@
       "title": "Fizik Bilimi ve Alt Dalları",
       "desc": "Alt dallar, bilimsel yöntem ve SI",
       "unit": "Kuvvet ve Hareket",
-      "hidden": false,
-      "order": 21
+      "hidden": false
     },
     "bilimadamlari": {
       "title": "Bilim İnsanları ve Fizik Tarihi",
       "desc": "Önemli bilim insanları ve zaman çizelgesi",
       "unit": "Kuvvet ve Hareket",
-      "hidden": false,
-      "order": 22
+      "hidden": false
     },
     "ozkutle": {
       "title": "Madde ve Özkütle",
       "desc": "m/V, m–V grafiği ve yüzme",
       "unit": "Kuvvet ve Hareket",
-      "hidden": false,
-      "order": 23
+      "hidden": false
     },
     "kilcallik": {
       "title": "Yapışma, Birbirini Tutma ve Kılcallık",
       "desc": "Adezyon, kohezyon ve kılcal yükselme",
       "unit": "Kuvvet ve Hareket",
-      "hidden": false,
-      "order": 24
+      "hidden": false
     },
     "hareket": {
       "title": "Hareket Kavramları",
       "desc": "Yol, yer değiştirme, hız ve sürat",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 25
+      "order": 0
     },
     "serbest": {
       "title": "Serbest Düşme ve Düşey Atış",
       "desc": "Düşey atış, zirve ve çarpma hızı",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 26
+      "order": 4
     },
     "limithiz": {
       "title": "Limit Hız",
       "desc": "Hava direnci ve paraşüt",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 27
+      "order": 5
     },
     "temelkuvvet": {
       "title": "Doğadaki Temel Kuvvetler",
       "desc": "Dört temel kuvvet ve menzilleri",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 28
+      "order": 10
     },
     "newton": {
       "title": "Newton'un İkinci Yasası",
       "desc": "Net kuvvet, kütle, ivme ve sürtünme",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 29
+      "order": 11
     },
     "kaldirma": {
       "title": "Kaldırma Kuvveti",
       "desc": "Yüzme, batma ve batan hacim oranı",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 30
+      "order": 36
     },
     "yatay": {
       "title": "Yatay Atış",
       "desc": "Uçuş süresi, menzil ve bağımsız hareketler",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 31
+      "order": 7
     },
     "vektor": {
       "title": "Vektörler ve Bileşke Kuvvet",
       "desc": "Paralelkenar yöntemi ve bileşenler",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 32
+      "order": 14
     },
     "hidrostatik": {
       "title": "Sıvı Basıncı (Hidrostatik)",
       "desc": "P = ρgh ve birleşik kaplar",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 33
+      "order": 37
     },
     "acikhava": {
       "title": "Açık Hava ve Gaz Basıncı",
       "desc": "Torricelli, barometre ve manometre",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 34
+      "order": 38
     },
     "bernoulli": {
       "title": "Bernoulli İlkesi",
       "desc": "Süreklilik ve basınç–hız ilişkisi",
       "unit": "Kuvvet ve Hareket",
       "hidden": false,
-      "order": 35
+      "order": 39
     },
     "isenerji": {
       "title": "İş, Enerji ve Güç",
       "desc": "İş, kinetik enerji ve güç",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 36
+      "order": 27
     },
     "verim": {
       "title": "Verim",
       "desc": "Enerji kaybı ve seri makineler",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 37
+      "order": 28
     },
     "enerjikaynak": {
       "title": "Enerji Kaynakları",
       "desc": "Yenilenebilir kaynaklar ve CO₂",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 38
+      "order": 29
     },
     "mek": {
       "title": "Mekanik Enerjinin Korunumu",
       "desc": "Potansiyel–kinetik enerji dönüşümü",
       "unit": "Enerji, İş ve Momentum",
       "hidden": false,
-      "order": 39
+      "order": 30
     },
     "kutlecekim": {
       "title": "Kütle Çekim Kuvveti",
       "desc": "Çekim kuvveti, g ve uzaklık",
       "unit": "Dönme ve Kütle Çekim",
       "hidden": false,
-      "order": 40
+      "order": 26
     },
     "tork": {
       "title": "Tork ve Denge",
       "desc": "Kuvvet kolu ve dönme dengesi",
       "unit": "Dönme ve Kütle Çekim",
       "hidden": false,
-      "order": 41
+      "order": 22
     },
     "kepler3d": {
       "title": "Gezegen Yörüngesi (3B Kepler)",
@@ -589,15 +586,14 @@
       "title": "Görüntüleme Teknolojileri",
       "desc": "Röntgen, MR, ultrason ve PET",
       "unit": "Modern Fizik",
-      "hidden": false,
-      "order": 80
+      "hidden": false
     },
     "jiroskop3d": {
       "title": "Jiroskop ve Presesyon (3B)",
       "desc": "Açısal momentum ve presesyon (3B)",
       "unit": "Meraklısına",
       "hidden": false,
-      "order": 81
+      "order": 23
     },
     "gaz": {
       "title": "Gaz Yasaları",
@@ -633,6 +629,60 @@
       "unit": "Meraklısına",
       "hidden": false,
       "order": 86
+    },
+    "duzgun": {
+      "order": 1
+    },
+    "ivmeli": {
+      "order": 2
+    },
+    "scd": {
+      "order": 12
+    },
+    "surtunme": {
+      "order": 13
+    },
+    "vektor2": {
+      "order": 15
+    },
+    "restitusyon": {
+      "order": 17
+    },
+    "eylemsizlik": {
+      "order": 20
+    },
+    "kutlemerkezi": {
+      "order": 21
+    },
+    "basitmakine": {
+      "order": 25
+    },
+    "enerjibic": {
+      "order": 31
+    },
+    "hooke": {
+      "order": 32
+    },
+    "esneklik": {
+      "order": 33
+    },
+    "surtunmeis": {
+      "order": 34
+    },
+    "kutlepotansiyel": {
+      "order": 35
+    },
+    "basinc": {
+      "order": 40
+    },
+    "birlesik": {
+      "order": 41
+    },
+    "bernoulli2": {
+      "order": 42
+    },
+    "manometre": {
+      "order": 43
     }
   },
   "analytics": {

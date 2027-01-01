@@ -263,3 +263,6 @@ h1 .rzs{font-size:1em;margin-left:10px}h1 .rz{font-size:13px;padding:5px 9px}
   .phead .topnav::-webkit-scrollbar{display:none}
   .phead .topnav a{flex:none;white-space:nowrap}
 }
+.rz-pd{color:#7a4a00;background:#fff3d6;border-color:#c98a00}
+.ualt{margin:34px 0 6px;font-size:24px;letter-spacing:-.01em}
+.ualt+.ugrid2{margin-top:14px}
