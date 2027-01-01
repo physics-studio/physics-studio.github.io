@@ -197,7 +197,7 @@ html body :is(header.phead .phead-q input,#ed-top #q2){box-sizing:border-box;hei
 
 /* içeriğe geç: yalnızca klavyeyle odaklanınca görünür */
 .atla{position:absolute;left:8px;top:-60px;z-index:2147483600;padding:10px 16px;background:var(--ink,#16140f);color:var(--bg,#faf7ef);border-radius:8px;font:700 14px system-ui,sans-serif}
-.atla:focus{top:8px}
+.atla:focus{top:8px;outline:3px solid #f0a37a;outline-offset:2px;text-decoration:none}
 .hd-full > .hd-item[hidden]{display:none}
 /* konu sayfası: içindekiler düğmesi (yan menü olmayan dar ekranlarda) */
 #ic-ac,#ic-pano{display:none}
