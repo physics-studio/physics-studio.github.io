@@ -18,6 +18,8 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # konu sayfalarındaki "son güncelleme" tarihi git geçmişinden hesaplanır
       - name: Siteyi hazirla
         run: |
           # ZIP paketi artık kullanılmıyor: eski bir paket yeni dosyaları ezmesin diye yayın durur.

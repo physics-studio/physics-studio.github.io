@@ -473,12 +473,23 @@
   var liste = document.querySelector('.hd-full');
   if (liste) {
     var sinir = 10, daha = el('button', 'daha'); daha.type = 'button';
+    var tur = /[?&]tur=hata\b/.test(location.search) ? 'hata' : '', say = el('span', 'hd-say'), bt = {};
+    var uyar = function (o) { var t = o.querySelector('.hd-tur'); return tur !== 'hata' || (t && /^(Hata|İçerik) düzeltmesi$/.test(t.textContent.trim())); };
     var uygula = function () {
-      var k = liste.querySelectorAll(':scope > .hd-item');
-      [].forEach.call(k, function (o, i) { o.hidden = i >= sinir; });
+      var k = [].filter.call(liste.querySelectorAll(':scope > .hd-item'), function (o) { var u = uyar(o); if (!u) o.hidden = true; return u; });
+      [].forEach.call(k, function (o, i) { o.hidden = i >= sinir; o.style.borderTop = i === 0 ? '0' : ''; });
       var kalan = k.length - sinir;
       daha.hidden = kalan <= 0; daha.textContent = 'Daha fazla göster (' + Math.max(0, kalan) + ')';
+      if (bt.t) { bt.t.setAttribute('aria-pressed', tur === ''); bt.h.setAttribute('aria-pressed', tur === 'hata'); }
+      say.textContent = tur === 'hata' ? k.length + ' düzeltme kaydı' : '';
     };
+    /* tür süzgeci: Tümü / Hata düzeltmeleri (adres: duyurular.html?tur=hata) */
+    var fl = el('div', 'hd-filtre'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Duyuruları süz');
+    bt.t = el('button', null, 'Tümü'); bt.h = el('button', null, 'Hata düzeltmeleri'); bt.t.type = bt.h.type = 'button';
+    say.setAttribute('role', 'status');
+    bt.t.onclick = function () { tur = ''; sinir = 10; uygula(); try { history.replaceState(null, '', location.pathname); } catch (e) {} };
+    bt.h.onclick = function () { tur = 'hata'; sinir = 10; uygula(); try { history.replaceState(null, '', '?tur=hata'); } catch (e) {} };
+    fl.appendChild(bt.t); fl.appendChild(bt.h); fl.appendChild(say); liste.parentNode.insertBefore(fl, liste);
     daha.onclick = function () {
       var ilk = liste.querySelectorAll(':scope > .hd-item')[sinir];
       sinir += 10; uygula();

@@ -295,3 +295,12 @@ body.tst-acik .qintro{display:none}
 .flinks a{display:inline-flex;align-items:center;min-height:40px;margin:-9.5px 0}
 .flinks{row-gap:10px}
 @media (max-width:700px){html body:not(.tel) .fav-btn{min-width:44px;min-height:44px}html body .lab-baslik .lab-eylem button{width:44px;height:44px;min-height:44px}}
+
+/* konu sayfası: son güncelleme satırı */
+.son-gun{margin:10px 0 0;font-size:14px;color:var(--mute,#5c5a52)}
+/* duyurular: tür süzgeci */
+.hd-filtre{max-width:760px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hd-filtre button{min-height:44px;padding:8px 16px;border:1px solid var(--line,#d9d3c4);background:var(--card,#fff);color:inherit;font:700 14px system-ui,sans-serif;cursor:pointer;border-radius:999px}
+.hd-filtre button[aria-pressed=true]{background:var(--ink,#16140f);color:var(--bg,#faf7ef);border-color:var(--ink,#16140f)}
+.hd-filtre .hd-say{font-size:14px;color:var(--mute,#5c5a52)}
+.hata-liste{display:inline}
