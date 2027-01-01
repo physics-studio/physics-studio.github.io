@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erişilebilirlik · Physics Studio Interactive</title>
+<meta name="description" content="Sitenin klavye, ekran okuyucu, renk kontrastı, hareket azaltma ve simülasyon metin alternatifi durumu: neyin test edildiği, neyin var, neyin eksik olduğu.">
+<link rel="canonical" href="https://physicsstudio.com.tr/erisilebilirlik.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Erişilebilirlik · Physics Studio Interactive">
+<meta property="og:description" content="Sitenin klavye, ekran okuyucu, renk kontrastı, hareket azaltma ve simülasyon metin alternatifi durumu: neyin test edildiği, neyin var, neyin eksik olduğu.">
+<meta property="og:url" content="https://physicsstudio.com.tr/erisilebilirlik.html">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editoryal.css?v=zzzb2">
+<link rel="stylesheet" href="editoryal-sayfa.css?v=zzzc1">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="phq">.phead-q{margin:0}.phead-q input{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line,#d8d2c0);border-radius:999px;background:var(--card,#fff);color:inherit;width:150px;max-width:100%}body.ed .phead-q input{border-radius:0}.phead-q input:focus-visible{outline:3px solid #8fb2f0}@media (max-width:560px){.phead-q input{width:100%;box-sizing:border-box}}</style><style id="sayfa-css">.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.eb-liste{list-style:none;padding:0!important;margin:0 0 8px}.eb-liste li{margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-left-width:5px;border-radius:10px;background:var(--card)}
+.eb{display:inline-block;margin-right:6px;font-size:13px;letter-spacing:.02em}.eb-t,.eb-k{color:var(--good)}.eb-e{color:var(--bad)}.eb-h{color:var(--mute)}
+.eb-liste li:has(.eb-t),.eb-liste li:has(.eb-k){border-left-color:var(--good)}.eb-liste li:has(.eb-e){border-left-color:var(--bad)}.eb-liste li:has(.eb-h){border-left-color:var(--mute)}
+.eb-not{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin:0 0 18px}</style>
+</head>
+<body class="page ed">
+<header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics Studio Interactive</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
+<main class="pwrap prose" id="icerik">
+<p class="crumbs"><a href="./">Ana sayfa</a> › Erişilebilirlik</p>
+<h1>Erişilebilirlik</h1>
+<p class="lede">Sitenin klavye, ekran okuyucu, renk kontrastı ve hareket açısından bugün nerede olduğu: olanlar, eksikler ve henüz denenmeyenler.</p>
+<div class="eb-not"><p><strong>Önemli:</strong> Bu sayfa bir standarda (ör. WCAG) uygunluk beyanı değildir. Yalnızca kodda doğruladığımız ya da tarayıcıda test ettiğimiz şeyleri "Var" diye yazıyoruz. Eksik olanı "Eksik", denenmemiş olanı "Henüz test edilmedi" diye açıkça yazıyoruz. Bilgiler <strong>1 Ocak 2027</strong> itibarıyladır ve site güncellendikçe değişebilir.</p>
+<p>Bir engelle karşılaşırsan lütfen <a href="iletisim.html">iletişim sayfasından</a> hangi sayfada, ne yapmaya çalışırken ve hangi cihaz, tarayıcı ya da yardımcı teknolojiyle karşılaştığını yaz.</p></div>
+<details><summary>Nasıl test ettik?</summary>
+<ul><li><strong>Otomatik tarama:</strong> axe-core 4.14.1 ile Chrome'da, yayına hazırlanan sitedeki 476 sayfa (154 konu, 142 soru, 156 simülasyon, 13 laboratuvar ve 11 genel sayfa) açık temada tarandı. Koyu temada da tarandı (aşağıdaki sonuçlara bakın). Koyu tema, tarayıcının koyu renk tercihi taklit edilerek denendi.</li>
+<li><strong>Klavye:</strong> 9 örnek sayfada (ana sayfa, bir konu, bir soru sayfası, SSS, simülasyon sayfası, Atış Laboratuvarı, test, PDF sayfası ve bir doğrudan simülasyon) yalnızca Tab tuşuyla 60'ar adım gezildi; her adımda odak çizgisinin görünüp görünmediği ölçüldü.</li>
+<li><strong>Hareket azaltma:</strong> tarayıcıda "hareketi azalt" tercihi açıkken 156 simülasyon sayfası ve 25 örnek sayfa açıldı, birkaç saniye boyunca ekranın kendiliğinden değişip değişmediğine bakıldı. 26 simülasyonda ayrıca Başlat'a basılıp animasyonun o zaman oynadığı görüldü.</li>
+<li><strong>Kod taraması:</strong> yayındaki tüm sayfaların kaynağı tarandı.</li>
+<li>Gerçek ekran okuyucu, ekran büyüteç, sesle denetim ve telefon klavyesiyle test <strong>yapılmadı</strong>.</li></ul></details>
+
+<h2 id="klavye">Klavye kullanımı</h2>
+<ul class="eb-liste">
+<li><strong class="eb eb-t">Var · test edildi</strong> Örneklediğimiz 9 sayfada Tab ile tüm etkileşimli öğelere ulaşılıyor ve odak çizgisi görünüyor. Gömülü simülasyon çerçevesinin kendisinde çizgi yok (odak çerçevenin içine geçer).</li><li><strong class="eb eb-k">Var · kodda doğrulandı</strong> Hiçbir sayfada pozitif tabindex yok (odak sırası sayfa sırasını izler). Tıklanabilir ama düğme olmayan öğe (onclick taşıyan div ya da span) bulunmadı.</li><li><strong class="eb eb-k">Var · kodda doğrulandı</strong> 156 simülasyon sayfasının hepsinde ayar kaydırıcıları yerel aralık girdisi, düğmeler yerel düğme; yani klavye ile (ok tuşları, Enter, Boşluk) çalışmaları bekleniyor.</li><li><strong class="eb eb-k">Var · kodda doğrulandı</strong> Atış Laboratuvarı sahnesi klavye ile odaklanabiliyor ve açıklamalı.</li><li><strong class="eb eb-e">Eksik</strong> "İçeriğe atla" bağlantısı yok. Ana sayfada 546 odaklanabilir öğe var; klavye kullanıcısı menüyü ve kartları tek tek geçmek zorunda.</li><li><strong class="eb eb-e">Eksik</strong> Coulomb simülasyonunda yükleri sürüklemek için yalnızca işaretçi olayları var; klavye karşılığı kodda bulunamadı.</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> 156 simülasyonun her birinin klavye ile baştan sona kullanımı (odak sırası, kaydırıcı adımları, sahne etkileşimleri).</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> Telefon ve tablet ekran klavyesi ile kullanım.</li></ul>
+
+<h2 id="ekran-okuyucu">Ekran okuyucu etiketleri</h2>
+<ul class="eb-liste">
+<li><strong class="eb eb-k">Var · kodda doğrulandı</strong> Sayfaların tamamında (Google doğrulama dosyası hariç) dil tanımlı (lang="tr"). 1251 görselin hepsinde alt özniteliği var. Soru sayfalarının 142'sinde sonuç alanı canlı bölge olarak tanımlı (cevap sonrası sonuç duyurulabilir). 13 laboratuvarın hepsinde sahne açıklamalı. Arama alanlarında etiket var.</li><li><strong class="eb eb-e">Eksik</strong> Arama kutusunda geçersiz bir aria-expanded özniteliği var (476 sayfanın 319'unda; konu, soru ve laboratuvar sayfaları dahil).</li><li><strong class="eb eb-e">Eksik</strong> Logo bağlantısının erişilebilir adı ("Physics Studio Interactive") görünen logo yazısıyla birebir uyuşmuyor; axe bunu sorun olarak işaretliyor (319 sayfada).</li><li><strong class="eb eb-e">Eksik</strong> 154 konu sayfasının hepsinde başlık sırası atlıyor (h4, önceki düzey olmadan başlıyor).</li><li><strong class="eb eb-e">Eksik</strong> Doğrudan açılan 156 simülasyon sayfasının 140'ında ana bölge (main) ve birinci düzey başlık (h1) yok; 155'inde içerik bölge dışında kalıyor. Simülasyonlar normalde simülasyon sayfasının içinde açılıyor; o sayfa da ana bölge uyarısı veriyor.</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> NVDA, JAWS, VoiceOver ya da TalkBack ile gerçek okuma testi. Formüllerin (MathJax) ekran okuyucuda nasıl okunduğu da denenmedi.</li></ul>
+
+<h2 id="kontrast">Renk kontrastı</h2>
+<ul class="eb-liste">
+<li><strong class="eb eb-t">Var · test edildi</strong> Açık temada 476 sayfanın 473'ünde axe renk kontrastı sorunu bulmadı.</li><li><strong class="eb eb-e">Eksik</strong> Açık temada 3 sayfada yetersiz kontrast bulundu: test sayfası (dal sekmelerindeki küçük yazı, 3,47:1; gereken 4,5:1), Ayna ve Mercek simülasyonları.</li><li><strong class="eb eb-t">Var · test edildi</strong> Koyu temada 154 konu sayfası, 142 soru sayfası ve test sayfası dışındaki 10 genel sayfada axe renk kontrastı sorunu bulmadı.</li><li><strong class="eb eb-e">Eksik</strong> Koyu temada 476 sayfanın 85'inde yetersiz kontrast bulundu: 75 doğrudan simülasyon sayfası (ör. açık zemin üzerinde açık gri etiket, 1,16:1), 9 laboratuvar (ör. turuncu düğme üzerinde beyaz yazı, 2,1:1) ve test sayfası. Simülasyonlar site içinde simülasyon sayfasının içinde açılır; bu bulgular sayfalar doğrudan, koyu renk tercihiyle açıldığında görülüyor.</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> Tuval (canvas) içine çizilen yazıların ve grafik renklerinin kontrastı; axe tuval içini ölçmez. Renk körlüğü simülasyonuyla da denenmedi.</li></ul>
+
+<h2 id="hareket">Hareket azaltma</h2>
+<ul class="eb-liste">
+<li><strong class="eb eb-t">Var · test edildi</strong> Tarayıcıda "hareketi azalt" açıkken 156 simülasyon sayfasının hiçbiri kendiliğinden hareket etmedi; hepsi Başlat'a basılmasını bekliyor. Ana sayfa, 13 laboratuvar, örnek konu ve soru sayfaları ve diğer genel sayfalardan oluşan 25 örnek sayfada da kendiliğinden oynayan içerik yok. Soru sayfası örneğinde tercih kapalıyken hareket eden bir öğe var; tercih açılınca duruyor.</li><li><strong class="eb eb-k">Var · kodda doğrulandı</strong> 18 simülasyon sayfasında, 13 laboratuvarda ve simülasyon sayfasında "hareketi azalt" tercihine bakan kural var; geçiş animasyonlarını kapatıyor. Atış Laboratuvarı'nda bu tercih açıkken uçuş animasyonu oynatılmadan sonuç hemen gösteriliyor ve parçacık efektleri kapalı.</li><li><strong class="eb eb-t">Var · test edildi</strong> Simülasyon animasyonları kullanıcı Başlat'a basınca oynuyor (denediğimiz 26 simülasyonda).</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> Tüm sayfalarda yanıp sönen ya da kayan içerik olup olmadığının elle taranması.</li></ul>
+
+<h2 id="metin">Simülasyonların metin alternatifi</h2>
+<ul class="eb-liste">
+<li><strong class="eb eb-k">Var · kodda doğrulandı</strong> 154 konu sayfasının hepsinde simülasyondan bağımsız yazılı konu anlatımı, formüller ve değişken açıklamaları var; simülasyonun gösterdiği ilişki metin olarak da okunabilir.</li><li><strong class="eb eb-k">Var · kodda doğrulandı</strong> 13 laboratuvarın hepsinde sahne tuvali açıklamalı; Atış Laboratuvarı grafik tuvalleri de açıklamalı (role="img" ve aria-label).</li><li><strong class="eb eb-e">Eksik</strong> Doğrudan açılan 156 simülasyon sayfasının yalnızca 17'sinde tuval için aria-label var; hiçbirinde tuvalin içinde yedek metin yok. Yani çoğu simülasyonda çizimin metin karşılığı yok.</li><li><strong class="eb eb-h">Henüz test edilmedi</strong> Anlık değerlerin (hız, konum vb.) ekran okuyucuya duyurulup duyurulmadığı.</li></ul>
+
+<h2 id="sorun">Bir sorunla mı karşılaştın?</h2>
+<p><a href="iletisim.html">İletişim sayfasından</a> bize yaz: hangi sayfa, ne yapmak istedin, ne oldu, hangi cihaz ve tarayıcı (varsa hangi yardımcı teknoloji). Bilinen sorunlar bu sayfada listelenir; düzeltilenler listeden kalkar.</p>
+</main>
+<footer class="pfooter"><div class="pwrap">
+  <nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav>
+  <p class="fline">© Physics Studio Interactive · TikTok, Instagram ve YouTube: @physics.studio0</p>
+</div></footer>
+<script src="sayfa.js"></script>
+<script src="ortak.js"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script>
+<script src="editoryal-sayfa.js?v=d64" defer></script>
+<script src="/pwa.js?v=zzzj1" defer></script>
+</body>
+</html>
