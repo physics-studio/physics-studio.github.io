@@ -170,6 +170,21 @@ def sayfa(yol, s):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kapsam
 kapsam.uret(kok)  # kapsam.html tablosu gerçek dosyalardan üretilir
+import songuncelleme
+SON = songuncelleme.hesapla(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # konu metni son değişiklik tarihleri (git geçmişinden)
+if SON is None:
+    print('UYARI: git geçmişi tam değil; "son güncelleme" satırı eklenmedi')
+AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+
+def son_guncelleme(yol, s):
+    """Konu sayfasının sonuna, gerçek değişiklik tarihini yazar (elle girilmez, her yayında hesaplanır)."""
+    m = re.match(r'konu/([^/]+)\.html$', yol)
+    if not (SON and m and m.group(1) in SON) or 'class="son-gun"' in s:
+        return s
+    y, a, g = SON[m.group(1)].split('-')
+    yazi = '%d %s %s' % (int(g), AYLAR[int(a) - 1], y)
+    return s.replace('</main>', '<p class="son-gun">Konu metni son güncellendi: <time datetime="%s">%s</time></p></main>' % (SON[m.group(1)], yazi), 1)
 
 EKLE = '<link rel="stylesheet" href="/duzen.css"><script src="/duzen.js" defer></script>'
 n = 0
@@ -188,7 +203,7 @@ for klasor, _, dosyalar in os.walk(kok):
         p = os.path.join(klasor, f)
         s = oku(p)
         yol = os.path.relpath(p, kok).replace(os.sep, '/')
-        donusmus = marka(yol, sayfa(yol, s))
+        donusmus = son_guncelleme(yol, marka(yol, sayfa(yol, s)))
         yeni, k = re.subn(r'(<nav class="topnav(?: home)?"[^>]*>)(.*?)(</nav>)',
                           lambda m: m.group(1) + menu('home' in m.group(1)) + m.group(3), donusmus, flags=re.S)
         if k and '/duzen.js' not in yeni:

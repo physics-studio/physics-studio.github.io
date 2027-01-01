@@ -66,6 +66,11 @@
   function tara() { [].forEach.call(document.querySelectorAll('.qcard'), ekle); }
   tara(); if (document.getElementById('tst') || document.querySelector('.tst-q, [data-test]') || /test\.html/.test(location.pathname)) new MutationObserver(tara).observe(document.body, { childList: true, subtree: true });
   [].forEach.call(document.querySelectorAll('a[data-hata]'), function (a) { a.href = BASE + 'iletisim.html?hata=' + encodeURIComponent(baslik()) + '&adres=' + encodeURIComponent(location.pathname.replace(/^\//, '')); });
+  [].forEach.call(document.querySelectorAll('a[data-hata]'), function (a) {
+    var p = a.parentNode; if (!p || p.querySelector('.hata-liste')) return;
+    var s = document.createElement('span'); s.className = 'hata-liste'; s.appendChild(document.createTextNode(' Düzeltilen hatalar: '));
+    var l = document.createElement('a'); l.href = BASE + 'duyurular.html?tur=hata'; l.textContent = 'Hata düzeltmeleri listesi'; s.appendChild(l); s.appendChild(document.createTextNode('.')); p.appendChild(s);
+  });
   var f = document.getElementById('cform'), q = new URLSearchParams(location.search);
   if (f && q.get('hata')) {
     var s = f.querySelector('#konu'); if (s) s.value = 'Hata bildirimi';
