@@ -311,3 +311,22 @@ body.tst-acik .qintro{display:none}
 .hd-dl dd{margin:0;color:var(--mute,#5c5a52)}
 .hd-dl dd a{color:var(--accent);font-weight:600}
 @media (max-width:560px){.hd-dl div{grid-template-columns:1fr;gap:0}}
+
+/* laboratuvar: İlk 60 saniye yönlendirmesi ve Daha fazla araç */
+.ilk60{max-width:1200px;box-sizing:border-box;margin:8px auto 8px;width:calc(100% - 16px);border:1.5px solid var(--accent,#a9430f);border-radius:14px;background:var(--card,#fff);padding:0 16px}
+.ilk60 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15.5px;list-style:none}
+.ilk60 summary::-webkit-details-marker{display:none}
+.ilk60 summary::before{content:"▾";margin-right:8px;color:var(--accent,#a9430f)}
+.ilk60:not([open]) summary::before{content:"▸"}
+.ilk60 summary::after{content:"Kapat";margin-left:auto;font-size:13px;font-weight:600;color:var(--mute,#5c5a52)}
+.ilk60:not([open]) summary::after{content:"Göster"}
+.ilk60 ol{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
+.ilk60 li{margin:4px 0}
+.lab-daha{margin-top:6px}
+.lab-daha summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line,#d9d3c4);border-radius:999px;font-size:14px;font-weight:600;list-style:none}
+.lab-daha summary::-webkit-details-marker{display:none}
+.lab-daha[open] summary{margin-bottom:6px}
+/* dokunmatik ekranlarda (yatay telefon dahil) yıldız ve bağlantı düğmeleri en az 44 px */
+@media (pointer:coarse){html body:not(.tel) .fav-btn{min-width:44px;min-height:44px}}
+/* kısa yatay ekran (yatay telefon): komut çubuğu yapışkan olmasın, sekme ve tuvalin üstüne binmesin */
+@media (orientation:landscape) and (max-height:480px){body #atisLab #sol .komut,body #atisLab #ek_gorunum .ek-komut{position:static}}
