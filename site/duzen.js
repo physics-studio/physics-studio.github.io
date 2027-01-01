@@ -640,3 +640,46 @@
   new MutationObserver(function () { yerlestir(); uygula(); }).observe(R, { attributes: true, attributeFilter: ['class'] });
   yerlestir(); etiket();
 })();
+
+/* ===== laboratuvarlar: "İlk 60 saniyede ne yap?" yönlendirmesi + az kullanılan düğmeler ===== */
+(function () {
+  var ana = document.querySelector('main#atisLab');
+  if (!ana || window !== window.top) return;
+  function el(t, c, m) { var e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; }
+  function gor(e) { return e.offsetParent !== null; }
+  function kur() {
+    if (ana.querySelector('.ilk60')) return;
+    var h1 = ana.querySelector('h1'); if (!h1) return;
+    var sek = [].slice.call(ana.querySelectorAll('[role=tab]')).filter(gor);
+    var panelTab = function (re) { return sek.filter(function (t) { return re.test(t.textContent); })[0]; };
+    var deney = panelTab(/Deney/), graf = panelTab(/^Grafik/), ayar = panelTab(/^Ayarlar/);
+    var konu = sek.filter(function (t) { var l = t.parentNode; return !/paneller$/.test(l.id) && !/gruplar$/.test(l.id) && !/siniflar$/.test(l.id); });
+    var ad = konu.slice(0, 3).map(function (t) { return t.textContent.trim(); });
+    var basla = [].slice.call(ana.querySelectorAll('button')).filter(function (b) { return gor(b) && b.getAttribute('role') !== 'tab' && /^▶/.test(b.textContent.trim()); })[0];
+    if (!deney || !basla || !ad.length) return;
+    var adim = [
+      'Üstteki sekmelerden bir deney seç (ör. ' + ad.join(', ') + ').',
+      (ayar ? 'Ayarlar sekmesinden' : 'Kaydırıcılardan') + ' bir değeri değiştir, sonra “' + basla.textContent.trim() + '” düğmesine bas.',
+      '“' + deney.textContent.trim() + '” sekmesinde önce tahminini yap, ' + (graf ? '“' + graf.textContent.trim() + '” sekmesinde sonucu karşılaştır.' : 'sonra sonucu karşılaştır.')
+    ];
+    var d = el('details', 'ilk60'), s = el('summary', null, 'İlk 60 saniyede ne yap?'), ol = el('ol');
+    adim.forEach(function (a) { ol.appendChild(el('li', null, a)); });
+    d.appendChild(s); d.appendChild(ol);
+    var kayit = null; try { kayit = localStorage.getItem('ps-ilk60'); } catch (e) {}
+    var telefon = window.matchMedia && matchMedia('(pointer:coarse), (max-width:700px)').matches;
+    d.open = kayit === '1' || (kayit === null && !telefon);
+    d.addEventListener('toggle', function () { try { localStorage.setItem('ps-ilk60', d.open ? '1' : '0'); } catch (e) {} });
+    ana.parentNode.insertBefore(d, ana);
+  }
+  /* az kullanılan düğmeler isteğe bağlı açılır; düğmeler aynı kalır (kimlik ve işlev değişmez) */
+  function daha() {
+    var kimlik = ['adimla', 'yavas', 'temizle', 'basa'], bul = kimlik.map(function (i) { return document.getElementById(i); }).filter(Boolean);
+    if (bul.length < 2 || ana.querySelector('.lab-daha')) return;
+    var kutu = bul[0].parentNode, det = el('details', 'lab-daha'), sm = el('summary', null, 'Daha fazla araç');
+    det.appendChild(sm); var ic = el('div', 'komut'); det.appendChild(ic);
+    bul.forEach(function (b) { ic.appendChild(b); });
+    kutu.appendChild(det);
+  }
+  function basla() { kur(); daha(); }
+  if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
+})();
