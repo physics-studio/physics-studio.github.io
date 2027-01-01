@@ -118,11 +118,14 @@ YAZI = ('<span class="psm-y" aria-hidden="true"><span class="psm-a"><b>P</b>hysi
 
 def marka(yol, s):
     on = '/img/isaret.svg'
-    s = re.sub(r'<a class="(brand|ed-brand)" href="([^"]*)"><img [^>]*><span>Physics\.Studio</span></a>',
+    s = re.sub(r'<a class="(brand|ed-brand)" href="([^"]*)"><img [^>]*><span>Physics(?:\.| )Studio(?: Interactive)?</span></a>',
                lambda m: '<a class="%s psm" href="%s" aria-label="%s"><img src="%s" alt="" width="34" height="34">%s</a>'
                % (m.group(1), m.group(2), AD, on, YAZI), s)
     alt = '<div class="psm psm-alt" role="img" aria-label="%s"><img src="%s" alt="">%s</div>' % (AD, on, YAZI)
     s = re.sub(r'(<footer\b[^>]*>\s*<div class="p?wrap">)', lambda m: m.group(1) + alt, s)
+    # alt menü: Kapsam ve Erişilebilirlik bağlantıları (mevcut bağlantıların göreli önekiyle)
+    s = re.sub(r'(<nav class="flinks"[^>]*>.*?<a href="((?:\.\./)*)gizlilik\.html">[^<]*</a>)(?!<a href="[^"]*kapsam\.html)',
+               lambda m: m.group(1) + '<a href="%skapsam.html">Kapsam</a><a href="%serisilebilirlik.html">Erişilebilirlik</a>' % (m.group(2), m.group(2)), s, flags=re.S)
     s = re.sub(r'(<p class="fline">© )Physics\.Studio', lambda m: m.group(1) + AD, s)
     if yol == 'index.html':
         s, k = re.subn(r'<h1><img class="logo"[^>]*></h1>',
@@ -163,6 +166,10 @@ def sayfa(yol, s):
         elif 'class="ugrid2"' in s:
             uyar(yol + ': açıklama taşınamadı')
     return s
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kapsam
+kapsam.uret(kok)  # kapsam.html tablosu gerçek dosyalardan üretilir
 
 EKLE = '<link rel="stylesheet" href="/duzen.css"><script src="/duzen.js" defer></script>'
 n = 0
