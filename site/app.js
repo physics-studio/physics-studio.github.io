@@ -28,6 +28,28 @@
     var toks = hay.split(/[^a-z0-9]+/).filter(Boolean);                       // sözcük başı eşleşmesi: “ayna”, “kaynama” içinde aranmaz
     return words.every(function (w) { return toks.some(function (t) { return t.indexOf(w) === 0; }); });
   }
+  /* seçili filtreler: her biri tek tıkla kaldırılır; "Temizle" hepsini sıfırlar */
+  function secili(qi, searching, kind, lvl) {
+    var box = document.getElementById('fsel'), lst = document.getElementById('fsel-l'); if (!box || !lst) return;
+    var kb = document.querySelector('.kind.on'), lb = document.querySelector('.lvl.on'), items = [];
+    if (searching) items.push(['q', 'Arama: “' + qi.value.trim() + '”']);
+    if (kind !== 'all' && kb) items.push(['k', kb.textContent.trim()]);
+    if (lvl !== 'all' && lb) items.push(['l', lb.firstChild ? lb.firstChild.textContent.trim() : lb.textContent.trim()]);
+    lst.textContent = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fsel-c'; b.setAttribute('data-f', it[0]);
+      b.setAttribute('aria-label', it[1] + ' filtresini kaldır'); b.appendChild(document.createTextNode(it[1] + ' ')); var x = document.createElement('i'); x.setAttribute('aria-hidden', 'true'); x.textContent = '×'; b.appendChild(x);
+      lst.appendChild(b);
+    });
+    box.hidden = items.length === 0;
+  }
+  function filtreTemizle(ne) {
+    var qi = document.getElementById('q');
+    if ((ne === 'q' || ne === 'hepsi') && qi) qi.value = '';
+    if (ne === 'k' || ne === 'hepsi') { var k = document.querySelector('.kind[data-k="all"]'); if (k) k.click(); }
+    if (ne === 'l' || ne === 'hepsi') { var l = document.querySelector('.lvl[data-l="all"]'); if (l) l.click(); }
+    refreshView();
+  }
   function toggleKinds() {
     var k = document.querySelector('.kinds'); if (!k) return;
     var hasVid = [].some.call(document.querySelectorAll('.card .btn'), function (b) { return b.textContent.trim() === 'Video'; });
@@ -48,7 +70,12 @@
     var res = document.getElementById('result'), emp = document.getElementById('empty'), clr = document.getElementById('qclear');
     if (clr) clr.hidden = !(qi && qi.value);
     if (res) { res.hidden = !filtering; res.textContent = total + ' sonuç'; }
-    if (emp) emp.hidden = !(filtering && total === 0);
+    if (emp) {
+      emp.hidden = !(filtering && total === 0);
+      var et = document.getElementById('empty-t');
+      if (et) et.textContent = searching ? '“' + qi.value.trim() + '” için sonuç bulunamadı.' : 'Bu filtrelerle sonuç bulunamadı.';
+    }
+    secili(qi, searching, kind, lvl);
     tabs().forEach(function (t) {
       var on = t.getAttribute('data-u') === (searching ? 'all' : current);
       t.classList.toggle('on', on); t.setAttribute('aria-selected', on);
@@ -68,6 +95,10 @@
     if (clr) clr.addEventListener('click', function () { qi.value = ''; refreshView(); qi.focus(); });
     [].forEach.call(document.querySelectorAll('.kind'), function (b) { b.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.kind'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); refreshView(); }); });
     [].forEach.call(document.querySelectorAll('.lvl'), function (b) { b.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.lvl'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); refreshView(); }); });
+    var fs = document.getElementById('fsel'), fc = document.getElementById('fclear'), ec = document.getElementById('empty-clear');
+    if (fs) fs.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.fsel-c'); if (b) { filtreTemizle(b.getAttribute('data-f')); var nx = document.querySelector('.fsel-c'); if (nx) nx.focus(); else if (qi) qi.focus(); } });
+    if (fc) fc.addEventListener('click', function () { filtreTemizle('hepsi'); if (qi) qi.focus(); });
+    if (ec) ec.addEventListener('click', function () { filtreTemizle('hepsi'); if (qi) qi.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === '/' && qi && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); qi.focus(); } });
   })();
   tabs().forEach(bindTab);

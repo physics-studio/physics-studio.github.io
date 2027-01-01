@@ -5,8 +5,9 @@ function tar(s,k){if(k==="duyurular"){var q=String(s).split("-");return q.length
 function safe(u){return /^https?:\/\//i.test(u||"")?u:""}
 function rel(u){return /^[a-z0-9_\-\/]+(\.html)?(\?[a-z0-9_=&\-]*)?(#[a-z0-9_\-]*)?$/i.test(u||"")}
 function pg(it){var a=it.sayfalar;if(!a||!a.length)return"";return '<span class="d hd-pg">Etkilenen sayfalar: '+a.filter(function(p){return rel(p.url)}).map(function(p){return'<a href="'+esc(p.url)+'">'+esc(p.ad)+"</a>"}).join(", ")+"</span>"}
+function dl(it){var a=(it.sayfalar||[]).filter(function(p){return rel(p.url)}).map(function(p){return'<a href="'+esc(p.url)+'">'+esc(p.ad)+"</a>"}).join(", ");return '<dl class="hd-dl"><div><dt>Ne değişti</dt><dd>'+esc(it.degisen)+"</dd></div><div><dt>Sana etkisi</dt><dd>"+esc(it.etki||"")+"</dd></div><div><dt>Hangi sayfalar</dt><dd>"+(a||"Tüm site")+"</dd></div></dl>"}
 function item(it,k){var m='<div class="hd-meta"><span class="hd-tag '+(TAGC[it.tag]||"t-site")+'">'+esc(it.tag)+'</span>'+esc(tar(it.date||"",k))+(it.tur?'<span class="hd-tur">'+esc(it.tur)+"</span>":"")+(it.source?" · "+esc(it.source):"")+"</div>";
- var b=m+"<b>"+esc(it.title)+"</b>"+(it.text?'<span class="d">'+esc(it.text)+"</span>":"")+pg(it),u=safe(it.url);
+ var b=m+"<b>"+esc(it.title)+"</b>"+(it.degisen?dl(it):(it.text?'<span class="d">'+esc(it.text)+"</span>":"")+pg(it)),u=safe(it.url);
  return u?'<a class="hd-item" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+b+"</a>":'<div class="hd-item">'+b+"</div>"}
 [].forEach.call(document.querySelectorAll("[data-hd]"),function(box){
  var f=box.getAttribute("data-hd"),lim=+box.getAttribute("data-limit")||0,emp=box.getAttribute("data-empty")||"";
