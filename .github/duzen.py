@@ -114,7 +114,7 @@ MJ_YUKLE = ("<script>(function(){var Y=0,T=0,IO=null,RE=/\\$[^$\\n]+\\$|\\\\\\([
 # marka: başlıktaki, ana sayfadaki ve alt bilgideki eski logo/ad yayında değiştirilir (meta, JSON-LD'ye dokunulmaz; sekme başlığı sekme_basligi ile)
 AD = 'Physics Studio Interactive'
 YAZI = ('<span class="psm-y" aria-hidden="true"><span class="psm-a"><b>P</b>hysics <b>S</b>tudio</span>'
-        '<span class="psm-i"><i>I</i>NTERACTIVE</span></span>')
+        ' <span class="psm-i"><i>I</i>NTERACTIVE</span></span>')
 
 def marka(yol, s):
     on = '/img/isaret.svg'

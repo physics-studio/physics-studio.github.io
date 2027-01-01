@@ -83,6 +83,7 @@
     liste.hidden = false; aktifGiris.setAttribute('aria-expanded', 'true'); konumla();
   }
   [].forEach.call(document.querySelectorAll('.phead-q input, #q2, #q'), function (i) {
+    i.setAttribute('role', 'combobox'); i.setAttribute('aria-autocomplete', 'list'); i.setAttribute('aria-haspopup', 'listbox');
     i.setAttribute('aria-controls', 'ara-liste'); i.setAttribute('aria-expanded', 'false');
     function hazirla() {
       aktifGiris = i;
@@ -463,7 +464,7 @@
   var icerik = document.querySelector('main') || document.getElementById('stage') || document.getElementById('laboratuvarlar');
   if (!cerceve && icerik) {
     if (!icerik.id) icerik.id = 'icerik';
-    var atla = el('a', 'atla', 'İçeriğe geç'); atla.href = '#' + icerik.id;
+    var atla = el('a', 'atla', 'İçeriğe atla'); atla.href = '#' + icerik.id;
     atla.onclick = function (e) { e.preventDefault(); if (!icerik.hasAttribute('tabindex')) icerik.setAttribute('tabindex', '-1'); icerik.focus(); icerik.scrollIntoView(); };
     document.body.insertBefore(atla, document.body.firstChild);
   }
