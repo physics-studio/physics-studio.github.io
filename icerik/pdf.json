@@ -403,7 +403,7 @@
   "kod": "TYMM FİZ.11.2.12",
   "konu": "konu/ac.html",
   "pdf": "konupdf/ac.pdf",
-  "cevap": "konupdf/ac-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -414,7 +414,7 @@
   "kod": "TYMM FİZ.11.2.2",
   "konu": "konu/alan3d.html",
   "pdf": "konupdf/alan3d.pdf",
-  "cevap": "konupdf/alan3d-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -425,7 +425,7 @@
   "kod": "TYMM FİZ.11.2.1",
   "konu": "konu/coulomb.html",
   "pdf": "konupdf/coulomb.pdf",
-  "cevap": "konupdf/coulomb-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -436,7 +436,7 @@
   "kod": "TYMM FİZ.11.2.3",
   "konu": "konu/faraday.html",
   "pdf": "konupdf/faraday.pdf",
-  "cevap": "konupdf/faraday-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -447,7 +447,7 @@
   "kod": "TYMM FİZ.11.2.11",
   "konu": "konu/induksiyon.html",
   "pdf": "konupdf/induksiyon.pdf",
-  "cevap": "konupdf/induksiyon-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -458,7 +458,7 @@
   "kod": "TYMM FİZ.11.2.10",
   "konu": "konu/manyetikaki.html",
   "pdf": "konupdf/manyetikaki.pdf",
-  "cevap": "konupdf/manyetikaki-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -469,7 +469,7 @@
   "kod": "TYMM FİZ.11.2.4",
   "konu": "konu/miknatis.html",
   "pdf": "konupdf/miknatis.pdf",
-  "cevap": "konupdf/miknatis-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -480,7 +480,7 @@
   "kod": "TYMM FİZ.11.2.8 · FİZ.11.2.9",
   "konu": "konu/telkuvvet.html",
   "pdf": "konupdf/telkuvvet.pdf",
-  "cevap": "konupdf/telkuvvet-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -491,7 +491,7 @@
   "kod": "TYMM FİZ.11.2.5 · FİZ.11.2.6",
   "konu": "konu/telmakara.html",
   "pdf": "konupdf/telmakara.pdf",
-  "cevap": "konupdf/telmakara-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -502,7 +502,7 @@
   "kod": "TYMM FİZ.11.2.13",
   "konu": "konu/trafo.html",
   "pdf": "konupdf/trafo.pdf",
-  "cevap": "konupdf/trafo-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -513,7 +513,7 @@
   "kod": "TYMM FİZ.11.1.3",
   "konu": "konu/atis.html",
   "pdf": "konupdf/atis.pdf",
-  "cevap": "konupdf/atis-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -524,7 +524,7 @@
   "kod": "TYMM FİZ.11.1.4 · FİZ.11.1.5",
   "konu": "konu/newton.html",
   "pdf": "konupdf/newton.pdf",
-  "cevap": "konupdf/newton-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -546,7 +546,7 @@
   "kod": "TYMM FİZ.11.1.6 · FİZ.11.1.7",
   "konu": "konu/surtunme.html",
   "pdf": "konupdf/surtunme.pdf",
-  "cevap": "konupdf/surtunme-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -557,7 +557,7 @@
   "kod": "TYMM FİZ.11.1.4 · FİZ.11.1.5",
   "konu": "konu/duzlem.html",
   "pdf": "konupdf/duzlem.pdf",
-  "cevap": "konupdf/duzlem-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -568,7 +568,7 @@
   "kod": "TYMM FİZ.11.1.8",
   "konu": "konu/limithiz.html",
   "pdf": "konupdf/limithiz.pdf",
-  "cevap": "konupdf/limithiz-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -579,7 +579,7 @@
   "kod": "TYMM FİZ.11.1.5",
   "konu": "konu/scd.html",
   "pdf": "konupdf/scd.pdf",
-  "cevap": "konupdf/scd-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -590,7 +590,7 @@
   "kod": "TYMM FİZ.11.3.3 · FİZ.11.3.4",
   "konu": "konu/kureselayna.html",
   "pdf": "konupdf/kureselayna.pdf",
-  "cevap": "konupdf/kureselayna-cevap.pdf",
+  "cevap": null,
   "calisma": "calisma/kureselayna.pdf"
  },
  {
@@ -601,7 +601,7 @@
   "kod": "TYMM FİZ.11.3.9 · FİZ.11.3.10",
   "konu": "konu/mercek.html",
   "pdf": "konupdf/mercek.pdf",
-  "cevap": "konupdf/mercek-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -612,7 +612,7 @@
   "kod": "TYMM FİZ.11.3.1",
   "konu": "konu/aydinlanma.html",
   "pdf": "konupdf/aydinlanma.pdf",
-  "cevap": "konupdf/aydinlanma-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -623,7 +623,7 @@
   "kod": "TYMM FİZ.11.3.7",
   "konu": "konu/fiber.html",
   "pdf": "konupdf/fiber.pdf",
-  "cevap": "konupdf/fiber-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -634,7 +634,7 @@
   "kod": "TYMM FİZ.11.3.6",
   "konu": "konu/gorunur.html",
   "pdf": "konupdf/gorunur.pdf",
-  "cevap": "konupdf/gorunur-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -645,7 +645,7 @@
   "kod": "TYMM FİZ.11.3.5",
   "konu": "konu/optik.html",
   "pdf": "konupdf/optik.pdf",
-  "cevap": "konupdf/optik-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -656,7 +656,7 @@
   "kod": "TYMM FİZ.11.3.8",
   "konu": "konu/prizma.html",
   "pdf": "konupdf/prizma.pdf",
-  "cevap": "konupdf/prizma-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -667,7 +667,7 @@
   "kod": "TYMM FİZ.11.3.2",
   "konu": "konu/yansima.html",
   "pdf": "konupdf/yansima.pdf",
-  "cevap": "konupdf/yansima-cevap.pdf",
+  "cevap": null,
   "calisma": null
  },
  {
@@ -1041,6 +1041,28 @@
   "kod": "Meraklısına (2018 programı)",
   "konu": "konu/mercek.html",
   "pdf": "konupdf/meraklisina-mercek-renk.pdf",
+  "cevap": null,
+  "calisma": null
+ },
+ {
+  "anahtar": "meraklisina-potansiyel-sigac",
+  "ad": "Meraklısına: Potansiyel ve Sığaçlar",
+  "unite": "Elektrik ve Manyetizma",
+  "sinif": "11. sınıf",
+  "kod": "Meraklısına (2018 programı)",
+  "konu": "konu/siga.html",
+  "pdf": "konupdf/meraklisina-potansiyel-sigac.pdf",
+  "cevap": null,
+  "calisma": null
+ },
+ {
+  "anahtar": "meraklisina-basit-makineler",
+  "ad": "Meraklısına: Basit Makineler",
+  "unite": "Kuvvet ve Hareket",
+  "sinif": "11. sınıf",
+  "kod": "Meraklısına (2018 programı)",
+  "konu": "konu/basitmakine.html",
+  "pdf": "konupdf/meraklisina-basit-makineler.pdf",
   "cevap": null,
   "calisma": null
  }
