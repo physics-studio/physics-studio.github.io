@@ -68,6 +68,7 @@
 #atisLab #deney button{font:inherit;padding:8px 10px;margin:0 6px 6px 0;border:1px solid #d9d2c0;border-radius:8px;background:#fffdf6;color:#17150f;cursor:pointer}
 #atisLab #deney button.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;font-weight:700}
 #atisLab #deney .kayit{border-top:1px solid #d9d2c0;padding:6px 0}
+#atisLab .sinif-baglanti{margin:10px 2px 4px;font-size:13px;color:var(--soluk)}#atisLab .sinif-baglanti a{color:var(--vurgu);text-decoration:underline;text-underline-offset:2px}
 #atisLab #zoom{position:absolute;left:8px;top:44px;display:flex;flex-direction:column;gap:6px}
 #atisLab #zoom button{width:40px;padding:0;font-size:20px;background:rgba(251,248,240,.92)}
 #atisLab #degerler{margin:6px 0;padding:8px 12px;font-variant-numeric:tabular-nums}
@@ -129,6 +130,7 @@
 <section class="panel" id="araclar" hidden></section>
 <section class="panel" id="grafikler" hidden></section>
 <section class="panel" id="formuller" hidden></section>
+<p class="sinif-baglanti"><a href="dalga-laboratuvari-foy.html">Öğrenci deney föyü</a> · <a href="dalga-laboratuvari-ogretmen-rehberi.html">Öğretmen rehberi</a></p>
 </div>
 
 <style>
@@ -173,7 +175,7 @@ main.ek-var > h1{display:none}
 <div id="ek_gorunum"><div id="ek_konular" role="tablist" aria-label="Deneyler"><button role="tab" data-n="0">Duran Dalga</button><button role="tab" data-n="1">Tek Yarıkta Kırınım</button><button role="tab" data-n="2">Ses Şiddeti ve Desibel</button></div>
 <div id="ek_sol"><div id="ek_kutu"><canvas id="ek_sahne" role="img" aria-label="Deney sahnesi"></canvas><div id="ek_okuma"></div></div><p id="ek_ipucu"></p>
 <div class="ek-komut"><button class="ek-ana" id="ek_baslat">▶ Başlat</button><button id="ek_sifirla">↺ Sıfırla</button></div></div>
-<div id="ek_yan"><div id="ek_degerler" class="ek-panel"></div><div id="ek_paneller" role="tablist" aria-label="Paneller"><button role="tab" data-ep="ayarlar">Ayarlar</button><button role="tab" data-ep="deney">🧪 Deney</button><button role="tab" data-ep="grafikler">Grafik</button><button role="tab" data-ep="formuller">Formüller</button></div><section class="ek-panel" id="ek_ayarlar" hidden></section><section class="ek-panel" id="ek_deney" hidden></section><section class="ek-panel" id="ek_grafikler" hidden></section><section class="ek-panel" id="ek_formuller" hidden></section></div></div>
+<div id="ek_yan"><div id="ek_degerler" class="ek-panel"></div><div id="ek_paneller" role="tablist" aria-label="Paneller"><button role="tab" data-ep="ayarlar">Ayarlar</button><button role="tab" data-ep="deney">🧪 Deney</button><button role="tab" data-ep="grafikler">Grafik</button><button role="tab" data-ep="formuller">Formüller</button></div><section class="ek-panel" id="ek_ayarlar" hidden></section><section class="ek-panel" id="ek_deney" hidden></section><section class="ek-panel" id="ek_grafikler" hidden></section><section class="ek-panel" id="ek_formuller" hidden></section><p class="sinif-baglanti"><a href="dalga-laboratuvari-foy.html">Öğrenci deney föyü</a> · <a href="dalga-laboratuvari-ogretmen-rehberi.html">Öğretmen rehberi</a></p></div></div>
 <style>@media (min-width:701px){#ek_sol .ek-komut{padding-left:56px}}@media (max-width:700px){#ek_konular{flex-wrap:wrap}#ek_gorunum #ek_konular button{flex:1 1 30%;min-width:0}}@media (min-width:700px){main.ek-var:not(.ek-acik) > #ek_ust{grid-column:2;grid-row:1}main.ek-var:not(.ek-acik) > #ek_ust h1{font-size:15px;margin:0 0 4px}main.ek-var:not(.ek-acik) #ek_gruplar{margin-bottom:6px}main.ek-var:not(.ek-acik) #ek_gruplar button{min-height:32px;font-size:12px}main.ek-acik > #ek_ust{display:flex;gap:12px;align-items:center;margin-bottom:6px}main.ek-acik > #ek_ust h1{font-size:18px;margin:0}main.ek-acik #ek_gruplar{margin:0}main.ek-acik #ek_gruplar button{white-space:nowrap}}</style>
 </main>
 <script>

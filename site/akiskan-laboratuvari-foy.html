@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akışkanlar Laboratuvarı Deney Föyü · Physics Studio Interactive</title>
+<meta name="description" content="Akışkanlar Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<link rel="canonical" href="https://physicsstudio.com.tr/akiskan-laboratuvari-foy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Akışkanlar Laboratuvarı Deney Föyü · Physics Studio Interactive">
+<meta property="og:description" content="Akışkanlar Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<meta property="og:url" content="https://physicsstudio.com.tr/akiskan-laboratuvari-foy.html">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editoryal.css?v=zzzb2">
+<link rel="stylesheet" href="editoryal-sayfa.css?v=zzzc1">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="phq">.phead-q{margin:0}.phead-q input{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line,#d8d2c0);border-radius:999px;background:var(--card,#fff);color:inherit;width:150px;max-width:100%}body.ed .phead-q input{border-radius:0}.phead-q input:focus-visible{outline:3px solid #8fb2f0}@media (max-width:560px){.phead-q input{width:100%;box-sizing:border-box}}</style><style id="sayfa-css">.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.arac{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.arac .dgm,.arac a.dgm,.secim button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.arac .ana{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:700}
+.secim{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.secim button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arac .dgm:focus-visible,.secim button:focus-visible,.foy input:focus-visible,.foy textarea:focus-visible{outline:3px solid #8fb2f0;outline-offset:2px}
+.kutu{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin:0 0 18px}.kutu p{margin:.4em 0}
+.tw{overflow-x:auto;margin:8px 0 14px}.tw table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:14.5px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tw th,.tw td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw th{background:var(--card);font-weight:700}
+.tw td.s{text-align:right;white-space:nowrap}
+.tw th.kos,.tw td.kos{position:sticky;left:0;z-index:2;background:var(--card);min-width:96px;white-space:nowrap;box-shadow:2px 0 0 rgba(0,0,0,.08)}.tw td.kos{font-weight:600}
+.foy input[type=text],.foy textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.foy textarea{min-height:64px;resize:vertical;display:block}
+.foy td input{min-width:84px}.kimlik{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 18px}.kimlik label{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
+.deney h2{margin-top:6px}.deney .soru{margin:12px 0 4px;font-weight:600}
+.ipucu{font-size:14px;color:var(--mute)}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+ html,html body,html body.ed,html body.page,html body.ed.page,main,main *{background:#fff!important;background-color:#fff!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ body::before,body::after,html::before,html::after{display:none!important;content:none!important}
+ body>*:not(main){display:none!important}
+ main,main.pwrap,main.prose{max-width:none!important;width:auto!important;padding:0!important;margin:0!important;border:0!important;color:#000!important;font-size:10.5pt!important;line-height:1.28!important}
+ .arac,.secim,.crumbs,.noprint,.lede,.bag{display:none!important}
+ main h1{font-size:14pt!important;margin:0 0 4pt!important;line-height:1.2!important}
+ main h2{font-size:13pt!important;margin:0 0 3pt!important}main h3{font-size:11pt!important;margin:5pt 0 2pt!important}
+ main p,main li,main label{font-size:10.5pt!important;margin-top:0!important;margin-bottom:2pt!important}
+ main ol,main ul{margin:1pt 0 3pt!important;padding-left:15pt!important}main li{margin-bottom:1pt!important}
+ main .ipucu{font-size:10pt!important;color:#000!important}
+ .kimlik{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:8pt;margin:0 0 4pt!important}.kimlik label{font-size:10pt!important;color:#000!important;margin:0}
+ .deney h2{margin-top:0!important}.deney .soru{margin:4pt 0 1pt!important;font-weight:600}
+ .foy .deney.sonraki{break-before:page}
+ main>section.deney{break-inside:avoid}
+ .tw{overflow:visible!important;margin:2pt 0 4pt!important}.tw table{font-size:10pt!important;border-color:#000!important}.tw th,.tw td{border-color:#000!important;padding:2pt 4pt!important}
+ .tw th.kos,.tw td.kos{position:static!important;min-width:0!important}
+ .foy td input{min-width:0!important}
+ .foy input[type=text],.foy textarea{font-size:10.5pt!important;border:0!important;border-bottom:1px solid #000!important;border-radius:0!important;color:#000!important;padding:1pt 2pt!important;resize:none!important;min-height:0!important;outline:0!important;-webkit-appearance:none!important;appearance:none!important;overflow:hidden!important}
+ .foy td input{height:13pt}
+ .foy .deney:not([hidden]){display:flex!important;flex-direction:column;min-height:250mm}
+ .foy .deney:not(.sonraki):not([hidden]){min-height:222mm}
+ .foy .deney>*{flex:none}
+ .foy .deney textarea{flex:1 1 0!important;height:auto!important;min-height:17mm!important;border:1px solid #000!important;border-radius:2pt!important;margin-bottom:3pt!important}
+ .kutu{border-color:#000;background:#fff}
+ a{color:#000!important;text-decoration:none!important}
+ tr,.kutu{break-inside:avoid}
+}</style>
+</head>
+<body class="page ed">
+<header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics Studio Interactive</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
+<main class="pwrap prose" id="icerik">
+<p class="crumbs"><a href="./">Ana sayfa</a> › <a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> › Deney föyü</p>
+<h1>Akışkanlar Laboratuvarı · Öğrenci deney föyü</h1>
+<p class="lede">Laboratuvarda tahmin et, ölç, hesapla, yorumla. Bu sayfada ekranda doldurabilir, sonra yazdırabilir ya da PDF olarak kaydedebilirsin.</p>
+<div class="kutu noprint"><p><strong>Yazdıkların kimseye gönderilmez.</strong> Bu sayfa doldurduğun hiçbir şeyi bir yere iletmez ve tarayıcıya da kaydetmez; sayfayı kapatırsan silinir. Saklamak için önce <strong>Yazdır / PDF kaydet</strong> düğmesini kullan.</p><p>Deneyi yapmak için <a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını ayrı bir sekmede aç.</p></div>
+<div class="arac noprint"><button type="button" class="dgm ana" id="yaz">Yazdır / PDF kaydet</button><button type="button" class="dgm" id="temizle">Föyü temizle</button><a class="dgm" href="akiskan-laboratuvari.html">Laboratuvarı aç</a></div>
+<div class="secim noprint" id="secim" role="group" aria-label="Hangi deney?" hidden><button type="button" data-goster="basinc" aria-pressed="false">Sıvı basıncı</button><button type="button" data-goster="kaldirma" aria-pressed="false">Kaldırma kuvveti</button><button type="button" data-goster="akis" aria-pressed="false">Delikten akış</button><button type="button" data-goster="bernoulli" aria-pressed="false">Bernoulli ilkesi</button><button type="button" data-goster="manometre" aria-pressed="false">Manometre</button><button type="button" data-goster="acikhava" aria-pressed="false">Açık hava basıncı</button><button type="button" data-goster="kati" aria-pressed="false">Katı basıncı</button><button type="button" data-goster="hidrolik" aria-pressed="false">Hidrolik sistem</button><button type="button" data-goster="hepsi" aria-pressed="false">Hepsi</button></div>
+<form class="foy" id="foy" autocomplete="off" onsubmit="return false">
+<div class="kimlik"><div><label for="k_ad">Ad soyad</label><input type="text" id="k_ad" autocomplete="off"></div><div><label for="k_sinif">Sınıf / şube</label><input type="text" id="k_sinif" autocomplete="off"></div><div><label for="k_tarih">Tarih</label><input type="text" id="k_tarih" autocomplete="off"></div></div>
+<section class="deney" id="d-basinc" aria-labelledby="b-basinc">
+<h2 id="b-basinc">Sıvı basıncı</h2>
+<p><strong>Amaç:</strong> Sıvı basıncının derinlikle ve yoğunlukla doğru orantılı olduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Sıvılar</strong> grubundan <strong>Sıvı Basıncı</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Tabloda yazan türü (Cıva / Su) ilgili düğmeyle seç.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Sıvı basıncı ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: P (kPa)</th><th scope="col">Simülasyon: P (kPa)</th><th scope="col">Hesap: P = ρgh (kPa)</th></tr><tr><th scope="row" class="kos">Su, H = 1,5 m<br>y = 0,5 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basinc_1_0" aria-label="Sıvı basıncı, 1. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_1_1" aria-label="Sıvı basıncı, 1. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_1_2" aria-label="Sıvı basıncı, 1. satır: Hesap: P = ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Su, H = 1,5 m<br>y = 1,0 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basinc_2_0" aria-label="Sıvı basıncı, 2. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_2_1" aria-label="Sıvı basıncı, 2. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_2_2" aria-label="Sıvı basıncı, 2. satır: Hesap: P = ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Su, H = 2,0 m<br>y = 0 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basinc_3_0" aria-label="Sıvı basıncı, 3. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_3_1" aria-label="Sıvı basıncı, 3. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_3_2" aria-label="Sıvı basıncı, 3. satır: Hesap: P = ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Cıva, H = 1,5 m<br>y = 0,5 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basinc_4_0" aria-label="Sıvı basıncı, 4. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_4_1" aria-label="Sıvı basıncı, 4. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="basinc_4_2" aria-label="Sıvı basıncı, 4. satır: Hesap: P = ρgh (kPa)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="basinc_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="basinc_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="basinc_y1">1. Kabın şeklini değiştir: aynı derinlikteki basınç değişti mi? Neden?</label><textarea id="basinc_y1" rows="3"></textarea>
+<label class="soru" for="basinc_y2">2. İki noktayı aynı yükseklikte farklı yerlere koy: basınçlarını karşılaştır.</label><textarea id="basinc_y2" rows="3"></textarea>
+<label class="soru" for="basinc_y3">3. Noktanın derinliğini 2 katına çıkar: basınç kaç katına çıktı?</label><textarea id="basinc_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-kaldirma" aria-labelledby="b-kaldirma">
+<h2 id="b-kaldirma">Kaldırma kuvveti</h2>
+<p><strong>Amaç:</strong> Kaldırma kuvvetinin batan hacme ve sıvının yoğunluğuna bağlı olduğunu; yüzen cisimde ağırlığa eşit olduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Sıvılar</strong> grubundan <strong>Kaldırma</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Tabloda yazan türü (Cıva / Su) ilgili düğmeyle seç.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Kaldırma kuvveti ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: F<sub>k</sub> (N)</th><th scope="col">Simülasyon: F<sub>k</sub> (N)</th><th scope="col">Hesap: F<sub>k</sub> = ρ<sub>s</sub>V<sub>batan</sub>g (N)</th></tr><tr><th scope="row" class="kos">Su, a = 10 cm<br>ρc = 600 kg/m³</th><td><input type="text" inputmode="decimal" id="kaldirma_1_0" aria-label="Kaldırma kuvveti, 1. satır: Tahmin: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_1_1" aria-label="Kaldırma kuvveti, 1. satır: Simülasyon: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_1_2" aria-label="Kaldırma kuvveti, 1. satır: Hesap: Fk = ρsVbatang (N)"></td></tr><tr><th scope="row" class="kos">Su, a = 10 cm<br>ρc = 2700 kg/m³</th><td><input type="text" inputmode="decimal" id="kaldirma_2_0" aria-label="Kaldırma kuvveti, 2. satır: Tahmin: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_2_1" aria-label="Kaldırma kuvveti, 2. satır: Simülasyon: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_2_2" aria-label="Kaldırma kuvveti, 2. satır: Hesap: Fk = ρsVbatang (N)"></td></tr><tr><th scope="row" class="kos">Su, a = 20 cm<br>ρc = 600 kg/m³</th><td><input type="text" inputmode="decimal" id="kaldirma_3_0" aria-label="Kaldırma kuvveti, 3. satır: Tahmin: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_3_1" aria-label="Kaldırma kuvveti, 3. satır: Simülasyon: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_3_2" aria-label="Kaldırma kuvveti, 3. satır: Hesap: Fk = ρsVbatang (N)"></td></tr><tr><th scope="row" class="kos">Cıva, a = 10 cm<br>ρc = 2700 kg/m³</th><td><input type="text" inputmode="decimal" id="kaldirma_4_0" aria-label="Kaldırma kuvveti, 4. satır: Tahmin: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_4_1" aria-label="Kaldırma kuvveti, 4. satır: Simülasyon: Fk (N)"></td><td><input type="text" inputmode="decimal" id="kaldirma_4_2" aria-label="Kaldırma kuvveti, 4. satır: Hesap: Fk = ρsVbatang (N)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="kaldirma_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="kaldirma_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="kaldirma_y1">1. Yüzen cisimde Fₖ ile ağırlığı karşılaştır.</label><textarea id="kaldirma_y1" rows="3"></textarea>
+<label class="soru" for="kaldirma_y2">2. Sıvıyı değiştir: batan kısım nasıl değişti?</label><textarea id="kaldirma_y2" rows="3"></textarea>
+<label class="soru" for="kaldirma_y3">3. Batan cismin yoğunluğunu artır: Fₖ neden değişmiyor?</label><textarea id="kaldirma_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-akis" aria-labelledby="b-akis">
+<h2 id="b-akis">Delikten akış</h2>
+<p><strong>Amaç:</strong> Fışkırma hızının delik üstündeki su derinliğine bağlı olduğunu ve menzilin orta yükseklikte en büyük olduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Sıvılar</strong> grubundan <strong>Delikten Akış</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Delikten akış ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: x (m)</th><th scope="col">Simülasyon: x (m)</th><th scope="col">Hesap: x = 2√(h·y), h = H − y (m)</th></tr><tr><th scope="row" class="kos">H = 1,5 m<br>y = 0,25 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="akis_1_0" aria-label="Delikten akış, 1. satır: Tahmin: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_1_1" aria-label="Delikten akış, 1. satır: Simülasyon: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_1_2" aria-label="Delikten akış, 1. satır: Hesap: x = 2√(h·y), h = H − y (m)"></td></tr><tr><th scope="row" class="kos">H = 1,5 m<br>y = 0,75 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="akis_2_0" aria-label="Delikten akış, 2. satır: Tahmin: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_2_1" aria-label="Delikten akış, 2. satır: Simülasyon: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_2_2" aria-label="Delikten akış, 2. satır: Hesap: x = 2√(h·y), h = H − y (m)"></td></tr><tr><th scope="row" class="kos">H = 1,5 m<br>y = 1,25 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="akis_3_0" aria-label="Delikten akış, 3. satır: Tahmin: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_3_1" aria-label="Delikten akış, 3. satır: Simülasyon: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_3_2" aria-label="Delikten akış, 3. satır: Hesap: x = 2√(h·y), h = H − y (m)"></td></tr><tr><th scope="row" class="kos">H = 1,5 m<br>y = 0,25 m<br>g = 1,6 m/s²</th><td><input type="text" inputmode="decimal" id="akis_4_0" aria-label="Delikten akış, 4. satır: Tahmin: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_4_1" aria-label="Delikten akış, 4. satır: Simülasyon: x (m)"></td><td><input type="text" inputmode="decimal" id="akis_4_2" aria-label="Delikten akış, 4. satır: Hesap: x = 2√(h·y), h = H − y (m)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="akis_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="akis_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="akis_y1">1. Deliği hangi yüksekliğe açarsan su en uzağa gider?</label><textarea id="akis_y1" rows="3"></textarea>
+<label class="soru" for="akis_y2">2. y = 0,25 H ile y = 0,75 H için menzilleri karşılaştır.</label><textarea id="akis_y2" rows="3"></textarea>
+<label class="soru" for="akis_y3">3. g’yi değiştir: hız değişti, menzil değişti mi? Neden?</label><textarea id="akis_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-bernoulli" aria-labelledby="b-bernoulli">
+<h2 id="b-bernoulli">Bernoulli ilkesi</h2>
+<p><strong>Amaç:</strong> Daralan boruda süratin artıp basıncın düştüğünü göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Akış ve Basınç</strong> grubundan <strong>Bernoulli İlkesi</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Bernoulli ilkesi ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: ΔP (kPa)</th><th scope="col">Simülasyon: ΔP (kPa)</th><th scope="col">Hesap: ΔP = ½ρ(v₂² − v₁²), v₂ = v₁·A₁/A₂ (kPa)</th></tr><tr><th scope="row" class="kos">v₁ = 1,0 m/s<br>A₁/A₂ = 2</th><td><input type="text" inputmode="decimal" id="bernoulli_1_0" aria-label="Bernoulli ilkesi, 1. satır: Tahmin: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_1_1" aria-label="Bernoulli ilkesi, 1. satır: Simülasyon: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_1_2" aria-label="Bernoulli ilkesi, 1. satır: Hesap: ΔP = ½ρ(v₂² − v₁²), v₂ = v₁·A₁/A₂ (kPa)"></td></tr><tr><th scope="row" class="kos">v₁ = 2,0 m/s<br>A₁/A₂ = 2</th><td><input type="text" inputmode="decimal" id="bernoulli_2_0" aria-label="Bernoulli ilkesi, 2. satır: Tahmin: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_2_1" aria-label="Bernoulli ilkesi, 2. satır: Simülasyon: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_2_2" aria-label="Bernoulli ilkesi, 2. satır: Hesap: ΔP = ½ρ(v₂² − v₁²), v₂ = v₁·A₁/A₂ (kPa)"></td></tr><tr><th scope="row" class="kos">v₁ = 1,0 m/s<br>A₁/A₂ = 4</th><td><input type="text" inputmode="decimal" id="bernoulli_3_0" aria-label="Bernoulli ilkesi, 3. satır: Tahmin: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_3_1" aria-label="Bernoulli ilkesi, 3. satır: Simülasyon: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_3_2" aria-label="Bernoulli ilkesi, 3. satır: Hesap: ΔP = ½ρ(v₂² − v₁²), v₂ = v₁·A₁/A₂ (kPa)"></td></tr><tr><th scope="row" class="kos">v₁ = 2,0 m/s<br>A₁/A₂ = 1</th><td><input type="text" inputmode="decimal" id="bernoulli_4_0" aria-label="Bernoulli ilkesi, 4. satır: Tahmin: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_4_1" aria-label="Bernoulli ilkesi, 4. satır: Simülasyon: ΔP (kPa)"></td><td><input type="text" inputmode="decimal" id="bernoulli_4_2" aria-label="Bernoulli ilkesi, 4. satır: Hesap: ΔP = ½ρ(v₂² − v₁²), v₂ = v₁·A₁/A₂ (kPa)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="bernoulli_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="bernoulli_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="bernoulli_y1">1. Daralma oranı 2 katına çıkınca sürat ne oldu?</label><textarea id="bernoulli_y1" rows="3"></textarea>
+<label class="soru" for="bernoulli_y2">2. Dar yerde sütun neden alçak?</label><textarea id="bernoulli_y2" rows="3"></textarea>
+<label class="soru" for="bernoulli_y3">3. Bu ilke uçak kanadında nasıl görülür?</label><textarea id="bernoulli_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-manometre" aria-labelledby="b-manometre">
+<h2 id="b-manometre">Manometre</h2>
+<p><strong>Amaç:</strong> Açık uçlu manometrede gaz basıncının seviye farkından bulunmasını öğretmek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Akış ve Basınç</strong> grubundan <strong>Manometre</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Tabloda yazan türü (Cıva / Su) ilgili düğmeyle seç.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Manometre ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: P<sub>gaz</sub> (kPa)</th><th scope="col">Simülasyon: P<sub>gaz</sub> (kPa)</th><th scope="col">Hesap: P = P₀ + ρgh (kPa)</th></tr><tr><th scope="row" class="kos">Cıva, h = +10 cm<br>P₀ = 101,3 kPa</th><td><input type="text" inputmode="decimal" id="manometre_1_0" aria-label="Manometre, 1. satır: Tahmin: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_1_1" aria-label="Manometre, 1. satır: Simülasyon: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_1_2" aria-label="Manometre, 1. satır: Hesap: P = P₀ + ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Cıva, h = −10 cm<br>P₀ = 101,3 kPa</th><td><input type="text" inputmode="decimal" id="manometre_2_0" aria-label="Manometre, 2. satır: Tahmin: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_2_1" aria-label="Manometre, 2. satır: Simülasyon: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_2_2" aria-label="Manometre, 2. satır: Hesap: P = P₀ + ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Su, h = +10 cm<br>P₀ = 101,3 kPa</th><td><input type="text" inputmode="decimal" id="manometre_3_0" aria-label="Manometre, 3. satır: Tahmin: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_3_1" aria-label="Manometre, 3. satır: Simülasyon: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_3_2" aria-label="Manometre, 3. satır: Hesap: P = P₀ + ρgh (kPa)"></td></tr><tr><th scope="row" class="kos">Cıva, h = +10 cm<br>P₀ = 70 kPa</th><td><input type="text" inputmode="decimal" id="manometre_4_0" aria-label="Manometre, 4. satır: Tahmin: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_4_1" aria-label="Manometre, 4. satır: Simülasyon: Pgaz (kPa)"></td><td><input type="text" inputmode="decimal" id="manometre_4_2" aria-label="Manometre, 4. satır: Hesap: P = P₀ + ρgh (kPa)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="manometre_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="manometre_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="manometre_y1">1. h negatifken gazın basıncı için ne söylenir?</label><textarea id="manometre_y1" rows="3"></textarea>
+<label class="soru" for="manometre_y2">2. Neden hassas ölçümde su, büyük basınçta cıva kullanılır?</label><textarea id="manometre_y2" rows="3"></textarea>
+<label class="soru" for="manometre_y3">3. Açık hava basıncı azalırsa aynı h neyi gösterir?</label><textarea id="manometre_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-acikhava" aria-labelledby="b-acikhava">
+<h2 id="b-acikhava">Açık hava basıncı</h2>
+<p><strong>Amaç:</strong> Torricelli borusundaki cıva yüksekliğinin açık hava basıncına bağlı, boru çapından bağımsız olduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Akış ve Basınç</strong> grubundan <strong>Açık Hava Basıncı</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Açık hava basıncı ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: h (cm)</th><th scope="col">Simülasyon: h (cm)</th><th scope="col">Hesap: h = P/(ρg) (cm)</th></tr><tr><th scope="row" class="kos">y = 0 m<br>d = 2 cm</th><td><input type="text" inputmode="decimal" id="acikhava_1_0" aria-label="Açık hava basıncı, 1. satır: Tahmin: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_1_1" aria-label="Açık hava basıncı, 1. satır: Simülasyon: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_1_2" aria-label="Açık hava basıncı, 1. satır: Hesap: h = P/(ρg) (cm)"></td></tr><tr><th scope="row" class="kos">y = 2000 m<br>d = 2 cm</th><td><input type="text" inputmode="decimal" id="acikhava_2_0" aria-label="Açık hava basıncı, 2. satır: Tahmin: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_2_1" aria-label="Açık hava basıncı, 2. satır: Simülasyon: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_2_2" aria-label="Açık hava basıncı, 2. satır: Hesap: h = P/(ρg) (cm)"></td></tr><tr><th scope="row" class="kos">y = 8800 m<br>d = 2 cm</th><td><input type="text" inputmode="decimal" id="acikhava_3_0" aria-label="Açık hava basıncı, 3. satır: Tahmin: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_3_1" aria-label="Açık hava basıncı, 3. satır: Simülasyon: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_3_2" aria-label="Açık hava basıncı, 3. satır: Hesap: h = P/(ρg) (cm)"></td></tr><tr><th scope="row" class="kos">y = 0 m<br>d = 4 cm</th><td><input type="text" inputmode="decimal" id="acikhava_4_0" aria-label="Açık hava basıncı, 4. satır: Tahmin: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_4_1" aria-label="Açık hava basıncı, 4. satır: Simülasyon: h (cm)"></td><td><input type="text" inputmode="decimal" id="acikhava_4_2" aria-label="Açık hava basıncı, 4. satır: Hesap: h = P/(ρg) (cm)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="acikhava_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="acikhava_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="acikhava_y1">1. Boru çapını değiştirince sütun değişti mi? Neden?</label><textarea id="acikhava_y1" rows="3"></textarea>
+<label class="soru" for="acikhava_y2">2. Dağın tepesinde sütun neden kısaldı?</label><textarea id="acikhava_y2" rows="3"></textarea>
+<label class="soru" for="acikhava_y3">3. Cıva yerine su kullanılsaydı boru kaç metre olmalıydı?</label><textarea id="acikhava_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-kati" aria-labelledby="b-kati">
+<h2 id="b-kati">Katı basıncı</h2>
+<p><strong>Amaç:</strong> Basıncın kuvvetle doğru, alanla ters orantılı olduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Akış ve Basınç</strong> grubundan <strong>Katı Basıncı</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Katı basıncı ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: P (kPa)</th><th scope="col">Simülasyon: P (kPa)</th><th scope="col">Hesap: P = F/A (kPa)</th></tr><tr><th scope="row" class="kos">F = 200 N<br>A = 100 cm²</th><td><input type="text" inputmode="decimal" id="kati_1_0" aria-label="Katı basıncı, 1. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_1_1" aria-label="Katı basıncı, 1. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_1_2" aria-label="Katı basıncı, 1. satır: Hesap: P = F/A (kPa)"></td></tr><tr><th scope="row" class="kos">F = 200 N<br>A = 200 cm²</th><td><input type="text" inputmode="decimal" id="kati_2_0" aria-label="Katı basıncı, 2. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_2_1" aria-label="Katı basıncı, 2. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_2_2" aria-label="Katı basıncı, 2. satır: Hesap: P = F/A (kPa)"></td></tr><tr><th scope="row" class="kos">F = 400 N<br>A = 100 cm²</th><td><input type="text" inputmode="decimal" id="kati_3_0" aria-label="Katı basıncı, 3. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_3_1" aria-label="Katı basıncı, 3. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_3_2" aria-label="Katı basıncı, 3. satır: Hesap: P = F/A (kPa)"></td></tr><tr><th scope="row" class="kos">F = 200 N<br>A = 400 cm²</th><td><input type="text" inputmode="decimal" id="kati_4_0" aria-label="Katı basıncı, 4. satır: Tahmin: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_4_1" aria-label="Katı basıncı, 4. satır: Simülasyon: P (kPa)"></td><td><input type="text" inputmode="decimal" id="kati_4_2" aria-label="Katı basıncı, 4. satır: Hesap: P = F/A (kPa)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="kati_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="kati_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="kati_y1">1. Alanı iki katına çıkar: basınç ne oldu?</label><textarea id="kati_y1" rows="3"></textarea>
+<label class="soru" for="kati_y2">2. Ağırlığı iki katına çıkar: basınç ne oldu?</label><textarea id="kati_y2" rows="3"></textarea>
+<label class="soru" for="kati_y3">3. Kar ayakkabısı neden geniştir?</label><textarea id="kati_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-hidrolik" aria-labelledby="b-hidrolik">
+<h2 id="b-hidrolik">Hidrolik sistem</h2>
+<p><strong>Amaç:</strong> Pascal ilkesiyle kuvvetin alan oranında büyüdüğünü göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="akiskan-laboratuvari.html">Akışkanlar Laboratuvarı</a> sayfasını aç, <strong>Akış ve Basınç</strong> grubundan <strong>Hidrolik Sistem</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Hidrolik sistem ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: F₂ (N)</th><th scope="col">Simülasyon: F₂ (N)</th><th scope="col">Hesap: F₂ = F₁·A₂/A₁ (N)</th></tr><tr><th scope="row" class="kos">F₁ = 50 N<br>A₁ = 10 cm²<br>A₂ = 200 cm²</th><td><input type="text" inputmode="decimal" id="hidrolik_1_0" aria-label="Hidrolik sistem, 1. satır: Tahmin: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_1_1" aria-label="Hidrolik sistem, 1. satır: Simülasyon: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_1_2" aria-label="Hidrolik sistem, 1. satır: Hesap: F₂ = F₁·A₂/A₁ (N)"></td></tr><tr><th scope="row" class="kos">F₁ = 50 N<br>A₁ = 10 cm²<br>A₂ = 400 cm²</th><td><input type="text" inputmode="decimal" id="hidrolik_2_0" aria-label="Hidrolik sistem, 2. satır: Tahmin: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_2_1" aria-label="Hidrolik sistem, 2. satır: Simülasyon: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_2_2" aria-label="Hidrolik sistem, 2. satır: Hesap: F₂ = F₁·A₂/A₁ (N)"></td></tr><tr><th scope="row" class="kos">F₁ = 100 N<br>A₁ = 10 cm²<br>A₂ = 200 cm²</th><td><input type="text" inputmode="decimal" id="hidrolik_3_0" aria-label="Hidrolik sistem, 3. satır: Tahmin: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_3_1" aria-label="Hidrolik sistem, 3. satır: Simülasyon: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_3_2" aria-label="Hidrolik sistem, 3. satır: Hesap: F₂ = F₁·A₂/A₁ (N)"></td></tr><tr><th scope="row" class="kos">F₁ = 50 N<br>A₁ = 50 cm²<br>A₂ = 200 cm²</th><td><input type="text" inputmode="decimal" id="hidrolik_4_0" aria-label="Hidrolik sistem, 4. satır: Tahmin: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_4_1" aria-label="Hidrolik sistem, 4. satır: Simülasyon: F₂ (N)"></td><td><input type="text" inputmode="decimal" id="hidrolik_4_2" aria-label="Hidrolik sistem, 4. satır: Hesap: F₂ = F₁·A₂/A₁ (N)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="hidrolik_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="hidrolik_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="hidrolik_y1">1. Küçük pistonun aldığı yol neden daha uzun?</label><textarea id="hidrolik_y1" rows="3"></textarea>
+<label class="soru" for="hidrolik_y2">2. Kuvvet kazanırken enerjiden kazanılır mı?</label><textarea id="hidrolik_y2" rows="3"></textarea>
+</section>
+</form>
+<script>
+(function(){
+var sec=[].slice.call(document.querySelectorAll('.deney')),bt=[].slice.call(document.querySelectorAll('[data-goster]')),sc=document.getElementById('secim'),f=document.getElementById('foy');
+var GE=/^(basinc|kaldirma|akis|bernoulli|manometre|acikhava|kati|hidrolik|hepsi)$/;
+function boyla(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,64)+'px';}
+function hepsiBoyla(){[].forEach.call(f.querySelectorAll('textarea'),function(t){if(t.offsetParent!==null||window.__yaz)boyla(t);});}
+function goster(id){var ilk=true;sec.forEach(function(s){var g=(id==='hepsi'||s.id==='d-'+id);s.hidden=!g;s.classList.toggle('sonraki',g&&!ilk);if(g)ilk=false;});bt.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-goster')===id));});try{history.replaceState(null,'','#'+id);}catch(e){}hepsiBoyla();}
+sc.hidden=false;
+var h=(location.hash||'').slice(1);if(!GE.test(h))h='basinc';
+bt.forEach(function(b){b.addEventListener('click',function(){goster(b.getAttribute('data-goster'));});});
+goster(h);
+window.addEventListener('hashchange',function(){var k=(location.hash||'').slice(1);if(GE.test(k))goster(k);});
+f.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')boyla(e.target);});
+document.getElementById('yaz').addEventListener('click',function(){window.__yaz=1;hepsiBoyla();window.print();window.__yaz=0;});
+window.addEventListener('beforeprint',function(){window.__yaz=1;hepsiBoyla();});window.addEventListener('afterprint',function(){window.__yaz=0;});
+document.getElementById('temizle').addEventListener('click',function(){if(window.confirm('Föydeki tüm yazdıkların silinsin mi?')){f.reset();[].forEach.call(f.querySelectorAll('textarea'),function(t){t.style.height='';});}});
+})();
+</script>
+</main>
+<footer class="pfooter"><div class="pwrap">
+  <nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav>
+  <p class="fline">© Physics Studio Interactive · TikTok, Instagram ve YouTube: @physics.studio0</p>
+</div></footer>
+<script src="sayfa.js"></script>
+<script src="ortak.js"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script>
+<script src="editoryal-sayfa.js?v=d64" defer></script>
+<script src="/pwa.js?v=zzzj1" defer></script>
+</body>
+</html>
