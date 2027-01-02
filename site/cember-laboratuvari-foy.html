@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dönme Hareketi Laboratuvarı Deney Föyü · Physics Studio Interactive</title>
+<meta name="description" content="Dönme Hareketi Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<link rel="canonical" href="https://physicsstudio.com.tr/cember-laboratuvari-foy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dönme Hareketi Laboratuvarı Deney Föyü · Physics Studio Interactive">
+<meta property="og:description" content="Dönme Hareketi Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<meta property="og:url" content="https://physicsstudio.com.tr/cember-laboratuvari-foy.html">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editoryal.css?v=zzzb2">
+<link rel="stylesheet" href="editoryal-sayfa.css?v=zzzc1">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="phq">.phead-q{margin:0}.phead-q input{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line,#d8d2c0);border-radius:999px;background:var(--card,#fff);color:inherit;width:150px;max-width:100%}body.ed .phead-q input{border-radius:0}.phead-q input:focus-visible{outline:3px solid #8fb2f0}@media (max-width:560px){.phead-q input{width:100%;box-sizing:border-box}}</style><style id="sayfa-css">.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.arac{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.arac .dgm,.arac a.dgm,.secim button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.arac .ana{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:700}
+.secim{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.secim button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arac .dgm:focus-visible,.secim button:focus-visible,.foy input:focus-visible,.foy textarea:focus-visible{outline:3px solid #8fb2f0;outline-offset:2px}
+.kutu{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin:0 0 18px}.kutu p{margin:.4em 0}
+.tw{overflow-x:auto;margin:8px 0 14px}.tw table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:14.5px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tw th,.tw td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw th{background:var(--card);font-weight:700}
+.tw td.s{text-align:right;white-space:nowrap}
+.tw th.kos,.tw td.kos{position:sticky;left:0;z-index:2;background:var(--card);min-width:96px;white-space:nowrap;box-shadow:2px 0 0 rgba(0,0,0,.08)}.tw td.kos{font-weight:600}
+.foy input[type=text],.foy textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.foy textarea{min-height:64px;resize:vertical;display:block}
+.foy td input{min-width:84px}.kimlik{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 18px}.kimlik label{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
+.deney h2{margin-top:6px}.deney .soru{margin:12px 0 4px;font-weight:600}
+.ipucu{font-size:14px;color:var(--mute)}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+ html,html body,html body.ed,html body.page,html body.ed.page,main,main *{background:#fff!important;background-color:#fff!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ body::before,body::after,html::before,html::after{display:none!important;content:none!important}
+ body>*:not(main){display:none!important}
+ main,main.pwrap,main.prose{max-width:none!important;width:auto!important;padding:0!important;margin:0!important;border:0!important;color:#000!important;font-size:10.5pt!important;line-height:1.28!important}
+ .arac,.secim,.crumbs,.noprint,.lede,.bag{display:none!important}
+ main h1{font-size:14pt!important;margin:0 0 4pt!important;line-height:1.2!important}
+ main h2{font-size:13pt!important;margin:0 0 3pt!important}main h3{font-size:11pt!important;margin:5pt 0 2pt!important}
+ main p,main li,main label{font-size:10.5pt!important;margin-top:0!important;margin-bottom:2pt!important}
+ main ol,main ul{margin:1pt 0 3pt!important;padding-left:15pt!important}main li{margin-bottom:1pt!important}
+ main .ipucu{font-size:10pt!important;color:#000!important}
+ .kimlik{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:8pt;margin:0 0 4pt!important}.kimlik label{font-size:10pt!important;color:#000!important;margin:0}
+ .deney h2{margin-top:0!important}.deney .soru{margin:4pt 0 1pt!important;font-weight:600}
+ .foy .deney.sonraki{break-before:page}
+ main>section.deney{break-inside:avoid}
+ .tw{overflow:visible!important;margin:2pt 0 4pt!important}.tw table{font-size:10pt!important;border-color:#000!important}.tw th,.tw td{border-color:#000!important;padding:2pt 4pt!important}
+ .tw th.kos,.tw td.kos{position:static!important;min-width:0!important}
+ .foy td input{min-width:0!important}
+ .foy input[type=text],.foy textarea{font-size:10.5pt!important;border:0!important;border-bottom:1px solid #000!important;border-radius:0!important;color:#000!important;padding:1pt 2pt!important;resize:none!important;min-height:0!important;outline:0!important;-webkit-appearance:none!important;appearance:none!important;overflow:hidden!important}
+ .foy td input{height:13pt}
+ .foy .deney:not([hidden]){display:flex!important;flex-direction:column;min-height:250mm}
+ .foy .deney:not(.sonraki):not([hidden]){min-height:222mm}
+ .foy .deney>*{flex:none}
+ .foy .deney textarea{flex:1 1 0!important;height:auto!important;min-height:17mm!important;border:1px solid #000!important;border-radius:2pt!important;margin-bottom:3pt!important}
+ .kutu{border-color:#000;background:#fff}
+ a{color:#000!important;text-decoration:none!important}
+ tr,.kutu{break-inside:avoid}
+}</style>
+</head>
+<body class="page ed">
+<header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics Studio Interactive</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
+<main class="pwrap prose" id="icerik">
+<p class="crumbs"><a href="./">Ana sayfa</a> › <a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> › Deney föyü</p>
+<h1>Dönme Hareketi Laboratuvarı · Öğrenci deney föyü</h1>
+<p class="lede">Laboratuvarda tahmin et, ölç, hesapla, yorumla. Bu sayfada ekranda doldurabilir, sonra yazdırabilir ya da PDF olarak kaydedebilirsin.</p>
+<div class="kutu noprint"><p><strong>Yazdıkların kimseye gönderilmez.</strong> Bu sayfa doldurduğun hiçbir şeyi bir yere iletmez ve tarayıcıya da kaydetmez; sayfayı kapatırsan silinir. Saklamak için önce <strong>Yazdır / PDF kaydet</strong> düğmesini kullan.</p><p>Deneyi yapmak için <a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını ayrı bir sekmede aç.</p></div>
+<div class="arac noprint"><button type="button" class="dgm ana" id="yaz">Yazdır / PDF kaydet</button><button type="button" class="dgm" id="temizle">Föyü temizle</button><a class="dgm" href="cember-laboratuvari.html">Laboratuvarı aç</a></div>
+<div class="secim noprint" id="secim" role="group" aria-label="Hangi deney?" hidden><button type="button" data-goster="yatay" aria-pressed="false">Yatay çember</button><button type="button" data-goster="viraj" aria-pressed="false">Viraj</button><button type="button" data-goster="dikey" aria-pressed="false">Düşey çember</button><button type="button" data-goster="acisal" aria-pressed="false">Açısal momentum</button><button type="button" data-goster="yorunge" aria-pressed="false">Kütle çekimi ve yörünge</button><button type="button" data-goster="hepsi" aria-pressed="false">Hepsi</button></div>
+<form class="foy" id="foy" autocomplete="off" onsubmit="return false">
+<div class="kimlik"><div><label for="k_ad">Ad soyad</label><input type="text" id="k_ad" autocomplete="off"></div><div><label for="k_sinif">Sınıf / şube</label><input type="text" id="k_sinif" autocomplete="off"></div><div><label for="k_tarih">Tarih</label><input type="text" id="k_tarih" autocomplete="off"></div></div>
+<section class="deney" id="d-yatay" aria-labelledby="b-yatay">
+<h2 id="b-yatay">Yatay çember</h2>
+<p><strong>Amaç:</strong> İpteki gerilmenin (merkezcil kuvvetin) kütle, yarıçap ve sürate nasıl bağlı olduğunu F = mv²/r ile göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını aç, <strong>Yatay Çember</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Yatay çember ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: F (N)</th><th scope="col">Simülasyon: F (N)</th><th scope="col">Hesap: F = mv²/r (N)</th></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 1,0 m<br>v = 4,0 m/s</th><td><input type="text" inputmode="decimal" id="yatay_1_0" aria-label="Yatay çember, 1. satır: Tahmin: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_1_1" aria-label="Yatay çember, 1. satır: Simülasyon: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_1_2" aria-label="Yatay çember, 1. satır: Hesap: F = mv²/r (N)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 1,0 m<br>v = 8,0 m/s</th><td><input type="text" inputmode="decimal" id="yatay_2_0" aria-label="Yatay çember, 2. satır: Tahmin: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_2_1" aria-label="Yatay çember, 2. satır: Simülasyon: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_2_2" aria-label="Yatay çember, 2. satır: Hesap: F = mv²/r (N)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 2,0 m<br>v = 4,0 m/s</th><td><input type="text" inputmode="decimal" id="yatay_3_0" aria-label="Yatay çember, 3. satır: Tahmin: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_3_1" aria-label="Yatay çember, 3. satır: Simülasyon: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_3_2" aria-label="Yatay çember, 3. satır: Hesap: F = mv²/r (N)"></td></tr><tr><th scope="row" class="kos">m = 1,0 kg<br>r = 1,0 m<br>v = 4,0 m/s</th><td><input type="text" inputmode="decimal" id="yatay_4_0" aria-label="Yatay çember, 4. satır: Tahmin: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_4_1" aria-label="Yatay çember, 4. satır: Simülasyon: F (N)"></td><td><input type="text" inputmode="decimal" id="yatay_4_2" aria-label="Yatay çember, 4. satır: Hesap: F = mv²/r (N)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="yatay_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="yatay_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="yatay_y1">1. Sürati 2 katına çıkar: kuvvet kaç katına çıktı?</label><textarea id="yatay_y1" rows="3"></textarea>
+<label class="soru" for="yatay_y2">2. Yarıçapı büyüt: aynı süratte kuvvet nasıl değişti?</label><textarea id="yatay_y2" rows="3"></textarea>
+<label class="soru" for="yatay_y3">3. İpi kopar: cisim hangi doğrultuda gitti? Neden dışarı fırlamadı?</label><textarea id="yatay_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-viraj" aria-labelledby="b-viraj">
+<h2 id="b-viraj">Viraj</h2>
+<p><strong>Amaç:</strong> Virajda kayma olmadan dönülebilecek en büyük sürati yarıçap, eğim ve sürtünmeye bağlı hesaplamak.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını aç, <strong>Viraj</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Viraj ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: v<sub>en büyük</sub> (m/s)</th><th scope="col">Simülasyon (m/s)</th><th scope="col">Hesap (m/s)</th></tr><tr><th scope="row" class="kos">r = 50 m<br>θ = 0°<br>μ = 0,60</th><td><input type="text" inputmode="decimal" id="viraj_1_0" aria-label="Viraj, 1. satır: Tahmin: ven büyük (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_1_1" aria-label="Viraj, 1. satır: Simülasyon (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_1_2" aria-label="Viraj, 1. satır: Hesap (m/s)"></td></tr><tr><th scope="row" class="kos">r = 50 m<br>θ = 0°<br>μ = 0,20</th><td><input type="text" inputmode="decimal" id="viraj_2_0" aria-label="Viraj, 2. satır: Tahmin: ven büyük (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_2_1" aria-label="Viraj, 2. satır: Simülasyon (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_2_2" aria-label="Viraj, 2. satır: Hesap (m/s)"></td></tr><tr><th scope="row" class="kos">r = 100 m<br>θ = 0°<br>μ = 0,60</th><td><input type="text" inputmode="decimal" id="viraj_3_0" aria-label="Viraj, 3. satır: Tahmin: ven büyük (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_3_1" aria-label="Viraj, 3. satır: Simülasyon (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_3_2" aria-label="Viraj, 3. satır: Hesap (m/s)"></td></tr><tr><th scope="row" class="kos">r = 50 m<br>θ = 20°<br>μ = 0</th><td><input type="text" inputmode="decimal" id="viraj_4_0" aria-label="Viraj, 4. satır: Tahmin: ven büyük (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_4_1" aria-label="Viraj, 4. satır: Simülasyon (m/s)"></td><td><input type="text" inputmode="decimal" id="viraj_4_2" aria-label="Viraj, 4. satır: Hesap (m/s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="viraj_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="viraj_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="viraj_y1">1. Eğim açısını artır: en büyük sürat nasıl değişti?</label><textarea id="viraj_y1" rows="3"></textarea>
+<label class="soru" for="viraj_y2">2. μ = 0 yap: araba hangi eğimde ve süratte kaymadan döner?</label><textarea id="viraj_y2" rows="3"></textarea>
+<label class="soru" for="viraj_y3">3. Arabanın kütlesi neden ayarlarda yok?</label><textarea id="viraj_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-dikey" aria-labelledby="b-dikey">
+<h2 id="b-dikey">Düşey çember</h2>
+<p><strong>Amaç:</strong> İp gevşemeden tam tur atmak için en alt noktada gereken en küçük sürati hesaplamak.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını aç, <strong>Düşey Çember</strong> sekmesini seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Düşey çember ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: v₀ (m/s)</th><th scope="col">Simülasyon: v₀ (m/s)</th><th scope="col">Hesap: v₀ = √(5gr) (m/s)</th></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 1,0 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dikey_1_0" aria-label="Düşey çember, 1. satır: Tahmin: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_1_1" aria-label="Düşey çember, 1. satır: Simülasyon: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_1_2" aria-label="Düşey çember, 1. satır: Hesap: v₀ = √(5gr) (m/s)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 2,0 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dikey_2_0" aria-label="Düşey çember, 2. satır: Tahmin: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_2_1" aria-label="Düşey çember, 2. satır: Simülasyon: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_2_2" aria-label="Düşey çember, 2. satır: Hesap: v₀ = √(5gr) (m/s)"></td></tr><tr><th scope="row" class="kos">m = 2,0 kg<br>r = 1,0 m<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dikey_3_0" aria-label="Düşey çember, 3. satır: Tahmin: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_3_1" aria-label="Düşey çember, 3. satır: Simülasyon: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_3_2" aria-label="Düşey çember, 3. satır: Hesap: v₀ = √(5gr) (m/s)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>r = 1,0 m<br>g = 1,6 m/s²</th><td><input type="text" inputmode="decimal" id="dikey_4_0" aria-label="Düşey çember, 4. satır: Tahmin: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_4_1" aria-label="Düşey çember, 4. satır: Simülasyon: v₀ (m/s)"></td><td><input type="text" inputmode="decimal" id="dikey_4_2" aria-label="Düşey çember, 4. satır: Hesap: v₀ = √(5gr) (m/s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="dikey_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="dikey_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="dikey_y1">1. İpi uzat: gereken sürat nasıl değişti?</label><textarea id="dikey_y1" rows="3"></textarea>
+<label class="soru" for="dikey_y2">2. Kütleyi değiştir: gereken sürat değişti mi? Neden?</label><textarea id="dikey_y2" rows="3"></textarea>
+<label class="soru" for="dikey_y3">3. v₀ gerekenden biraz küçükken ip hangi bölgede gevşiyor?</label><textarea id="dikey_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-acisal" aria-labelledby="b-acisal">
+<h2 id="b-acisal">Açısal momentum</h2>
+<p><strong>Amaç:</strong> Kollar içeri çekilince açısal momentumun korunduğunu ve dönme hızının arttığını hesapla göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını aç, <strong>Dönme ve Yörünge</strong> grubunu, sonra <strong>Açısal Momentum</strong>’u seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Açısal momentum ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: son hız (tur/s)</th><th scope="col">Simülasyon (tur/s)</th><th scope="col">Hesap: ω₂ = ω₁·I₁/I₂ (tur/s)</th></tr><tr><th scope="row" class="kos">ω₁ = 0,5 tur/s<br>r₁ = 0,80 m, r₂ = 0,20 m<br>m = 3,0 kg</th><td><input type="text" inputmode="decimal" id="acisal_1_0" aria-label="Açısal momentum, 1. satır: Tahmin: son hız (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_1_1" aria-label="Açısal momentum, 1. satır: Simülasyon (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_1_2" aria-label="Açısal momentum, 1. satır: Hesap: ω₂ = ω₁·I₁/I₂ (tur/s)"></td></tr><tr><th scope="row" class="kos">ω₁ = 0,5 tur/s<br>r₁ = 0,80 m, r₂ = 0,20 m<br>m = 1,0 kg</th><td><input type="text" inputmode="decimal" id="acisal_2_0" aria-label="Açısal momentum, 2. satır: Tahmin: son hız (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_2_1" aria-label="Açısal momentum, 2. satır: Simülasyon (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_2_2" aria-label="Açısal momentum, 2. satır: Hesap: ω₂ = ω₁·I₁/I₂ (tur/s)"></td></tr><tr><th scope="row" class="kos">ω₁ = 1,0 tur/s<br>r₁ = 0,80 m, r₂ = 0,20 m<br>m = 3,0 kg</th><td><input type="text" inputmode="decimal" id="acisal_3_0" aria-label="Açısal momentum, 3. satır: Tahmin: son hız (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_3_1" aria-label="Açısal momentum, 3. satır: Simülasyon (tur/s)"></td><td><input type="text" inputmode="decimal" id="acisal_3_2" aria-label="Açısal momentum, 3. satır: Hesap: ω₂ = ω₁·I₁/I₂ (tur/s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="acisal_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="acisal_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="acisal_y1">1. Açısal momentum neden değişmedi?</label><textarea id="acisal_y1" rows="3"></textarea>
+<label class="soru" for="acisal_y2">2. Ağırlıkları artır: hızlanma oranı nasıl değişti?</label><textarea id="acisal_y2" rows="3"></textarea>
+<label class="soru" for="acisal_y3">3. Buz patencisi hızlanmak için ne yapar?</label><textarea id="acisal_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-yorunge" aria-labelledby="b-yorunge">
+<h2 id="b-yorunge">Kütle çekimi ve yörünge</h2>
+<p><strong>Amaç:</strong> Uydunun periyodunun yörünge yarıçapına ve gezegen kütlesine bağlı olduğunu hesapla göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="cember-laboratuvari.html">Dönme Hareketi Laboratuvarı</a> sayfasını aç, <strong>Dönme ve Yörünge</strong> grubunu, sonra <strong>Kütle Çekimi</strong>’ni seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve göster</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Kütle çekimi ve yörünge ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: T (saat)</th><th scope="col">Simülasyon: T (saat)</th><th scope="col">Hesap: T = 2π√(r³/GM) (saat)</th></tr><tr><th scope="row" class="kos">r = 2,0 R⊕<br>M = 1,0 M⊕</th><td><input type="text" inputmode="decimal" id="yorunge_1_0" aria-label="Kütle çekimi ve yörünge, 1. satır: Tahmin: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_1_1" aria-label="Kütle çekimi ve yörünge, 1. satır: Simülasyon: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_1_2" aria-label="Kütle çekimi ve yörünge, 1. satır: Hesap: T = 2π√(r³/GM) (saat)"></td></tr><tr><th scope="row" class="kos">r = 4,0 R⊕<br>M = 1,0 M⊕</th><td><input type="text" inputmode="decimal" id="yorunge_2_0" aria-label="Kütle çekimi ve yörünge, 2. satır: Tahmin: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_2_1" aria-label="Kütle çekimi ve yörünge, 2. satır: Simülasyon: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_2_2" aria-label="Kütle çekimi ve yörünge, 2. satır: Hesap: T = 2π√(r³/GM) (saat)"></td></tr><tr><th scope="row" class="kos">r = 2,0 R⊕<br>M = 4,0 M⊕</th><td><input type="text" inputmode="decimal" id="yorunge_3_0" aria-label="Kütle çekimi ve yörünge, 3. satır: Tahmin: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_3_1" aria-label="Kütle çekimi ve yörünge, 3. satır: Simülasyon: T (saat)"></td><td><input type="text" inputmode="decimal" id="yorunge_3_2" aria-label="Kütle çekimi ve yörünge, 3. satır: Hesap: T = 2π√(r³/GM) (saat)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="yorunge_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="yorunge_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="yorunge_y1">1. Uzaklığı 4 katına çıkar: periyot kaç katına çıktı?</label><textarea id="yorunge_y1" rows="3"></textarea>
+<label class="soru" for="yorunge_y2">2. Gezegen kütlesi artınca uydu neden hızlanır?</label><textarea id="yorunge_y2" rows="3"></textarea>
+<label class="soru" for="yorunge_y3">3. Uydunun kütlesi neden formülde yok?</label><textarea id="yorunge_y3" rows="3"></textarea>
+</section>
+</form>
+<script>
+(function(){
+var sec=[].slice.call(document.querySelectorAll('.deney')),bt=[].slice.call(document.querySelectorAll('[data-goster]')),sc=document.getElementById('secim'),f=document.getElementById('foy');
+var GE=/^(yatay|viraj|dikey|acisal|yorunge|hepsi)$/;
+function boyla(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,64)+'px';}
+function hepsiBoyla(){[].forEach.call(f.querySelectorAll('textarea'),function(t){if(t.offsetParent!==null||window.__yaz)boyla(t);});}
+function goster(id){var ilk=true;sec.forEach(function(s){var g=(id==='hepsi'||s.id==='d-'+id);s.hidden=!g;s.classList.toggle('sonraki',g&&!ilk);if(g)ilk=false;});bt.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-goster')===id));});try{history.replaceState(null,'','#'+id);}catch(e){}hepsiBoyla();}
+sc.hidden=false;
+var h=(location.hash||'').slice(1);if(!GE.test(h))h='yatay';
+bt.forEach(function(b){b.addEventListener('click',function(){goster(b.getAttribute('data-goster'));});});
+goster(h);
+window.addEventListener('hashchange',function(){var k=(location.hash||'').slice(1);if(GE.test(k))goster(k);});
+f.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')boyla(e.target);});
+document.getElementById('yaz').addEventListener('click',function(){window.__yaz=1;hepsiBoyla();window.print();window.__yaz=0;});
+window.addEventListener('beforeprint',function(){window.__yaz=1;hepsiBoyla();});window.addEventListener('afterprint',function(){window.__yaz=0;});
+document.getElementById('temizle').addEventListener('click',function(){if(window.confirm('Föydeki tüm yazdıkların silinsin mi?')){f.reset();[].forEach.call(f.querySelectorAll('textarea'),function(t){t.style.height='';});}});
+})();
+</script>
+</main>
+<footer class="pfooter"><div class="pwrap">
+  <nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav>
+  <p class="fline">© Physics Studio Interactive · TikTok, Instagram ve YouTube: @physics.studio0</p>
+</div></footer>
+<script src="sayfa.js"></script>
+<script src="ortak.js"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script>
+<script src="editoryal-sayfa.js?v=d64" defer></script>
+<script src="/pwa.js?v=zzzj1" defer></script>
+</body>
+</html>

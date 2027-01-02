@@ -1,0 +1,2236 @@
+{
+ "akiskan": {
+  "ad": "Akışkanlar Laboratuvarı",
+  "anaGrup": "Sıvılar",
+  "ekGrup": "Akış ve Basınç",
+  "modlar": [
+   {
+    "id": "bernoulli",
+    "ad": "Bernoulli İlkesi",
+    "ipucu": "Boruyu daralt: hız ve basınç nasıl değişiyor?",
+    "ayar": [
+     [
+      "v",
+      "Giriş sürati v₁",
+      0.5,
+      3,
+      0.1,
+      "m/s",
+      1,
+      2
+     ],
+     [
+      "k",
+      "Daralma oranı A₁/A₂",
+      1,
+      4,
+      0.1,
+      "",
+      1,
+      2
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Dar kısımda basınç ne kadar düşer?",
+     "soru": "P₁ − P₂ kaç kPa’dır? (su, 1000 kg/m³)",
+     "birim": "kPa",
+     "hane": 2,
+     "sorular": [
+      "Daralma oranı 2 katına çıkınca sürat ne oldu?",
+      "Dar yerde sütun neden alçak?",
+      "Bu ilke uçak kanadında nasıl görülür?"
+     ]
+    }
+   },
+   {
+    "id": "manometre",
+    "ad": "Manometre",
+    "ipucu": "Kollardaki seviye farkı gazın basıncını söyler.",
+    "ayar": [
+     [
+      "h",
+      "Seviye farkı h (açık kol − gaz kolu)",
+      -30,
+      30,
+      1,
+      "cm",
+      0,
+      12
+     ],
+     [
+      "P0",
+      "Açık hava basıncı",
+      70,
+      101.3,
+      0.1,
+      "kPa",
+      1,
+      101.3
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Gazın basıncı kaç kPa?",
+     "soru": "Gazın basıncı kaç kPa’dır? (cıva 13600, su 1000 kg/m³, g = 9,8)",
+     "birim": "kPa",
+     "hane": 1,
+     "sorular": [
+      "h negatifken gazın basıncı için ne söylenir?",
+      "Neden hassas ölçümde su, büyük basınçta cıva kullanılır?",
+      "Açık hava basıncı azalırsa aynı h neyi gösterir?"
+     ]
+    }
+   },
+   {
+    "id": "acikhava",
+    "ad": "Açık Hava Basıncı",
+    "ipucu": "Yükseğe çık: cıva sütunu nasıl kısalıyor?",
+    "ayar": [
+     [
+      "y",
+      "Deniz seviyesinden yükseklik",
+      0,
+      9000,
+      100,
+      "m",
+      0,
+      0
+     ],
+     [
+      "d",
+      "Cam borunun çapı",
+      1,
+      4,
+      0.5,
+      "cm",
+      1,
+      2
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Torricelli borusunda cıva kaç cm?",
+     "soru": "Cıva sütununun yüksekliği kaç cm’dir? Bağıntılar: P = 101,3·e^(−y/8400) kPa (y metre), h = P / (13600·9,8) (P paskal, h metre; cm için ×100).",
+     "birim": "cm",
+     "hane": 0,
+     "sorular": [
+      "Boru çapını değiştirince sütun değişti mi? Neden?",
+      "Dağın tepesinde sütun neden kısaldı?",
+      "Cıva yerine su kullanılsaydı boru kaç metre olmalıydı?"
+     ]
+    }
+   },
+   {
+    "id": "kati",
+    "ad": "Katı Basıncı",
+    "ipucu": "Ağırlığı ve taban alanını değiştir; zemine ne kadar battığını izle.",
+    "ayar": [
+     [
+      "F",
+      "Cismin ağırlığı F",
+      50,
+      500,
+      10,
+      "N",
+      0,
+      200
+     ],
+     [
+      "A",
+      "Taban alanı A",
+      50,
+      500,
+      10,
+      "cm²",
+      0,
+      100
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Zemine etki eden basınç",
+     "soru": "Basınç kaç kPa olur?",
+     "birim": "kPa",
+     "hane": 1,
+     "sorular": [
+      "Alanı iki katına çıkar: basınç ne oldu?",
+      "Ağırlığı iki katına çıkar: basınç ne oldu?",
+      "Kar ayakkabısı neden geniştir?"
+     ]
+    }
+   },
+   {
+    "id": "hidrolik",
+    "ad": "Hidrolik Sistem",
+    "ipucu": "Küçük pistonu it; büyük pistonun kaldırdığı kuvveti gör.",
+    "ayar": [
+     [
+      "F1",
+      "Uygulanan kuvvet F₁",
+      10,
+      200,
+      10,
+      "N",
+      0,
+      50
+     ],
+     [
+      "A1",
+      "Küçük piston alanı A₁",
+      5,
+      50,
+      5,
+      "cm²",
+      0,
+      10
+     ],
+     [
+      "A2",
+      "Büyük piston alanı A₂",
+      50,
+      500,
+      10,
+      "cm²",
+      0,
+      200
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kaç newton kaldırır?",
+     "soru": "Büyük pistondaki F₂ kuvveti kaç N olur?",
+     "birim": "N",
+     "hane": 0,
+     "sorular": [
+      "Küçük pistonun aldığı yol neden daha uzun?",
+      "Kuvvet kazanırken enerjiden kazanılır mı?"
+     ]
+    }
+   }
+  ]
+ },
+ "cember": {
+  "ad": "Dönme Hareketi Laboratuvarı",
+  "anaGrup": "Çembersel Hareket",
+  "ekGrup": "Dönme ve Yörünge",
+  "modlar": [
+   {
+    "id": "acisal",
+    "ad": "Açısal Momentum",
+    "ipucu": "Dönen kişi kollarını içeri çeker. Başlat’a bas.",
+    "ayar": [
+     [
+      "w",
+      "İlk dönme hızı",
+      0.3,
+      1.5,
+      0.1,
+      "tur/s",
+      1,
+      0.5
+     ],
+     [
+      "r1",
+      "İlk kol uzaklığı r₁",
+      0.5,
+      0.9,
+      0.05,
+      "m",
+      2,
+      0.8
+     ],
+     [
+      "r2",
+      "Son kol uzaklığı r₂",
+      0.15,
+      0.45,
+      0.05,
+      "m",
+      2,
+      0.2
+     ],
+     [
+      "m",
+      "Elindeki her ağırlık",
+      1,
+      5,
+      0.5,
+      "kg",
+      1,
+      3
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kollar kapanınca hız ne olur?",
+     "soru": "Kollar r₂’ye gelince dönme hızı kaç tur/s olur?",
+     "birim": "tur/s",
+     "hane": 2,
+     "sorular": [
+      "Açısal momentum neden değişmedi?",
+      "Ağırlıkları artır: hızlanma oranı nasıl değişti?",
+      "Buz patencisi hızlanmak için ne yapar?"
+     ]
+    }
+   },
+   {
+    "id": "yorunge",
+    "ad": "Kütle Çekimi",
+    "ipucu": "Uydunun uzaklığını ve gezegenin kütlesini değiştir.",
+    "ayar": [
+     [
+      "r",
+      "Merkezden uzaklık r",
+      1.1,
+      6,
+      0.1,
+      "R⊕",
+      1,
+      2
+     ],
+     [
+      "M",
+      "Gezegen kütlesi",
+      0.5,
+      4,
+      0.5,
+      "M⊕",
+      1,
+      1
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Uydu bir turu kaç saatte atar?",
+     "soru": "Uydunun periyodu kaç saattir?",
+     "birim": "saat",
+     "hane": 2,
+     "sorular": [
+      "Uzaklığı 4 katına çıkar: periyot kaç katına çıktı?",
+      "Gezegen kütlesi artınca uydu neden hızlanır?",
+      "Uydunun kütlesi neden formülde yok?"
+     ]
+    }
+   }
+  ]
+ },
+ "dalga": {
+  "ad": "Dalga Laboratuvarı",
+  "anaGrup": "Dalga Hareketi",
+  "ekGrup": "Ses ve Dalga Olayları",
+  "modlar": [
+   {
+    "id": "duran",
+    "ad": "Duran Dalga",
+    "ipucu": "İki ucu bağlı telde düğüm ve karın noktalarını say.",
+    "ayar": [
+     [
+      "n",
+      "Harmonik sayısı n",
+      1,
+      6,
+      1,
+      "",
+      0,
+      2
+     ],
+     [
+      "v",
+      "Dalga sürati",
+      20,
+      100,
+      5,
+      "m/s",
+      0,
+      40
+     ],
+     [
+      "L",
+      "Tel uzunluğu",
+      0.5,
+      2,
+      0.1,
+      "m",
+      1,
+      1
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Tel hangi frekansta titreşir?",
+     "soru": "Frekans kaç Hz’dir?",
+     "birim": "Hz",
+     "hane": 1,
+     "sorular": [
+      "n artınca düğüm sayısı nasıl değişti?",
+      "Tel uzayınca ses kalınlaşır mı incelir mi?",
+      "Düğüm noktasına dokunursan titreşim neden sürer?"
+     ]
+    }
+   },
+   {
+    "id": "kirinim",
+    "ad": "Tek Yarıkta Kırınım",
+    "ipucu": "Yarığı daralt: perdedeki desen genişliyor mu?",
+    "ayar": [
+     [
+      "lam",
+      "Dalga boyu",
+      400,
+      700,
+      10,
+      "nm",
+      0,
+      550
+     ],
+     [
+      "a",
+      "Yarık genişliği",
+      5,
+      20,
+      1,
+      "µm",
+      0,
+      10
+     ],
+     [
+      "D",
+      "Perde uzaklığı",
+      1,
+      2,
+      0.1,
+      "m",
+      1,
+      1.5
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Ortadaki aydınlık saçak kaç cm?",
+     "soru": "Orta aydınlığın genişliği kaç cm’dir?",
+     "birim": "cm",
+     "hane": 1,
+     "sorular": [
+      "Yarığı yarıya indirince desen ne oldu?",
+      "Kırmızı ışık mı mavi ışık mı daha çok yayılır?",
+      "Orta saçak neden diğerlerinden iki kat geniş?"
+     ]
+    }
+   },
+   {
+    "id": "desibel",
+    "ad": "Ses Şiddeti ve Desibel",
+    "ipucu": "Kaynaktan uzaklaştıkça desibel nasıl düşüyor?",
+    "ayar": [
+     [
+      "P",
+      "Kaynağın gücü",
+      0.1,
+      10,
+      0.1,
+      "W",
+      1,
+      1
+     ],
+     [
+      "r",
+      "Uzaklık",
+      1,
+      50,
+      1,
+      "m",
+      0,
+      10
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Dinleyici kaç desibel duyar?",
+     "soru": "Ses düzeyi kaç dB’dir?",
+     "birim": "dB",
+     "hane": 0,
+     "sorular": [
+      "Uzaklığı 2 katına çıkar: kaç dB azaldı?",
+      "Gücü 10 katına çıkarınca kaç dB arttı?",
+      "Neden şiddet uzaklığın karesiyle azalıyor?"
+     ]
+    }
+   }
+  ]
+ },
+ "elektrik": {
+  "ad": "Elektrik Laboratuvarı",
+  "anaGrup": "Devre ve Alan",
+  "ekGrup": "Alternatif Akım ve Devreler",
+  "modlar": [
+   {
+    "id": "ac",
+    "ad": "Alternatif Akım",
+    "ipucu": "Lambanın parlaklığı anlık güce göre değişir. Gösterim yavaşlatılmıştır.",
+    "ayar": [
+     [
+      "Vm",
+      "En büyük gerilim",
+      20,
+      325,
+      5,
+      "V",
+      0,
+      100
+     ],
+     [
+      "R",
+      "Direnç",
+      20,
+      200,
+      10,
+      "Ω",
+      0,
+      50
+     ],
+     [
+      "f",
+      "Frekans",
+      10,
+      100,
+      10,
+      "Hz",
+      0,
+      50
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Voltmetre kaç volt gösterir?",
+     "soru": "Etkin gerilim kaç V’tur?",
+     "birim": "V",
+     "hane": 1,
+     "sorular": [
+      "Frekansı değiştir: etkin değer değişti mi?",
+      "Gerilimi 2 katına çıkarınca güç kaç katına çıktı?",
+      "Ortalama gerilim sıfırken lamba neden yanıyor?"
+     ]
+    }
+   },
+   {
+    "id": "rlc",
+    "ad": "RLC Rezonansı",
+    "ipucu": "Frekansı gezdir; akımın en büyük olduğu yeri bul.",
+    "ayar": [
+     [
+      "f",
+      "Frekans",
+      10,
+      500,
+      5,
+      "Hz",
+      0,
+      60
+     ],
+     [
+      "L",
+      "Bobin L",
+      10,
+      200,
+      10,
+      "mH",
+      0,
+      100
+     ],
+     [
+      "C",
+      "Sığa C",
+      10,
+      200,
+      10,
+      "µF",
+      0,
+      50
+     ],
+     [
+      "R",
+      "Direnç R",
+      5,
+      100,
+      5,
+      "Ω",
+      0,
+      20
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Devre hangi frekansta rezonansa girer?",
+     "soru": "Rezonans frekansı kaç Hz’dir?",
+     "birim": "Hz",
+     "hane": 0,
+     "sorular": [
+      "Rezonansta XL ile XC arasında ne ilişki var?",
+      "R’yi büyütünce tepe nasıl değişti?",
+      "C’yi 4 katına çıkarınca f₀ kaç katına indi?"
+     ]
+    }
+   },
+   {
+    "id": "trafo",
+    "ad": "Transformatör",
+    "ipucu": "Sarım sayılarını değiştir: gerilim yükseliyor mu, düşüyor mu?",
+    "ayar": [
+     [
+      "V1",
+      "Giriş gerilimi V₁",
+      10,
+      230,
+      10,
+      "V",
+      0,
+      120
+     ],
+     [
+      "N1",
+      "Birincil sarım N₁",
+      100,
+      2000,
+      100,
+      "",
+      0,
+      1000
+     ],
+     [
+      "N2",
+      "İkincil sarım N₂",
+      100,
+      2000,
+      100,
+      "",
+      0,
+      500
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Çıkışta kaç volt olur?",
+     "soru": "İkincil gerilim V₂ kaç V’tur?",
+     "birim": "V",
+     "hane": 1,
+     "sorular": [
+      "Gerilim yükselince akım neden azalıyor?",
+      "Transformatör doğru akımla neden çalışmaz?",
+      "Elektrik uzağa neden yüksek gerilimle taşınır?"
+     ]
+    }
+   },
+   {
+    "id": "rc",
+    "ad": "RC Devresi",
+    "ipucu": "Kondansatör önce dolar, sonra direnç üzerinden boşalır.",
+    "ayar": [
+     [
+      "V",
+      "Üreteç gerilimi",
+      2,
+      12,
+      1,
+      "V",
+      0,
+      9
+     ],
+     [
+      "R",
+      "Direnç",
+      1,
+      100,
+      1,
+      "kΩ",
+      0,
+      20
+     ],
+     [
+      "C",
+      "Sığa",
+      10,
+      1000,
+      10,
+      "µF",
+      0,
+      200
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Zaman sabiti kaç saniye?",
+     "soru": "τ kaç s’dir?",
+     "birim": "s",
+     "hane": 2,
+     "sorular": [
+      "Bir τ sonunda kondansatör yüzde kaç doldu?",
+      "Üreteç gerilimi τ’yu değiştirdi mi?",
+      "Dolma eğrisi neden gittikçe yataylaşıyor?"
+     ]
+    }
+   },
+   {
+    "id": "kirchhoff",
+    "ad": "Kirchhoff Kuralları",
+    "ipucu": "Üç koldaki akımları izle: düğüme giren, çıkana eşit.",
+    "ayar": [
+     [
+      "E1",
+      "Üreteç ε₁",
+      0,
+      12,
+      1,
+      "V",
+      0,
+      9
+     ],
+     [
+      "E2",
+      "Üreteç ε₂",
+      0,
+      12,
+      1,
+      "V",
+      0,
+      9
+     ],
+     [
+      "R1",
+      "Direnç R₁",
+      1,
+      20,
+      1,
+      "Ω",
+      0,
+      3
+     ],
+     [
+      "R2",
+      "Direnç R₂",
+      1,
+      20,
+      1,
+      "Ω",
+      0,
+      6
+     ],
+     [
+      "R3",
+      "Direnç R₃",
+      1,
+      20,
+      1,
+      "Ω",
+      0,
+      6
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Orta koldan kaç amper geçer?",
+     "soru": "I₃ kaç A’dir?",
+     "birim": "A",
+     "hane": 2,
+     "sorular": [
+      "Bir koldaki ok ters döndüğünde o üretece ne oluyor?",
+      "Düğüm kuralı hangi korunum yasasından gelir?",
+      "İlmek kuralı hangi korunum yasasından gelir?"
+     ]
+    }
+   }
+  ]
+ },
+ "enerji": {
+  "ad": "Enerji ve Momentum Laboratuvarı",
+  "anaGrup": "Enerji",
+  "ekGrup": "Momentum",
+  "modlar": [
+   {
+    "id": "carpisma",
+    "ad": "Çarpışma",
+    "ipucu": "İki arabanın kütlesini ve hızını ayarla, Başlat’a bas.",
+    "ayar": [
+     [
+      "m1",
+      "1. arabanın kütlesi",
+      0.5,
+      5,
+      0.5,
+      "kg",
+      1,
+      2
+     ],
+     [
+      "v1",
+      "1. arabanın hızı",
+      1,
+      6,
+      0.5,
+      "m/s",
+      1,
+      4
+     ],
+     [
+      "m2",
+      "2. arabanın kütlesi",
+      0.5,
+      5,
+      0.5,
+      "kg",
+      1,
+      1
+     ],
+     [
+      "v2",
+      "2. arabanın hızı (− sola)",
+      -4,
+      0.5,
+      0.5,
+      "m/s",
+      1,
+      0
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Çarpışmadan sonra 2. araba ne kadar hızlanır?",
+     "soru": "2. arabanın son hızı kaç m/s olur? (sola ise −)",
+     "birim": "m/s",
+     "hane": 2,
+     "sorular": [
+      "Kütleler eşit ve 2. araba duruyorken esnek çarpışmada ne oldu?",
+      "Yapışarak çarpışmada kinetik enerji korundu mu? Fark nereye gitti?",
+      "Toplam momentum çarpışmadan önce ve sonra aynı mı?"
+     ]
+    }
+   },
+   {
+    "id": "itme",
+    "ad": "İtme",
+    "ipucu": "Duran kutuya belli bir süre sabit kuvvet uygulanır.",
+    "ayar": [
+     [
+      "F",
+      "Kuvvet F",
+      5,
+      50,
+      5,
+      "N",
+      0,
+      20
+     ],
+     [
+      "dt",
+      "Etki süresi Δt",
+      0.2,
+      3,
+      0.2,
+      "s",
+      1,
+      1
+     ],
+     [
+      "m",
+      "Kütle m",
+      1,
+      10,
+      0.5,
+      "kg",
+      1,
+      4
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kutu hangi hıza ulaşır?",
+     "soru": "Kuvvet kalktığında kutunun hızı kaç m/s olur?",
+     "birim": "m/s",
+     "hane": 2,
+     "sorular": [
+      "Kuvveti yarıya indirip süreyi 2 katına çıkar: ne oldu?",
+      "Hava yastığı süreyi uzatır. Kuvvet neden azalır?",
+      "Aynı itme daha ağır kutuda neden daha küçük hız verir?"
+     ]
+    }
+   }
+  ]
+ },
+ "manyetizma": {
+  "err": "ReferenceError: EKCFG is not defined"
+ },
+ "optik": {
+  "ad": "Optik Laboratuvarı",
+  "anaGrup": "Görüntü ve Kırılma",
+  "ekGrup": "Işık Olayları",
+  "modlar": [
+   {
+    "id": "prizma",
+    "ad": "Prizma",
+    "ipucu": "Gelme açısını değiştir: sapma açısı ne zaman en küçük oluyor?",
+    "ayar": [
+     [
+      "i",
+      "Gelme açısı",
+      20,
+      80,
+      1,
+      "°",
+      0,
+      50
+     ],
+     [
+      "A",
+      "Prizma tepe açısı",
+      30,
+      55,
+      1,
+      "°",
+      0,
+      45
+     ],
+     [
+      "n",
+      "Kırılma indisi n",
+      1.4,
+      1.7,
+      0.01,
+      "",
+      2,
+      1.5
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Işın kaç derece sapar?",
+     "soru": "Sapma açısı kaç derecedir?",
+     "birim": "°",
+     "hane": 1,
+     "sorular": [
+      "Hangi renk daha çok saptı?",
+      "Tepe açısı büyüyünce sapma ne oldu?",
+      "Beyaz ışık neden renklere ayrılır?"
+     ]
+    }
+   },
+   {
+    "id": "fiber",
+    "ad": "Fiber Optik",
+    "ipucu": "Açıyı sınır açısının altına indir: ışık nereye gidiyor?",
+    "ayar": [
+     [
+      "q",
+      "Duvara gelme açısı",
+      50,
+      88,
+      1,
+      "°",
+      0,
+      75
+     ],
+     [
+      "n1",
+      "Çekirdek indisi n₁",
+      1.45,
+      1.6,
+      0.01,
+      "",
+      2,
+      1.5
+     ],
+     [
+      "n2",
+      "Kılıf indisi n₂",
+      1.3,
+      1.44,
+      0.01,
+      "",
+      2,
+      1.4
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Sınır açısı kaç derece?",
+     "soru": "Tam yansıma için sınır açısı kaç derecedir?",
+     "birim": "°",
+     "hane": 1,
+     "sorular": [
+      "Kılıf indisi artınca sınır açısı nasıl değişti?",
+      "Kılıfın indisi neden çekirdekten küçük olmalı?",
+      "Fiber internet neden ışığı çok az kayıpla taşır?"
+     ]
+    }
+   },
+   {
+    "id": "goz",
+    "ad": "Göz Kusurları",
+    "ipucu": "Gözlük numarasını ayarla: görüntüyü retinaya düşür.",
+    "ayar": [
+     [
+      "D",
+      "Kusurun derecesi",
+      0.5,
+      6,
+      0.25,
+      "D",
+      2,
+      3
+     ],
+     [
+      "G",
+      "Gözlük merceği",
+      -6,
+      6,
+      0.25,
+      "D",
+      2,
+      0
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Miyop göz en fazla nereyi net görür?",
+     "soru": "Gözlüksüz en uzak net nokta kaç cm’dir?",
+     "birim": "cm",
+     "hane": 0,
+     "sorular": [
+      "Derece 2 katına çıkınca uzak nokta ne oldu?",
+      "Miyopta neden kalın kenarlı mercek gerekir?",
+      "Hipermetrop göz yakını neden zor görür?"
+     ]
+    }
+   },
+   {
+    "id": "golge",
+    "ad": "Gölge",
+    "ipucu": "Kaynağı büyüt: yarı gölge nasıl oluşuyor?",
+    "ayar": [
+     [
+      "a",
+      "Kaynak–cisim uzaklığı",
+      20,
+      50,
+      1,
+      "cm",
+      0,
+      30
+     ],
+     [
+      "L",
+      "Kaynak–perde uzaklığı",
+      60,
+      150,
+      5,
+      "cm",
+      0,
+      90
+     ],
+     [
+      "h",
+      "Cismin boyu",
+      5,
+      15,
+      1,
+      "cm",
+      0,
+      10
+     ],
+     [
+      "s",
+      "Kaynağın boyu (0: noktasal)",
+      0,
+      10,
+      1,
+      "cm",
+      0,
+      0
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Tam gölge kaç cm?",
+     "soru": "Perdedeki tam gölgenin boyu kaç cm’dir?",
+     "birim": "cm",
+     "hane": 1,
+     "sorular": [
+      "Perdeyi uzaklaştırınca gölge ne oldu?",
+      "Yarı gölge hangi kaynakta oluşur?",
+      "Noktasal kaynakta cismi kaynağa yaklaştırınca gölge neden büyür?"
+     ]
+    }
+   }
+  ]
+ },
+ "sarkac": {
+  "ad": "Salınım Laboratuvarı",
+  "anaGrup": "Sarkaçlar",
+  "ekGrup": "Yay ve Rezonans",
+  "modlar": [
+   {
+    "id": "yay",
+    "ad": "Yay Salınımı",
+    "ipucu": "Kütleyi aşağı çekip bırakılan yay.",
+    "ayar": [
+     [
+      "m",
+      "Kütle m",
+      0.2,
+      3,
+      0.1,
+      "kg",
+      1,
+      1
+     ],
+     [
+      "k",
+      "Yay sabiti k",
+      10,
+      100,
+      5,
+      "N/m",
+      0,
+      40
+     ],
+     [
+      "A",
+      "Genlik A",
+      5,
+      30,
+      1,
+      "cm",
+      0,
+      15
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Periyot neye bağlı?",
+     "soru": "Bir tam salınım kaç saniye sürer?",
+     "birim": "s",
+     "hane": 2,
+     "sorular": [
+      "Genliği 2 katına çıkar: periyot değişti mi?",
+      "Periyodu 2 katına çıkarmak için kütleyi kaç kat artırmalısın?",
+      "Yay sertleşince ne oldu?"
+     ]
+    }
+   },
+   {
+    "id": "rezonans",
+    "ad": "Rezonans",
+    "ipucu": "Yayın ucu sürekli itiliyor. İtme frekansını değiştir.",
+    "ayar": [
+     [
+      "f",
+      "İtme frekansı",
+      0.2,
+      2.5,
+      0.05,
+      "Hz",
+      2,
+      0.5
+     ],
+     [
+      "m",
+      "Kütle m",
+      0.5,
+      2,
+      0.1,
+      "kg",
+      1,
+      1
+     ],
+     [
+      "k",
+      "Yay sabiti k",
+      10,
+      80,
+      5,
+      "N/m",
+      0,
+      40
+     ],
+     [
+      "b",
+      "Sönüm",
+      0.3,
+      3,
+      0.1,
+      "kg/s",
+      1,
+      0.8
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Yayın doğal frekansı kaç hertz?",
+     "soru": "Bu yayın doğal frekansı kaç Hz?",
+     "birim": "Hz",
+     "hane": 2,
+     "sorular": [
+      "İtme frekansını doğal frekansa getir: ne oldu?",
+      "Sönümü artır: tepe nasıl değişti?",
+      "Salıncakta neden belli aralıklarla itersin?"
+     ]
+    }
+   }
+  ]
+ },
+ "termodinamik": {
+  "ad": "Termodinamik Laboratuvarı",
+  "anaGrup": "Isı ve Gaz",
+  "ekGrup": "İletim ve Isınma",
+  "modlar": [
+   {
+    "id": "makine",
+    "ad": "Isı Makinesi",
+    "ipucu": "Sıcak kaynaktan ısı alınır; bir kısmı işe döner, kalanı soğuk kaynağa verilir.",
+    "ayar": [
+     [
+      "Th",
+      "Sıcak kaynak T₁",
+      400,
+      900,
+      10,
+      "K",
+      0,
+      600
+     ],
+     [
+      "Tc",
+      "Soğuk kaynak T₂",
+      200,
+      390,
+      10,
+      "K",
+      0,
+      300
+     ],
+     [
+      "Q",
+      "Alınan ısı Q₁",
+      100,
+      1000,
+      50,
+      "J",
+      0,
+      500
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "İdeal makine kaç joule iş yapar?",
+     "soru": "Makinenin yaptığı iş kaç J olur?",
+     "birim": "J",
+     "hane": 0,
+     "sorular": [
+      "Soğuk kaynağın sıcaklığını düşür: iş nasıl değişti?",
+      "Alınan ısının neden tamamı işe dönmüyor?",
+      "Q₁, W ve Q₂ arasında nasıl bir ilişki var?"
+     ]
+    }
+   },
+   {
+    "id": "iletim",
+    "ad": "Isı İletimi",
+    "ipucu": "Çubuğun bir ucu sıcak, diğer ucu soğuk tutuluyor.",
+    "ayar": [
+     [
+      "dT",
+      "Sıcaklık farkı ΔT",
+      10,
+      200,
+      10,
+      "°C",
+      0,
+      80
+     ],
+     [
+      "A",
+      "Kesit alanı A",
+      1,
+      20,
+      1,
+      "cm²",
+      0,
+      5
+     ],
+     [
+      "L",
+      "Çubuk uzunluğu L",
+      0.1,
+      1,
+      0.05,
+      "m",
+      2,
+      0.5
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Saniyede kaç joule ısı iletilir?",
+     "soru": "Kararlı durumda ısı akış hızı kaç W olur?",
+     "birim": "W",
+     "hane": 2,
+     "sorular": [
+      "Kesit alanını 2 katına çıkar: akış ne oldu?",
+      "Bakır yerine cam kullan. Tencere sapları neden metal değil?",
+      "Uzunluğu 2 katına çıkarınca ne oldu?"
+     ]
+    }
+   },
+   {
+    "id": "isinma",
+    "ad": "Isınma ve Öz Isı",
+    "ipucu": "Maddeyi ve kütleyi seç, ısıtıcıyı çalıştır.",
+    "ayar": [
+     [
+      "m",
+      "Kütle m",
+      0.5,
+      3,
+      0.5,
+      "kg",
+      1,
+      1
+     ],
+     [
+      "G",
+      "Isıtıcı gücü",
+      100,
+      1000,
+      50,
+      "W",
+      0,
+      500
+     ],
+     [
+      "sn",
+      "Isıtma süresi",
+      30,
+      300,
+      30,
+      "s",
+      0,
+      120
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Sıcaklık kaç derece artar?",
+     "soru": "Sıcaklık artışı ΔT kaç °C olur?",
+     "birim": "°C",
+     "hane": 1,
+     "sorular": [
+      "Aynı ısıyla su mu demir mi daha çok ısınır? Neden?",
+      "Kütleyi iki katına çıkar: ΔT ne oldu?",
+      "Isının tamamı gerçekten maddeye geçer mi?"
+     ]
+    }
+   }
+  ]
+ },
+ "kuvvet": {
+  "ad": "Kuvvet Laboratuvarı",
+  "anaGrup": null,
+  "ekGrup": null,
+  "modlar": [
+   {
+    "id": "egik",
+    "ad": "Eğik Düzlem",
+    "ipucu": "Açıyı ve sürtünmeyi ayarla, kutuyu bırak.",
+    "ayar": [
+     [
+      "th",
+      "Eğim açısı θ",
+      5,
+      60,
+      1,
+      "°",
+      0,
+      30
+     ],
+     [
+      "mu",
+      "Sürtünme katsayısı μ",
+      0,
+      1,
+      0.05,
+      "",
+      2,
+      0.2
+     ],
+     [
+      "m",
+      "Kütle m",
+      1,
+      10,
+      0.5,
+      "kg",
+      1,
+      2
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kutu hangi ivmeyle kayar?",
+     "soru": "Kutunun ivmesi kaç m/s² olur? (kaymazsa 0)",
+     "birim": "m/s²",
+     "hane": 2,
+     "sorular": [
+      "Kütleyi değiştir: ivme değişti mi? Neden?",
+      "Kutunun kaymaya başladığı açıyı bul. tanθ ile μ’yü karşılaştır.",
+      "μ = 0 iken ivme neye eşit?"
+     ]
+    }
+   },
+   {
+    "id": "surtunme",
+    "ad": "Sürtünme",
+    "ipucu": "Yatay zeminde kutuyu iten kuvveti artır.",
+    "ayar": [
+     [
+      "F",
+      "Uygulanan kuvvet F",
+      0,
+      100,
+      2,
+      "N",
+      0,
+      30
+     ],
+     [
+      "m",
+      "Kütle m",
+      2,
+      10,
+      1,
+      "kg",
+      0,
+      5
+     ],
+     [
+      "ms",
+      "Statik μₛ",
+      0.2,
+      1,
+      0.05,
+      "",
+      2,
+      0.5
+     ],
+     [
+      "mk",
+      "Kinetik μₖ",
+      0.1,
+      0.9,
+      0.05,
+      "",
+      2,
+      0.4
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kutu hangi ivmeyle gider?",
+     "soru": "Kutunun ivmesi kaç m/s² olur? (durursa 0)",
+     "birim": "m/s²",
+     "hane": 2,
+     "sorular": [
+      "Kutuyu harekete geçiren en küçük kuvvet kaç N?",
+      "Kayma başlayınca sürtünme neden azaldı?",
+      "Kütle artınca eşik kuvvet nasıl değişti?"
+     ]
+    }
+   },
+   {
+    "id": "tork",
+    "ad": "Tork ve Denge",
+    "ipucu": "Tahterevallinin iki yanına kütle koy.",
+    "ayar": [
+     [
+      "m1",
+      "Sol kütle m₁",
+      1,
+      10,
+      0.5,
+      "kg",
+      1,
+      4
+     ],
+     [
+      "d1",
+      "Sol uzaklık d₁",
+      0.2,
+      2,
+      0.1,
+      "m",
+      1,
+      1.5
+     ],
+     [
+      "m2",
+      "Sağ kütle m₂",
+      1,
+      10,
+      0.5,
+      "kg",
+      1,
+      6
+     ],
+     [
+      "d2",
+      "Sağ uzaklık d₂",
+      0.2,
+      2,
+      0.1,
+      "m",
+      1,
+      0.6
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Denge için sağ kütle nereye konmalı?",
+     "soru": "Dengede olması için d₂ kaç metre olmalı?",
+     "birim": "m",
+     "hane": 2,
+     "sorular": [
+      "Bulduğun uzaklığı d₂’ye yaz: denge sağlandı mı?",
+      "Sağ kütle 2 katına çıkarsa denge uzaklığı ne olur?",
+      "Kapı kolu neden menteşeden uzaktadır?"
+     ]
+    }
+   },
+   {
+    "id": "vektor",
+    "ad": "Vektör Toplama",
+    "ipucu": "İki kuvveti ve aralarındaki açıyı değiştir; bileşkeyi izle.",
+    "ayar": [
+     [
+      "a",
+      "Kuvvet F₁",
+      1,
+      10,
+      1,
+      "N",
+      0,
+      6
+     ],
+     [
+      "b",
+      "Kuvvet F₂",
+      1,
+      10,
+      1,
+      "N",
+      0,
+      8
+     ],
+     [
+      "th",
+      "Aradaki açı θ",
+      0,
+      180,
+      5,
+      "°",
+      0,
+      90
+     ],
+     [
+      "k",
+      "Sayı k (k·F₁)",
+      -2,
+      2,
+      0.5,
+      "",
+      1,
+      -1
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Bileşke kaç newton?",
+     "soru": "F₁ ile F₂’nin bileşkesi kaç N olur?",
+     "birim": "N",
+     "hane": 1,
+     "sorular": [
+      "Açıyı büyüttükçe bileşke nasıl değişti?",
+      "6 N ve 8 N ile en büyük ve en küçük bileşke kaç N?",
+      "Gösterimi değiştir: sonuç değişti mi?"
+     ]
+    }
+   }
+  ]
+ },
+ "modern-fizik": {
+  "ad": "Modern Fizik Laboratuvarı",
+  "anaGrup": null,
+  "ekGrup": null,
+  "modlar": [
+   {
+    "id": "foto",
+    "ad": "Fotoelektrik",
+    "ipucu": "Her ışık elektron koparır mı? Rengi ve şiddeti ayrı ayrı değiştirip dene.",
+    "ayar": [
+     [
+      "l",
+      "Dalga boyu λ",
+      150,
+      700,
+      10,
+      "nm",
+      0,
+      300
+     ],
+     [
+      "I",
+      "Işık şiddeti",
+      1,
+      10,
+      1,
+      "",
+      0,
+      5
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Kopan elektron ne kadar enerjiyle çıkar?",
+     "soru": "En büyük kinetik enerji kaç eV olur? (kopmazsa 0)",
+     "birim": "eV",
+     "hane": 2,
+     "sorular": [
+      "Her ışık elektron koparır mı? Hangi özelliği belirliyor?",
+      "Koparmayan ışığın şiddetini en yükseğe getir: ne oldu?",
+      "Işık şiddetini artır: enerji mi arttı, elektron sayısı mı?"
+     ]
+    }
+   },
+   {
+    "id": "bohr",
+    "ad": "Hidrojen Atomu",
+    "ipucu": "Elektron üst düzeyden alt düzeye iner, foton yayar.",
+    "ayar": [
+     [
+      "ni",
+      "Üst düzey n",
+      2,
+      6,
+      1,
+      "",
+      0,
+      3
+     ],
+     [
+      "nf",
+      "Alt düzey n",
+      1,
+      5,
+      1,
+      "",
+      0,
+      2
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Yayılan ışığın dalga boyu kaç nm?",
+     "soru": "Geçişte yayılan fotonun dalga boyu kaç nm?",
+     "birim": "nm",
+     "hane": 0,
+     "sorular": [
+      "n = 2’ye inen geçişlerde ışık hangi bölgede?",
+      "n = 1’e inen geçişler neden mor ötesinde?",
+      "Atom neden yalnız belli renkleri yayar?"
+     ]
+    }
+   },
+   {
+    "id": "bozunma",
+    "ad": "Radyoaktif Bozunma",
+    "ipucu": "Her kare bir çekirdek. Zamanla bozunurlar.",
+    "ayar": [
+     [
+      "N",
+      "Başlangıç çekirdek sayısı",
+      100,
+      400,
+      100,
+      "",
+      0,
+      400
+     ],
+     [
+      "T",
+      "Yarı ömür",
+      1,
+      10,
+      0.5,
+      "s",
+      1,
+      3
+     ],
+     [
+      "s",
+      "Geçen süre",
+      1,
+      30,
+      1,
+      "s",
+      0,
+      9
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Süre sonunda kaç çekirdek kalır?",
+     "soru": "Süre bitince beklenen bozunmamış çekirdek sayısı kaç?",
+     "birim": "çekirdek",
+     "hane": 0,
+     "sorular": [
+      "Sahnedeki sayı beklenenle tam aynı mı? Neden?",
+      "Çekirdek sayısını artır: sapma oranı nasıl değişti?",
+      "İki yarı ömür sonunda hepsi bozunur mu?"
+     ]
+    }
+   },
+   {
+    "id": "compton",
+    "ad": "Compton",
+    "ipucu": "Saçılma açısını değiştir: giden dalga ne kadar uzuyor, elektron nereye gidiyor?",
+    "ayar": [
+     [
+      "q",
+      "Saçılma açısı θ",
+      0,
+      150,
+      5,
+      "°",
+      0,
+      90
+     ],
+     [
+      "l",
+      "Gelen fotonun dalga boyu λ",
+      5,
+      100,
+      0.1,
+      "pm",
+      1,
+      10
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Compton’un ölçümü",
+     "soru": "Saçılan fotonun dalga boyu kaç pm uzar?",
+     "birim": "pm",
+     "hane": 2,
+     "sorular": [
+      "λ’yı değiştir: Δλ değişti mi?",
+      "Uzun dalga boyunda dalgaların farkı neden gözle seçilmiyor?",
+      "Elektron neden öne ve aşağı doğru gidiyor?"
+     ]
+    }
+   },
+   {
+    "id": "rutherford",
+    "ad": "Rutherford",
+    "ipucu": "Modeli “Thomson” yap ve geri dönen parçacık kalıyor mu bak.",
+    "ayar": [
+     [
+      "E",
+      "Alfa parçacığının enerjisi",
+      4,
+      8,
+      0.1,
+      "MeV",
+      1,
+      5
+     ],
+     [
+      "Z",
+      "Folyonun atom numarası (altın 79)",
+      29,
+      79,
+      1,
+      "",
+      0,
+      79
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Çekirdek ne kadar küçük?",
+     "soru": "Kafa kafaya gelen alfa çekirdeğe en çok kaç fm yaklaşır?",
+     "birim": "fm",
+     "hane": 1,
+     "sorular": [
+      "Atomun yarıçapı yaklaşık 100 000 fm: d ile karşılaştır.",
+      "Parçacıkların çoğu neden sapmadan geçiyor?",
+      "Thomson modeli geri dönen parçacığı neden açıklayamaz?"
+     ]
+    }
+   },
+   {
+    "id": "millikan",
+    "ad": "Millikan",
+    "ipucu": "Gerilimi ayarla, damlayı havada asılı tut.",
+    "ayar": [
+     [
+      "V",
+      "Plakalar arası gerilim",
+      0,
+      2000,
+      1,
+      "V",
+      0,
+      100
+     ],
+     [
+      "n",
+      "Damladaki fazla elektron sayısı",
+      1,
+      8,
+      1,
+      "",
+      0,
+      3
+     ],
+     [
+      "r",
+      "Damlanın yarıçapı",
+      0.6,
+      1.2,
+      0.05,
+      "µm",
+      2,
+      0.8
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Damlayı askıda tut",
+     "soru": "Damla kaç voltta havada asılı kalır?",
+     "birim": "V",
+     "hane": 0,
+     "sorular": [
+      "Elektron sayısı 2 katına çıkınca denge gerilimi ne olur?",
+      "Millikan yükün kesikli olduğunu nasıl anladı?",
+      "Plakalar kapalıyken damla neden sabit hızla düşer?"
+     ]
+    }
+   },
+   {
+    "id": "thomson",
+    "ad": "Thomson e/m",
+    "ipucu": "Önce gerilimle demeti saptır, sonra B ile ekranda ortaya getir.",
+    "ayar": [
+     [
+      "Va",
+      "Hızlandırma gerilimi",
+      1000,
+      3000,
+      50,
+      "V",
+      0,
+      1500
+     ],
+     [
+      "Vp",
+      "Saptırma plakaları gerilimi",
+      0,
+      300,
+      5,
+      "V",
+      0,
+      200
+     ],
+     [
+      "B",
+      "Manyetik alan B",
+      0,
+      0.35,
+      0.001,
+      "mT",
+      3,
+      0
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Noktayı ortaya getir",
+     "soru": "Kaç mT manyetik alanda demet hiç sapmaz?",
+     "birim": "mT",
+     "hane": 3,
+     "sorular": [
+      "Dengede v = E/B: hız nasıl ölçülür?",
+      "e/m bulmak için sonra hangi alanı kapatırsın?",
+      "e/m’nin büyük çıkması elektron için ne söyler?"
+     ]
+    }
+   },
+   {
+    "id": "franck",
+    "ad": "Franck–Hertz",
+    "ipucu": "Gerilimi yavaşça artır: akım ne zaman düşüyor, tüpte ne parlıyor?",
+    "ayar": [
+     [
+      "V",
+      "Hızlandırma gerilimi",
+      0,
+      30,
+      0.1,
+      "V",
+      1,
+      12
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kaç uyarılma bölgesi?",
+     "soru": "Bu gerilimde tüpte kaç uyarılma bölgesi oluşur?",
+     "birim": "",
+     "hane": 0,
+     "sorular": [
+      "Akım neden her 4,9 V’ta düşüyor?",
+      "Cıva atomu 3 eV’luk elektrondan enerji alır mı?",
+      "Bu deney Bohr modelini nasıl destekler?"
+     ]
+    }
+   },
+   {
+    "id": "davisson",
+    "ad": "Davisson–Germer",
+    "ipucu": "Dedektörü döndür: elektronlar en çok hangi açıda yansıyor?",
+    "ayar": [
+     [
+      "V",
+      "Hızlandırma gerilimi",
+      40,
+      70,
+      1,
+      "V",
+      0,
+      54
+     ],
+     [
+      "a",
+      "Dedektör açısı φ",
+      20,
+      80,
+      1,
+      "°",
+      0,
+      30
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Kırınım tepesi nerede?",
+     "soru": "En güçlü yansıma kaç derecede olur?",
+     "birim": "°",
+     "hane": 0,
+     "sorular": [
+      "Gerilim artınca tepe açısı neden küçülüyor?",
+      "Tanecikler rastgele saçılsaydı ne görürdük?",
+      "Bu deney de Broglie’yi nasıl doğruladı?"
+     ]
+    }
+   },
+   {
+    "id": "yarik",
+    "ad": "Elektronla Çift Yarık",
+    "ipucu": "Elektronlar tek tek gelir. Yarıklara dedektör koyunca ne oluyor?",
+    "ayar": [
+     [
+      "V",
+      "Hızlandırma gerilimi",
+      10,
+      50,
+      1,
+      "kV",
+      0,
+      20
+     ],
+     [
+      "d",
+      "Yarıklar arası uzaklık",
+      0.6,
+      2,
+      0.1,
+      "µm",
+      1,
+      1
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "Saçaklar ne kadar aralıklı?",
+     "soru": "Komşu iki parlak saçak arası kaç µm? (ekran 1 m, dedektör kapalı)",
+     "birim": "µm",
+     "hane": 1,
+     "sorular": [
+      "Elektronlar tek tek geçerken desen nasıl oluşuyor?",
+      "Dedektörü açınca ne değişti?",
+      "Gerilimi artırınca saçaklar neden sıklaşıyor?"
+     ]
+    }
+   },
+   {
+    "id": "michelson",
+    "ad": "Michelson–Morley",
+    "ipucu": "Düzeneği döndür: soldaki (beklenen) kayıyor, sağdaki (gözlenen) kaymıyor.",
+    "ayar": [
+     [
+      "a",
+      "Düzeneğin dönme açısı",
+      0,
+      180,
+      1,
+      "°",
+      0,
+      90
+     ],
+     [
+      "L",
+      "Kol uzunluğu (katlanmış yol)",
+      1,
+      11,
+      0.5,
+      "m",
+      1,
+      11
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Esir olsaydı ne görülürdü?",
+     "soru": "Bu açıya döndürünce (0°'ye göre) kaç saçaklık kayma beklenirdi?",
+     "birim": "saçak",
+     "hane": 2,
+     "sorular": [
+      "Deneyde neden kayma görülmedi?",
+      "Kol uzunluğunu neden aynalarla büyüttüler?",
+      "Bu sonuç özel göreliliğe nasıl yol açtı?"
+     ]
+    }
+   },
+   {
+    "id": "stern",
+    "ad": "Stern–Gerlach",
+    "ipucu": "Alanı aç: atomlar sürekli bir çizgi mi, iki ayrı iz mi bırakıyor?",
+    "ayar": [
+     [
+      "G",
+      "Alanın değişimi dB/dz",
+      0,
+      1500,
+      50,
+      "T/m",
+      0,
+      1000
+     ],
+     [
+      "v",
+      "Atomların hızı",
+      400,
+      800,
+      10,
+      "m/s",
+      0,
+      500
+     ]
+    ],
+    "sec": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "deney": {
+     "baslik": "İki iz ne kadar ayrılır?",
+     "soru": "İki iz arası kaç mm olur?",
+     "birim": "mm",
+     "hane": 2,
+     "sorular": [
+      "Klasik fizik neden sürekli bir çizgi bekler?",
+      "İki iz spin için ne söyler?",
+      "Hız artınca ayrılma neden azalıyor?"
+     ]
+    }
+   }
+  ]
+ },
+ "uzay-astronomi": {
+  "ad": "Uzay ve Astronomi Laboratuvarı",
+  "anaGrup": null,
+  "ekGrup": null,
+  "modlar": [
+   {
+    "id": "kepler",
+    "ad": "Kepler Yasaları",
+    "ipucu": "Yörüngenin büyüklüğünü ve basıklığını değiştir.",
+    "ayar": [
+     [
+      "a",
+      "Yarı büyük eksen a",
+      0.5,
+      3,
+      0.1,
+      "AB",
+      1,
+      1.5
+     ],
+     [
+      "e",
+      "Basıklık (dış merkezlik) e",
+      0,
+      0.8,
+      0.05,
+      "",
+      2,
+      0.5
+     ],
+     [
+      "M",
+      "Yıldız kütlesi",
+      0.5,
+      3,
+      0.5,
+      "M☉",
+      1,
+      1
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Gezegen bir turu kaç yılda atar?",
+     "soru": "Periyot kaç yıldır? (1 AB, 1 M☉ için 1 yıl)",
+     "birim": "yıl",
+     "hane": 2,
+     "sorular": [
+      "Basıklığı değiştir: periyot değişti mi?",
+      "Gezegen nerede en hızlı? Neden?",
+      "a’yı 2 katına çıkarınca periyot kaç katına çıktı?"
+     ]
+    }
+   },
+   {
+    "id": "ay",
+    "ad": "Ay Evreleri",
+    "ipucu": "Günü değiştir ya da Başlat’a basıp bir ay boyunca izle.",
+    "ayar": [
+     [
+      "g",
+      "Yeni aydan sonra geçen gün",
+      0,
+      29,
+      1,
+      "gün",
+      0,
+      4
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Ay’ın yüzde kaçı aydınlık görünür?",
+     "soru": "Bu günde Ay’ın aydınlık görünen kısmı yüzde kaç?",
+     "birim": "%",
+     "hane": 0,
+     "sorular": [
+      "Dolunayda Güneş, Dünya ve Ay nasıl dizildi?",
+      "Ay’ın yarısı hep aydınlıkken neden farklı evreler görüyoruz?",
+      "İlk dördün ile son dördün arasındaki fark ne?"
+     ]
+    }
+   },
+   {
+    "id": "kacis",
+    "ad": "Kaçış Hızı",
+    "ipucu": "Uyduyu yatay fırlat: düşecek mi, dönecek mi, kaçacak mı?",
+    "ayar": [
+     [
+      "v",
+      "Fırlatma hızı",
+      5,
+      12,
+      0.1,
+      "km/s",
+      1,
+      8.5
+     ],
+     [
+      "h",
+      "Yükseklik",
+      200,
+      3000,
+      100,
+      "km",
+      0,
+      600
+     ]
+    ],
+    "sec": null,
+    "deney": {
+     "baslik": "Bu yükseklikten kaçmak için kaç km/s gerekir?",
+     "soru": "Kaçış hızı kaç km/s?",
+     "birim": "km/s",
+     "hane": 2,
+     "sorular": [
+      "Ayarlar’dan hızı kaçış hızının biraz altına ve biraz üstüne getir: uydu ne yaptı?",
+      "Kaçış hızı dairesel hızın kaç katı?",
+      "Uydunun kütlesi kaçış hızını neden etkilemez?"
+     ]
+    }
+   }
+  ]
+ }
+}

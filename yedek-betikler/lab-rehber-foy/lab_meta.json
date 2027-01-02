@@ -1,0 +1,829 @@
+{
+ "akiskan": {
+  "h1": "Akışkanlar Laboratuvarı",
+  "D": {
+   "basinc": {
+    "ad": "Sıvı Basıncı",
+    "soru": "Seçili ölçüm noktasındaki sıvı basıncı kaç kPa olur? (hava basıncı hariç)",
+    "SORU": [
+     "Kabın şeklini değiştir: aynı derinlikteki basınç değişti mi? Neden?",
+     "İki noktayı aynı yükseklikte farklı yerlere koy: basınçlarını karşılaştır.",
+     "Noktanın derinliğini 2 katına çıkar: basınç kaç katına çıktı?"
+    ]
+   },
+   "kaldirma": {
+    "ad": "Kaldırma Kuvveti",
+    "soru": "Küp dengeye geldiğinde (denge durumunda) ona etki eden kaldırma kuvveti kaç N olur?",
+    "SORU": [
+     "Yüzen cisimde Fₖ ile ağırlığı karşılaştır.",
+     "Sıvıyı değiştir: batan kısım nasıl değişti?",
+     "Batan cismin yoğunluğunu artır: Fₖ neden değişmiyor?"
+    ]
+   },
+   "akis": {
+    "ad": "Delikten Akış",
+    "soru": "Su, kabın dibinden kaç m uzağa düşer?",
+    "SORU": [
+     "Deliği hangi yüksekliğe açarsan su en uzağa gider?",
+     "y = 0,25 H ile y = 0,75 H için menzilleri karşılaştır.",
+     "g’yi değiştir: hız değişti, menzil değişti mi? Neden?"
+    ]
+   }
+  },
+  "F": {
+   "basinc": [
+    [
+     "P = ρ·g·h",
+     "P toplam = P₀ + ρ·g·h",
+     "1 kPa = 1000 Pa"
+    ],
+    [
+     [
+      "Geniş kapta basınç daha büyüktür.",
+      "Basınç yalnız derinliğe, yoğunluğa ve g’ye bağlıdır."
+     ],
+     [
+      "Sıvı basıncı yalnız aşağı doğru etki eder.",
+      "Her yönde etki eder."
+     ]
+    ]
+   ],
+   "kaldirma": [
+    [
+     "Fₖ = ρ sıvı · V batan · g",
+     "Yüzen cisim: Fₖ = G",
+     "V batan / V = ρ cisim / ρ sıvı (yüzen veya askıda cisim)"
+    ],
+    [
+     [
+      "Ağır cisim batar.",
+      "Yoğunluğu sıvınınkinden büyük olan cisim batar."
+     ],
+     [
+      "Derine indikçe kaldırma kuvveti artar.",
+      "Tam batmış cisimde derinlikle değişmez."
+     ]
+    ]
+   ],
+   "akis": [
+    [
+     "v = √(2·g·h)",
+     "t = √(2·y / g)",
+     "x = v·t = 2·√(h·y)"
+    ],
+    [
+     [
+      "En alttaki delik en uzağa fışkırtır.",
+      "En hızlı odur; menzil ise ortadaki delikte en büyüktür."
+     ],
+     [
+      "Kabın genişliği fışkırma hızını belirler.",
+      "Hız, delikten su yüzeyine olan derinliğe bağlıdır."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "basinc=Sıvı Basıncı",
+   "kaldirma=Kaldırma",
+   "akis=Delikten Akış"
+  ],
+  "grp": []
+ },
+ "cember": {
+  "h1": "Dönme Hareketi Laboratuvarı",
+  "D": {
+   "yatay": {
+    "ad": "Yatay Çember",
+    "soru": "Cismi çemberde tutan kuvvet kaç N olur?",
+    "SORU": [
+     "Sürati 2 katına çıkar: kuvvet kaç katına çıktı?",
+     "Yarıçapı büyüt: aynı süratte kuvvet nasıl değişti?",
+     "İpi kopar: cisim hangi doğrultuda gitti? Neden dışarı fırlamadı?"
+    ]
+   },
+   "viraj": {
+    "ad": "Viraj",
+    "soru": "En büyük güvenli sürat kaç m/s olur?",
+    "SORU": [
+     "Eğim açısını artır: en büyük sürat nasıl değişti?",
+     "μ = 0 yap: araba hangi eğimde ve süratte kaymadan döner?",
+     "Arabanın kütlesi neden ayarlarda yok?"
+    ]
+   },
+   "dikey": {
+    "ad": "Düşey Çember",
+    "soru": "En alt noktada en az kaç m/s süratle tam tur atar?",
+    "SORU": [
+     "İpi uzat: gereken sürat nasıl değişti?",
+     "Kütleyi değiştir: gereken sürat değişti mi? Neden?",
+     "v₀ gerekenden biraz küçükken ip hangi bölgede gevşiyor?"
+    ]
+   }
+  },
+  "F": {
+   "yatay": [
+    [
+     "F = m·v² / r",
+     "a = v² / r = ω²·r",
+     "T = 2π·r / v"
+    ],
+    [
+     [
+      "Cismi dışarı iten bir “merkezkaç kuvveti” vardır.",
+      "Yerdeki gözlemciye göre net kuvvet merkeze doğrudur."
+     ],
+     [
+      "İp kopunca cisim merkezden dışarı doğru fırlar.",
+      "Kopma anındaki teğet doğrultuda gider."
+     ]
+    ]
+   ],
+   "viraj": [
+    [
+     "Düz yol: v en çok = √(μ·g·r)",
+     "Sürtünmesiz eğimli yol: v = √(g·r·tanθ)",
+     "v en çok = √(g·r·(tanθ + μ) / (1 − μ·tanθ))"
+    ],
+    [
+     [
+      "Ağır araba virajdan daha kolay çıkar.",
+      "En büyük sürat kütleye bağlı değildir."
+     ],
+     [
+      "Merkezcil kuvvet ayrı bir kuvvettir.",
+      "Sürtünme ve normal kuvvetin yatay bileşenleri bu işi görür."
+     ]
+    ]
+   ],
+   "dikey": [
+    [
+     "En alt: T = m·g + m·v₀² / r",
+     "En üst: T = m·v² / r − m·g",
+     "Tam tur: v₀ ≥ √(5·g·r)"
+    ],
+    [
+     [
+      "En üstte sürat sıfır olsa da tur tamamlanır.",
+      "İpli çemberde en üstte en az √(g·r) sürat gerekir."
+     ],
+     [
+      "İpteki gerilme her yerde aynıdır.",
+      "En altta en büyük, en üstte en küçüktür."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "yatay=Yatay Çember",
+   "viraj=Viraj",
+   "dikey=Düşey Çember"
+  ],
+  "grp": []
+ },
+ "dalga": {
+  "h1": "Dalga Laboratuvarı",
+  "D": {
+   "ip": {
+    "ad": "İp Dalgası",
+    "soru": "Oluşacak dalganın boyu λ kaç m olur?",
+    "SORU": [
+     "Frekansı 2 katına çıkar: dalga boyu ve hız nasıl değişti?",
+     "Sabit uç ve serbest uçta tek atma gönder: yansıyan atmalar nasıl farklı?",
+     "Frekansı ayarlayıp duran dalga oluştur. Hangi frekanslarda oluşuyor?"
+    ]
+   },
+   "girisim": {
+    "ad": "Girişim",
+    "soru": "|PS₁ − PS₂| kaç λ olur?",
+    "SORU": [
+     "Yol farkı tam sayı λ olan bir nokta bul: orada ne görüyorsun?",
+     "Faz farkını 180° yap: ortadaki çizgi nasıl değişti?",
+     "d’yi büyüt: sönük çizgilerin sayısı nasıl değişti?"
+    ]
+   },
+   "doppler": {
+    "ad": "Doppler",
+    "soru": "Kaynağın yaklaştığı gözlemci kaç Hz duyar? (ses sürati 340 m/s)",
+    "SORU": [
+     "Sürati artır: öndeki dalga halkaları nasıl sıkıştı?",
+     "Kaynak dururken iki gözlemci ne duyuyor?",
+     "Sürati 340 m/s’nin üstüne çıkar: ne oluştu?"
+    ]
+   }
+  },
+  "F": {
+   "ip": [
+    [
+     "v = λ·f",
+     "T = 1 / f",
+     "Duran dalga (iki ucu sabit): λ = 2L / n",
+     "Bir ucu serbest: λ = 4L / (2n − 1)",
+     "n = 1, 2, 3, … kaçıncı rezonans olduğunu gösterir"
+    ],
+    [
+     [
+      "Frekans artınca dalga hızlanır.",
+      "Hız ortama bağlıdır; frekans artınca λ küçülür."
+     ],
+     [
+      "Dalga ipteki noktaları ileri taşır.",
+      "Noktalar yerinde titreşir; ilerleyen enerjidir."
+     ]
+    ]
+   ],
+   "girisim": [
+    [
+     "Aynı fazda: yapıcı Δr = n·λ",
+     "yıkıcı Δr = (n + ½)·λ",
+     "Zıt fazda (180°) koşullar yer değiştirir."
+    ],
+    [
+     [
+      "Girişimde enerji yok olur.",
+      "Enerji sönük bölgelerden güçlü bölgelere dağılır."
+     ],
+     [
+      "Yapıcı girişim noktasında su hep tepededir.",
+      "Orada genlik büyüktür; su yine inip çıkar."
+     ]
+    ]
+   ],
+   "doppler": [
+    [
+     "Yaklaşan: f′ = f·v / (v − vₖ)",
+     "Uzaklaşan: f′ = f·v / (v + vₖ)",
+     "Mach = vₖ / v"
+    ],
+    [
+     [
+      "Kaynağın çıkardığı frekans değişir.",
+      "Kaynak aynı frekansta yayar; duyulan değişir."
+     ],
+     [
+      "Hareketli kaynaktan çıkan ses daha hızlı gider.",
+      "Ses sürati ortama bağlıdır; kaynağın süratine değil."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "ip=İp Dalgası",
+   "girisim=Girişim",
+   "doppler=Doppler"
+  ],
+  "grp": []
+ },
+ "elektrik": {
+  "h1": "Elektrik Laboratuvarı",
+  "D": {
+   "devre": {
+    "ad": "Devre",
+    "soru": "Ana koldan kaç amper geçer?",
+    "SORU": [
+     "Aynı dirençleri paralel bağla: akım neden arttı ya da azaldı?",
+     "Hangi lamba en parlak? Parlaklık neye bağlı?",
+     "Gerilimi 2 katına çıkar: akım kaç katına çıktı?"
+    ]
+   },
+   "alan": {
+    "ad": "Elektrik Alan",
+    "soru": "Yüklerin birbirine uyguladığı kuvvetin büyüklüğü kaç N olur?",
+    "SORU": [
+     "Uzaklığı 2 katına çıkar: kuvvet kaç katına indi?",
+     "Yüklerden birinin işaretini değiştir: ne değişti, ne aynı kaldı?",
+     "q₁, q₂’den büyükse hangisine daha büyük kuvvet etki eder?"
+    ]
+   },
+   "siga": {
+    "ad": "Sığaç",
+    "soru": "Sığacın sığası kaç pF olur?",
+    "SORU": [
+     "Gerilimi değiştir: sığa değişti mi? Neden?",
+     "Üreteci ayırıp levhaları uzaklaştır: V, Q ve E nasıl değişti?",
+     "Yalıtkan koymak sığayı nasıl etkiledi?"
+    ]
+   }
+  },
+  "F": {
+   "devre": [
+    [
+     "V = I·R",
+     "Seri: R eş = R₁ + R₂ + R₃",
+     "Paralel: 1/R eş = 1/R₁ + 1/R₂ + 1/R₃",
+     "P = V·I = I²·R"
+    ],
+    [
+     [
+      "Akım lambadan geçerken harcanıp azalır.",
+      "Seri devrede her yerde akım aynıdır."
+     ],
+     [
+      "Paralel kol ekleyince eşdeğer direnç artar.",
+      "Eşdeğer direnç azalır, ana kol akımı artar."
+     ]
+    ]
+   ],
+   "alan": [
+    [
+     "F = k·|q₁·q₂| / r²",
+     "E = k·|q| / r²",
+     "k = 9·10⁹ N·m²/C²"
+    ],
+    [
+     [
+      "Büyük yük küçüğe daha büyük kuvvet uygular.",
+      "Kuvvetler etki-tepki çiftidir, büyüklükleri eşittir."
+     ],
+     [
+      "Alan çizgisi yükün izlediği yoldur.",
+      "Çizginin o noktadaki teğeti, pozitif yüke etki eden kuvvetin yönünü gösterir."
+     ]
+    ]
+   ],
+   "siga": [
+    [
+     "C = κ·ε₀·A / d",
+     "Q = C·V",
+     "U = ½·C·V²",
+     "E = V / d"
+    ],
+    [
+     [
+      "Gerilim artınca sığa artar.",
+      "Sığa yalnız geometriye ve yalıtkana bağlıdır."
+     ],
+     [
+      "Üreteç ayrıkken levhalar uzaklaşınca yük azalır.",
+      "Yük sabit kalır; gerilim ve enerji artar."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "devre=Devre",
+   "alan=Elektrik Alan",
+   "siga=Sığaç"
+  ],
+  "grp": []
+ },
+ "enerji": {
+  "h1": "Enerji ve Momentum Laboratuvarı",
+  "D": {
+   "is": {
+    "ad": "İş-Enerji",
+    "soru": "Kuvvet bittiği anda cismin hızı kaç m/s olur?",
+    "SORU": [
+     "Sonucun tahmininden neden farklı (ya da aynı) çıktı?",
+     "Yolu 4 katına çıkar: hız kaç katına çıktı? Neden?",
+     "Sürtünmesiz ve sürtünmeli dene: kuvvetin işi nereye gitti?"
+    ]
+   },
+   "yay": {
+    "ad": "Yay",
+    "soru": "Bırakılan cisim en fazla kaç m/s hıza ulaşır?",
+    "SORU": [
+     "Cisim en hızlı hangi konumda? O anda yayda ne kadar enerji var?",
+     "Sıkıştırmayı 2 katına çıkar: enerji ve hız kaç katına çıktı?",
+     "Kütleyi 4 katına çıkarırsan en büyük hız nasıl değişir?"
+    ]
+   },
+   "pist": {
+    "ad": "Mekanik Enerji",
+    "soru": "Boncuk düz bölümün ortasından (x = 0) geçerken hızı kaç m/s olur?",
+    "SORU": [
+     "Yalnız kütleyi değiştir: hız değişti mi? Neden?",
+     "h’yi 4 katına çıkar: hız kaç katına çıktı?",
+     "Sürtünme açıkken cisim neden aynı yüksekliğe çıkamıyor?"
+    ]
+   }
+  },
+  "F": {
+   "is": [
+    [
+     "W = F·d",
+     "W_net = ΔE_k",
+     "v = √( 2(F − μmg)·d / m )"
+    ],
+    [
+     [
+      "Kuvvetin yaptığı işin tamamı kinetik enerji olur.",
+      "Sürtünme varsa bir kısmı ısıya dönüşür."
+     ],
+     [
+      "Sabit hızla giden cisimde net iş vardır.",
+      "Net iş sıfırdır; kinetik enerji değişmez."
+     ]
+    ]
+   ],
+   "yay": [
+    [
+     "F = −k·x",
+     "E_yay = ½·k·x²",
+     "v_max = x·√(k/m)"
+    ],
+    [
+     [
+      "Sıkıştırma 2 katına çıkınca enerji 2 katına çıkar.",
+      "Enerji x² ile orantılıdır: 4 katına çıkar."
+     ],
+     [
+      "Denge noktasında kuvvet en büyüktür.",
+      "Dengede kuvvet sıfır, hız en büyüktür."
+     ]
+    ]
+   ],
+   "pist": [
+    [
+     "E = m·g·h + ½·m·v²",
+     "v_alt = √(2gh)   (sürtünmesiz)"
+    ],
+    [
+     [
+      "Ağır cisim aşağıda daha hızlıdır.",
+      "Sürtünmesiz pistte hız kütleden bağımsızdır."
+     ],
+     [
+      "Sürtünme varken enerji yok olur.",
+      "Yok olmaz; ısıya dönüşür."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "is=İş-Enerji",
+   "yay=Yay",
+   "pist=Mekanik Enerji"
+  ],
+  "grp": []
+ },
+ "manyetizma": {
+  "h1": "Manyetizma Laboratuvarı",
+  "D": {
+   "akim": {
+    "ad": "Akımın Alanı",
+    "soru": "Manyetik alanın büyüklüğü kaç µT olur?",
+    "SORU": [
+     "Uzaklığı ya da yarıçapı 2 katına çıkar: B nasıl değişti?",
+     "Akımın yönünü ters çevir: alanda ne değişti?",
+     "Aynı akımla düz tel, halka ve bobini karşılaştır."
+    ]
+   },
+   "parcacik": {
+    "ad": "Parçacık",
+    "soru": "Yörüngenin yarıçapı kaç cm olur?",
+    "SORU": [
+     "Hızı 2 katına çıkar: yarıçap ve periyot nasıl değişti?",
+     "Proton yerine alfa parçacığı seç: neden daha geniş döndü?",
+     "Antiprotonda yön neden ters? Manyetik kuvvet hızın büyüklüğünü değiştirir mi?"
+    ]
+   },
+   "induksiyon": {
+    "ad": "İndüksiyon",
+    "soru": "İndüksiyon emk’si kaç volt olur?",
+    "SORU": [
+     "Hızı 2 katına çıkar: emk, akım ve güç kaç katına çıktı?",
+     "Kuvvet hangi yönde? Çubuğu sabit hızda tutmak için ne yapmak gerekir?",
+     "Direnci değiştir: emk değişti mi, akım değişti mi?"
+    ]
+   }
+  },
+  "F": {
+   "akim": [
+    [
+     "Düz tel: B = μ₀·I / (2π·d)",
+     "Halka merkezi: B = μ₀·I / (2r)",
+     "Bobin içi: B = μ₀·N·I / ℓ",
+     "μ₀ = 4π·10⁻⁷ T·m/A"
+    ],
+    [
+     [
+      "Telin alanı tel boyunca, akım yönündedir.",
+      "Alan teli çevreleyen çemberler şeklindedir (sağ el kuralı)."
+     ],
+     [
+      "Bobinin alanı yalnız sarım sayısına bağlıdır.",
+      "Akıma ve boya da bağlıdır: N/ℓ önemlidir."
+     ]
+    ]
+   ],
+   "parcacik": [
+    [
+     "F = q·v·B   (v ⟂ B)",
+     "r = m·v / (|q|·B)",
+     "T = 2π·m / (|q|·B)"
+    ],
+    [
+     [
+      "Manyetik kuvvet parçacığı hızlandırır.",
+      "Kuvvet hıza diktir; yalnız yönü değiştirir, iş yapmaz."
+     ],
+     [
+      "Hızlı parçacığın periyodu daha kısadır.",
+      "Periyot hızdan bağımsızdır."
+     ]
+    ]
+   ],
+   "induksiyon": [
+    [
+     "ε = B·ℓ·v",
+     "I = ε / R",
+     "F = B·I·ℓ",
+     "P = ε·I = F·v"
+    ],
+    [
+     [
+      "Manyetik alan varsa her zaman akım oluşur.",
+      "Akı değişmelidir; duran çubukta emk oluşmaz."
+     ],
+     [
+      "İndüklenen kuvvet hareketi destekler.",
+      "Lenz yasası: hareketi zorlaştıran yöndedir."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "akim=Akımın Alanı",
+   "parcacik=Parçacık",
+   "induksiyon=İndüksiyon"
+  ],
+  "grp": []
+ },
+ "optik": {
+  "h1": "Optik Laboratuvarı",
+  "D": {
+   "ayna": {
+    "ad": "Ayna",
+    "soru": "Görüntü aynadan kaç cm uzakta oluşur? (sanalsa başına − koy)",
+    "SORU": [
+     "Cismi odağa yaklaştırdıkça görüntü nasıl değişti?",
+     "Cismi odakla eleman arasına koy: görüntü nasıl? Neden ekrana düşürülemez?",
+     "Elemanın türünü değiştir: görüntü için ne değişti?"
+    ]
+   },
+   "mercek": {
+    "ad": "Mercek",
+    "soru": "Görüntü mercekten kaç cm uzakta oluşur? (sanalsa başına − koy)",
+    "SORU": [
+     "Cismi odağa yaklaştırdıkça görüntü nasıl değişti?",
+     "Cismi odakla eleman arasına koy: görüntü nasıl? Neden ekrana düşürülemez?",
+     "Elemanın türünü değiştir: görüntü için ne değişti?"
+    ]
+   },
+   "kirilma": {
+    "ad": "Kırılma",
+    "soru": "Kırılma açısı kaç derece olur?",
+    "SORU": [
+     "Işın normale yaklaştı mı, uzaklaştı mı? Neden?",
+     "n₁ > n₂ yap ve açıyı artır: hangi açıdan sonra ışın karşıya geçmiyor?",
+     "Gelme açısını 2 katına çıkar: kırılma açısı da 2 katına çıktı mı?"
+    ]
+   }
+  },
+  "F": {
+   "ayna": [
+    [
+     "1/f = 1/d꜀ + 1/d_g",
+     "m = h_g / h = −d_g / d꜀",
+     "Çukur ayna: f > 0 · Tümsek ayna: f < 0"
+    ],
+    [
+     [
+      "Sanal görüntü perdeye düşürülebilir.",
+      "Sanal görüntüde ışınlar kesişmez, yalnız uzantıları kesişir."
+     ],
+     [
+      "Tümsek ayna büyük görüntü verebilir.",
+      "Gerçek cisimde görüntü her zaman küçük ve düzdür."
+     ]
+    ]
+   ],
+   "mercek": [
+    [
+     "1/f = 1/d꜀ + 1/d_g",
+     "m = h_g / h = −d_g / d꜀",
+     "İnce kenarlı: f > 0 · Kalın kenarlı: f < 0"
+    ],
+    [
+     [
+      "Merceğin yarısı kapanınca görüntünün yarısı kaybolur.",
+      "Görüntü tam kalır, yalnız parlaklığı azalır."
+     ],
+     [
+      "İnce kenarlı mercek her zaman büyütür.",
+      "Cisim 2F’den uzaktaysa görüntü küçüktür."
+     ]
+    ]
+   ],
+   "kirilma": [
+    [
+     "n₁·sin i = n₂·sin r",
+     "sin i_sınır = n₂ / n₁   (n₁ > n₂)"
+    ],
+    [
+     [
+      "Kırılma açısı gelme açısıyla doğru orantılıdır.",
+      "Orantılı olan sinüslerdir."
+     ],
+     [
+      "Tam yansıma her ortam geçişinde olabilir.",
+      "Yalnız çok yoğundan az yoğuna geçerken olur."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "ayna=Ayna",
+   "mercek=Mercek",
+   "kirilma=Kırılma"
+  ],
+  "grp": []
+ },
+ "sarkac": {
+  "h1": "Salınım Laboratuvarı",
+  "D": {
+   "basit": {
+    "ad": "Basit Sarkaç",
+    "soru": "Bir tam salınım kaç saniye sürer?",
+    "SORU": [
+     "Sonucun tahmininden neden farklı (ya da aynı) çıktı?",
+     "Yalnız kütleyi değiştir: periyot değişti mi? Neden?",
+     "İpi 4 katına çıkar: periyot kaç katına çıktı?",
+     "Aynı ipte 10° ve 80° ile dene: periyotlar eşit mi?"
+    ]
+   },
+   "dalga": {
+    "ad": "Sarkaç Dalgası",
+    "soru": "Sarkaçlar kaç saniye sonra yeniden hizaya gelir?",
+    "SORU": [
+     "Döngü süresini en uzun sarkacın periyodundan nasıl bulursun?",
+     "Komşu sarkaçların salınım sayıları 1 fark ediyor: bu neden hizaya gelmelerini sağlar?",
+     "g küçülürse döngü süresi nasıl değişir?"
+    ]
+   },
+   "cift": {
+    "ad": "Çift Sarkaç",
+    "soru": "0,1° farklı iki sarkaç kaç saniye sonra belirgin ayrılır (30°)?",
+    "SORU": [
+     "Küçük açılarla (10°, 10°) dene: yine ayrıldılar mı?",
+     "Başlangıç farkı çok küçük olduğu halde sonuç neden bu kadar değişti?",
+     "Bu hareket uzun süre sonrası için tahmin edilebilir mi? Neden?"
+    ]
+   }
+  },
+  "F": {
+   "basit": [
+    [
+     "T ≈ 2π·√(L/g)   (küçük açı)",
+     "f = 1/T",
+     "v_max = √(2gL(1 − cos θ₀))"
+    ],
+    [
+     [
+      "Ağır cisim daha hızlı salınır.",
+      "Periyot kütleye bağlı değildir."
+     ],
+     [
+      "Periyot açıdan hiç etkilenmez.",
+      "Büyük açıda periyot küçük açı formülünden uzun çıkar (90°’de yaklaşık %18)."
+     ],
+     [
+      "En alt noktada kuvvetler dengededir.",
+      "Merkezcil ivme vardır; ip gerilmesi mg’den büyüktür."
+     ]
+    ]
+   ],
+   "dalga": [
+    [
+     "T_i = 2π·√(L_i/g)",
+     "T_döngü = n·T₁",
+     "L_i = L₁·( n / (n+i−1) )²"
+    ],
+    [
+     [
+      "Sarkaçlar birbirini etkiler.",
+      "Her biri bağımsız salınır; dalga yalnız bir görüntüdür."
+     ],
+     [
+      "Kısa sarkacın periyodu uzundur.",
+      "İp kısaldıkça periyot kısalır."
+     ]
+    ]
+   ],
+   "cift": [
+    [
+     "E = K + U  (sabit)",
+     "x₂ = L₁ sin θ₁ + L₂ sin θ₂"
+    ],
+    [
+     [
+      "Kaos rastgelelik demektir.",
+      "Kurallar kesindir; ama başlangıçtaki küçük fark hızla büyür."
+     ],
+     [
+      "Her açıda kaos olur.",
+      "Küçük açılarda hareket düzenlidir."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "basit=Basit Sarkaç",
+   "dalga=Sarkaç Dalgası",
+   "cift=Çift Sarkaç"
+  ],
+  "grp": []
+ },
+ "termodinamik": {
+  "h1": "Termodinamik Laboratuvarı",
+  "D": {
+   "gaz": {
+    "ad": "İdeal Gaz",
+    "soru": "Bu koşullarda basınç kaç kPa olur?",
+    "SORU": [
+     "Sıcaklığı sabit tutup hacmi yarıya indir: basınç ne oldu?",
+     "Hacmi sabit tutup sıcaklığı 2 katına çıkar: basınç ne oldu?",
+     "Mol sayısını artırmak basıncı neden artırır? Taneciklere bakarak açıkla."
+    ]
+   },
+   "denge": {
+    "ad": "Isıl Denge",
+    "soru": "Cisim suya atılınca son sıcaklık kaç °C olur?",
+    "SORU": [
+     "Aynı kütlede demir yerine alüminyum kullan: son sıcaklık nasıl değişti?",
+     "Suyun kütlesini artır: son sıcaklık hangi tarafa kaydı?",
+     "Alınan ve verilen ısıyı karşılaştır."
+    ]
+   },
+   "hal": {
+    "ad": "Hal Değişimi",
+    "soru": "Buzun tamamı 100 °C sıvı su oluncaya kadar kaç kJ ısı gerekir?",
+    "SORU": [
+     "Grafikte sıcaklık hangi aralıklarda sabit kaldı? Neden?",
+     "Erime mi buharlaşma mı daha çok enerji istedi?",
+     "Isıtıcı gücünü artırınca gereken ısı mı değişti, süre mi?"
+    ]
+   }
+  },
+  "F": {
+   "gaz": [
+    [
+     "P·V = n·R·T",
+     "R = 8,314 J/(mol·K)",
+     "Sabit T: P₁V₁ = P₂V₂"
+    ],
+    [
+     [
+      "Sıcaklığı °C olarak formüle koyabilirim.",
+      "Sıcaklık kelvin olmalıdır: K = °C + 273."
+     ],
+     [
+      "Gaz tanecikleri ısınınca büyür.",
+      "Tanecikler büyümez; daha hızlı hareket eder."
+     ]
+    ]
+   ],
+   "denge": [
+    [
+     "Q = m·c·ΔT",
+     "Q alınan = Q verilen",
+     "T = (m₁c₁T₁ + m₂c₂T₂) / (m₁c₁ + m₂c₂)"
+    ],
+    [
+     [
+      "Isı ile sıcaklık aynı şeydir.",
+      "Isı aktarılan enerjidir; sıcaklık taneciklerin ortalama hareketiyle ilgilidir."
+     ],
+     [
+      "Denge sıcaklığı iki sıcaklığın ortalamasıdır.",
+      "Kütle ve öz ısı farklıysa ortalama olmaz."
+     ]
+    ]
+   ],
+   "hal": [
+    [
+     "Isınma: Q = m·c·ΔT",
+     "Hal değişimi: Q = m·L",
+     "Erime 334 kJ/kg, buharlaşma 2260 kJ/kg"
+    ],
+    [
+     [
+      "Isı verilince sıcaklık her zaman artar.",
+      "Hal değişimi sırasında sıcaklık sabit kalır."
+     ],
+     [
+      "Gördüğümüz beyaz duman su buharıdır.",
+      "Su buharı görünmez; görünen küçük su damlacıklarıdır."
+     ]
+    ]
+   ]
+  },
+  "tabs": [
+   "gaz=İdeal Gaz",
+   "denge=Isıl Denge",
+   "hal=Hal Değişimi"
+  ],
+  "grp": []
+ }
+}

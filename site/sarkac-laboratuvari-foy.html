@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)"><script>(function(){try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salınım Laboratuvarı Deney Föyü · Physics Studio Interactive</title>
+<meta name="description" content="Salınım Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<link rel="canonical" href="https://physicsstudio.com.tr/sarkac-laboratuvari-foy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salınım Laboratuvarı Deney Föyü · Physics Studio Interactive">
+<meta property="og:description" content="Salınım Laboratuvarı için öğrenci deney föyü: tahmin, ölçüm tablosu, sonuç ve yorum. Ekranda doldurulur; yazdırılır ya da PDF kaydedilir. Yazdıkların hiçbir yere gönderilmez.">
+<meta property="og:url" content="https://physicsstudio.com.tr/sarkac-laboratuvari-foy.html">
+<meta property="og:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physicsstudio.com.tr/og/genel.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editoryal.css?v=zzzb2">
+<link rel="stylesheet" href="editoryal-sayfa.css?v=zzzc1">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="phq">.phead-q{margin:0}.phead-q input{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line,#d8d2c0);border-radius:999px;background:var(--card,#fff);color:inherit;width:150px;max-width:100%}body.ed .phead-q input{border-radius:0}.phead-q input:focus-visible{outline:3px solid #8fb2f0}@media (max-width:560px){.phead-q input{width:100%;box-sizing:border-box}}</style><style id="sayfa-css">.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.arac{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.arac .dgm,.arac a.dgm,.secim button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.arac .ana{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:700}
+.secim{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.secim button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arac .dgm:focus-visible,.secim button:focus-visible,.foy input:focus-visible,.foy textarea:focus-visible{outline:3px solid #8fb2f0;outline-offset:2px}
+.kutu{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin:0 0 18px}.kutu p{margin:.4em 0}
+.tw{overflow-x:auto;margin:8px 0 14px}.tw table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:14.5px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tw th,.tw td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw th{background:var(--card);font-weight:700}
+.tw td.s{text-align:right;white-space:nowrap}
+.tw th.kos,.tw td.kos{position:sticky;left:0;z-index:2;background:var(--card);min-width:96px;white-space:nowrap;box-shadow:2px 0 0 rgba(0,0,0,.08)}.tw td.kos{font-weight:600}
+.foy input[type=text],.foy textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.foy textarea{min-height:64px;resize:vertical;display:block}
+.foy td input{min-width:84px}.kimlik{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 18px}.kimlik label{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
+.deney h2{margin-top:6px}.deney .soru{margin:12px 0 4px;font-weight:600}
+.ipucu{font-size:14px;color:var(--mute)}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+ html,html body,html body.ed,html body.page,html body.ed.page,main,main *{background:#fff!important;background-color:#fff!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ body::before,body::after,html::before,html::after{display:none!important;content:none!important}
+ body>*:not(main){display:none!important}
+ main,main.pwrap,main.prose{max-width:none!important;width:auto!important;padding:0!important;margin:0!important;border:0!important;color:#000!important;font-size:10.5pt!important;line-height:1.28!important}
+ .arac,.secim,.crumbs,.noprint,.lede,.bag{display:none!important}
+ main h1{font-size:14pt!important;margin:0 0 4pt!important;line-height:1.2!important}
+ main h2{font-size:13pt!important;margin:0 0 3pt!important}main h3{font-size:11pt!important;margin:5pt 0 2pt!important}
+ main p,main li,main label{font-size:10.5pt!important;margin-top:0!important;margin-bottom:2pt!important}
+ main ol,main ul{margin:1pt 0 3pt!important;padding-left:15pt!important}main li{margin-bottom:1pt!important}
+ main .ipucu{font-size:10pt!important;color:#000!important}
+ .kimlik{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:8pt;margin:0 0 4pt!important}.kimlik label{font-size:10pt!important;color:#000!important;margin:0}
+ .deney h2{margin-top:0!important}.deney .soru{margin:4pt 0 1pt!important;font-weight:600}
+ .foy .deney.sonraki{break-before:page}
+ main>section.deney{break-inside:avoid}
+ .tw{overflow:visible!important;margin:2pt 0 4pt!important}.tw table{font-size:10pt!important;border-color:#000!important}.tw th,.tw td{border-color:#000!important;padding:2pt 4pt!important}
+ .tw th.kos,.tw td.kos{position:static!important;min-width:0!important}
+ .foy td input{min-width:0!important}
+ .foy input[type=text],.foy textarea{font-size:10.5pt!important;border:0!important;border-bottom:1px solid #000!important;border-radius:0!important;color:#000!important;padding:1pt 2pt!important;resize:none!important;min-height:0!important;outline:0!important;-webkit-appearance:none!important;appearance:none!important;overflow:hidden!important}
+ .foy td input{height:13pt}
+ .foy .deney:not([hidden]){display:flex!important;flex-direction:column;min-height:250mm}
+ .foy .deney:not(.sonraki):not([hidden]){min-height:222mm}
+ .foy .deney>*{flex:none}
+ .foy .deney textarea{flex:1 1 0!important;height:auto!important;min-height:17mm!important;border:1px solid #000!important;border-radius:2pt!important;margin-bottom:3pt!important}
+ .kutu{border-color:#000;background:#fff}
+ a{color:#000!important;text-decoration:none!important}
+ tr,.kutu{break-inside:avoid}
+}</style>
+</head>
+<body class="page ed">
+<header class="phead"><a class="brand" href="./"><img src="img/favicon.png" alt=""><span>Physics Studio Interactive</span></a><nav class="topnav" aria-label="Ana gezinme"><a href="./izle.html">Simülasyonlar</a><a href="./#konular">Konular</a><a href="sorular.html">Sorular</a><a href="pdf.html">PDF'ler</a><a href="test.html">Test</a><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a></nav><form class="phead-q" action="./" method="get" role="search"><input type="search" name="q" placeholder="Konu ara…" aria-label="Konu ara" autocomplete="off" enterkeyhint="search"></form></header>
+<main class="pwrap prose" id="icerik">
+<p class="crumbs"><a href="./">Ana sayfa</a> › <a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> › Deney föyü</p>
+<h1>Salınım Laboratuvarı · Öğrenci deney föyü</h1>
+<p class="lede">Laboratuvarda tahmin et, ölç, hesapla, yorumla. Bu sayfada ekranda doldurabilir, sonra yazdırabilir ya da PDF olarak kaydedebilirsin.</p>
+<div class="kutu noprint"><p><strong>Yazdıkların kimseye gönderilmez.</strong> Bu sayfa doldurduğun hiçbir şeyi bir yere iletmez ve tarayıcıya da kaydetmez; sayfayı kapatırsan silinir. Saklamak için önce <strong>Yazdır / PDF kaydet</strong> düğmesini kullan.</p><p>Deneyi yapmak için <a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını ayrı bir sekmede aç.</p></div>
+<div class="arac noprint"><button type="button" class="dgm ana" id="yaz">Yazdır / PDF kaydet</button><button type="button" class="dgm" id="temizle">Föyü temizle</button><a class="dgm" href="sarkac-laboratuvari.html">Laboratuvarı aç</a></div>
+<div class="secim noprint" id="secim" role="group" aria-label="Hangi deney?" hidden><button type="button" data-goster="basit" aria-pressed="false">Basit sarkaç</button><button type="button" data-goster="dalga" aria-pressed="false">Sarkaç dalgası</button><button type="button" data-goster="cift" aria-pressed="false">Çift sarkaç (kaos)</button><button type="button" data-goster="yay" aria-pressed="false">Yay salınımı</button><button type="button" data-goster="rezonans" aria-pressed="false">Rezonans</button><button type="button" data-goster="hepsi" aria-pressed="false">Hepsi</button></div>
+<form class="foy" id="foy" autocomplete="off" onsubmit="return false">
+<div class="kimlik"><div><label for="k_ad">Ad soyad</label><input type="text" id="k_ad" autocomplete="off"></div><div><label for="k_sinif">Sınıf / şube</label><input type="text" id="k_sinif" autocomplete="off"></div><div><label for="k_tarih">Tarih</label><input type="text" id="k_tarih" autocomplete="off"></div></div>
+<section class="deney" id="d-basit" aria-labelledby="b-basit">
+<h2 id="b-basit">Basit sarkaç</h2>
+<p><strong>Amaç:</strong> Basit sarkacın periyodunun ip uzunluğuna ve g’ye bağlı olduğunu, kütleye bağlı olmadığını göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını aç, <strong>Sarkaçlar</strong> grubundan <strong>Basit Sarkaç</strong>’ı seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve başlat</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Basit sarkaç ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: T (s)</th><th scope="col">Simülasyon: T (s)</th><th scope="col">Hesap: T = 2π√(L/g) (s)</th></tr><tr><th scope="row" class="kos">L = 1,0 m<br>θ₀ = 5°<br>m = 1,0 kg<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basit_1_0" aria-label="Basit sarkaç, 1. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_1_1" aria-label="Basit sarkaç, 1. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_1_2" aria-label="Basit sarkaç, 1. satır: Hesap: T = 2π√(L/g) (s)"></td></tr><tr><th scope="row" class="kos">L = 4,0 m<br>θ₀ = 5°<br>m = 1,0 kg<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basit_2_0" aria-label="Basit sarkaç, 2. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_2_1" aria-label="Basit sarkaç, 2. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_2_2" aria-label="Basit sarkaç, 2. satır: Hesap: T = 2π√(L/g) (s)"></td></tr><tr><th scope="row" class="kos">L = 1,0 m<br>θ₀ = 5°<br>m = 5,0 kg<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basit_3_0" aria-label="Basit sarkaç, 3. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_3_1" aria-label="Basit sarkaç, 3. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_3_2" aria-label="Basit sarkaç, 3. satır: Hesap: T = 2π√(L/g) (s)"></td></tr><tr><th scope="row" class="kos">L = 1,0 m<br>θ₀ = 80°<br>m = 1,0 kg<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="basit_4_0" aria-label="Basit sarkaç, 4. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_4_1" aria-label="Basit sarkaç, 4. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="basit_4_2" aria-label="Basit sarkaç, 4. satır: Hesap: T = 2π√(L/g) (s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="basit_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="basit_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="basit_y1">1. Sonucun tahmininden neden farklı (ya da aynı) çıktı?</label><textarea id="basit_y1" rows="3"></textarea>
+<label class="soru" for="basit_y2">2. Yalnız kütleyi değiştir: periyot değişti mi? Neden?</label><textarea id="basit_y2" rows="3"></textarea>
+<label class="soru" for="basit_y3">3. İpi 4 katına çıkar: periyot kaç katına çıktı?</label><textarea id="basit_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-dalga" aria-labelledby="b-dalga">
+<h2 id="b-dalga">Sarkaç dalgası</h2>
+<p><strong>Amaç:</strong> Farklı uzunluktaki sarkaçların yeniden hizaya gelme süresinin, en uzun sarkacın periyodu ile salınım sayısından bulunduğunu göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını aç, <strong>Sarkaçlar</strong> grubundan <strong>Sarkaç Dalgası</strong>’nı seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve başlat</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Sarkaç dalgası ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: döngü süresi (s)</th><th scope="col">Simülasyon: döngü süresi (s)</th><th scope="col">Hesap: n·2π√(L₁/g) (s)</th></tr><tr><th scope="row" class="kos">L₁ = 1,0 m<br>n = 20<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dalga_1_0" aria-label="Sarkaç dalgası, 1. satır: Tahmin: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_1_1" aria-label="Sarkaç dalgası, 1. satır: Simülasyon: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_1_2" aria-label="Sarkaç dalgası, 1. satır: Hesap: n·2π√(L₁/g) (s)"></td></tr><tr><th scope="row" class="kos">L₁ = 1,0 m<br>n = 10<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dalga_2_0" aria-label="Sarkaç dalgası, 2. satır: Tahmin: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_2_1" aria-label="Sarkaç dalgası, 2. satır: Simülasyon: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_2_2" aria-label="Sarkaç dalgası, 2. satır: Hesap: n·2π√(L₁/g) (s)"></td></tr><tr><th scope="row" class="kos">L₁ = 0,5 m<br>n = 20<br>g = 9,8 m/s²</th><td><input type="text" inputmode="decimal" id="dalga_3_0" aria-label="Sarkaç dalgası, 3. satır: Tahmin: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_3_1" aria-label="Sarkaç dalgası, 3. satır: Simülasyon: döngü süresi (s)"></td><td><input type="text" inputmode="decimal" id="dalga_3_2" aria-label="Sarkaç dalgası, 3. satır: Hesap: n·2π√(L₁/g) (s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="dalga_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="dalga_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="dalga_y1">1. Döngü süresini en uzun sarkacın periyodundan nasıl bulursun?</label><textarea id="dalga_y1" rows="3"></textarea>
+<label class="soru" for="dalga_y2">2. Komşu sarkaçların salınım sayıları 1 fark ediyor: bu neden hizaya gelmelerini sağlar?</label><textarea id="dalga_y2" rows="3"></textarea>
+<label class="soru" for="dalga_y3">3. g küçülürse döngü süresi nasıl değişir?</label><textarea id="dalga_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-cift" aria-labelledby="b-cift">
+<h2 id="b-cift">Çift sarkaç (kaos)</h2>
+<p><strong>Amaç:</strong> Çok küçük başlangıç farkının çift sarkaçta zamanla büyüdüğünü görmek; kesin hesap yerine gözlem ve karşılaştırma yapmak.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını aç, <strong>Sarkaçlar</strong> grubundan <strong>Çift Sarkaç</strong>’ı seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve başlat</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Çift sarkaç (kaos) ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: ayrılma süresi (s)</th><th scope="col">Simülasyon: ayrılma süresi (s)</th></tr><tr><th scope="row" class="kos">θ₁ = 120°<br>θ₂ = −20°</th><td><input type="text" inputmode="decimal" id="cift_1_0" aria-label="Çift sarkaç (kaos), 1. satır: Tahmin: ayrılma süresi (s)"></td><td><input type="text" inputmode="decimal" id="cift_1_1" aria-label="Çift sarkaç (kaos), 1. satır: Simülasyon: ayrılma süresi (s)"></td></tr><tr><th scope="row" class="kos">θ₁ = 10°<br>θ₂ = 10°</th><td><input type="text" inputmode="decimal" id="cift_2_0" aria-label="Çift sarkaç (kaos), 2. satır: Tahmin: ayrılma süresi (s)"></td><td><input type="text" inputmode="decimal" id="cift_2_1" aria-label="Çift sarkaç (kaos), 2. satır: Simülasyon: ayrılma süresi (s)"></td></tr><tr><th scope="row" class="kos">θ₁ = 90°<br>θ₂ = 90°</th><td><input type="text" inputmode="decimal" id="cift_3_0" aria-label="Çift sarkaç (kaos), 3. satır: Tahmin: ayrılma süresi (s)"></td><td><input type="text" inputmode="decimal" id="cift_3_1" aria-label="Çift sarkaç (kaos), 3. satır: Simülasyon: ayrılma süresi (s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="cift_sonuc">Simülasyonun sonuçları tahminlerinle uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="cift_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="cift_y1">1. Küçük açılarla (10°, 10°) dene: yine ayrıldılar mı?</label><textarea id="cift_y1" rows="3"></textarea>
+<label class="soru" for="cift_y2">2. Başlangıç farkı çok küçük olduğu halde sonuç neden bu kadar değişti?</label><textarea id="cift_y2" rows="3"></textarea>
+<label class="soru" for="cift_y3">3. Bu hareket uzun süre sonrası için tahmin edilebilir mi? Neden?</label><textarea id="cift_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-yay" aria-labelledby="b-yay">
+<h2 id="b-yay">Yay salınımı</h2>
+<p><strong>Amaç:</strong> Yaya bağlı kütlenin periyodunun kütleye ve yay sabitine bağlı olduğunu, genliğe bağlı olmadığını göstermek.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını aç, <strong>Yay ve Rezonans</strong> grubunu, sonra <strong>Yay Salınımı</strong>’nı seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve başlat</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Yay salınımı ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: T (s)</th><th scope="col">Simülasyon: T (s)</th><th scope="col">Hesap: T = 2π√(m/k) (s)</th></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>k = 40 N/m<br>A = 15 cm</th><td><input type="text" inputmode="decimal" id="yay_1_0" aria-label="Yay salınımı, 1. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_1_1" aria-label="Yay salınımı, 1. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_1_2" aria-label="Yay salınımı, 1. satır: Hesap: T = 2π√(m/k) (s)"></td></tr><tr><th scope="row" class="kos">m = 2,0 kg<br>k = 40 N/m<br>A = 15 cm</th><td><input type="text" inputmode="decimal" id="yay_2_0" aria-label="Yay salınımı, 2. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_2_1" aria-label="Yay salınımı, 2. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_2_2" aria-label="Yay salınımı, 2. satır: Hesap: T = 2π√(m/k) (s)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>k = 40 N/m<br>A = 30 cm</th><td><input type="text" inputmode="decimal" id="yay_3_0" aria-label="Yay salınımı, 3. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_3_1" aria-label="Yay salınımı, 3. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_3_2" aria-label="Yay salınımı, 3. satır: Hesap: T = 2π√(m/k) (s)"></td></tr><tr><th scope="row" class="kos">m = 0,5 kg<br>k = 100 N/m<br>A = 15 cm</th><td><input type="text" inputmode="decimal" id="yay_4_0" aria-label="Yay salınımı, 4. satır: Tahmin: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_4_1" aria-label="Yay salınımı, 4. satır: Simülasyon: T (s)"></td><td><input type="text" inputmode="decimal" id="yay_4_2" aria-label="Yay salınımı, 4. satır: Hesap: T = 2π√(m/k) (s)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="yay_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="yay_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="yay_y1">1. Genliği 2 katına çıkar: periyot değişti mi?</label><textarea id="yay_y1" rows="3"></textarea>
+<label class="soru" for="yay_y2">2. Periyodu 2 katına çıkarmak için kütleyi kaç kat artırmalısın?</label><textarea id="yay_y2" rows="3"></textarea>
+<label class="soru" for="yay_y3">3. Yay sertleşince ne oldu?</label><textarea id="yay_y3" rows="3"></textarea>
+</section>
+<section class="deney" id="d-rezonans" aria-labelledby="b-rezonans">
+<h2 id="b-rezonans">Rezonans</h2>
+<p><strong>Amaç:</strong> Yayın doğal frekansının kütleye ve yay sabitine bağlı olduğunu hesapla bulmak ve simülasyonla karşılaştırmak.</p>
+<h3>Laboratuvarda yap</h3><ol><li><a href="sarkac-laboratuvari.html">Salınım Laboratuvarı</a> sayfasını aç, <strong>Yay ve Rezonans</strong> grubunu, sonra <strong>Rezonans</strong>’ı seç.</li><li><strong>🧪 Deney</strong> sekmesinde <strong>Deneyi başlat</strong>’a bas.</li><li>Kaydırıcıları tablodaki satırın koşuluna getir. Önce tahminini föye yaz, sonra laboratuvardaki tahmin kutusuna da yaz ve <strong>3. Tahminimi kaydet ve başlat</strong> düğmesine bas.</li><li>Laboratuvarın gösterdiği sonucu tabloya yaz. Formülle kendin hesapla ve ikisini karşılaştır.</li></ol>
+<h3>Ölçüm tablosu</h3>
+<div class="tw"><table><caption class="sr-only">Rezonans ölçüm tablosu</caption><tr><th scope="col" class="kos">Koşul</th><th scope="col">Tahmin: f₀ (Hz)</th><th scope="col">Simülasyon: f₀ (Hz)</th><th scope="col">Hesap: f₀ = (1/2π)√(k/m) (Hz)</th></tr><tr><th scope="row" class="kos">m = 1,0 kg<br>k = 40 N/m</th><td><input type="text" inputmode="decimal" id="rezonans_1_0" aria-label="Rezonans, 1. satır: Tahmin: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_1_1" aria-label="Rezonans, 1. satır: Simülasyon: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_1_2" aria-label="Rezonans, 1. satır: Hesap: f₀ = (1/2π)√(k/m) (Hz)"></td></tr><tr><th scope="row" class="kos">m = 2,0 kg<br>k = 40 N/m</th><td><input type="text" inputmode="decimal" id="rezonans_2_0" aria-label="Rezonans, 2. satır: Tahmin: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_2_1" aria-label="Rezonans, 2. satır: Simülasyon: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_2_2" aria-label="Rezonans, 2. satır: Hesap: f₀ = (1/2π)√(k/m) (Hz)"></td></tr><tr><th scope="row" class="kos">m = 1,0 kg<br>k = 80 N/m</th><td><input type="text" inputmode="decimal" id="rezonans_3_0" aria-label="Rezonans, 3. satır: Tahmin: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_3_1" aria-label="Rezonans, 3. satır: Simülasyon: f₀ (Hz)"></td><td><input type="text" inputmode="decimal" id="rezonans_3_2" aria-label="Rezonans, 3. satır: Hesap: f₀ = (1/2π)√(k/m) (Hz)"></td></tr></table></div>
+<h3>Sonuç</h3><label class="soru" for="rezonans_sonuc">Simülasyonun sonuçları hesaplarınla uyuştu mu? Fark varsa nedenini yaz.</label><textarea id="rezonans_sonuc" rows="3"></textarea>
+<h3>Yorum</h3>
+<label class="soru" for="rezonans_y1">1. İtme frekansını doğal frekansa getir: ne oldu?</label><textarea id="rezonans_y1" rows="3"></textarea>
+<label class="soru" for="rezonans_y2">2. Sönümü artır: tepe nasıl değişti?</label><textarea id="rezonans_y2" rows="3"></textarea>
+<label class="soru" for="rezonans_y3">3. Salıncakta neden belli aralıklarla itersin?</label><textarea id="rezonans_y3" rows="3"></textarea>
+</section>
+</form>
+<script>
+(function(){
+var sec=[].slice.call(document.querySelectorAll('.deney')),bt=[].slice.call(document.querySelectorAll('[data-goster]')),sc=document.getElementById('secim'),f=document.getElementById('foy');
+var GE=/^(basit|dalga|cift|yay|rezonans|hepsi)$/;
+function boyla(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,64)+'px';}
+function hepsiBoyla(){[].forEach.call(f.querySelectorAll('textarea'),function(t){if(t.offsetParent!==null||window.__yaz)boyla(t);});}
+function goster(id){var ilk=true;sec.forEach(function(s){var g=(id==='hepsi'||s.id==='d-'+id);s.hidden=!g;s.classList.toggle('sonraki',g&&!ilk);if(g)ilk=false;});bt.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-goster')===id));});try{history.replaceState(null,'','#'+id);}catch(e){}hepsiBoyla();}
+sc.hidden=false;
+var h=(location.hash||'').slice(1);if(!GE.test(h))h='basit';
+bt.forEach(function(b){b.addEventListener('click',function(){goster(b.getAttribute('data-goster'));});});
+goster(h);
+window.addEventListener('hashchange',function(){var k=(location.hash||'').slice(1);if(GE.test(k))goster(k);});
+f.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')boyla(e.target);});
+document.getElementById('yaz').addEventListener('click',function(){window.__yaz=1;hepsiBoyla();window.print();window.__yaz=0;});
+window.addEventListener('beforeprint',function(){window.__yaz=1;hepsiBoyla();});window.addEventListener('afterprint',function(){window.__yaz=0;});
+document.getElementById('temizle').addEventListener('click',function(){if(window.confirm('Föydeki tüm yazdıkların silinsin mi?')){f.reset();[].forEach.call(f.querySelectorAll('textarea'),function(t){t.style.height='';});}});
+})();
+</script>
+</main>
+<footer class="pfooter"><div class="pwrap">
+  <nav class="flinks" aria-label="Alt bağlantılar"><a href="hakkinda.html">Hakkında</a><a href="sss.html">SSS</a><a href="is-birligi.html">İş birliği</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik ve kullanım</a></nav>
+  <p class="fline">© Physics Studio Interactive · TikTok, Instagram ve YouTube: @physics.studio0</p>
+</div></footer>
+<script src="sayfa.js"></script>
+<script src="ortak.js"></script>
+<style id="ps-tgl-css">#ps-tgl{position:fixed;left:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d2c0;background:#fff;color:#1a1d23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0}#ps-tgl svg{width:22px;height:22px;display:block}#ps-tgl:focus-visible{outline:3px solid #8fb2f0}
+html[data-theme="dark"] #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #ps-tgl{background:#1c2027;color:#f1eee4;border-color:#3a4150}}@media print{#ps-tgl{display:none}}</style>
+<button id="ps-tgl" type="button" aria-label="Tema seç"></button>
+<script id="ps-tgl-js">(function(){var b=document.getElementById("ps-tgl"),R=document.documentElement,S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+I={auto:S+'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>',light:S+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>'},
+T={auto:"Tema: otomatik (cihaza göre)",light:"Tema: açık",dark:"Tema: koyu"};
+function cur(){var t=R.getAttribute("data-theme");return t==="light"||t==="dark"?t:"auto"}
+function sync(){var m=cur(),f=document.getElementById("stage");document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){var d=(x.getAttribute("media")||"").indexOf("dark")>-1;x.setAttribute("content",m==="auto"?(d?"#14171c":"#faf7ef"):(m==="dark"?"#14171c":"#faf7ef"))});b.innerHTML=I[m];b.title=T[m];b.setAttribute("aria-label",T[m]);
+try{if(f&&f.contentDocument){var d=f.contentDocument.documentElement;if(m==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",m)}}catch(e){}}
+b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",n);try{if(n==="auto")localStorage.removeItem("ps-theme");else localStorage.setItem("ps-theme",n)}catch(e){}sync()});
+sync();var st=document.getElementById("stage");if(st)st.addEventListener("load",sync)})();</script>
+<script src="editoryal-sayfa.js?v=d64" defer></script>
+<script src="/pwa.js?v=zzzj1" defer></script>
+</body>
+</html>
