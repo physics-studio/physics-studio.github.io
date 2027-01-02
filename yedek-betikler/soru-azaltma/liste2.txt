@@ -1,0 +1,904 @@
+SORU AZALTMA - KALAN SORULAR LİSTESİ (pilot, onay bekliyor)
+Toplam: 126 konuda 378 soru kalır; 16 "İleri Fizik" konusunda soru kalmaz. Soru metinleri değiştirilmedi. Numaralar sayfadaki soru numarası (#s..) değil, veri dosyasındaki orijinal numaradır.
+
+== SORUSU KALDIRILAN 16 KONU (İleri Fizik) ==
+- Bernoulli Denklemi ve Süreklilik (bernoulli2): 5 soru kaldırılıyor
+- Isı Makinesi ve Carnot Çevrimi (carnot): 5 soru kaldırılıyor
+- Gaz Yasaları (gaz): 5 soru kaldırılıyor
+- Göz ve Görme Kusurları (goz): 5 soru kaldırılıyor
+- Hubble Yasası ve Kırmızıya Kayma (hubble): 3 soru kaldırılıyor
+- Isıl Direnç ve Seri Isı İletimi (iletim2): 5 soru kaldırılıyor
+- Jiroskop ve Presesyon (3B) (jiroskop3d): 5 soru kaldırılıyor
+- Çift Sarkaç ve Kaos (kaos): 5 soru kaldırılıyor
+- Kirchhoff Yasaları (kirchhoff): 5 soru kaldırılıyor
+- Manometre: Gaz Basıncı Ölçümü (manometre): 5 soru kaldırılıyor
+- Manyetik Alanda Helis Hareket (3B) (manyetik3d): 5 soru kaldırılıyor
+- RC Devresi: Şarj ve Boşalma (rc): 5 soru kaldırılıyor
+- Çarpışmada Restitüsyon Katsayısı (restitusyon): 5 soru kaldırılıyor
+- Spin, Fermiyon ve Bozon (smspin): 5 soru kaldırılıyor
+- Tek Yarıkta Kırınım (tekyarik): 5 soru kaldırılıyor
+- Wien ve Stefan–Boltzmann (wienstefan): 4 soru kaldırılıyor
+
+== KALAN SORULAR (konu, etiket; KALIR / GİDER, orijinal no, tür, soru başı) ==
+
+Alternatif Akım ve Etkin Değerler (ac) - TYMM AYT
+  gider 4 [hesap] Evlerdeki şebeke gerilimi için beli
+  KALIR 5 [hesap] Gerilimi $v(t) = 100\sqrt{2}\,\sin(100\pi t)$ volt olan alternatif kaynak $
+  KALIR 6 [hesap] Aynı gerilimin ($v = 100\sqrt{2}\sin(100\pi t)$) $t = 1/600\ \text{s}$ anın
+  KALIR 7 [hesap] Genliği $10\ \text{V}$ olan bir kare dalga gerilim ($+10\ \text{V}$ ile $-1
+  gider 10 [hesap] Frekansı $50\ \text{Hz}$ olan alter
+
+Açık Hava Basıncı (acikhava) - TYMM TYT
+  KALIR 2 [kavram] Torricelli tüpü düşeyden eğilirse tüpteki civa sütununun düşey yüksekliği n
+  KALIR 4 [kavram] Torricelli tüpünün kapalı ucundaki boşluğa hava kaçarsa civa sütunu nasıl e
+  gider 6 [kavram] Yükseklere çıkıldıkça açık hava bas
+  gider 8 [kavram] Rüzgâr nasıl oluşur?
+  KALIR 9 [yorum/günlük yaşam] Magdeburg yarım kürelerinin ayrılmasının zor olmasının nedeni nedir?
+
+Açısal Momentum (acisal) - TYMM AYT
+  KALIR 2 [hesap] Buz patencisi kollarını açık hâlde ($I = 4\ \text{kg·m}^2$) $2\ \text{rad/s
+  KALIR 4 [kavram] Bir sistemin açısal momentumunun korunması için hangi koşul gerekir?
+  KALIR 5 [hesap] Eylemsizlik momenti $2\ \text{kg·m}^2$ olan bir disk $6\ \text{rad/s}$ ile 
+  gider 6 [hesap] Aynı olayda ($I_1 = 2$, $\omega_1 =
+  gider 8 [hesap] Kütlesi $4\ \text{kg}$ olan dolu bi
+
+Elektrik Alan Çizgileri (3B) (alan3d) - TYMM AYT
+  gider 2 [kavram] Noktasal bir yükten uzaklık iki kat
+  gider 3 [kavram] Elektrik alan çizgileri için aşağıd
+  KALIR 5 [hesap] $+2\ \text{nC}$ ve $-2\ \text{nC}$'luk iki yük $0{,}4\ \text{m}$ arayla dur
+  KALIR 8 [kavram] Bir iletken cismin sivri ucunda elektrik alanın şiddeti, yassı bir bölgesin
+  KALIR 10 [kavram] Bir noktasal yüke olan uzaklık üç katına çıkarılırsa o noktadaki elektrik a
+
+Madde ve Antimadde (antimadde) - TYMM AYT
+  KALIR 1 [yorum/günlük yaşam] Elektronun antiparçacığı hangisidir?
+  gider 3 [kavram] Elektron ve pozitron karşılaşınca n
+  gider 8 [kavram] Çift oluşumunda hangi nicelik korun
+  KALIR 9 [kavram] PET (pozitron emisyon tomografisi) hangi olaya dayanır?
+  KALIR 10 [kavram] Antimadde için aşağıdakilerden hangisi doğrudur?
+
+Eğik Atış (atis) - TYMM AYT
+  KALIR 2 [hesap] Yatay zeminden $v_0 = 20\ \text{m/s}$ ilk hızla ve yatayla $\theta = 30^\ci
+  gider 4 [hesap] Yatayla $30^\circ$ açı yapacak şeki
+  KALIR 7 [hesap] $50\ \text{m/s}$ hızla, yatayla $53^\circ$ açı yapacak şekilde atılan cismi
+  KALIR 8 [hesap] Yerden $15\ \text{m}$ yükseklikteki bir noktadan, yatayla $30^\circ$ yukarı
+  gider 10 [hesap] Aynı $v_0$ hızıyla yerden, biri $30
+
+Aydınlanma Şiddeti (aydinlanma) - TYMM TYT
+  KALIR 1 [yorum/günlük yaşam] Işık şiddetinin SI birimi aşağıdakilerden hangisidir?
+  gider 3 [kavram] Noktasal bir kaynak ile dik yüzey a
+  gider 8 [kavram] Yüzeye düşen ışık akısı sabit kalır
+  KALIR 9 [kavram] Kaynağın ışık şiddeti iki katına, kaynak ile dik yüzey arasındaki uzaklık d
+  KALIR 10 [kavram] Ters kare ilişkisi aşağıdakilerden hangisinde doğru verilmiştir?
+
+Çukur Aynada Görüntü Oluşumu (ayna) - TYT
+  KALIR 2 [yorum/günlük yaşam] Odak uzaklığı $10\ \text{cm}$ olan çukur aynanın $5\ \text{cm}$ önüne cisim
+  KALIR 3 [kavram] Çukur aynanın tam odak noktasına bir cisim konursa ne olur?
+  gider 6 [kavram] Odak uzaklığı $f = 20\ \text{cm}$ o
+  gider 9 [kavram] Odak uzaklığı $15\ \text{cm}$ olan 
+  KALIR 10 [kavram] Düz bir aynaya doğru $2\ \text{m/s}$ hızla yaklaşan bir kişi, kendi görüntü
+
+Nükleer Bağlanma Enerjisi (baglanma) - AYT
+  KALIR 4 [kavram] Nükleon başına bağlanma enerjisi en büyük olan, yani en kararlı çekirdekler
+  gider 5 [hesap] Döteryum çekirdeğinin ($^{2}\text{H
+  gider 6 [hesap] Dört hidrojen çekirdeğinin kaynaşıp
+  KALIR 7 [hesap] Bir uranyum-235 çekirdeğinin fisyonunda yaklaşık $200\ \text{MeV}$ enerji a
+  KALIR 10 [yorum/günlük yaşam] Demir-56 çekirdeği, nükleon başına bağlanma enerjisi eğrisinin tepe noktası
+
+Basınç (basinc) - TYMM TYT
+  KALIR 4 [yorum/günlük yaşam] Çivinin ucunun sivri yapılmasının nedeni aşağıdakilerden hangisidir?
+  gider 5 [kavram] Aşağıdakilerden hangisinde basıncı 
+  KALIR 6 [yorum/günlük yaşam] Aynı tuğla farklı yüzeyleri üzerine konuluyor. Basıncın en büyük olduğu dur
+  gider 8 [yorum/günlük yaşam] Basıncın SI birimi aşağıdakilerden 
+  KALIR 9 [kavram] Düzgün, düşey duran bir cismin yere yaptığı basınç aşağıdakilerden hangisin
+
+Basit Makineler: Kaldıraç, Çıkrık ve Palanga (basitmakine) - AYT
+  gider 1 [kavram] Basit makineler için hangisi doğrud
+  KALIR 2 [yorum/günlük yaşam] Kaldıraçta denge koşulu hangisidir?
+  gider 7 [kavram] Kuvvet kazancı yola nasıl yansır?
+  KALIR 8 [kavram] Aşağıdakilerden hangisi basit makine değildir?
+  KALIR 10 [kavram] İdeal bir basit makinede $F\cdot x$ ile $W\cdot h$ arasındaki ilişki nedir?
+
+Bernoulli İlkesi (bernoulli) - TYMM
+  KALIR 1 [kavram] Bernoulli İlkesi'ne göre bir akışkanın sürati arttığında basıncı nasıl deği
+  gider 2 [kavram] Venturi tüpünde kesit daraldıkça ak
+  KALIR 6 [yorum/günlük yaşam] Uçak kanadının üst yüzeyinde hava sürati alt yüzeye göre büyüktür. Bu durum
+  gider 7 [yorum/günlük yaşam] Yüksek süratle yan yana giden iki a
+  KALIR 10 [yorum/günlük yaşam] Bir hortumun ucu parmakla daraltılınca su daha uzağa fışkırır. Bunun nedeni
+
+Basit Harmonik Hareket (BHH) (bhh) - AYT
+  gider 3 [kavram] Bir yay–kütle sisteminde kütle 4 ka
+  gider 4 [kavram] Basit harmonik hareket yapan bir ci
+  KALIR 8 [kavram] Bir yay tam ortasından kesilip yarısı aynı kütleye bağlanıyor. Yeni periyot
+  KALIR 13 [kavram] Küçük genlikle salınan bir basit sarkacın ipi 4 katına uzatılırsa periyodu 
+  KALIR 14 [hesap] Dünya'da periyotları ölçülen düşey bir yay–kütle sistemi ve bir basit sarka
+
+Bilim İnsanları ve Fizik Tarihi (bilimadamlari) - TYMM TYT
+  gider 2 [kavram] Elektrik, manyetizma ve ışığı tek k
+  KALIR 4 [yorum/günlük yaşam] Marie Curie'yi diğer bilim insanlarından ayıran özelliklerden biri hangisid
+  KALIR 8 [kavram] Gezegen hareketi yasalarını (elips yörünge) ortaya koyan bilim insanı kimdi
+  KALIR 9 [kavram] Wigner ile birlikte geliştirdiği grup büzülmesi (1953) çalışmasıyla tanınan
+  gider 10 [kavram] İbn-i Heysem'in Optik Kitabı hangi 
+
+Birleşik Kaplar ve Pascal İlkesi (birlesik) - TYMM
+  KALIR 1 [kavram] Birleşik kaplar sisteminde kapların şekli ve kesit alanları farklı olsa da 
+  KALIR 2 [kavram] Musluk ile birbirine bağlı ve sıvı seviyeleri farklı iki kaptan musluk açıl
+  KALIR 4 [kavram] İki farklı sıvı bulunan U borusunda sıvıların yükseklikleri için hangisi do
+  gider 5 [kavram] Pascal ilkesine göre kapalı kaptaki
+  gider 8 [kavram] Su cenderesi için aşağıdakilerden h
+
+Bohr Atom Modeli (bohr) - AYT
+  gider 2 [hesap] Hidrojen atomunda elektron $n = 3$ 
+  KALIR 3 [kavram] Temel hâldeki hidrojen atomunun iyonlaşma enerjisi kaç eV'tur?
+  gider 4 [hesap] Temel hâldeki hidrojen atomunun ele
+  KALIR 5 [hesap] Hidrojen atomunda elektron $n = 4$ düzeyinden $n = 2$ düzeyine geçerken yay
+  KALIR 9 [hesap] $n = 4$ düzeyine uyarılmış çok sayıda hidrojen atomundan oluşan bir gaz, al
+
+Büyük Patlama ve Evrenin Oluşumu (buyukpatlama) - TYMM
+  gider 1 [kavram] Evrenin yaşı yaklaşık kaç yıl olara
+  KALIR 3 [kavram] Büyük Patlama nükleosentezinde ağırlıklı olarak hangi çekirdekler oluşmuştu
+  KALIR 4 [yorum/günlük yaşam] Evrenin yaklaşık 380 bin yaşında yaşanan önemli olay hangisidir?
+  gider 6 [kavram] Büyük Patlama hakkında aşağıdakiler
+  KALIR 7 [kavram] Evren genişledikçe kozmik fon ışımasının sıcaklığı nasıl değişir?
+
+Düzgün Çembersel Hareket (cembersel) - TYMM AYT
+  gider 1 [kavram] Düzgün çembersel hareket yapan bir 
+  gider 4 [kavram] Merkezcil kuvvetin yönü için hangis
+  KALIR 6 [kavram] Düzgün çembersel hareket yapan bir cisimde periyot yarıya indirilirse (yarı
+  KALIR 7 [kavram] Yarıçap sabitken çizgisel hız iki katına çıkarılırsa merkezcil ivme nasıl d
+  KALIR 8 [kavram] Düzgün çembersel harekette merkezcil kuvvetin yaptığı iş için hangisi doğru
+
+Compton Saçılması (compton) - AYT
+  KALIR 1 [kavram] Compton saçılmasında saçılan fotonun dalga boyu nasıl değişir?
+  gider 2 [kavram] Compton olayı neyin kanıtıdır?
+  KALIR 3 [yorum/günlük yaşam] Compton olayında saçılan fotonun enerjisi gelenle karşılaştırıldığında nası
+  gider 4 [kavram] Saçılma açısı büyüdükçe dalga boyun
+  KALIR 7 [kavram] Compton olayında hangisi korunur?
+
+Coulomb Yasası (coulomb) - TYMM TYT AYT
+  gider 1 [kavram] İki noktasal yük arasındaki uzaklık
+  gider 2 [hesap] İki noktasal yükten birinin büyüklü
+  KALIR 3 [hesap] $2\ \mu\text{C}$ ve $3\ \mu\text{C}$'luk iki noktasal yük $30\ \text{cm}$ a
+  KALIR 7 [kavram] Özdeş iki iletken küreden biri $+8\ \mu\text{C}$, diğeri $-2\ \mu\text{C}$ 
+  KALIR 9 [kavram] Bir hidrojen atomunda elektron ile proton arasındaki elektriksel çekim kuvv
+
+Yay Dalgaları ve Girişim (dalga) - TYMM TYT AYT
+  gider 3 [kavram] Bir dalga için aşağıdakilerden hang
+  KALIR 4 [kavram] Titreşim doğrultusu ilerleme doğrultusuna dik olan dalgalara ne denir?
+  gider 5 [kavram] Aşağıdakilerden hangisi boyuna dalg
+  KALIR 6 [kavram] Bir dalga bir ortamdan başka bir ortama geçerken aşağıdakilerden hangisi de
+  KALIR 7 [kavram] Aynı ortamda yayılan bir dalganın frekansı iki katına çıkarılırsa dalga boy
+
+Dalgaların Kullanıldığı Cihazlar (dalgacihaz) - TYMM
+  KALIR 1 [kavram] Aşağıdakilerden hangisi ses dalgasından yararlanır?
+  gider 2 [kavram] Radar hangi dalgayı kullanır?
+  gider 3 [kavram] Ultrason görüntülemede hangi dalga 
+  KALIR 6 [kavram] Kemik kırıklarını görüntülemede hangi ışın kullanılır?
+  KALIR 9 [kavram] Suda ses hızı havadakinden büyüktür. Aynı uzaklıktaki bir engelden dönen so
+
+Su Dalgalarında Kırılma (dalgakirilma) - TYMM TYT
+  gider 2 [kavram] Su dalgası yansırken aşağıdakilerde
+  gider 3 [kavram] Su dalgası derin bölgeden sığ bölge
+  KALIR 4 [kavram] Derin bölgeden sığ bölgeye eğik gelen su dalgası için hangisi doğrudur?
+  KALIR 5 [kavram] Sığ bölgeden derin bölgeye geçen su dalgasının dalga boyu nasıl değişir?
+  KALIR 7 [kavram] Dalga ayırıcı yüzeye paralel olarak derin bölgeden sığ bölgeye geçerse aşağ
+
+Dalgaların Sınıflandırılması (dalgasinif) - TYMM
+  KALIR 1 [kavram] Titreşim doğrultusu dalganın ilerleme doğrultusuna dik olan dalgalara ne de
+  KALIR 2 [kavram] Aşağıdakilerden hangisi boyuna dalgadır?
+  gider 5 [kavram] Deprem dalgaları nasıl yayılır?
+  gider 7 [kavram] Ses dalgası için hangisi doğrudur?
+  KALIR 10 [kavram] Su yüzeyindeki dalga hangi gruba girer?
+
+Madde Dalgaları (de Broglie) (debroglie) - AYT
+  gider 2 [kavram] Bir parçacığın hızı 2 katına çıkarı
+  KALIR 3 [hesap] Kütlesi $0{,}1\ \text{kg}$ olan bir top $10\ \text{m/s}$ hızla gidiyor. Top
+  gider 4 [kavram] Elektronların dalga özelliği göster
+  KALIR 5 [hesap] $150\ \text{V}$'luk potansiyel farkıyla hızlandırılan bir elektronun de Bro
+  KALIR 10 [kavram] Bir elektron potansiyel farkı $4$ katına çıkarılarak hızlandırılırsa de Bro
+
+Ses Şiddeti ve Desibel (desibel) - TYT
+  KALIR 2 [hesap] Bir nokta kaynaktan $2\ \text{m}$ uzaklıkta ses düzeyi $80\ \text{dB}$ ölçü
+  gider 3 [hesap] Tek bir hoparlör $70\ \text{dB}$ dü
+  KALIR 6 [hesap] Gücü $4\pi\ \text{W}$ olan noktasal bir ses kaynağından $100\ \text{m}$ uza
+  KALIR 7 [hesap] Tek bir kaynağın oluşturduğu ses düzeyi $60\ \text{dB}$'dir. Özdeş üç kayna
+  gider 10 [hesap] Bir ses yalıtım duvarı ses düzeyini
+
+Ohm Yasası ve Devreler (devre) - TYMM TYT
+  gider 2 [hesap] $6\ \Omega$ ve $3\ \Omega$'luk iki 
+  KALIR 5 [hesap] $12\ \text{V}$'luk ideal bir üretece, $6\ \Omega$'luk bir direnç ile birbir
+  gider 6 [hesap] Aynı devrede ($12\ \text{V}$; $6\ \
+  KALIR 8 [hesap] $220\ \text{V}$, $100\ \text{W}$ değerlerini taşıyan bir ampul $110\ \text{
+  KALIR 9 [hesap] $220\ \text{V}$ için üretilmiş $60\ \text{W}$ ve $100\ \text{W}$'lık iki am
+
+Elektrik Akımı ve Direnç (direnc) - TYMM TYT
+  KALIR 2 [kavram] Aynı maddeden yapılmış, kesit alanı sabit bir telin uzunluğu $2$ katına çık
+  gider 5 [kavram] Aşağıdakilerden hangisi bir telin d
+  KALIR 8 [kavram] Ohm yasasına uyan bir iletkenin akım–gerilim (I–V) grafiği, akım düşey ekse
+  KALIR 9 [yorum/günlük yaşam] Bir basit elektrik devresindeki reostanın görevi aşağıdakilerden hangisidir
+  gider 10 [kavram] Metal bir telden geçen akım için ha
+
+Dirençlerin Bağlanması (direncbag) - TYMM
+  KALIR 1 [hesap] $4\ \Omega$ ve $6\ \Omega$'luk iki direnç seri bağlanıyor. Eşdeğer direnç k
+  gider 3 [kavram] Seri bağlı dirençler için aşağıdaki
+  gider 4 [kavram] Paralel bağlı dirençler için aşağıd
+  KALIR 7 [kavram] Paralel kol sayısı artırılırsa eşdeğer direnç ve ana kol akımı nasıl değişi
+  KALIR 9 [kavram] Bir direncin uçları ihmal edilebilir dirençli iletken telle birleştirilirse
+
+Doppler Olayı (doppler) - AYT
+  KALIR 1 [yorum/günlük yaşam] Duran bir gözlemciye doğru yaklaşan bir ambulansın sirenini gözlemci nasıl 
+  KALIR 2 [hesap] Frekansı $400\ \text{Hz}$ olan bir siren, duran gözlemciye $68\ \text{m/s}$
+  gider 3 [hesap] Aynı siren ($f_0 = 400\ \text{Hz}$)
+  gider 8 [hesap] Ses hızının $340\ \text{m/s}$ olduğ
+  KALIR 10 [hesap] Durgun havada bulunan bir ses kaynağı ve gözlemci, aynı yönde ve aynı hızla
+
+Duran Dalgalar (duran) - AYT
+  gider 2 [hesap] İki ucu sabit bir telin temel freka
+  gider 3 [hesap] İki ucu sabit bir telde üçüncü harm
+  KALIR 4 [kavram] İki ucu sabit bir telin gerilme kuvveti 4 katına çıkarılırsa temel frekansı
+  KALIR 6 [hesap] Bir ucu kapalı, diğer ucu açık $0{,}85\ \text{m}$ uzunluğunda bir boruda se
+  KALIR 10 [hesap] Havada ses hızının $340\ \text{m/s}$ olduğu ortamda $170\ \text{Hz}$'lik bi
+
+Düzgün Doğrusal Hareket (duzgun) - TYMM TYT
+  KALIR 1 [hesap] Düzgün doğrusal hareket yapan bir araç $20\ \text{m/s}$ hızla $5\ \text{s}$
+  gider 2 [kavram] Konum–zaman grafiği eğimli bir doğr
+  gider 4 [kavram] Düzgün doğrusal harekette aşağıdaki
+  KALIR 8 [kavram] Konum–zaman grafiği zaman eksenine paralel (yatay) bir doğru olan cisim içi
+  KALIR 10 [kavram] Aynı yönde aynı hızla gitmekte olan iki araç arasındaki uzaklık için ne söy
+
+Eğik Düzlem ve Newton Yasaları (duzlem) - TYMM TYT AYT
+  gider 1 [hesap] Sürtünmesiz $30^\circ$'lik eğik düz
+  gider 2 [hesap] Kütlesi $10\ \text{kg}$ olan cisim 
+  KALIR 3 [hesap] Kütlesi $10\ \text{kg}$ olan cisim yatay zeminde kayıyor. Kinetik sürtünme 
+  KALIR 4 [hesap] Yatay zeminde kayan $10\ \text{kg}$'lık cisme ($\mu_k = 0{,}2$) hareket yön
+  KALIR 5 [hesap] Kütlesi $2\ \text{kg}$ olan bir cisim, yatayla $37^\circ$ açı yapan ve kine
+
+Elektromanyetik Dalgalar ve Spektrum (emdalga) - TYMM TYT
+  KALIR 1 [kavram] Aşağıdaki elektromanyetik dalgalardan hangisinin dalga boyu en küçüktür?
+  KALIR 2 [kavram] Tüm elektromanyetik dalgalar boşlukta hangi büyüklük bakımından aynıdır?
+  gider 4 [kavram] Aşağıdakilerden hangisi elektromany
+  gider 5 [kavram] Elektromanyetik dalgalar için aşağı
+  KALIR 10 [yorum/günlük yaşam] Kırmızı ve mor ışık karşılaştırıldığında hangisi doğrudur?
+
+Enerji Biçimleri ve Dönüşümleri (enerjibic) - TYMM
+  KALIR 1 [kavram] Aşağıdaki cihazlardan hangisi elektrik enerjisini hem ısı hem mekanik enerj
+  KALIR 2 [kavram] Pil ve aküler hangi enerji biçimini elektrik enerjisine dönüştürür?
+  gider 3 [kavram] Nükleer enerji nereden elde edilir?
+  gider 5 [kavram] Mekanik enerji nelerin toplamıdır?
+  KALIR 6 [yorum/günlük yaşam] Yıldırım olayında ışık ile sesin farklı zamanlarda algılanmasının nedeni ne
+
+Enerji Kaynakları (enerjikaynak) - TYMM TYT
+  gider 1 [kavram] Aşağıdakilerden hangisi yenilenemez
+  gider 2 [kavram] Aşağıdakilerden hangisi yenilenebil
+  KALIR 3 [kavram] Hidroelektrik santralde enerji dönüşümü hangi sırayla gerçekleşir?
+  KALIR 4 [yorum/günlük yaşam] Fosil yakıtların kullanımının çevreye en önemli zararı hangisidir?
+  KALIR 10 [yorum/günlük yaşam] Yenilenebilir kaynakların payını artırmanın temel amacı hangisidir?
+
+Yayın Esneklik Potansiyel Enerjisi (esneklik) - TYMM
+  gider 2 [kavram] Yayın sıkışma miktarı iki katına çı
+  KALIR 3 [hesap] $k = 400\ \text{N/m}$ yay $0{,}2\ \text{m}$ sıkıştırılıyor. Depolanan enerj
+  gider 4 [kavram] Esneklik potansiyel enerjisi kuvvet
+  KALIR 7 [kavram] Yay bırakılırken sürtünme varsa cismin kazandığı hız sürtünmesiz duruma gör
+  KALIR 8 [kavram] Aynı sıkışma miktarında yay sabiti iki katına çıkarılırsa depolanan enerji 
+
+Eylemsizlik Momenti (eylemsizlik) - TYMM
+  KALIR 3 [kavram] Kütlelerin dönme eksenine uzaklığı iki katına çıkarılırsa eylemsizlik momen
+  gider 4 [kavram] Kütle iki katına çıkarılırsa (uzakl
+  gider 6 [kavram] Dönen bir buz patencisi kollarını v
+  KALIR 7 [kavram] Aynı tork, eylemsizlik momenti iki katı olan cisme uygulanırsa açısal ivme 
+  KALIR 8 [yorum/günlük yaşam] Eylemsizlik momentinin SI birimi aşağıdakilerden hangisidir?
+
+Faraday Kafesi (faraday) - TYMM
+  gider 1 [kavram] Faraday kafesinin temel özelliği ne
+  KALIR 2 [kavram] İletken bir kabukta yükler nerede toplanır?
+  KALIR 3 [yorum/günlük yaşam] Yıldırım çarpan bir uçaktaki yolcuların zarar görmemesinin nedeni nedir?
+  KALIR 4 [yorum/günlük yaşam] Metal kaplı asansörde cep telefonunun çekmemesinin nedeni nedir?
+  gider 5 [yorum/günlük yaşam] Aşağıdakilerden hangisi Faraday kaf
+
+Fiber Optik (fiber) - TYMM
+  gider 1 [kavram] Fiber optik kablolar hangi ilkeyle 
+  KALIR 2 [kavram] Fiber optik kabloda çekirdek ile kılıfın kırılma indisleri için hangisi doğ
+  KALIR 6 [kavram] Aşağıdakilerden hangisi fiber optik kabloların kullanım alanı değildir?
+  KALIR 7 [yorum/günlük yaşam] Fiber optik kabloların avantajı hangisidir?
+  gider 8 [kavram] Tam yansıma için ışık hangi ortamda
+
+Fizik Bilimi ve Alt Dalları (fizikbilimi) - TYMM TYT
+  gider 1 [kavram] Fizik bilimi aşağıdakilerden hangis
+  gider 2 [kavram] Bilimsel yöntemin adımları hangi sı
+  KALIR 3 [kavram] Aşağıdakilerden hangisi fizik biliminin bir alt dalı değildir?
+  KALIR 4 [kavram] Aşağıdaki büyüklüklerden hangisi SI sisteminde temel birimle ölçülür?
+  KALIR 5 [kavram] Hipotez ile kuram arasındaki fark için hangisi doğrudur?
+
+Fotoelektrik Olay (foto) - TYMM AYT
+  KALIR 1 [kavram] Bir metalin eşik frekansından daha küçük frekanslı ışık ne kadar şiddetli o
+  gider 2 [kavram] Eşik frekansının üzerinde bir ışığı
+  gider 3 [hesap] Dalga boyu $400\ \text{nm}$ olan bi
+  KALIR 4 [hesap] İş fonksiyonu $2{,}48\ \text{eV}$ olan bir metal için eşik dalga boyu kaç n
+  KALIR 5 [hesap] Gücü $2\ \text{mW}$ olan ve $500\ \text{nm}$ dalga boylu tek renkli bir ışı
+
+Fotoelektrik Olay: Kinetik Enerji (fotokinetik) - AYT
+  gider 1 [hesap] İş fonksiyonu $2{,}0\ \text{eV}$ ol
+  KALIR 2 [hesap] Frekansı $1{,}2\times10^{15}\ \text{Hz}$ olan ışık, iş fonksiyonu $3{,}0\ \
+  gider 3 [hesap] İş fonksiyonu $\phi = 2{,}48\ \text
+  KALIR 4 [hesap] İş fonksiyonları $\phi_A = 2{,}0\ \text{eV}$ ve $\phi_B = 3{,}0\ \text{eV}$
+  KALIR 5 [kavram] Bir fotoelektrik deneyinde ışığın frekansı sabit (eşik üstünde) tutulup şid
+
+Isıl Genleşme (genlesme) - TYT
+  gider 1 [kavram] Bir çubuğun boyca uzaması aşağıdaki
+  KALIR 4 [kavram] Uzama katsayısı $\alpha_A > \alpha_B$ olan iki metal şerit birleştirilerek 
+  KALIR 6 [hesap] Aynı metalden yapılmış kare levha ($\alpha = 1\times10^{-5}\ \text{°C}^{-1}
+  gider 8 [kavram] İçinde delik bulunan metal bir levh
+  KALIR 9 [kavram] Suyun sıcaklığı $0\ \text{°C}$'den $4\ \text{°C}$'ye çıkarılırken hacmi ve 
+
+Su Yüzeyinde Girişim (3B) (giris3d) - TYMM AYT
+  gider 3 [kavram] Su yüzeyi girişiminde bir noktaya i
+  gider 4 [kavram] Aynı kaynaklar için dalga boyu büyü
+  KALIR 7 [kavram] Dalga boyu $2\ \text{cm}$ olan iki eş fazlı kaynağın bir $P$ noktasına uzak
+  KALIR 8 [kavram] İki kaynak zıt fazda (biri tepe verirken diğeri çukur) titreşiyorsa kaynakl
+  KALIR 9 [kavram] Su yüzeyi girişiminde iki kaynak arasındaki çizgi sayısını artırmak için aş
+
+Gölge (golge) - TYT
+  gider 1 [kavram] Noktasal bir ışık kaynağı bir cismi
+  KALIR 2 [kavram] Geniş bir ışık kaynağının önüne konan engelin ardında hangi bölgeler oluşur
+  KALIR 4 [kavram] Çapı cismin boyundan büyük olan geniş bir ışık kaynağı ve cisim sabit tutul
+  gider 5 [kavram] Güneş tutulması sırasında hangi ola
+  KALIR 9 [kavram] Bir ışık kaynağı, cisme yaklaştırılırsa (perde ve cisim sabit) noktasal kay
+
+Özel Görelilik: Zaman Genişlemesi (gorelilik) - AYT
+  gider 1 [hesap] Bir uzay aracı Dünya'ya göre $v = 0
+  gider 4 [yorum/günlük yaşam] Özel göreliliğin iki temel ilkesind
+  KALIR 5 [hesap] Durgun hâldeki ortalama ömrü $3\ \mu\text{s}$ olan bir müon, laboratuvara g
+  KALIR 8 [hesap] Durgun kütlesi $m$ olan bir parçacık $0{,}6c$ hızıyla hareket ediyor. Kinet
+  KALIR 10 [yorum/günlük yaşam] Birbirine göre sabit hızla hareket eden iki gözlemci için eş zamanlılık hak
+
+Görüntüleme Teknolojileri (goruntuleme) - AYT
+  KALIR 1 [kavram] Aşağıdaki görüntüleme yöntemlerinden hangisi iyonlaştırıcı ışın kullanmaz?
+  gider 2 [kavram] Ultrason hangi tür dalga kullanır?
+  KALIR 3 [yorum/günlük yaşam] Röntgen filminde kemiklerin beyaz görünmesinin nedeni hangisidir?
+  gider 4 [kavram] PET taramasında hangi olay algılanı
+  KALIR 13 [kavram] Renkli ekranlarda tüm renkler hangi üç ana renkten elde edilir?
+
+Görünür Derinlik (gorunur) - TYMM
+  KALIR 1 [kavram] Suda bulunan bir cisme havadan bakıldığında cisim nasıl görünür?
+  gider 2 [yorum/günlük yaşam] Görünür derinlik formülü aşağıdakil
+  KALIR 4 [kavram] Kırılma indisi büyüdükçe görünür derinlik nasıl değişir?
+  gider 5 [kavram] Görünür derinlikteki görüntü nasıld
+  KALIR 9 [yorum/günlük yaşam] Su dolu bardağa daldırılmış kalemin kırık görünmesinin nedeni nedir?
+
+Hareket Grafikleri (x–t, v–t, a–t) (grafik) - TYMM TYT AYT
+  KALIR 5 [hesap] Bir cismin hız–zaman grafiğinde hız, $0$–$4\ \text{s}$ arasında $0$'dan $8\
+  gider 7 [hesap] Bir cismin konumu $x = 2t^{2}$ ($x$
+  KALIR 8 [hesap] Başlangıç hızı $2\ \text{m/s}$ olan bir cismin ivmesi, ilk $3\ \text{s}$ bo
+  gider 9 [hesap] A cismi sabit $10\ \text{m/s}$ hızl
+  KALIR 15 [kavram] Bir cismin konumu $x = 4t - t^{2}$ bağıntısıyla veriliyor ($x$: metre, $t$:
+
+Isı ve Hal Değişimi (hal) - TYMM TYT
+  gider 3 [yorum/günlük yaşam] Bir madde hâl değiştirirken (örneği
+  gider 5 [hesap] $-10^\circ\text{C}$'deki $0{,}2\ \t
+  KALIR 7 [yorum/günlük yaşam] Eşit kütleli, $100^\circ\text{C}$'deki kaynar su ve su buharı cildi yakabil
+  KALIR 9 [hesap] Sabit güçlü bir ısıtıcıyla $0^\circ\text{C}$'deki buz önce tamamen eritiliy
+  KALIR 10 [kavram] Buzun içine tuz atılırsa buzun erime sıcaklığı nasıl değişir?
+
+Hareket Kavramları (hareket) - TYMM TYT
+  KALIR 1 [hesap] Bir araç düz bir yolda doğuya $40\ \text{m}$ gidip sonra batıya $25\ \text{
+  gider 5 [hesap] Bir araç yolun ilk yarısını $60\ \t
+  gider 8 [kavram] Aşağıdakilerden hangisi her hareket
+  KALIR 9 [kavram] Raylarda düz giden bir trenin hareketi hangi türdendir?
+  KALIR 10 [yorum/günlük yaşam] Aşağıdakilerden hangisi titreşim hareketine örnektir?
+
+Sıvı Basıncı (Hidrostatik) (hidrostatik) - TYMM TYT
+  gider 2 [hesap] Yoğunluğu $800\ \text{kg/m}^3$ olan
+  KALIR 4 [hesap] Bir sıvının $4\ \text{m}$ derinliğindeki noktada sıvı sütununun oluşturduğu
+  gider 7 [hesap] Hidrolik presin küçük pistonunun al
+  KALIR 9 [hesap] Tabanı $0{,}5\ \text{m}^2$ olan, $2\ \text{m}$ yüksekliğine kadar su dolu s
+  KALIR 10 [kavram] Aynı sıvı ile aynı yüksekliğe kadar doldurulmuş, farklı biçimli (biri geniş
+
+Hissedilen ve Gerçek Sıcaklık (hissedilen) - TYT
+  gider 1 [kavram] Termometrenin gösterdiği sıcaklığa 
+  KALIR 2 [kavram] Soğuk havada rüzgâr arttıkça hissedilen sıcaklık nasıl değişir?
+  KALIR 3 [yorum/günlük yaşam] Rüzgârın soğukta daha soğuk hissettirmesinin nedeni nedir?
+  KALIR 4 [yorum/günlük yaşam] Sıcak ve çok nemli havada kendimizi daha sıcak hissetmemizin nedeni nedir?
+  gider 5 [kavram] Hissedilen sıcaklık nasıl elde edil
+
+Yay Sabiti ve Hooke Yasası (hooke) - TYMM
+  KALIR 3 [kavram] Kuvvet–uzanım grafiğinin eğimi neyi verir?
+  KALIR 4 [kavram] Aynı kuvvet uygulanan iki yaydan yay sabiti büyük olan için ne söylenir?
+  KALIR 6 [kavram] Hooke yasasına uyan bir yay için kuvvet–uzanım grafiği nasıldır?
+  gider 8 [kavram] Hooke yasası hangi koşulda geçerlid
+  gider 9 [kavram] Yay sabitinin SI birimi nedir?
+
+İç Enerji, Isı ve Sıcaklık (icenerji) - TYMM TYT
+  gider 1 [kavram] Aşağıdakilerden hangisi doğrudur?
+  KALIR 2 [kavram] Isı, iki cisim arasında hangi yönde kendiliğinden akar?
+  KALIR 4 [kavram] Aynı sıcaklıktaki aynı cins iki sıvıdan kütlesi büyük olanın hangi niceliği
+  KALIR 6 [kavram] Sıcaklık, maddeyi oluşturan parçacıkların hangi özelliğiyle ilgilidir?
+  gider 7 [kavram] İki cisim ısıl dengeye geldiğinde h
+
+Isı İletim Yolları (iletim) - TYMM TYT
+  KALIR 1 [kavram] Boşlukta ısı yalnızca aşağıdaki yollardan hangisiyle yayılabilir?
+  gider 2 [kavram] Katılarda ısı esas olarak hangi yol
+  KALIR 3 [kavram] Kaloriferin bulunduğu odada havanın ısınıp dolaşması hangi yolla gerçekleşi
+  gider 4 [kavram] Güneş'in enerjisinin Dünya'ya ulaşm
+  KALIR 9 [kavram] Termosun ısıyı uzun süre korumasını sağlayan özellikler hangileridir?
+
+Isı İletim Hızı (iletimhizi) - TYMM TYT
+  gider 1 [yorum/günlük yaşam] Isı iletim hızının birimi aşağıdaki
+  KALIR 4 [kavram] Sıcaklık farkı yarıya indirilirse iletim hızı nasıl değişir?
+  KALIR 5 [kavram] Aşağıdaki maddelerden hangisi en iyi ısı yalıtkanıdır?
+  gider 8 [kavram] Bina yalıtımında mantolama yapılmas
+  KALIR 9 [yorum/günlük yaşam] Metal bir masa, aynı sıcaklıktaki tahta masadan daha soğuk hissedilir. Bunu
+
+İndüksiyon Akımı (Lenz) (induksiyon) - TYMM AYT
+  KALIR 1 [hesap] $200$ sarımlı bir bobinden geçen manyetik akı $0{,}1\ \text{s}$ içinde $0{,
+  KALIR 3 [kavram] Bir mıknatısın kuzey kutbu bir bobine yaklaştırılırken bobinin mıknatısa ba
+  gider 4 [kavram] Bir bobinden geçen manyetik akı çok
+  KALIR 5 [hesap] Dirençsiz, birbirine paralel iki ray $0{,}5\ \text{m}$ aralıklıdır ve uçlar
+  gider 6 [hesap] Aynı düzenekte (çubuk $5\ \text{m/s
+
+İş, Enerji ve Güç (isenerji) - TYMM TYT AYT
+  KALIR 2 [hesap] Yatayla $60^\circ$ açı yapan $40\ \text{N}$'luk bir kuvvet cismi yatay yold
+  gider 6 [kavram] Bir kuvvet cisme yer değiştirmeye d
+  KALIR 8 [hesap] $1000\ \text{J}$'lük işi $50\ \text{s}$'de yapan bir makinenin gücü kaç wat
+  KALIR 9 [kavram] Sürtünmesiz yatay yolda duran bir cisme sabit yatay kuvvet uygulanırsa cism
+  gider 10 [kavram] Aşağıdakilerden hangisi gücün birim
+
+Işık Renkleri ve Dalga Boyları (isikrenk) - TYMM TYT
+  KALIR 1 [yorum/günlük yaşam] Görünür ışıkta dalga boyu en uzun renk hangisidir?
+  KALIR 2 [kavram] Aşağıdakilerden hangisi ana ışık renklerinden biri değildir?
+  KALIR 3 [kavram] Kırmızı ve yeşil ışık birlikte perdeye düşerse hangi renk görülür?
+  gider 4 [kavram] Üç ana ışık rengi birlikte perdeye 
+  gider 5 [kavram] Yeşil ve mavi ışığın karışımı hangi
+
+Sabit İvmeli Hareket (ivmeli) - TYMM TYT
+  KALIR 1 [hesap] Durgun halden harekete geçen bir araç $3\ \text{m/s}^2$ sabit ivmeyle hızla
+  gider 4 [kavram] Hız–zaman grafiğinde çizilen doğrun
+  KALIR 5 [hesap] $20\ \text{m/s}$ hızla giden bir araç sabit $4\ \text{m/s}^2$ büyüklüğünde 
+  KALIR 8 [kavram] Durgun halden sabit ivmeyle hareket eden bir cismin ardışık birer saniyede 
+  gider 10 [kavram] İvmesi hızına zıt yönlü olan bir ci
+
+Isıl Denge (izdenge) - TYMM TYT
+  KALIR 1 [hesap] $200\ \text{g}$ ve $20^\circ\text{C}$'deki su ile $300\ \text{g}$ ve $70^\c
+  gider 2 [kavram] Isı alışverişinin yalnızca iki madd
+  gider 3 [hesap] $100\ \text{g}$ ve $80^\circ\text{C
+  KALIR 5 [hesap] $0{,}5\ \text{kg}$ ve $20^\circ\text{C}$'deki suya ($c_{su} = 4200\ \text{J
+  KALIR 10 [kavram] Isıca yalıtılmış ortamda A ve B maddeleri arasında ısı alışverişi oluyor ve
+
+Kaldırma Kuvveti (kaldirma) - TYMM TYT
+  gider 4 [kavram] Suda tamamen batmış hâlde duran bir
+  gider 6 [kavram] Bir bardak suyun içinde yüzen bir b
+  KALIR 8 [kavram] Bir kapta su üzerinde yüzen küçük bir kayığın içinde bir taş var. Taş kayık
+  KALIR 9 [hesap] Hava yoğunluğu $1{,}2\ \text{kg/m}^3$, helyum yoğunluğu $0{,}2\ \text{kg/m}
+  KALIR 10 [hesap] Birbirine karışmayan $\rho_1 = 1000\ \text{kg/m}^3$ (alt) ve $\rho_2 = 800\
+
+Kepler Yasaları ve Kütle Çekim (kepler) - AYT
+  gider 1 [hesap] Bir gezegenin Güneş'e olan ortalama
+  gider 2 [kavram] Dünya Güneş'e en yakın konumundayke
+  KALIR 3 [yorum/günlük yaşam] Kepler'in birinci yasasına göre gezegenlerin yörünge biçimi ve Güneş'in kon
+  KALIR 9 [kavram] Dairesel yörüngede dolanan bir uydunun yörünge yarıçapı $2$ katına çıkarılı
+  KALIR 10 [hesap] Yeryüzüne yakın dairesel yörüngedeki bir uydunun hızı yaklaşık $8\ \text{km
+
+Gezegen Yörüngesi (3B Kepler) (kepler3d) - AYT
+  gider 1 [hesap] Gezegen yörüngesinin elips olduğu 3
+  KALIR 2 [hesap] Bir gezegenin yörüngesinin yarı büyük ekseni $2$ katına çıkarsa dönemi kaç 
+  gider 4 [kavram] Gezegen günötesinde (Güneş'ten en u
+  KALIR 7 [kavram] Bir gezegen günötesinden günberisine doğru hareket ederken kinetik ve çekim
+  KALIR 9 [kavram] Bir gezegenin $12$ aylık dönemi boyunca yörünge düzleminde taradığı toplam 
+
+Yapışma, Birbirini Tutma ve Kılcallık (kilcallik) - TYT
+  gider 1 [kavram] Aynı cins moleküller arasındaki çek
+  KALIR 2 [kavram] Cam bir tüpte suyun yükselip civanın alçalması neyin sonucudur?
+  KALIR 3 [kavram] Kılcal tüpün yarıçapı yarıya indirilirse tüpteki sıvı yükselmesi nasıl deği
+  gider 4 [kavram] Aşağıdakilerden hangisi yüzey geril
+  KALIR 9 [yorum/günlük yaşam] Ağaçların köklerinden yapraklarına su taşınmasında etkili olan iki olay han
+
+Dalgalarda Kırınım (kirinim) - TYMM TYT AYT
+  KALIR 1 [kavram] Dalgaların bir engelin kenarından ya da dar bir aralıktan geçerken doğrultu
+  KALIR 3 [kavram] Bir su dalgası dar bir yarıktan geçiyor. Yarık genişliği sabitken dalga boy
+  gider 4 [kavram] Dalga bir yarıktan kırınıma uğrarke
+  KALIR 5 [yorum/günlük yaşam] Köşenin arkasındaki bir kişiyi göremeyiz ama sesini duyabiliriz. Bunun teme
+  gider 8 [kavram] Tek yarık deneyinde yarık genişliği
+
+Küresel Aynalar: Çukur ve Tümsek (kureselayna) - TYMM
+  KALIR 1 [kavram] Çukur aynada cisim merkezin ($C$) ötesindeyse görüntü nasıldır?
+  gider 2 [kavram] Çukur aynada cisim $F$ ile $C$ aras
+  KALIR 3 [kavram] Çukur aynada cisim odak noktası ile ayna arasındaysa görüntü nasıldır?
+  gider 4 [kavram] Tümsek aynada cisim nerede olursa o
+  KALIR 5 [yorum/günlük yaşam] Dikiz aynalarında tümsek ayna kullanılmasının nedeni nedir?
+
+Küresel Isınma ve Sera Etkisi (kureselisinma) - TYT
+  gider 1 [kavram] Sera etkisi nedir?
+  KALIR 2 [kavram] Aşağıdakilerden hangisi bir sera gazıdır?
+  KALIR 3 [kavram] Doğal sera etkisi için hangisi doğrudur?
+  gider 4 [yorum/günlük yaşam] Küresel ısınmanın başlıca nedeni ne
+  KALIR 8 [yorum/günlük yaşam] Binalarda ısı yalıtımı yapılması küresel ısınmaya karşı neden yararlıdır?
+
+Kütle Çekim Kuvveti (kutlecekim) - AYT
+  gider 1 [kavram] İki cisim arasındaki uzaklık $3$ ka
+  KALIR 5 [kavram] Dünya'da kütlesi $60\ \text{kg}$ olan bir astronotun, çekim ivmesi Dünya'nı
+  gider 8 [kavram] Dünya bir cisme $F$ büyüklüğünde çe
+  KALIR 9 [kavram] Dünya yüzeyindeki çekim ivmesinin yarısına eşit olduğu nokta, Dünya merkezi
+  KALIR 10 [yorum/günlük yaşam] Yörüngedeki bir uzay istasyonunda astronotlar ağırlıksız görünür. Bunun ned
+
+Kütle–Enerji Eşdeğerliği (kutleenerji) - (etiketsiz)
+  KALIR 3 [kavram] Nükleer tepkimede açığa çıkan enerji neyden gelir?
+  KALIR 4 [yorum/günlük yaşam] Küçük kütle kaybı neden büyük enerjiye karşılık gelir?
+  gider 6 [kavram] Kütle–enerji eşdeğerliği hangi kura
+  gider 7 [yorum/günlük yaşam] Güneş neden ışır?
+  KALIR 8 [kavram] Nükleer tepkimelerde ürünlerin toplam kütlesi girenlere göre nasıldır?
+
+Kütle Merkezi ve Ağırlık Merkezi (kutlemerkezi) - TYMM
+  KALIR 3 [kavram] Bir cetvel parmak üzerinde dengelenirken parmak cetvelin hangi noktasındadı
+  gider 4 [kavram] Destek noktası ağırlık merkezinde i
+  KALIR 5 [kavram] Düzgün çekim alanında kütle merkezi ile ağırlık merkezi arasındaki ilişki n
+  gider 9 [kavram] Halka biçimli bir cismin kütle merk
+  KALIR 10 [kavram] Bir cisim ağırlık merkezinden değil de başka bir noktadan desteklenirse ne 
+
+Kütle Çekim Potansiyel Enerjisi (kutlepotansiyel) - AYT
+  gider 2 [kavram] Çekim potansiyel enerjisinin sıfır 
+  KALIR 3 [kavram] Cisim Dünya'dan uzaklaştıkça çekim potansiyel enerjisi nasıl değişir?
+  KALIR 4 [yorum/günlük yaşam] Çekim potansiyel enerjisi neden negatiftir?
+  gider 5 [kavram] $mgh$ ifadesi ne zaman geçerlidir?
+  KALIR 6 [kavram] $r$ iki katına çıkarsa $|E_p|$ nasıl değişir?
+
+Lazer Işınları (lazer) - AYT
+  KALIR 1 [kavram] LASER kelimesi neyin kısaltmasıdır?
+  KALIR 2 [kavram] Aşağıdakilerden hangisi lazer ışığının özelliklerinden biri değildir?
+  gider 3 [kavram] Nüfus terslenmesi ne demektir?
+  KALIR 4 [kavram] Uyarılmış emisyonda yayılan foton için hangisi doğrudur?
+  gider 5 [kavram] Lazer rezonatörü ne işe yarar?
+
+Paralel Levhalar (levha) - AYT
+  gider 3 [kavram] Levhalara paralel hızla girip düzgü
+  gider 4 [kavram] Düzgün elektrik alana giren yüklü p
+  KALIR 5 [hesap] Elektron ($e = 1{,}6\times10^{-19}\ \text{C}$, $m = 9{,}1\times10^{-31}\ \t
+  KALIR 8 [kavram] Bir paralel levha sisteminde levhalar arası potansiyel farkı sabitken levha
+  KALIR 9 [hesap] Levhalara paralel giren yüklü bir parçacığın hızı $2$ katına çıkarılırsa (d
+
+Limit Hız (limithiz) - TYMM TYT
+  KALIR 1 [kavram] Havada düşen bir cisim limit hıza ulaştığında net kuvveti için ne söylenir?
+  gider 2 [kavram] Limit hızda direnç kuvveti ile ağır
+  gider 7 [kavram] Bir cismin hız–zaman grafiği hava d
+  KALIR 8 [kavram] Aynı yüzey alanına sahip bir demir top ile bir strafor top aynı yükseklikte
+  KALIR 9 [kavram] Aşağıdakilerden hangisi limit hızı etkileyen değişkenlerden biri değildir?
+
+Basit Makineler (Makaralar) (makara) - AYT
+  gider 1 [hesap] Sürtünmesiz bir sabit makara ile $1
+  KALIR 2 [hesap] Ağırlığı ihmal edilen tek hareketli makara ile $80\ \text{N}$'luk yük denge
+  gider 3 [hesap] Tek hareketli makara ile yük $2\ \t
+  KALIR 4 [hesap] Yükü $4$ ip parçasının taşıdığı bir makara sisteminde (sürtünme ve makara a
+  KALIR 6 [hesap] Yükü $6$ ip parçasının taşıdığı bir palanga ile $300\ \text{N}$'luk yük $0{
+
+Manyetik Akı (manyetikaki) - TYMM
+  KALIR 1 [yorum/günlük yaşam] Manyetik akı formülü aşağıdakilerden hangisidir?
+  gider 6 [kavram] Manyetik akının SI birimi nedir?
+  KALIR 7 [kavram] Manyetik alan iki katına çıkarsa (A ve θ sabit) akı nasıl değişir?
+  gider 8 [kavram] θ açısı hangi iki yön arasındaki aç
+  KALIR 9 [kavram] Yüzey döndürülürken θ arttıkça manyetik akı nasıl değişir?
+
+Manyetik Kuvvet (manyetizma) - TYT AYT
+  gider 3 [kavram] Yüklü bir parçacık, manyetik alan ç
+  gider 4 [kavram] Manyetik alana dik giren yüklü bir 
+  KALIR 5 [kavram] Bir hız seçicide elektrik alan $2\times10^{4}\ \text{V/m}$, manyetik alan $
+  KALIR 7 [hesap] Aynı hızla ve aynı manyetik alana dik giren bir alfa parçacığı ($m = 4m_p$,
+  KALIR 9 [hesap] $50$ sarımlı, alanı $0{,}01\ \text{m}^2$ olan bir dikdörtgen akım halkasınd
+
+Mekanik Enerjinin Korunumu (mek) - TYMM TYT AYT
+  gider 1 [hesap] Kütlesi $2\ \text{kg}$ olan bir cis
+  KALIR 4 [kavram] Sürtünmesiz, farklı eğimli iki eğik düzlemin tepesinden (aynı yükseklikten)
+  KALIR 7 [hesap] Yarıçapı $2\ \text{m}$ olan düşey bir dairesel halkanın (ölü döngü) en üst 
+  gider 8 [hesap] Sürtünmesiz yatay yüzeyde $5\ \text
+  KALIR 9 [hesap] Kütlesi $2\ \text{kg}$ olan bir cisim $10\ \text{m}$ yüksekliğindeki eğik d
+
+Mercekler (mercek) - TYMM TYT
+  KALIR 1 [yorum/günlük yaşam] Yakınsak merceğin önünde cisim $2F$'den uzaktadır. Görüntünün özellikleri h
+  gider 3 [kavram] Yakınsak merceğin odak noktası ile 
+  gider 4 [kavram] Iraksak (kalın kenarlı) merceğin ön
+  KALIR 8 [kavram] Yakınsak merceğe asal eksene paralel gelen ışın kırıldıktan sonra nasıl bir
+  KALIR 9 [kavram] Yakınsak merceğin yarısı opak bir kâğıtla kapatılırsa ekrandaki görüntü nas
+
+Michelson–Morley Deneyi (michelson) - AYT
+  KALIR 1 [kavram] Michelson–Morley deneyinin amacı neydi?
+  gider 2 [kavram] Deneyde ne gözlenmedi?
+  gider 3 [kavram] Deneyin sonucu neyi gösterir?
+  KALIR 4 [kavram] Işığı iki dik kola ayıran düzenek neye dayanır?
+  KALIR 10 [kavram] Işığın sürati kaynağın hareketine bağlı olsaydı ne olurdu?
+
+Mıknatıs ve Manyetik Alan (miknatis) - TYMM TYT
+  KALIR 1 [kavram] Manyetik alan çizgileri mıknatısın dışında hangi yönde ilerler?
+  KALIR 2 [kavram] Bir çubuk mıknatıs tam ortasından ikiye bölünürse ne olur?
+  gider 3 [kavram] Aşağıdakilerden hangisi doğrudur?
+  KALIR 4 [kavram] Manyetik alan çizgilerinin sık olduğu yerde alan şiddeti için ne söylenir?
+  gider 6 [kavram] Hangisi mıknatısa belirgin biçimde 
+
+Atomun Yapısı ve Temel Parçacıklar (modernatom) - TYMM
+  KALIR 1 [kavram] Atom numarası neyi gösterir?
+  gider 3 [kavram] Nötr bir atomda hangisi doğrudur?
+  KALIR 4 [yorum/günlük yaşam] Protonun kuark yapısı hangisidir?
+  gider 5 [yorum/günlük yaşam] Nötronun kuark yapısı hangisidir?
+  KALIR 8 [kavram] İzotop atomlar için hangisi doğrudur?
+
+İtme ve Momentum (Çarpışma) (momentum) - TYMM AYT
+  gider 4 [kavram] Kütleleri eşit olan iki cisimden bi
+  gider 6 [hesap] Sürtünmesiz yatay düzlemde $4\ \tex
+  KALIR 7 [kavram] $5\ \text{kg}$'lık bir cisim $2\ \text{m/s}$ hızla, $3\ \text{kg}$'lık bir 
+  KALIR 8 [hesap] Kütlesi $10\ \text{g}$ olan bir mermi $400\ \text{m/s}$ hızla, ipe asılı $1
+  KALIR 9 [hesap] $2\ \text{kg}$'lık bir top duvara $10\ \text{m/s}$ hızla dik çarpıp $6\ \te
+
+Nanoteknoloji (nano) - AYT
+  KALIR 4 [kavram] Bir küpün kenarı yarıya inerse yüzey/hacim oranı nasıl değişir?
+  KALIR 7 [yorum/günlük yaşam] Nano malzemelerin özelliklerinin yığın malzemeden farklı olmasının temel ne
+  gider 8 [kavram] Karbon nanotüp için hangisi doğrudu
+  gider 9 [kavram] Yüzey atomlarının oranı hangi parça
+  KALIR 10 [kavram] Aşağıdakilerden hangisi nanoteknolojinin uygulama alanı değildir?
+
+Bağıl Hareket ve Nehir Problemleri (nehir) - AYT
+  KALIR 3 [hesap] Durgun sudaki hızı $5\ \text{m/s}$ olan bir kayık, akıntı hızı $3\ \text{m/
+  KALIR 4 [kavram] Bir kayıkçı nehrin karşı kıyısına en kısa sürede geçmek istiyor. Kayığı nas
+  KALIR 7 [hesap] Bir nehirde birbirinden $120\ \text{m}$ uzaktaki A ve B noktaları akıntı yö
+  gider 8 [hesap] $150\ \text{m}$'lik tren $20\ \text
+  gider 9 [hesap] Yağmur damlaları düşey doğrultuda $
+
+Newton'un İkinci Yasası (newton) - TYMM TYT AYT
+  gider 1 [hesap] Kütlesi $2\ \text{kg}$ olan bir cis
+  KALIR 4 [hesap] Kütlesi $60\ \text{kg}$ olan bir kişi, yukarı doğru $2\ \text{m/s}^2$ ivmey
+  gider 6 [hesap] $60\ \text{kg}$'lık bir kişi, aşağı
+  KALIR 9 [hesap] $4\ \text{kg}$'lık bir blok, yatayla $30^\circ$ açı yapan sürtünmesiz eğik 
+  KALIR 10 [hesap] Sürtünmesiz yatay düzlemde birbirine temas eden $m$ ve $2m$ kütleli iki cis
+
+Nükleer Enerji: Fisyon ve Füzyon (nukleer) - TYMM
+  KALIR 1 [kavram] Ağır bir çekirdeğin nötron çarpmasıyla bölünmesine ne denir?
+  KALIR 2 [kavram] Hafif çekirdeklerin birleşerek enerji açığa çıkarmasına ne denir?
+  KALIR 3 [yorum/günlük yaşam] Güneş'in enerji kaynağı hangisidir?
+  gider 4 [kavram] Nükleer santralde kontrol çubukları
+  gider 5 [kavram] Zincir tepkime nedir?
+
+Kırılma ve Tam Yansıma (optik) - TYMM TYT
+  gider 1 [hesap] Işığın bir camdaki hızı $2\times10^
+  KALIR 2 [hesap] Işık havadan ($n = 1$), kırılma indisi $1{,}5$ olan cama $30^\circ$ gelme a
+  gider 3 [hesap] Kırılma indisi $1{,}5$ olan camdan 
+  KALIR 4 [kavram] Işık havadan cama geçerken aşağıdakilerden hangisi değişmez?
+  KALIR 10 [hesap] Işık havadan $n = 1{,}5$ olan bir cam levhaya, ardından cam levhanın arkası
+
+Öz-İndüksiyon Akımı (ozinduksiyon) - AYT
+  KALIR 1 [yorum/günlük yaşam] Öz-indüksiyon akımı hangi durumda oluşur?
+  gider 2 [kavram] Öz-indüksiyon akımının yönü hakkınd
+  KALIR 3 [kavram] Bobinli devre kapatılınca akım nasıl artar?
+  gider 4 [kavram] Öz-indüksiyon katsayısının birimi n
+  KALIR 6 [kavram] $L$ artarsa akımın artış hızı nasıl değişir?
+
+Öz Isı ve Isı Sığası (ozisi) - TYMM TYT
+  gider 2 [kavram] Aşağıdakilerden hangisi kütleye bağ
+  KALIR 4 [kavram] Aynı kütleli ve aynı ısıyı alan su ile bakırdan hangisi daha çok ısınır? ($
+  gider 7 [kavram] Isıtılan cismin $T$–$Q$ grafiğinin 
+  KALIR 8 [yorum/günlük yaşam] Gündüz kum denizden daha çok ısınır. Bunun nedeni aşağıdakilerden hangisidi
+  KALIR 10 [kavram] Isı sığası $C$ olan bir cisim $Q$ ısı verirse sıcaklık değişimi nedir?
+
+Madde ve Özkütle (ozkutle) - TYT
+  KALIR 2 [kavram] Özkütlesi $500\ \text{kg/m}^3$ olan bir cisim suda ($1000\ \text{kg/m}^3$) 
+  gider 3 [hesap] Ayrıt uzunluğu $2\ \text{cm}$ olan 
+  gider 4 [kavram] Homojen bir cisim ikiye bölünüyor. 
+  KALIR 6 [hesap] Özkütleleri $2$ ve $6\ \text{g/cm}^3$ olan iki sıvı eşit kütlelerde karıştı
+  KALIR 9 [hesap] Kütlesi $540\ \text{g}$ olan alüminyum ($2{,}7\ \text{g/cm}^3$) cismin dış 
+
+Elektriksel Potansiyel (potansiyel) - AYT
+  gider 3 [kavram] Bir yükü eş potansiyel yüzey üzerin
+  KALIR 4 [kavram] Aynı işaretli iki noktasal yük birbirine yaklaştırılırsa sistemin elektriks
+  KALIR 5 [hesap] Aralarında $0{,}6\ \text{m}$ uzaklık bulunan iki $+2\ \text{nC}$'luk noktas
+  KALIR 7 [hesap] Durgun bir proton ($m = 1{,}67\times10^{-27}\ \text{kg}$, $e = 1{,}6\times1
+  gider 9 [hesap] Yarıçapı $0{,}1\ \text{m}$ olan ile
+
+Prizma ve Işığın Dağılması (prizma) - TYMM TYT
+  KALIR 1 [kavram] Beyaz ışık bir prizmadan geçince renklerine ayrılıyor. Hangi renk en çok sa
+  gider 2 [kavram] Prizma beyaz ışığa renk ekler mi?
+  KALIR 3 [kavram] Işık hava ortamından cam prizmaya eğik girerken nasıl kırılır?
+  gider 4 [kavram] Işık prizmadan geçerken hangi yöne 
+  KALIR 5 [kavram] Camda kırmızı ve mor ışık için aşağıdakilerden hangisi doğrudur?
+
+İyonize ve İyonize Olmayan Radyasyon (radyasyon) - TYMM
+  gider 1 [kavram] Hangisi iyonize radyasyondur?
+  gider 2 [kavram] Hangisi iyonize olmayan radyasyondu
+  KALIR 3 [yorum/günlük yaşam] Elektromanyetik spektrumda en yüksek enerjili ışın hangisidir?
+  KALIR 4 [yorum/günlük yaşam] Radyasyondan korunmada doğru hangisidir?
+  KALIR 5 [kavram] Kaynaktan uzaklaşıldıkça radyasyon dozu nasıl değişir?
+
+Radyoaktif Bozunma (radyoaktif) - AYT
+  KALIR 1 [hesap] Yarı ömrü $8$ gün olan bir radyoaktif maddenin başlangıç miktarı $80\ \text
+  gider 2 [kavram] $^{238}_{92}\text{U}$ çekirdeği alf
+  KALIR 3 [kavram] Yarı ömrü $5730$ yıl olan karbon-14 için, canlı öldükten $11\,460$ yıl sonr
+  gider 4 [kavram] Alfa, beta ve gama ışınlarından han
+  KALIR 9 [yorum/günlük yaşam] $^{60}_{27}\text{Co}$ çekirdeği $\beta^-$ bozunması yaptığında oluşan çekir
+
+Rezonans ve Deprem (rezonans) - TYMM
+  gider 1 [kavram] Rezonans nedir?
+  KALIR 3 [kavram] Bir binanın doğal frekansı ile depremin sarsıntı frekansı eşitse ne olur?
+  KALIR 5 [kavram] Deprem büyüklüğü neyi gösterir?
+  gider 6 [kavram] Deprem şiddeti neyi gösterir?
+  KALIR 8 [yorum/günlük yaşam] Aynı büyüklükteki iki deprem farklı yerlerde farklı şiddette hissedilebilir
+
+Alternatif Akım ve RLC Rezonans (rlc) - AYT
+  gider 4 [kavram] Seri RLC devresi rezonansta iken aş
+  KALIR 6 [hesap] Direnci $R = 40\ \Omega$, empedansı $Z \approx 72\ \Omega$ olan seri RLC de
+  gider 8 [hesap] $R = 10\ \Omega$, $L = 0{,}1\ \text
+  KALIR 9 [hesap] Aynı devre ($R = 10\ \Omega$, $L = 0{,}1\ \text{H}$, $C = 10\ \mu\text{F}$)
+  KALIR 10 [kavram] Seri RLC devresinde kaynağın frekansı rezonans frekansından büyükse ($f > f
+
+Basit Sarkaç (sarkac) - TYMM AYT
+  gider 3 [kavram] Bir basit sarkacın ip uzunluğu artı
+  KALIR 4 [kavram] Bir basit sarkacın ucundaki cismin kütlesi artırılırsa (ip uzunluğu aynı) p
+  gider 5 [kavram] Bir yay sarkacında yayın sertliği a
+  KALIR 6 [kavram] Bir yay sarkacının ucundaki kütle artırılırsa periyot ve frekans için hangi
+  KALIR 9 [kavram] Sarkaçlı bir saat geri kalıyorsa (sarkacın periyodu büyümüştür) saati düzel
+
+Serbest Cisim Diyagramı (scd) - TYMM
+  KALIR 1 [kavram] Yatay zeminde durgun bir cismin serbest cisim diyagramında hangi kuvvetler 
+  KALIR 4 [kavram] Bir cisme etki eden net kuvvet sıfırsa cisim için ne söylenir?
+  KALIR 6 [kavram] Eğik düzlemde duran cismin ağırlığının düzleme dik bileşeni hangi kuvvetle 
+  gider 7 [kavram] Sürtünme kuvvetinin yönü için hangi
+  gider 10 [kavram] Serbest cisim diyagramında aşağıdak
+
+Serbest Düşme ve Düşey Atış (serbest) - TYMM TYT AYT
+  gider 4 [kavram] Düşey yukarı atılan cisim yörüngesi
+  KALIR 7 [hesap] $20\ \text{m}$ yükseklikteki bir cisim serbest bırakıldığı anda, tam altınd
+  KALIR 8 [hesap] $10\ \text{m/s}$ sabit hızla yükselen bir balon yerden $40\ \text{m}$ yükse
+  gider 9 [kavram] Yerden düşey yukarı atılan bir cism
+  KALIR 10 [kavram] Dünya'da düşey yukarı atılan bir cisim $20\ \text{m}$ yüksekliğe çıkıyor. A
+
+Temel ve Türetilmiş Nicelikler (si) - TYMM TYT
+  KALIR 1 [kavram] Aşağıdakilerden hangisi SI sisteminde temel niceliktir?
+  gider 4 [kavram] Aşağıdakilerden hangisi türetilmiş 
+  KALIR 7 [kavram] $x = v\,t$ bağıntısında $v$ m/s, $t$ s cinsindendir. $x$ hangi birimle bulu
+  KALIR 8 [kavram] Enerjinin SI birimi joule, hangi çarpıma eşittir?
+  gider 9 [kavram] Aşağıdakilerden hangisi SI temel bi
+
+Sığaçlar ve Kondansatörler (siga) - AYT
+  KALIR 3 [hesap] Sığaları $6\ \mu\text{F}$ olan iki özdeş sığaç seri bağlanırsa eşdeğer sığa
+  gider 4 [kavram] Üreteçle bağlı, paralel levhalı bir
+  KALIR 7 [kavram] Üretece bağlı olmayan (yükü sabit) yüklü bir paralel levhalı sığacın levhal
+  gider 8 [kavram] Üretece bağlı kalan (potansiyel far
+  KALIR 9 [hesap] $6\ \mu\text{F}$'lık sığaç $10\ \text{V}$'a yüklenip üreteçten ayrılıyor, s
+
+Siyah Cisim Işıması ve Kuantum (siyahcisim) - TYMM AYT
+  KALIR 1 [kavram] Siyah cismin sıcaklığı iki katına çıkarılırsa $\lambda_{max}$ nasıl değişir
+  KALIR 2 [yorum/günlük yaşam] Sıcaklığı $3000\ \text{K}$ olan bir cismin en şiddetli ışıma bölgesi hangis
+  gider 4 [yorum/günlük yaşam] Klasik fiziğin siyah cisim ışıması 
+  KALIR 5 [kavram] Yıldız A'nın $\lambda_{max} = 400\ \text{nm}$, yıldız B'nin $\lambda_{max} 
+  gider 6 [kavram] Planck'ın kuantum hipotezi neyi öne
+
+Standart Model ve Temel Parçacıklar (standartmodel) - TYMM
+  KALIR 2 [yorum/günlük yaşam] Protonun kuark yapısı hangisidir?
+  gider 3 [yorum/günlük yaşam] Nötronun kuark yapısı hangisidir?
+  KALIR 4 [yorum/günlük yaşam] Elektromanyetik kuvveti taşıyan ayar bozonu hangisidir?
+  gider 5 [kavram] Zayıf nükleer kuvveti taşıyan parça
+  KALIR 6 [kavram] Higgs bozonu için aşağıdakilerden hangisi doğrudur?
+
+Süper İletkenler (superiletken) - TYMM AYT
+  KALIR 1 [kavram] Süper iletken bir madde kritik sıcaklığın altına soğutulunca elektrik diren
+  gider 2 [kavram] Meissner etkisi nedir?
+  gider 5 [kavram] Aşağıdakilerden hangisi süper iletk
+  KALIR 6 [yorum/günlük yaşam] Normal metal ve süper iletken için $R$–$T$ grafikleri karşılaştırıldığında 
+  KALIR 7 [kavram] Manyetik yataklı (Maglev) trenlerin havada ilerlemesi hangi ilkeye dayanır?
+
+Sürtünme Kuvveti (surtunme) - TYMM TYT
+  KALIR 4 [hesap] Yatay yüzeydeki bir bloğa $10\ \text{N}$'luk yatay kuvvet uygulanıyor ve bl
+  KALIR 5 [kavram] Aşağıdakilerden hangisi kayan bir cisme etki eden kinetik sürtünme kuvvetin
+  gider 8 [kavram] Kayan bir cisme etki eden kinetik s
+  gider 9 [hesap] Yatay yüzeyde sabit hızla çekilen b
+  KALIR 10 [kavram] Yatayla $\theta$ açısı yapan sürtünmeli bir eğik düzlemde duran $m$ kütleli
+
+Sürtünme Kuvvetinin Yaptığı İş (surtunmeis) - TYMM
+  gider 4 [kavram] İlk hız iki katına çıkarılırsa durm
+  KALIR 5 [kavram] Sürtünme yüzünden kaybolan kinetik enerji nereye gider?
+  KALIR 7 [kavram] Sürtünme kuvvetinin yaptığı iş için hangisi doğrudur?
+  KALIR 8 [kavram] Sürtünme katsayısı iki katına çıkarılırsa durma yolu nasıl değişir?
+  gider 9 [kavram] Sürtünmeli ortamda hangi büyüklük k
+
+Elektrik Güvenliği ve Topraklama (tehlike) - TYMM
+  KALIR 1 [yorum/günlük yaşam] Topraklamanın temel amacı aşağıdakilerden hangisidir?
+  gider 2 [yorum/günlük yaşam] Sigortanın görevi aşağıdakilerden h
+  gider 3 [yorum/günlük yaşam] Islak elle elektrikli alete dokunma
+  KALIR 7 [yorum/günlük yaşam] Aynı prize çok sayıda cihaz takmak neden tehlikelidir?
+  KALIR 9 [yorum/günlük yaşam] Hasarlı ya da çıplak kabloya dokunmak neden tehlikelidir?
+
+Akım Taşıyan Tel ve Dönen Çerçeve (telkuvvet) - TYMM
+  KALIR 2 [kavram] Akım taşıyan tel manyetik alana paralelse tele etki eden kuvvet nasıldır?
+  KALIR 4 [kavram] Manyetik kuvvetin yönü için hangisi doğrudur?
+  gider 5 [kavram] Tele etki eden kuvvet nasıl artırıl
+  KALIR 6 [kavram] Manyetik alandaki dikdörtgen tel çerçevenin karşıt kenarlarına etki eden ku
+  gider 7 [kavram] Aşağıdakilerden hangisi bu ilkeyle 
+
+Düz Tel ve Akım Makarasının Manyetik Alanı (telmakara) - TYMM
+  KALIR 1 [kavram] Üzerinden akım geçen düz telin çevresindeki manyetik alan çizgileri nasıldı
+  KALIR 2 [kavram] Düz telden geçen akım iki katına çıkarsa (uzaklık aynı) manyetik alan nasıl
+  gider 3 [kavram] Düz telden uzaklık iki katına çıkar
+  gider 5 [kavram] Akım makarasının içinde manyetik al
+  KALIR 8 [kavram] Akım makarasının içine yumuşak demir çekirdek konursa ne elde edilir?
+
+Doğadaki Temel Kuvvetler (temelkuvvet) - TYMM TYT
+  gider 1 [kavram] Aşağıdakilerden hangisi doğadaki dö
+  KALIR 2 [yorum/günlük yaşam] Atom çekirdeğinde proton ve nötronları bir arada tutan, protonların elektri
+  KALIR 3 [kavram] Aşağıdakilerden hangisinde yalnızca sonsuz menzilli temel kuvvetler verilmi
+  KALIR 4 [yorum/günlük yaşam] Dört temel kuvvetten en zayıf olanı hangisidir?
+  gider 5 [kavram] Aşağıdakilerden hangisi menzili son
+
+Tork ve Denge (tork) - TYMM AYT
+  gider 2 [hesap] Orta noktasından desteklenen ağırlı
+  KALIR 4 [kavram] Bir cismin hem öteleme hem de dönme açısından dengede olması için aşağıdaki
+  KALIR 5 [hesap] Boyu $4\ \text{m}$, ağırlığı $40\ \text{N}$ olan homojen bir çubuk iki ucun
+  KALIR 6 [hesap] Boyu $5\ \text{m}$, ağırlığı $100\ \text{N}$ olan homojen bir merdiven, sür
+  gider 9 [hesap] Eylemsizlik momenti $0{,}5\ \text{k
+
+Transformatör (trafo) - TYMM AYT
+  gider 2 [hesap] İdeal bir transformatörün primerine
+  KALIR 3 [yorum/günlük yaşam] Elektrik enerjisi uzun mesafelere neden yüksek gerilimle taşınır?
+  gider 4 [hesap] Primeri $100$ sarımlı, sekonderi $4
+  KALIR 6 [hesap] $100\ \text{kW}$'lık güç, direnci $2\ \Omega$ olan bir hatla önce $10\ \tex
+  KALIR 10 [kavram] İdeal bir transformatörün primerine $12\ \text{V}$'luk bir pil (doğru geril
+
+Üreteçlerin Bağlanması (uretec) - TYMM
+  KALIR 3 [yorum/günlük yaşam] Özdeş pillerin paralel bağlanmasının devre açısından sonucu hangisidir?
+  gider 4 [kavram] Seri bağlı üreteçlerden biri arızal
+  KALIR 7 [kavram] Düz seri bağlı pil sayısı artırılırsa (devre direnci aynı) piller için ne s
+  KALIR 9 [yorum/günlük yaşam] Üreteçlerin farklı kutuplarının birbirine bağlanmasıyla elde edilen bağlama
+  gider 10 [kavram] Ters seri bağlamada toplam potansiy
+
+Vektörler ve Bileşke Kuvvet (vektor) - TYMM AYT
+  gider 1 [hesap] Birbirine dik olan $3\ \text{N}$ ve
+  KALIR 3 [hesap] Yatayla $30^\circ$ açı yapan $10\ \text{N}$'luk bir kuvvetin düşey bileşeni
+  KALIR 4 [kavram] Büyüklükleri $3\ \text{N}$ ve $5\ \text{N}$ olan iki kuvvetin bileşkesi aşa
+  gider 7 [kavram] Aşağıdakilerden hangisi vektörel ni
+  KALIR 8 [kavram] Vektörlerin uç uca ekleme yönteminde bileşke nasıl bulunur?
+
+Bileşke Vektör: Cosinüs Teoremi ve Bileşenler (vektor2) - AYT
+  KALIR 4 [kavram] Büyüklükleri $4\ \text{N}$ ve $7\ \text{N}$ olan iki kuvvetin bileşkesi aşa
+  gider 5 [hesap] Aynı noktaya etkiyen, aralarında $1
+  KALIR 6 [hesap] Bir cisme $6\ \text{N}$ doğuya, $8\ \text{N}$ kuzeye ve $10\ \text{N}$ batı
+  gider 8 [hesap] İki kuvvetten biri $12\ \text{N}$'d
+  KALIR 9 [hesap] Yatayla $37^\circ$ açı yapan $50\ \text{N}$'luk bir kuvvete, yatay doğrultu
+
+Verim (verim) - TYMM TYT
+  gider 5 [hesap] Verimi yüzde $25$ olan bir motor ya
+  gider 7 [hesap] Seri bağlı üç makineden birincisini
+  KALIR 8 [kavram] Verimleri farklı olan makinelerin seri bağlanmasıyla ilgili aşağıdakilerden
+  KALIR 9 [hesap] Bir su pompası $1000\ \text{kg}$ suyu $6\ \text{m}$ yüksekliğe çıkarırken ş
+  KALIR 10 [hesap] Bir termik santral yakıttan $2000\ \text{MW}$ ısıl güç alıyor ve verimi yüz
+
+Yansıma ve Düzlem Ayna (yansima) - TYMM TYT
+  gider 1 [kavram] Yansıma yasasına göre aşağıdakilerd
+  gider 2 [kavram] Düzlem aynadaki görüntü için aşağıd
+  KALIR 4 [hesap] Bir cisim düzlem aynadan $40\ \text{cm}$ uzaktayken ayna cisme doğru $10\ \
+  KALIR 7 [hesap] Aynaya gelen bir ışın, ayna yüzeyiyle $30^\circ$ açı yapıyor. Gelen ışınla 
+  KALIR 8 [kavram] Pürüzlü bir yüzeye paralel ışınlar gönderildiğinde ışınlar farklı yönlere d
+
+Yarı İletkenler (yariiletken) - TYMM AYT
+  KALIR 1 [kavram] Yarı iletkenlerde değerlik ve iletim bantları arasındaki yasak enerji aralı
+  KALIR 2 [kavram] Saf bir yarı iletkenin sıcaklığı artırılırsa iletkenliği nasıl değişir?
+  gider 5 [kavram] p–n eklemi ile yapılan diyot için h
+  KALIR 8 [kavram] Sıcaklık artınca iletkenlik bakımından metal ve yarı iletken için hangisi d
+  gider 10 [kavram] Aşağıdakilerden hangisi yarı iletke
+
+Yatay Atış (yatay) - TYMM AYT
+  gider 1 [hesap] $80\ \text{m}$ yükseklikten yatay d
+  gider 4 [hesap] $80\ \text{m}$ yükseklikten yatay d
+  KALIR 6 [hesap] $20\ \text{m}$ yükseklikten yatay atılan bir cisim atış noktasının $30\ \te
+  KALIR 7 [hesap] Yatay atılan bir cisim yere, yatay bileşeni $v_x = 15\ \text{m/s}$ ve düşey
+  KALIR 9 [hesap] $80\ \text{m}$ yükseklikte $40\ \text{m/s}$ yatay hızla uçan bir uçaktan ya
+
+Yayılma Süratini Etkileyen Etmenler (yayilma) - TYMM
+  gider 1 [kavram] Ses hangi ortamda en süratli yayılı
+  KALIR 2 [kavram] Sıcaklık arttıkça havada ses sürati nasıl değişir?
+  KALIR 4 [kavram] Dalgaların yayılma sürati neye bağlıdır?
+  KALIR 9 [kavram] Ses suda mı havada mı daha süratli yayılır?
+  gider 10 [kavram] Su dalgaları için hangisi doğrudur?
+
+Young Çift Yarık Deneyi (young) - TYMM AYT
+  KALIR 2 [kavram] Young çift yarık deneyinde dalga boyu ve perde uzaklığı değiştirilmeden yar
+  KALIR 3 [yorum/günlük yaşam] Young deneyinde perdenin tam ortasındaki (merkez) saçak neden aydınlıktır?
+  KALIR 4 [kavram] Aynı düzenekte kırmızı ışık yerine mavi ışık kullanılırsa saçak aralığı nas
+  gider 7 [kavram] Young deneyi düzeneğinin tamamı suy
+  gider 10 [kavram] Young deneyi beyaz ışıkla yapılırsa
+
+Elektrik Yükleri ve Yükleme Çeşitleri (yukler) - TYT
+  KALIR 2 [kavram] Cam çubuk ipek kumaşa sürtülüyor. Cam çubuk pozitif yükleniyorsa hangi olay
+  KALIR 4 [kavram] Nötr bir elektroskopun topuna pozitif yüklü bir çubuk dokundurmadan yaklaşt
+  KALIR 5 [kavram] Nötr bir elektroskopun topuna pozitif yüklü bir çubuk dokundurmadan yaklaşt
+  gider 6 [kavram] Hangi madde türünde yük serbestçe h
+  gider 7 [kavram] Dokunma ile yükleme sonunda iletken

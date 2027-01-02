@@ -31,7 +31,7 @@ def uret(kok):
             kt = oku(os.path.join(kok, konu_dosya))
             sim = ('izle.html?konu=%s' % k) in kart and var('sim', k + '.html')
             lab = re.search(r'href="(?:\.\./)?([a-z0-9-]+-laboratuvari\.html(?:#[\w-]+)?)"', kt)
-            soru = var('sorular', k + '.html')
+            soru = var('sorular', k + '.html') and 'data-soru-yok' not in oku(os.path.join(kok, 'sorular', k + '.html'))  # "bu konuda şu an soru yok" sayfası soru sayfası sayılmaz
             pdf = var('konupdf', k + '.pdf') and ('konupdf/%s.pdf' % k) in (pdfsayfa + kt)
             cevap = var('konupdf', k + '-cevap.pdf') and ('konupdf/%s-cevap.pdf' % k) in (pdfsayfa + kt)
             if cevap and not pdf:
